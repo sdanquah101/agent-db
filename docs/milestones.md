@@ -4724,3 +4724,23 @@ was cut).**
 - **Blocked on:** the lead's ruling on the note's §10 questions.
 - **Next:** on the ruling, the order of work in the note's §8. That begins with the model double
   that reads only what a live model is sent, and the `none` reachability test.
+
+**2026-11-30 — The rebuild under option (c) begins: PR 1, the wire-only model double
+(branch `claude/p2-agents-rebuild-1-wire-double`, a draft PR cut from `main` at `4863d23`; no
+open PR when it was cut).** This follows the lead's "merge 56, and c with the coordinator's
+conditions". C1–C5 are recorded verbatim in the decisions entry.
+- `tests/p2_model_double.py`: `WireDouble`, a `ModelClient` that reads only the request as the
+  provider receives it (`to_responses_request`), names its role from the prompt, checks its
+  own acts against the sent tools and schemas, and answers through `from_responses_output`.
+- Its two guards, each with negative controls: a source check, and a call profile that raises
+  `WireLeak`.
+- `none` reachable end to end through the real admission, with no stub of `admit_agent`:
+  - in-process through `P2AgentGateway` (`tests/test_p2_agents_double.py`);
+  - on a generated S0-01 B/B cell (60 days) through the runner and the jail
+    (`tests/test_p2_agents_reach.py`).
+  - Controls: the verifier abstaining, and a failed null.
+- No workflow code, configuration or frozen digest moves. The procedural digests
+  `c58306b4…40a0`, `def3c42b…ba36` and `cf59bcbb…f404` are recomputed unchanged.
+- No live call. The stores are untouched.
+- **Next:** the coordinator's review. Then §8 PR 2, the citations (B7, B8). PR 5, the
+  calibration, waits on the compute estimate in this PR's description.
