@@ -356,6 +356,11 @@ class Recorder:
         self.by_role: dict[str, dict[str, float]] = {}
         self.outputs: dict[int, Any] = {}
         self.produced: dict[int, dict[str, list[tuple[Any, str, str | None]]]] = {}
+        self.origins: dict[int, str] = {}
+        """Each stored output's origin: ``"agent"`` (a role's call) or ``"code"`` (a code
+        step's, copied in by :meth:`Workspace.import_code_outputs`; B8)."""
+        self.not_citable: dict[int, list[str]] = {}
+        """Per stored output, the shown keys it carries that no evidence item may cite (B7)."""
         self.evals_charged = 0
         self.tags: list[dict[str, Any]] = []
         """Each call's reserve tag beside its step (``call_index``, ``step``,
@@ -408,6 +413,7 @@ class Recorder:
             record["args_hash"] = str(logged.get("args_hash", ""))
             record["seq"] = logged.get("seq")
             self.actions.append(record)
+            self.origins[index] = "agent"
             self.tags.append(
                 {
                     "call_index": index,
@@ -472,6 +478,99 @@ class Recorder:
         if value is None or (isinstance(value, float) and not math.isfinite(value)):
             return
         self.produced.setdefault(index, {}).setdefault(key, []).append((value, unit, sensor))
+
+    def citable(self, index: int) -> list[str]:
+        """The keys an evidence item may cite from call ``index``, sorted."""
+        return sorted(self.produced.get(index, {}))
+
+    def store(
+        self, index: int, result: Any, shown: Any, origin: str, names: frozenset[str]
+    ) -> None:
+        """Keep a call's result with its origin, and list the shown keys it cannot cite.
+
+        ``shown`` is the result as the role reads it, ``names`` the run's identifiers (see
+        :func:`shown_keys`). Every number, flag and array shown is either citable (a key
+        :meth:`produce` recorded for ``index``) or listed in ``not_citable`` (B7).
+        """
+        self.outputs[index] = result
+        self.origins[index] = origin
+        self.not_citable[index] = sorted(shown_keys(shown, names) - set(self.citable(index)))
+
+
+class CodeRecorder(procedural.Recorder):
+    """The procedural recorder of the agent arm's code steps, keeping what each call returned.
+
+    The procedural ``Recorder`` keeps the actions and failures only. The agent arm's code
+    steps run on this subclass instead, so their outputs can be copied into the workspace
+    under their own call indices (B8). The procedural arm, and its frozen record, never
+    use it: ``workflows/p2_multi_agent/workflow.py`` is unchanged.
+    """
+
+    def __init__(self) -> None:
+        """Start empty."""
+        super().__init__()
+        self.outputs: dict[int, Any] = {}
+
+    def call(self, role: str, step: str, name: str, **args: Any) -> Any:
+        """The procedural call, keeping its output under its call index when it returns."""
+        index = int(tools.remaining().n_calls)  # the index the procedural record gives it
+        out = super().call(role, step, name, **args)
+        self.outputs[index] = out
+        return out
+
+    @classmethod
+    def install(cls, base: Any) -> CodeRecorder:
+        """Put a fresh one in place of ``base``'s recorder and of every view's."""
+        rec = cls()
+        base.rec = rec
+        for view in base.views.values():
+            view.rec = rec
+        return rec
+
+
+CITATION_NOTE = (
+    "An evidence item cites call indices and, under `values`, keys those calls list as "
+    "`citable`, with the values they show. Every other number a call shows is listed as "
+    "`not_citable`. The code steps' calls are in `projected_log` with origin `code`: "
+    "`stored` fetches any of them, and they are cited like your own. `null_table`, "
+    "`placement` and `signatures` are not calls: cite the calls they rest on."
+)
+"""What every brief says about citing (B7, B8)."""
+
+CITED_KEYS_SHOWN = 20
+"""At most this many valid keys are named in a refusal of an unknown key (B7)."""
+
+_SUMMARY_KEYS = frozenset({"n", "n_missing", "min", "max", "mean", "first", "last"})
+"""The keys :func:`compact` gives a long array's summary: the array, not its own values."""
+
+
+def shown_keys(
+    value: Any, names: frozenset[str] = frozenset(), name: str | None = None
+) -> set[str]:
+    """The field names of every number, flag and array in a shown result.
+
+    A value is named by its nearest field name. A list, or a key in ``names`` (the run's
+    parameters, sensors, channels and feeds: keys that index a value rather than name
+    it), passes the name above it down, so ``mu_star`` names every value
+    of ``by_output.ph.mu_star.k_m_ac``. A long array's summary (:func:`compact`) is the
+    array, named once. Strings are labels, not values.
+    """
+    if isinstance(value, dict):
+        if name is not None and set(value) == _SUMMARY_KEYS:
+            return {name}
+        out: set[str] = set()
+        for k, v in value.items():
+            k = str(k)
+            out |= shown_keys(v, names, name if k in names else k)
+        return out
+    if isinstance(value, list | tuple):
+        out = set()
+        for v in value:
+            out |= shown_keys(v, names, name)
+        return out
+    if isinstance(value, bool | int | float) and name is not None:
+        return {name}
+    return set()
 
 
 class RoleView:
@@ -596,11 +695,17 @@ def project(
             "version": a["version"],
             "args": redact(a["name"], args_by_index.get(index, {})),
             "outcome": a["outcome"],
+            "origin": rec.origins.get(index, "agent"),
         }
         if a["name"] in hidden:
             entry["hidden"] = True
         elif index in rec.outputs:
-            entry["output"] = compact(cut_points(rec.outputs[index], max_points), preview)
+            # a code step's output is listed with its citable keys and fetched with
+            # `stored`: copied into every brief it would multiply each turn's size (B8)
+            entry["citable"] = rec.citable(index)
+            if entry["origin"] != "code":
+                entry["output"] = compact(cut_points(rec.outputs[index], max_points), preview)
+                entry["not_citable"] = rec.not_citable.get(index, [])
         out.append(entry)
     return out
 
@@ -956,6 +1061,11 @@ class Workspace:
             set(base.baseline.outputs) if base.baseline is not None else set()
         )
         self.feed_log = base.feed_log
+        self.names: frozenset[str] = frozenset(
+            {*self.params, *self.series, *self.outputs, *self.feed_log}
+            | {s.channel for s in self.series.values()}
+        )
+        """Keys that index a shown value rather than name it (:func:`shown_keys`)."""
         self.feed_assays = tools.run.feed_assays()
         self.notes = tools.run.operator_notes()
         self.sims: dict[int, Any] = {}
@@ -1107,12 +1217,20 @@ class Workspace:
         }
 
     def _out(self, index: int | None, result: Any) -> dict[str, Any]:
-        if index is not None:
-            self.rec.outputs[index] = result
+        """What the role reads of a call: its index, the compact result, what it may cite.
+
+        ``citable`` lists the keys an evidence item may cite from this call and
+        ``not_citable`` every other number, flag or array the result shows (B7).
+        """
+        shown = compact(result, self.preview)
         out: dict[str, Any] = {}
         if index is not None:
+            self.rec.store(index, result, shown, "agent", self.names)
             out["call_index"] = index
-        out["result"] = compact(result, self.preview)
+        out["result"] = shown
+        if index is not None:
+            out["citable"] = self.rec.citable(index)
+            out["not_citable"] = self.rec.not_citable[index]
         out["budget"] = self.budget()
         return out
 
@@ -1224,19 +1342,36 @@ class Workspace:
             m = _mask(s, self.cal)
             payload.append({"name": s.name, "t": s.t[m], "value": s.value[m], "unit": s.unit})
         out, index = self._call(view, "data_qc", inp, series=payload, event_windows=windows)
-        for r in out.results:
+        return self._out(index, self.qc_result(index, out))
+
+    def qc_result(self, index: int, out: Any) -> dict[str, Any]:
+        """A ``data_qc`` output as shown, each sensor's declared drift bound beside it.
+
+        Citable under the shown field names (B7): ``drift_slope_per_d``,
+        ``drift_signal_to_noise``, ``event_missing_ratio``, ``declared_bound`` and a
+        flatline's ``start`` and ``end``.
+        """
+        result = _dump(out)
+        for r, row in zip(out.results, result["results"], strict=True):
+            unit = self.unit_of_sensor(r.name) if r.name in self.series else "-"
             if r.name in self.series:
                 bound = self.series[r.name].drift_bound
-                self.rec.produce(
-                    index, "declared_bound", bound, self.unit_of_sensor(r.name), r.name
-                )
-            self.rec.produce(index, "slope_per_d", _f(r.drift_slope_per_d), "-", r.name)
-            self.rec.produce(index, "signal_to_noise", _f(r.drift_signal_to_noise), "-", r.name)
+                row["declared_bound"] = bound
+                self.rec.produce(index, "declared_bound", bound, unit, r.name)
+            self.rec.produce(index, "drift_slope_per_d", _f(r.drift_slope_per_d), "-", r.name)
+            self.rec.produce(
+                index, "drift_signal_to_noise", _f(r.drift_signal_to_noise), "-", r.name
+            )
+            self.rec.produce(index, "drift_flag", bool(r.drift_flag), "-", r.name)
+            self.rec.produce(
+                index, "informative_missingness", bool(r.informative_missingness), "-", r.name
+            )
             self.rec.produce(index, "event_missing_ratio", _f(r.event_missing_ratio), "-", r.name)
+            self.rec.produce(index, "missing_fraction", _f(r.missing_fraction), "-", r.name)
             for seg in r.flatlines:
-                self.rec.produce(index, "start_d", float(seg.start), "d", r.name)
-                self.rec.produce(index, "end_d", float(seg.end), "d", r.name)
-        return self._out(index, _dump(out))
+                self.rec.produce(index, "start", float(seg.start), "d", r.name)
+                self.rec.produce(index, "end", float(seg.end), "d", r.name)
+        return result
 
     def t_balance(self, view: RoleView, inp: dict[str, Any]) -> dict[str, Any]:
         """COD, N and charge closure over the calibration window."""
@@ -1282,19 +1417,28 @@ class Workspace:
             V_liq_m3=float(geometry["V_liq_m3"]),
             T_op_K=t_op,
         )
+        return self._out(index, self.balance_result(index, out))
+
+    def balance_result(self, index: int, out: Any) -> dict[str, Any]:
+        """A ``mass_balance`` output as shown, with its summary; citable as shown."""
         cod = [w.cod_closure for w in out.windows if w.cod_closure is not None]
         n_inadmissible = sum(1 for w in out.windows if w.cod_admissible is False)
         closure_mean = _f(np.mean(cod)) if cod else None
         self.rec.produce(index, "n_inadmissible", n_inadmissible, "-")
         self.rec.produce(index, "cod_closure_mean", closure_mean, "-")
         self.rec.produce(index, "charge_drift", _f(out.charge_drift), "-")
+        for w in out.windows:
+            self.rec.produce(index, "cod_closure", _f(w.cod_closure), "-")
+            if w.cod_admissible is not None:
+                self.rec.produce(index, "cod_admissible", bool(w.cod_admissible), "-")
+        self.rec.produce(index, "admissible", bool(out.admissible), "-")
         result = _dump(out)
         result["summary"] = {
             "n_inadmissible": n_inadmissible,
             "cod_closure_mean": closure_mean,
             "charge_drift": _f(out.charge_drift),
         }
-        return self._out(index, result)
+        return result
 
     def _multipliers(self, value: Any, what: str) -> dict[str, float]:
         mult = dict(value or {})
@@ -1342,17 +1486,18 @@ class Workspace:
                 raise ActionError("biomass_scale must be positive")
             args["biomass_scale"] = float(inp["biomass_scale"])
         out, index = self._call(view, "simulate", inp, **args)
+        return self._out(index, self.sim_result(index, out, dict(args["parameters"])))
+
+    def sim_result(self, index: int, out: Any, parameters: dict[str, float]) -> dict[str, Any]:
+        """A ``simulate`` output as shown, stored as a prediction ``residual_diag`` may use."""
         self.sims[index] = out
-        self.sim_params[index] = dict(args["parameters"])
-        return self._out(
-            index,
-            {
-                "success": out.success,
-                "message": out.message,
-                "n_evaluations": out.n_evaluations,
-                "by_sensor": self.sim_summary(out, index),
-            },
-        )
+        self.sim_params[index] = dict(parameters)
+        return {
+            "success": out.success,
+            "message": out.message,
+            "n_evaluations": out.n_evaluations,
+            "by_sensor": self.sim_summary(out, index),
+        }
 
     def _outputs(self, value: Any) -> list[str]:
         outs = list(value or [s.channel for s in self.objective()])
@@ -1375,6 +1520,10 @@ class Workspace:
             if key in inp:
                 args[key] = inp[key]
         out, index = self._call(view, "gsa_morris", inp, **args)
+        return self._out(index, self.morris_result(index, out))
+
+    def morris_result(self, index: int, out: Any) -> dict[str, Any]:
+        """A ``gsa_morris`` output as shown; ``mu_star`` and ``sigma`` citable."""
         result = {
             "by_output": {
                 r.output: {
@@ -1389,7 +1538,9 @@ class Workspace:
         for r in out.results:
             for v in r.mu_star:
                 self.rec.produce(index, "mu_star", _f(v), "-", None)
-        return self._out(index, result)
+            for v in r.sigma:
+                self.rec.produce(index, "sigma", _f(v), "-", None)
+        return result
 
     def t_sobol(self, view: RoleView, inp: dict[str, Any]) -> dict[str, Any]:
         """Sobol indices on the calibration window."""
@@ -1405,6 +1556,10 @@ class Workspace:
             if key in inp:
                 args[key] = inp[key]
         out, index = self._call(view, "gsa_sobol", inp, **args)
+        return self._out(index, self.sobol_result(index, out))
+
+    def sobol_result(self, index: int, out: Any) -> dict[str, Any]:
+        """A ``gsa_sobol`` output as shown; ``S1``, ``ST`` and ``ST_conf`` citable."""
         names = list(out.parameters)
         by_output: dict[str, Any] = {}
         for r in out.results:
@@ -1415,9 +1570,10 @@ class Workspace:
                 "ST_conf": dict(zip(names, r.ST_conf, strict=True)),
             }
             by_output[r.output] = entry
-            for v in r.ST:
-                self.rec.produce(index, "ST", _f(v), "-", None)
-        return self._out(index, {"by_output": by_output, "n_evaluations": out.n_evaluations})
+            for key, values in (("S1", r.S1), ("ST", r.ST), ("ST_conf", r.ST_conf)):
+                for v in values:
+                    self.rec.produce(index, key, _f(v), "-", None)
+        return {"by_output": by_output, "n_evaluations": out.n_evaluations}
 
     def fisher_interval(self, name: str, estimate: float, sd: Any) -> list[float] | None:
         """``estimate +/- z sd`` clipped to the bounds; None for a non-finite sd."""
@@ -1443,6 +1599,10 @@ class Workspace:
             parameters=list(inp["parameters"]),
             at=at,
         )
+        return self._out(index, self.fisher_result(index, out, at))
+
+    def fisher_result(self, index: int, out: Any, at: dict[str, float]) -> dict[str, Any]:
+        """A ``fisher_info`` output as shown (the matrix left out), its sd citable."""
         self.fishers[index] = out
         rel: dict[str, float | None] = {}
         for n, sd in zip(out.parameters, out.crlb_sd, strict=True):
@@ -1458,7 +1618,10 @@ class Workspace:
             n: self.fisher_interval(n, at.get(n, 1.0), sd)
             for n, sd in zip(out.parameters, out.crlb_sd, strict=True)
         }
-        return self._out(index, result)
+        self.rec.produce(index, "condition_number", _f(out.condition_number), "-", None)
+        self.rec.produce(index, "rank", int(out.rank), "-", None)
+        self.rec.produce(index, "ill_conditioned", bool(out.ill_conditioned), "-", None)
+        return result
 
     def t_profile(self, view: RoleView, inp: dict[str, Any]) -> dict[str, Any]:
         """A profile likelihood."""
@@ -1475,11 +1638,21 @@ class Workspace:
             if key in inp:
                 args[key] = inp[key]
         out, index = self._call(view, "profile_likelihood", inp, **args)
+        return self._out(index, self.profile_result(index, out))
+
+    def profile_result(self, index: int, out: Any) -> dict[str, Any]:
+        """A ``profile_likelihood`` output as shown, its interval's ends shown as citable."""
         self.profiles[index] = out
         lo, hi = out.interval
-        self.rec.produce(index, "profile_lower", _f(lo), self.units.get(out.parameter, "-"))
-        self.rec.produce(index, "profile_upper", _f(hi), self.units.get(out.parameter, "-"))
-        return self._out(index, _dump(out))
+        unit = self.units.get(out.parameter, "-")
+        self.rec.produce(index, "profile_lower", _f(lo), unit)
+        self.rec.produce(index, "profile_upper", _f(hi), unit)
+        self.rec.produce(index, "identifiable", bool(out.identifiable), "-")
+        self.rec.produce(index, "flat", bool(out.flat), "-")
+        result = _dump(out)
+        # the shown names of the cited ends: the dump's `interval` is a pair (B7)
+        result["profile_lower"], result["profile_upper"] = _f(lo), _f(hi)
+        return result
 
     def _fit_args(self, view: RoleView, inp: dict[str, Any]) -> dict[str, Any]:
         self.check_parameters(inp["parameters"])
@@ -1528,15 +1701,32 @@ class Workspace:
             },
         )
 
-    def fit_result(self, out: Any) -> dict[str, Any]:
-        """A fitter's output, by parameter."""
+    def fit_result(self, index: int, out: Any, bounds: dict[str, Any]) -> dict[str, Any]:
+        """A fitter's output as shown, by parameter, stored for ``bayes_mcmc``'s ``from_fit``.
+
+        Citable as shown (B7): ``theta``, ``chi2``, and each Fisher interval's ends as
+        ``interval_lower`` and ``interval_upper``, shown beside the interval pair.
+        """
+        self.fits[index] = out
+        self.fit_bounds[index] = dict(bounds)
         names = list(out.parameters)
         sd = list(out.sd) if out.sd is not None else [None] * len(names)
+        intervals = {
+            n: self.fisher_interval(n, float(t), d)
+            for n, t, d in zip(names, out.theta, sd, strict=True)
+        }
+        for n, t in zip(names, out.theta, strict=True):
+            unit = self.units.get(n, "-")
+            self.rec.produce(index, "theta", _f(t), unit, None)
+            if intervals[n] is not None:
+                self.rec.produce(index, "interval_lower", intervals[n][0], unit, None)
+                self.rec.produce(index, "interval_upper", intervals[n][1], unit, None)
+        self.rec.produce(index, "chi2", _f(out.chi2), "-", None)
+        self.rec.produce(index, "converged", bool(out.converged), "-", None)
         return {
-            "fisher_interval_90": {
-                n: self.fisher_interval(n, float(t), d)
-                for n, t, d in zip(names, out.theta, sd, strict=True)
-            },
+            "fisher_interval_90": intervals,
+            "interval_lower": {n: iv[0] for n, iv in intervals.items() if iv is not None},
+            "interval_upper": {n: iv[1] for n, iv in intervals.items() if iv is not None},
             "method": out.method,
             "theta": dict(zip(names, out.theta, strict=True)),
             "sd": dict(zip(names, sd, strict=True)),
@@ -1560,20 +1750,9 @@ class Workspace:
             if key in inp:
                 args[key] = inp[key]
         out, index = self._call(view, name, inp, **args)
-        self.fits[index] = out
-        self.fit_bounds[index] = dict(args.get("bounds") or {})
+        result = self.fit_result(index, out, dict(args.get("bounds") or {}))
         self.commit_bounds(view, inp, dict(args.get("bounds") or {}))
-        names = list(out.parameters)
-        sd = list(out.sd) if out.sd is not None else [None] * len(names)
-        for n, t, d in zip(names, out.theta, sd, strict=True):
-            unit = self.units.get(n, "-")
-            self.rec.produce(index, "theta", _f(t), unit, None)
-            iv = self.fisher_interval(n, float(t), d)
-            if iv is not None:
-                self.rec.produce(index, "interval_lower", iv[0], unit, None)
-                self.rec.produce(index, "interval_upper", iv[1], unit, None)
-        self.rec.produce(index, "chi2", _f(out.chi2), "-", None)
-        return self._out(index, self.fit_result(out))
+        return self._out(index, result)
 
     def t_mcmc(self, view: RoleView, inp: dict[str, Any]) -> dict[str, Any]:
         """The sampler; stored under its call index."""
@@ -1588,17 +1767,23 @@ class Workspace:
             if key in inp:
                 args[key] = inp[key]
         out, index = self._call(view, "bayes_mcmc", inp, **args)
-        self.posteriors[index] = out
+        result = self.mcmc_result(index, out)
         self.commit_bounds(view, inp, dict(args.get("bounds") or {}))
+        return self._out(index, result)
+
+    def mcmc_result(self, index: int, out: Any) -> dict[str, Any]:
+        """A ``bayes_mcmc`` output as shown, stored for ``voi_assay``; citable as shown."""
+        self.posteriors[index] = out
         names = list(out.parameters)
         q = {k: list(v) for k, v in dict(out.quantiles).items()}
         for i, n in enumerate(names):
             unit = self.units.get(n, "-")
             self.rec.produce(index, "mean", _f(list(out.mean)[i]), unit, None)
-            if "q05" in q and "q95" in q:
-                self.rec.produce(index, "q05", _f(q["q05"][i]), unit, None)
-                self.rec.produce(index, "q95", _f(q["q95"][i]), unit, None)
-        result = {
+            for key, values in q.items():
+                self.rec.produce(index, key, _f(values[i]), unit, None)
+            self.rec.produce(index, "rhat", _f(list(out.rhat)[i]), "-", None)
+        self.rec.produce(index, "converged", bool(out.converged), "-", None)
+        return {
             "converged": out.converged,
             "mean": dict(zip(names, out.mean, strict=True)),
             "sd": dict(zip(names, out.sd, strict=True)),
@@ -1611,7 +1796,6 @@ class Workspace:
             "n_evaluations": out.n_evaluations,
             "warning": out.warning,
         }
-        return self._out(index, result)
 
     def covariates(self) -> list[dict[str, Any]]:
         """Load, time, feed batch, feed fractions and temperature, as residual covariates."""
@@ -1690,12 +1874,40 @@ class Workspace:
         if "n_bins" in inp:
             args["n_bins"] = inp["n_bins"]
         out, index = self._call(view, "residual_diag", inp, **args)
-        for key in ("bias_z", "rmse_z", "step_z", "early_bias_z", "late_bias_z"):
-            self.rec.produce(index, key, stats[key], "-", s.name)
-        self.rec.produce(index, "step_day", stats["step_day"], "d", s.name)
+        stats = {**stats, "prediction_call_index": int(inp["prediction"])}
+        return self._out(index, self.residual_result(index, out, s.name, stats))
+
+    def residual_result(
+        self, index: int, out: Any, sensor: str | None, stats: dict[str, Any] | None
+    ) -> dict[str, Any]:
+        """A ``residual_diag`` output as shown, the standardised statistics beside it.
+
+        Citable as shown (B7): the dimensionless statistics of the tool's output
+        (``lag1_autocorrelation``, ``durbin_watson``, ``runs_p_value``, ``trend_p_value``,
+        ``serially_structured``, and each covariate's ``eta_squared``, ``p_value`` and
+        ``structured``), and the standardised ``bias_z``, ``rmse_z``, ``step_z``,
+        ``early_bias_z``, ``late_bias_z`` and ``step_day``. The residual's own ``mean``,
+        ``sd`` and ``trend_slope_per_d`` carry the sensor's unit, which the tool does not
+        return: shown, not citable.
+        """
         result = _dump(out)
-        result["standardised"] = {**stats, "prediction_call_index": int(inp["prediction"])}
-        return self._out(index, result)
+        for key in ("lag1_autocorrelation", "durbin_watson", "runs_p_value", "trend_p_value"):
+            self.rec.produce(index, key, _f(result.get(key)), "-", sensor)
+        if result.get("serially_structured") is not None:
+            self.rec.produce(
+                index, "serially_structured", bool(result["serially_structured"]), "-", sensor
+            )
+        for c in result.get("covariates") or ():
+            self.rec.produce(index, "eta_squared", _f(c.get("eta_squared")), "-", sensor)
+            self.rec.produce(index, "p_value", _f(c.get("p_value")), "-", sensor)
+            if c.get("structured") is not None:
+                self.rec.produce(index, "structured", bool(c["structured"]), "-", sensor)
+        if stats is not None:
+            for key in ("bias_z", "rmse_z", "step_z", "early_bias_z", "late_bias_z"):
+                self.rec.produce(index, key, stats.get(key), "-", sensor)
+            self.rec.produce(index, "step_day", stats.get("step_day"), "d", sensor)
+            result["standardised"] = dict(stats)
+        return result
 
     def t_assay(self, view: RoleView, inp: dict[str, Any]) -> dict[str, Any]:
         """A requested assay (never on a hold-out day)."""
@@ -1756,6 +1968,7 @@ class Workspace:
         out, index = self._call(view, "voi_assay", inp, **args)
         for r in out.results:
             self.rec.produce(index, "eig_per_unit", _f(r.eig_per_unit), "-", None)
+            self.rec.produce(index, "eig_nats", _f(r.eig_nats), "-", None)
         return self._out(index, _dump(out))
 
     def t_status(self, view: RoleView, inp: dict[str, Any]) -> dict[str, Any]:
@@ -1908,7 +2121,75 @@ class Workspace:
                 f"call_index {index} is a {action['name']} output: the hold-out is the "
                 "verifier's only"
             )
-        return {"call_index": index, "result": compact(self.rec.outputs[index], self.max_points)}
+        return {
+            "call_index": index,
+            "origin": self.rec.origins.get(index, "agent"),
+            "result": compact(self.rec.outputs[index], self.max_points),
+            "citable": self.rec.citable(index),
+            "not_citable": self.rec.not_citable.get(index, []),
+        }
+
+    def import_code_outputs(self, outputs: dict[int, Any]) -> None:
+        """Copy the code steps' outputs in under their own call indices, origin ``code`` (B8).
+
+        Each output is rendered as a role's call of the same tool is, so a role fetches it
+        with ``stored`` and cites it under the same shown keys. A ``simulate`` output
+        becomes a prediction ``residual_diag`` may name; a fit, one ``bayes_mcmc`` may
+        start from. A code ``residual_diag`` carries the procedural arm's standardised
+        statistics of its sensor (the ones its signatures read). A tool with no renderer
+        here is stored as dumped, its shown values listed as not citable.
+        """
+        residual_sensor = {
+            int(v["call_index"]): name
+            for name, v in (self.base.residuals or {}).items()
+            if v.get("call_index") is not None
+        }
+        for index in sorted(outputs):
+            action = self.rec.ok_index(index)
+            if action is None:
+                continue  # a call that did not return stores nothing
+            name, out = action["name"], outputs[index]
+            if name == "simulate":
+                result = self.sim_result(index, out, self.sim_params.get(index, {}))
+            elif name == "data_qc":
+                result = self.qc_result(index, out)
+            elif name == "mass_balance":
+                result = self.balance_result(index, out)
+            elif name == "gsa_morris":
+                result = self.morris_result(index, out)
+            elif name == "gsa_sobol":
+                result = self.sobol_result(index, out)
+            elif name == "fisher_info":
+                result = self.fisher_result(index, out, {})
+            elif name == "profile_likelihood":
+                result = self.profile_result(index, out)
+            elif name in ("fit_lsq", "fit_de", "fit_cmaes"):
+                result = self.fit_result(index, out, {})
+            elif name == "bayes_mcmc":
+                result = self.mcmc_result(index, out)
+            elif name == "residual_diag":
+                sensor = residual_sensor.get(index)
+                summary = (self.base.residuals or {}).get(sensor) if sensor else None
+                stats = (
+                    {
+                        k: summary.get(k)
+                        for k in (
+                            "n",
+                            "bias_z",
+                            "rmse_z",
+                            "step_z",
+                            "step_day",
+                            "early_bias_z",
+                            "late_bias_z",
+                        )
+                    }
+                    if summary
+                    else None
+                )
+                result = self.residual_result(index, out, sensor, stats)
+            else:
+                result = _dump(out)
+            self.rec.store(index, result, compact(result, self.preview), "code", self.names)
 
 
 # ------------------------------------------------------------------ findings
@@ -1988,9 +2269,7 @@ def check_finding(ws: Workspace, role: str, payload: Any, round_: int) -> Any:
         for key, value in item.values.items():
             entries = [e for c in item.calls for e in ws.rec.produced.get(c, {}).get(key, [])]
             if not entries:
-                raise ActionError(
-                    f"evidence[{i}]: no cited call produced `{key}`; cite the call it rests on"
-                )
+                raise ActionError(f"evidence[{i}]: " + unknown_key(ws.rec, item.calls, key))
             matched = [(v, unit) for v, unit, _ in entries if _same_value(v, value)]
             if not matched:
                 shown = sorted(
@@ -2082,6 +2361,31 @@ def check_finding(ws: Workspace, role: str, payload: Any, round_: int) -> Any:
                     "(D-1)"
                 )
     return finding
+
+
+def unknown_key(rec: Recorder, calls: Any, key: str) -> str:
+    """The refusal of a cited key no cited call produced, naming the keys they did (B7).
+
+    Each cited call is named with its citable keys, at most :data:`CITED_KEYS_SHOWN` in
+    all, the rest counted: "no cited call produced `drift_flag`; call 12 produced:
+    bias_z, rmse_z, ...". A call that returned but produced nothing citable says so
+    (D2): the refusal no longer reads as though the call had not run.
+    """
+    parts, left = [], CITED_KEYS_SHOWN
+    for c in dict.fromkeys(calls):
+        keys = rec.citable(c)
+        if not keys:
+            parts.append(f"call {c} ({(rec.ok_index(c) or {}).get('name')}) has no citable value")
+            continue
+        if left <= 0:
+            parts.append(f"call {c} produced {len(keys)} more key(s)")
+            continue
+        shown = keys[:left]
+        left -= len(shown)
+        more = len(keys) - len(shown)
+        tail = f", and {more} more" if more > 0 else ""
+        parts.append(f"call {c} produced: {', '.join(shown)}{tail}")
+    return f"no cited call produced `{key}`; " + "; ".join(parts)
 
 
 def _same_value(produced: Any, value: Any) -> bool:
@@ -2486,6 +2790,7 @@ class AgentRun:
         self.cfg = cfg
         self.agents_cfg = cfg["agents"]
         self.base = procedural.Workflow(cfg, procedural.offline_responder)
+        CodeRecorder.install(self.base)  # the code steps' outputs are kept (B8)
         self.log = self.base.log
         self.rec = Recorder()
         self.on = dict(cfg["ablation"]["roles"])
@@ -2532,10 +2837,13 @@ class AgentRun:
             b.step_profile()
         # the procedural recorder's actions are the code steps': kept in the record too
         self.rec.actions.extend(b.rec.actions)
+        self.rec.origins.update({int(a["call_index"]): "code" for a in b.rec.actions})
         self.rec.failures.extend(b.rec.failures)
         for role, use in b.rec.by_role.items():
             self.rec.by_role[f"code.{role}"] = dict(use)
         self.ws = Workspace(b, self.cfg, self.rec)
+        # and their outputs, under their own call indices, origin "code" (B8)
+        self.ws.import_code_outputs(b.rec.outputs)
 
     def brief(self, role: str, round_: int, grant: dict[str, int], turns: int) -> dict[str, Any]:
         """What a role is shown at its first turn: the typed state and the projected log."""
@@ -2599,6 +2907,7 @@ class AgentRun:
             "grant": grant,
             "turns": turns,
             "labels": self.labels,
+            "citation": CITATION_NOTE,
         }
         if role in OPERATOR_NOTES_ROLES:
             brief["operator_notes"] = [

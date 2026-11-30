@@ -24,6 +24,11 @@ identical observations), with the verifier abstaining, abstains
 (``abstain:verifier_abstain``). So ``none`` comes from the verdict through the real conclusion,
 not from a default.
 
+Citations on the real tools (the redesign's §8, PR 2): in the claim's run, data_quality fetches
+with ``stored`` the first code-step output of each tool in :data:`FETCHED`, origin ``code``. Each
+is checked as ``tests/test_p2_agents_citations.py`` checks the fixture's: every key it lets a role
+cite is a key it shows, and every other value it shows is listed as not citable (B7, B8).
+
 The cell is shortened to :data:`DAYS` days, as ``jailed_agents`` in
 ``tests/test_p2_agents_harness.py`` shortens S0-01, so the test fits an ordinary CI run. The
 test asserts that the null stands, so a cell whose null failed could not pass it silently.
@@ -42,6 +47,7 @@ import pytest
 from tests import p2_model_double as dbl
 from tests.test_p2_agents_harness import AGENTS_YAML
 from tools import p2_live
+from workflows.p2_multi_agent import agents
 
 REPO = Path(__file__).resolve().parents[1]
 DAYS = 60.0
@@ -86,6 +92,48 @@ def s0_bb(tmp_path_factory):
     return claim, control
 
 
+FETCHED = ("data_qc", "fit_lsq", "bayes_mcmc", "residual_diag", "mass_balance", "simulate")
+"""The tools whose first code-step output data_quality fetches in the claim's run."""
+
+
+def _fetch_code_outputs(wire: dbl.Wire) -> dbl.Act:
+    """data_quality: call ``data_qc``, fetch one code output per tool of FETCHED, emit."""
+    if wire.turn == 0:
+        return {"call": "data_qc", "input": {}}
+    log = wire.brief["projected_log"]
+    wanted = [
+        next(e["call_index"] for e in log if e["tool"] == tool and e["origin"] == "code")
+        for tool in FETCHED
+        if any(e["tool"] == tool and e["origin"] == "code" for e in log)
+    ]
+    if wire.turn <= len(wanted):
+        return {"call": "stored", "input": {"call_index": wanted[wire.turn - 1]}}
+    return dbl.emit_minimal(wire)
+
+
+def _names(brief: dict[str, Any]) -> frozenset[str]:
+    """The run's identifiers, from the brief as sent (see ``agents.shown_keys``)."""
+    sensors = brief["sensors"]
+    return frozenset(
+        {*brief["model"]["parameters"], *brief["model"]["outputs"], *sensors}
+        | {s["channel"] for s in sensors.values()}
+        | set(brief.get("feed_log_days", {}))
+    )
+
+
+def _fetched(double: dbl.WireDouble) -> dict[str, tuple[dict[str, Any], frozenset[str]]]:
+    """data_quality's fetched code outputs by tool, each with the run's identifiers."""
+    wires = [dbl.Wire(p) for p in double.seen if dbl.Wire(p).role == "data_quality"]
+    last = wires[-1]
+    tool_of = {e["call_index"]: e["tool"] for e in last.brief["projected_log"]}
+    out = {}
+    for r in last.results():
+        o = r["output"]
+        if not r["error"] and isinstance(o, dict) and o.get("origin") == "code":
+            out[tool_of[o["call_index"]]] = (o, _names(last.brief))
+    return out
+
+
 def _no_client(*a: Any, **k: Any) -> Any:
     raise AssertionError("the real live client was built")
 
@@ -95,7 +143,7 @@ def _run(cell, verifier: str, out: str) -> tuple[dict[str, Any], dbl.WireDouble]
 
     s, run, root = cell
     double = dbl.WireDouble(
-        {"data_quality": dbl.first_call_then("data_qc"), "verification": dbl.verdict(verifier)}
+        {"data_quality": _fetch_code_outputs, "verification": dbl.verdict(verifier)}
     )
     result = run_workflow(
         run.run_id,
@@ -131,6 +179,17 @@ def test_none_is_reached_end_to_end_on_s0_01_bb_through_the_real_admission(monke
     assert roles == {"data_quality", "influent", "identifiability", "calibration", "verification"}
     routed = [e["to"] for e in report["routing"]]
     assert routed[0] == "data_quality" and routed[-1] == "verification"
+    # citations on the real tools: each fetched code output shows what it lets a role cite
+    fetched = _fetched(double)
+    assert set(fetched) == set(FETCHED), sorted(fetched)
+    for tool, (response, names) in fetched.items():
+        shown = agents.shown_keys(response["result"], names)
+        citable, listed = set(response["citable"]), set(response["not_citable"])
+        assert citable <= shown, (tool, sorted(citable - shown))
+        assert shown == citable | listed and not citable & listed, tool
+    assert {"trend_p_value", "durbin_watson", "rmse_z"} <= set(
+        fetched["residual_diag"][0]["citable"]
+    )
     # the control: the same cell, the verifier abstaining, abstains
     assert control["null_table"] == table  # the same evidence as the claim's run
     assert (control["label"], control["rule"]) == ("abstain", "abstain:verifier_abstain")
