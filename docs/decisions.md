@@ -9700,6 +9700,9 @@ record's tools_sha256 moves: say exactly what moves, under the lifted freeze".
   `d167f1e4…`. `require_live_approval` refuses it as "another freeze". It is not renewed
   here: the lifted freeze allows no live call until the re-freeze and a renewed approval, each
   on the lead's word. How the tests that load it are handled is put to the coordinator.
+- **One test changes with the mechanism.** `test_a_qc_flagged_sensor_is_never_reinstated`
+  checked the `[start, end)` window (J13) by finding NaN written into `tan.value`. It now finds
+  the same days missing from `Workspace.values`, and adds that `tan.value` stays finite there.
 - **Does not move:**
   - P0, P1 and the procedural P2 digests (`c58306b4…40a0`, `def3c42b…ba36`,
     `cf59bcbb…f404`), recomputed;

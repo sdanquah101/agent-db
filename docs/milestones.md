@@ -4781,7 +4781,8 @@ was cut).** This follows the lead's "merge 58".
   (the decisions entry lists each). P0, P1 and the procedural P2 digests are recomputed
   unchanged. No live call.
 - **Blocked:** the committed live approval names the previous agent record and is refused
-  against the new one, and 28 approval and pilot tests fail on it. This is put to the
+  against the new one. 29 tests fail on it: 6 in the approval file, 22 in the pilot
+  file and 1 freeze test that pins the approval. This is put to the
   coordinator on #53 with three options; the PR opens once they rule.
 - **Next:** the coordinator's ruling on the approval, then their review. Then §8 PR 4, the
   conclusion's meaning (B10, B12).
