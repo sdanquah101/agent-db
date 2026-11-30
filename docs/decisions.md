@@ -9505,3 +9505,103 @@ harness instead of the wire.
 - No workflow code, configuration, prompt or frozen digest moves in this PR.
 - P0, P1, the procedural P2, `eval/`, the procedural `admit` and the null rule are untouched.
 - No live call.
+
+## 2026-11-30 — RULING (the lead): "merge 57, yes to all three"; PR 2, the citations (B7, B8, D2)
+
+**Ruling.** The lead, relayed by the coordinator on 30 Nov at 07:50 UTC, verbatim: **"merge 57,
+yes to all three"**. PR #57 (the wire-only model double) is merged, and `main` is at `64da271`.
+
+**The three points, with the coordinator's additions, verbatim as relayed:**
+
+> 1. CALIBRATION METHOD, accepted.
+>    - Use one run-level threshold on the minimum, across labels, of each label statistic's clean-rank p-value.
+>    - Set it so that at most 1 of the 40 clean runs raises any label. That bounds P(any false label on a new clean run) at 2/41 = 4.9%, which meets C1.
+>    - Coordinator's additions, also accepted:
+>      (a) the minimum also runs over EVERY target the agent could name: every channel, every onset day in the allowed window, and every parameter. So searching and citing the best gains nothing (C2).
+>      (b) the threshold is calibrated separately for each (plant, tier) cell.
+> 2. CALIBRATION SCOPE, accepted.
+>    - 40 clean seeds × all six scored cells: B/A, B/B, B/C, A/C, A/A, C/B. That is about 285 CPU-h, about 3 days of wall time on 4 cores.
+>    - It is offline, uses evaluations only, and costs no USD. These are upper bounds: PR 5 first times the steps the label tests need.
+>    - All six are needed because C3's confusion matrix uses the development cells at B/B, C/B and A/A.
+> 3. REASONING SUMMARIES, not pursued.
+>    - Requesting them would change the frozen tools/llm.py, which P1 shares.
+>    - B13 is met by the typed, cited assessment (§6, B13 in docs/p2_agents_redesign.md) instead.
+
+**Decision (PR 2, the redesign note's §8, item 2).** All in `workflows/p2_multi_agent/agents.py`.
+- **B7, the shown keys.**
+  - Every value a role may cite is cited under the name its result shows, e.g.
+    `drift_signal_to_noise` and `drift_slope_per_d`, not `signal_to_noise` and `slope_per_d`.
+  - Where a cited value had no shown name, the result now shows it under the cited name:
+    - `profile_lower` and `profile_upper` beside the profile's `interval`;
+    - `interval_lower` and `interval_upper` beside a fit's `fisher_interval_90`;
+    - each sensor's `declared_bound` in `data_qc`'s rows.
+  - Every call's response carries `citable` (the keys a role may cite) and `not_citable`
+    (every other number, flag or array the result shows). `shown_keys` names a value by its
+    nearest field, passing through lists and the run's parameter, sensor, channel and feed
+    names.
+  - More dimensionless values are citable:
+    - `residual_diag`: `trend_p_value`, `durbin_watson`, `runs_p_value`,
+      `lag1_autocorrelation`, and each covariate's `eta_squared` and `p_value`;
+    - `data_qc`: `drift_flag` and `informative_missingness`;
+    - also Sobol `S1`, Morris `sigma`, the Fisher condition number, and the MCMC quantiles and
+      `rhat`.
+  - The residual's own `mean`, `sd` and `trend_slope_per_d` carry a unit the tool does not
+    return, so they are listed as not citable. No unit is guessed (rule 6).
+  - A cited key that no cited call produced is refused. The refusal names each cited call's
+    citable keys, at most 20 in all.
+- **B8, the code steps' outputs.**
+  - The note's §6 says to copy the base recorder's `outputs` and `produced`. The procedural
+    recorder keeps neither, and `workflow.py` is frozen.
+  - So the agent arm's code steps run on `CodeRecorder`, a subclass of the procedural
+    recorder defined in `agents.py`, installed on the agent arm's own `procedural.Workflow`.
+    It keeps each returned output by call index. The procedural arm never uses it.
+  - After the code steps, `Workspace.import_code_outputs` renders each output exactly as a
+    role's call of the same tool is rendered (one renderer per tool, shared by both paths).
+    It stores the output under its own index with origin `code`.
+  - A code `residual_diag` carries the procedural arm's standardised statistics of its
+    sensor, which are the ones the signatures read.
+  - `stored` fetches a code output, with its origin and its citable keys, and the output is
+    cited like a role's own.
+  - Every entry of the projected log carries its `origin`. A code entry lists its citable
+    keys but not its output body; `stored` fetches the body.
+- **D2.** A cited call that returned but produced nothing citable is named as such ("call 0
+  (describe_model) has no citable value"). The refusal no longer reads as though the call had
+  not run.
+- **The brief** carries a short `citation` note giving the rule. The prompts are unchanged.
+
+**Reasons.**
+- In the smoke run, 12 of 14 `emit_finding` refusals were of B7's kind, and 5 `stored`
+  refusals were of B8's kind (redesign note, §2 B7–B8).
+- A model cites what it reads, so the key it reads is the key it cites.
+- A refusal that names the valid keys costs one turn, not one per guess.
+- Code-origin evidence keeps the agent arm at least as strong as the procedural floor.
+
+**Alternatives.**
+- **Make every shown number citable, with the unit read from a sibling `unit` field.**
+  Rejected: most results carry no such field, and a dimensionless default would be a silent
+  unit choice (rule 6).
+- **Change `workflow.py`'s recorder to keep outputs.** Rejected: the file is frozen, and the
+  subclass needs no change to it.
+- **Inline the code outputs in every brief's projected log.** Rejected: on the fixture the
+  brief grew from about 7.4k to 39.8k characters, resent on every turn under a USD 0.50 run
+  cap. The kept design grows it to about 10.0k.
+- **Give `drift_slope_per_d` a per-day unit.** Deferred: its registry unit stays `-`, as
+  before. A unit policy change is its own concern.
+
+**What moves, and what does not.**
+- **Moves, the agent arm's behaviour (under the lifted freeze):**
+  - the citable key names;
+  - the response fields `citable`, `not_citable` and `origin`;
+  - the shown fields added beside pairs;
+  - the brief's `citation` note and the projected log's `origin` and `citable`;
+  - the code outputs stored and citable.
+  - A regenerated offline floor (PR 8) would differ for the agent arm.
+- **Does not move:**
+  - the agent arm's frozen record: `frozen_record_sha256` `d167f1e4…`, `config_digest`
+    `efebeff5…`, `agents_frozen_sha256` `06291b87…`, `rules_sha256` `0aadaf43…`. None of the
+    prompts, schemas, tool specifications, allow-lists, budgets, rounds or projection rule
+    changed, and the record does not digest `agents.py`'s code;
+  - P0, P1, the procedural P2 (`c58306b4…40a0`, `def3c42b…ba36`, `cf59bcbb…f404`,
+    recomputed), `workflow.py`, `evidence.py` (the procedural `admit`, the null rule and
+    `admit_agent`) and `eval/`.
+- No live call.

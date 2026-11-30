@@ -4744,3 +4744,22 @@ conditions". C1–C5 are recorded verbatim in the decisions entry.
 - No live call. The stores are untouched.
 - **Next:** the coordinator's review. Then §8 PR 2, the citations (B7, B8). PR 5, the
   calibration, waits on the compute estimate in this PR's description.
+
+**2026-11-30 — PR 2 of the rebuild, the citations (B7, B8, D2)
+(branch `claude/p2-agents-rebuild-2-citations`, a draft PR cut from `main` at `64da271`; no
+open PR when it was cut).** This follows the lead's "merge 57, yes to all three". The three
+points are recorded verbatim in the decisions entry.
+- **B7:** citable keys are the shown keys. Every response lists `citable` and `not_citable`,
+  and an unknown key's refusal names the valid keys (at most 20).
+- **B8:** the code steps' outputs are kept by `CodeRecorder` (a subclass in `agents.py`;
+  `workflow.py` is unchanged), copied in with origin `code`, fetchable with `stored`, and
+  citable.
+- **D2:** a call with nothing citable says so.
+- **Tests:**
+  - `tests/test_p2_agents_citations.py`, 8 tests through the WireDouble and the real gateway,
+    each with its control;
+  - `tests/test_p2_agents_reach.py` now also checks every fetched code output of the real
+    tools on S0-01 B/B, and `none` is still reached.
+- **Frozen digests:** the agent arm's frozen record does not move. P0, P1 and the procedural P2
+  digests are recomputed unchanged. No live call.
+- **Next:** the coordinator's review. Then §8 PR 3, quarantine as a mask (B9).
