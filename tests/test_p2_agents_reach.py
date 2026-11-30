@@ -19,7 +19,8 @@ provider would receive it. **No network.**
 The claim: on this cell the null stands, every specialist answers ``no_claim`` from the
 schema it was sent, the verifier passes, and code concludes ``none`` (``agents:pass:none``).
 
-The control: the same cell, run again with the verifier abstaining, abstains
+The control: the same cell (a second copy from the same scenario and seed, checked to hold
+identical observations), with the verifier abstaining, abstains
 (``abstain:verifier_abstain``). So ``none`` comes from the verdict through the real conclusion,
 not from a default.
 
@@ -30,7 +31,9 @@ test asserts that the null stands, so a cell whose null failed could not pass it
 
 from __future__ import annotations
 
+import hashlib
 import json
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -47,9 +50,8 @@ EVALS = 450
 """The cell's simulator budget for the shortened run (S0-01 declares more for 150 days)."""
 
 
-@pytest.fixture(scope="module")
-def s0_bb(tmp_path_factory):
-    """One generated S0-01 B/B cell, shortened; generated once for both runs."""
+def _cell(tmp_path_factory, name: str) -> tuple[Any, Any, Path]:
+    """One generated S0-01 B/B cell, shortened, in its own run store."""
     from scenarios.schema import load_scenario
     from sim.plants import load_plant_config
     from sim.run.harness import generate_run
@@ -58,22 +60,40 @@ def s0_bb(tmp_path_factory):
     assert list(s.truth_label) == ["none"]  # the scenario file is the only source of truth
     budget = s.budget.model_copy(update={"simulator_evals": EVALS})
     s = s.model_copy(update={"duration_days": DAYS, "budget": budget})
-    root = tmp_path_factory.mktemp("reach") / "runs"
+    root = tmp_path_factory.mktemp(name) / "runs"
     run = generate_run(s, "B", plant=load_plant_config("B"), runs_root=root)
     return s, run, root
+
+
+def _observations_digest(cell: tuple[Any, Any, Path]) -> str:
+    _, run, root = cell
+    obs = root / run.run_id / "observations"
+    h = hashlib.sha256()
+    for path in sorted(p for p in obs.rglob("*") if p.is_file()):
+        h.update(path.relative_to(obs).as_posix().encode())
+        h.update(path.read_bytes())
+    return h.hexdigest()
+
+
+@pytest.fixture(scope="module")
+def s0_bb(tmp_path_factory):
+    """Two copies of the same S0-01 B/B cell (the scenario's seed): the claim's and the control's.
+
+    Each run has its own store, so the two can run at once without sharing a call log.
+    """
+    claim, control = _cell(tmp_path_factory, "reach"), _cell(tmp_path_factory, "control")
+    assert _observations_digest(claim) == _observations_digest(control)  # the same cell
+    return claim, control
 
 
 def _no_client(*a: Any, **k: Any) -> Any:
     raise AssertionError("the real live client was built")
 
 
-def _run(monkeypatch, cell, verifier: str, out: str) -> tuple[dict[str, Any], dbl.WireDouble]:
+def _run(cell, verifier: str, out: str) -> tuple[dict[str, Any], dbl.WireDouble]:
     from tools.runner import run_workflow
 
     s, run, root = cell
-    monkeypatch.setattr(p2_live, "require_live_approval", lambda *a, **k: {})
-    monkeypatch.setattr(p2_live, "cell_of", lambda path: {})
-    monkeypatch.setattr(p2_live, "p2_live_client", _no_client)
     double = dbl.WireDouble(
         {"data_quality": dbl.first_call_then("data_qc"), "verification": dbl.verdict(verifier)}
     )
@@ -93,7 +113,15 @@ def _run(monkeypatch, cell, verifier: str, out: str) -> tuple[dict[str, Any], db
 
 
 def test_none_is_reached_end_to_end_on_s0_01_bb_through_the_real_admission(monkeypatch, s0_bb):
-    report, double = _run(monkeypatch, s0_bb, "pass", "p2_reach_none")
+    claim_cell, control_cell = s0_bb
+    # stood down before the threads start (monkeypatch is not thread-safe)
+    monkeypatch.setattr(p2_live, "require_live_approval", lambda *a, **k: {})
+    monkeypatch.setattr(p2_live, "cell_of", lambda path: {})
+    monkeypatch.setattr(p2_live, "p2_live_client", _no_client)
+    with ThreadPoolExecutor(max_workers=2) as pool:  # two jails at once: half the wall time
+        claim = pool.submit(_run, claim_cell, "pass", "p2_reach_none")
+        ctl = pool.submit(_run, control_cell, "abstain", "p2_reach_control")
+        (report, double), (control, _) = claim.result(), ctl.result()
     table = report["null_table"]
     assert table is not None and not table["null_rejected"], table  # the null stands here
     assert (report["label"], report["rule"]) == ("none", "agents:pass:none")
@@ -104,6 +132,5 @@ def test_none_is_reached_end_to_end_on_s0_01_bb_through_the_real_admission(monke
     routed = [e["to"] for e in report["routing"]]
     assert routed[0] == "data_quality" and routed[-1] == "verification"
     # the control: the same cell, the verifier abstaining, abstains
-    control, _ = _run(monkeypatch, s0_bb, "abstain", "p2_reach_control")
-    assert not control["null_table"]["null_rejected"]
+    assert control["null_table"] == table  # the same evidence as the claim's run
     assert (control["label"], control["rule"]) == ("abstain", "abstain:verifier_abstain")
