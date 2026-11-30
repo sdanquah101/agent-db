@@ -4763,3 +4763,25 @@ points are recorded verbatim in the decisions entry.
 - **Frozen digests:** the agent arm's frozen record does not move. P0, P1 and the procedural P2
   digests are recomputed unchanged. No live call.
 - **Next:** the coordinator's review. Then §8 PR 3, quarantine as a mask (B9).
+
+**2026-11-30 — PR 3 of the rebuild, the quarantine as a mask (B9)
+(branch `claude/p2-agents-rebuild-3-quarantine`, cut from `main` at `4778f4a`; no open PR when it
+was cut).** This follows the lead's "merge 58".
+- **B9:**
+  - a role's quarantine is a mask the fits, the objective and the diagnostics read through,
+    and the series are never written;
+  - a floor of 4 calibration samples (drop a whole sensor with `excluded`);
+  - `raw: true` on `inspect_record`, `data_qc` and `residual_diag`, kept in the call's
+    arguments;
+  - an objective floor of one sensor with a hold-out sample;
+  - `reset: true` lifts the mask and is logged as a reversal.
+- **Tests:** `tests/test_p2_agents_quarantine.py`, 4 tests through the WireDouble and the real
+  gateway, each with its control. Five mutations, one per rule, are each caught.
+- **Frozen digests:** five roles' `tools_sha256` moved, and so did the agent record's digests
+  (the decisions entry lists each). P0, P1 and the procedural P2 digests are recomputed
+  unchanged. No live call.
+- **Blocked:** the committed live approval names the previous agent record and is refused
+  against the new one, and 28 approval and pilot tests fail on it. This is put to the
+  coordinator on #53 with three options; the PR opens once they rule.
+- **Next:** the coordinator's ruling on the approval, then their review. Then §8 PR 4, the
+  conclusion's meaning (B10, B12).

@@ -9605,3 +9605,104 @@ yes to all three"**. PR #57 (the wire-only model double) is merged, and `main` i
     recomputed), `workflow.py`, `evidence.py` (the procedural `admit`, the null rule and
     `admit_agent`) and `eval/`.
 - No live call.
+
+## 2026-11-30 — RULING (the lead): "merge 58"; PR 3, the quarantine as a mask (B9)
+
+**Ruling.** The lead, relayed by the coordinator on 30 Nov at 14:22 UTC, verbatim: **"merge 58"**.
+PR #58 (the citations) is merged, and `main` is at `4778f4a`. The coordinator's task for PR 3,
+as relayed: a quarantine is recorded as a mask; a floor of 4 calibration samples (excluding a
+whole sensor goes through `excluded`); `raw: true` for a diagnostic call, recorded as such; an
+objective floor of one sensor with hold-out samples; `reset: true` lifts a sensor's quarantine
+and is logged as a reversal; and "if set_sensor_status's tool schema changes, the agent
+record's tools_sha256 moves: say exactly what moves, under the lifted freeze".
+
+**Decision (PR 3, the redesign note's §8, item 3).** In `workflows/p2_multi_agent/agents.py`:
+- **A mask, not a write.** `Workspace.masks` holds each sensor's quarantine windows,
+  `[start, end)`. `set_sensor_status` no longer writes `s.value`, nor appends to the code
+  steps' `s.quarantined`. `Workspace.values(s)` reads the series as the code steps left it,
+  with the masked samples missing. Every role tool reads through it:
+  - the fits and MCMC (`data()`), `fisher_info`, `profile_likelihood`, `mass_balance` (and its
+    operating temperature), the `simulate` summary, `residual_diag`, `data_qc` and
+    `inspect_record`.
+  - `validate` reads the hold-out of the raw record, as before. A quarantine cannot reach the
+    hold-out.
+- **The floor.** A quarantine that would leave a sensor fewer than `QUARANTINE_FLOOR = 4`
+  samples in the calibration window is refused. That is `residual_diag`'s own minimum, which
+  now reads the constant.
+  - The refusal says to set the status to `excluded` to drop a whole sensor.
+  - The floor is counted after the sensor's earlier mask, and after a reset if one is asked.
+  - A sensor already below 4 may not lose more.
+- **The scope.** `inspect_record`, `data_qc` and `residual_diag` take `raw: true` and then read
+  the observed record (`s.raw`), as the procedural arm's diagnostics read it.
+  - The argument is kept in the call's arguments, so it shows in the projected log and the
+    record. The result shows `raw` too, as a shown, not-citable flag.
+  - Fits, `fisher_info`, `profile_likelihood` and the objective take no `raw`.
+- **The objective floor.** A status change that would leave no objective sensor whose channel
+  the model outputs, with a hold-out sample, is refused, so `validate` can run. It is checked
+  only when one exists before the change.
+- **The undo.** `set_sensor_status` with `reset: true` lifts the sensor's mask before any new
+  windows apply.
+  - It is logged as a reversal: a typed `set_sensor_status.reversal` message in
+    `messages.jsonl` (the sensor and the windows lifted, no free text), and
+    `Workspace.reversals`.
+  - The response lists what was `lifted`.
+- **The record.** `state.json`'s `quarantined_windows` lists the code steps' windows, then the
+  roles' mask, as before.
+  - A role's response carries `quarantined_windows` (the mask) and
+    `calibration_samples_left`.
+
+**Reasons.**
+- In the smoke run, data_quality quarantined `ph` and `temperature` over the whole calibration
+  window. Later `residual_diag` and `fisher_info` calls were then refused on the empty series
+  (redesign note, §1 B9).
+- On 13 Nov (r0) every sensor was set out of the objective, and `validate` was refused.
+- A mask keeps the observation intact for the diagnostics that need it, and makes a quarantine
+  reversible.
+
+**Alternatives.**
+- **Keep writing the series and add only the floor.** Rejected: there is then no raw read and
+  no undo.
+- **A `raw` flag on every tool.** Rejected: the mask exists to keep quarantined samples out
+  of fits and the objective. Only the three tools that inspect data take it.
+- **Let `raw` also lift the code steps' quarantine** (`s.value` differs from `s.raw` where
+  the procedural QC accepted one). Kept: `raw` reads the record, as the procedural arm's own
+  `raw=True` does. The default read keeps the code steps' quarantine. Neither is written.
+- **A reset that refuses new windows in the same call.** Rejected: lifting and replacing in
+  one call costs one turn instead of two, and the floor is checked on the result.
+
+**What moves, under the lifted freeze.**
+- **The tool specifications.**
+  - `raw` is added to `inspect_record`, `data_qc` and `residual_diag`.
+  - `reset` is added to `set_sensor_status`, and its description now states the mask, the
+    floor, the objective floor and the reset.
+  - The prompts are unchanged.
+- **The agent record's `tools_sha256` moves for five roles,** re-pinned in
+  `configs/workflows/p2_agents.yaml`. Design's (`47a71da8…`) does not move: it holds none of
+  the four tools.
+
+  | role | from | to |
+  |---|---|---|
+  | data_quality | `c7209492…3115` | `9a784417…c4e5` |
+  | influent | `55e5c1f2…3c4f` | `f007bda3…3619` |
+  | identifiability | `52c54051…a69b` | `246d6ac5…041d` |
+  | calibration | `12303d6e…9a53` | `fabe92ae…c32e` |
+  | verification | `aad68272…f1b6` | `7818d706…3224` |
+
+- **The digests that move with them:**
+  - `frozen_record_sha256` from `d167f1e4…65a8` to `be05f152…d902`;
+  - `config_digest` from `efebeff5…c7a1` to `ffc915f0…48a6`;
+  - `agents_frozen_sha256` from `06291b87…cb41` to `712a9891…a183`.
+  - The pins in `tests/test_p2_agents_freeze.py` and `tests/test_p2_h4_cells.py` moved with
+    them. The old record's digest is kept as `REBUILD_START_AGENT_FROZEN_SHA256`.
+- **The record's date and word are not edited.** The word is the lead's, and the arm is
+  re-frozen once at the end of the rebuild.
+- **The live approval** (`configs/workflows/p2_live_approval.yaml`, `96db9a43…`) still names
+  `d167f1e4…`. `require_live_approval` refuses it as "another freeze". It is not renewed
+  here: the lifted freeze allows no live call until the re-freeze and a renewed approval, each
+  on the lead's word. How the tests that load it are handled is put to the coordinator.
+- **Does not move:**
+  - P0, P1 and the procedural P2 digests (`c58306b4…40a0`, `def3c42b…ba36`,
+    `cf59bcbb…f404`), recomputed;
+  - `workflow.py`, `evidence.py` (the procedural `admit`, the null rule and `admit_agent`),
+    `messages.py` and `eval/`.
+- No live call.
