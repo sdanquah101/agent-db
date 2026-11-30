@@ -740,6 +740,11 @@ def _d(schema: dict[str, Any], desc: str) -> dict[str, Any]:
 
 
 _PARAMS = _d(_STRS, "Calibratable parameter names")
+_RAW = _d(
+    _BOOL,
+    "true: read the observed record, without any quarantine (recorded as such); default "
+    "false: as fits and the objective read it",
+)
 _SENSORS = _d(_STRS, "Sensor names whose calibration data to use (default: the objective)")
 
 
@@ -766,6 +771,7 @@ def registry_tool_specs() -> dict[str, dict[str, Any]]:
                 "start_d": _NUM,
                 "end_d": _NUM,
                 "max_points": _INT,
+                "raw": _RAW,
             },
             ("what",),
         ),
@@ -795,6 +801,7 @@ def registry_tool_specs() -> dict[str, dict[str, Any]]:
                     "Days above this quantile of the declared COD load are the event "
                     "windows (default from the configuration; null for none)",
                 ),
+                "raw": _RAW,
             },
             (),
         ),
@@ -908,6 +915,7 @@ def registry_tool_specs() -> dict[str, dict[str, Any]]:
                 "sensor": _STR,
                 "prediction": _d(_INT, "Call index of a simulate"),
                 "n_bins": _INT,
+                "raw": _RAW,
             },
             ("sensor", "prediction"),
         ),
@@ -939,14 +947,20 @@ def registry_tool_specs() -> dict[str, dict[str, Any]]:
         (
             "set_sensor_status",
             "Record your judgement of one sensor: status, whether it enters the objective, "
-            "and windows to quarantine (their samples are dropped from every later tool "
-            "input). A flagged or excluded sensor never enters the objective, and a sensor "
-            "the quality checks flagged is never set ok.",
+            "and windows to quarantine. A quarantine is a mask: fits, the objective and "
+            "the diagnostics read through it, a diagnostic may read the record with raw, "
+            "and the series itself is never edited. A quarantine must leave the sensor at "
+            "least 4 samples in the calibration window (drop a whole sensor with status "
+            "excluded), and one objective sensor with a hold-out sample must stay in the "
+            "objective. reset lifts the sensor's earlier quarantine (logged as a reversal). "
+            "A flagged or excluded sensor never enters the objective, and a sensor the "
+            "quality checks flagged is never set ok.",
             {
                 "sensor": _STR,
                 "status": {"type": "string", "enum": list(_STATUSES)},
                 "in_objective": _BOOL,
                 "quarantine": _d(_WINDOWS, "[[start_d, end_d], ...]"),
+                "reset": _d(_BOOL, "true: lift this sensor's earlier quarantine first"),
                 "reason": _STR,
             },
             ("sensor", "status", "in_objective", "reason"),
@@ -1031,6 +1045,12 @@ def _mask(s: Any, window: tuple[float, float]) -> np.ndarray:
     return (s.t >= window[0]) & (s.t < window[1])
 
 
+QUARANTINE_FLOOR = 4
+"""The fewest calibration samples a role's quarantine may leave a sensor: ``residual_diag``'s
+own minimum, so a quarantined sensor stays diagnosable (B9). A whole sensor is dropped by
+``status: excluded``, never by quarantining the whole window."""
+
+
 class Workspace:
     """The run as the roles work on it, over the procedural arm's state.
 
@@ -1080,6 +1100,11 @@ class Workspace:
         self.assay_checks: list[dict[str, Any]] = []
         self.bounds_narrowed: dict[str, tuple[float, float]] = {}
         self.sensor_reason_lengths: dict[str, int] = {}
+        self.masks: dict[str, list[tuple[float, float]]] = {}
+        """The roles' quarantines, sensor -> ``[start, end)`` windows: a mask the fits, the
+        objective and the diagnostics read through, never a write to the series (B9)."""
+        self.reversals: list[dict[str, Any]] = []
+        """Each lifted quarantine: the sensor, the windows lifted and the role (B9)."""
         if base.baseline is not None and base.baseline_index is not None:
             self.sims[int(base.baseline_index)] = base.baseline
             self.sim_params[int(base.baseline_index)] = {}
@@ -1102,20 +1127,44 @@ class Workspace:
         """The sensors currently in the calibration objective."""
         return [s for s in self.series.values() if s.in_objective]
 
-    def n_observed(self, s: Any, window: tuple[float, float]) -> int:
-        """Samples with a value inside ``window``."""
-        return int(np.sum(np.isfinite(s.value) & _mask(s, window)))
+    def covered(self, s: Any, windows: Any = None) -> np.ndarray:
+        """Samples of ``s`` the roles' quarantine covers (``windows``: instead of its mask)."""
+        hit = np.zeros(s.t.shape, dtype=bool)
+        for a, b in self.masks.get(s.name, []) if windows is None else windows:
+            hit |= (s.t >= a) & (s.t < b)  # [start, end), as every window here (J13)
+        return hit
+
+    def values(self, s: Any, *, raw: bool = False) -> np.ndarray:
+        """A sensor's values as a tool reads them (B9).
+
+        Through the roles' quarantine mask by default: the series the code steps left, with
+        the masked samples missing. With ``raw`` the observed record itself, as the
+        procedural arm's diagnostics read it (``Series.observed(raw=True)``). Neither writes
+        the series.
+        """
+        if raw:
+            return s.raw
+        return np.where(self.covered(s), np.nan, s.value)
+
+    def n_observed(self, s: Any, window: tuple[float, float], windows: Any = None) -> int:
+        """Samples with a value inside ``window``, through the mask (or ``windows``)."""
+        live = np.isfinite(s.value) & ~self.covered(s, windows)
+        return int(np.sum(live & _mask(s, window)))
 
     def observed(self, s: Any, window: tuple[float, float]) -> dict[str, Any]:
-        """An ``ObservedSeries`` payload on ``[start, end)``, quarantines applied."""
+        """An ``ObservedSeries`` payload on ``[start, end)``, read through the mask."""
         keep = _mask(s, window)
         return {
             "output": s.channel,
             "t": s.t[keep],
-            "value": s.value[keep],
+            "value": self.values(s)[keep],
             "sd": s.sd[keep],
             "unit": s.unit,
         }
+
+    def quarantined_windows(self, s: Any) -> list[list[float]]:
+        """The code steps' quarantine of ``s`` and the roles' mask over it, as windows."""
+        return [list(w) for w in s.quarantined] + [list(w) for w in self.masks.get(s.name, [])]
 
     def data(self, names: list[str] | None) -> list[dict[str, Any]]:
         """Observed series (calibration window) of the named sensors, or of the objective.
@@ -1248,11 +1297,13 @@ class Workspace:
         if what == "sensor":
             s = self.sensor(inp.get("name"))
             keep = _mask(s, (start, end))
-            t, v = s.t[keep], s.value[keep]
+            raw = bool(inp.get("raw", False))
+            t, v = s.t[keep], self.values(s, raw=raw)[keep]
             stride = max(1, math.ceil(t.size / limit))
             return {
                 "sensor": s.name,
                 "unit": s.unit,
+                "raw": raw,
                 "window": [start, end],
                 "stride": stride,
                 "t": [_round(x) for x in t[::stride]],
@@ -1337,12 +1388,14 @@ class Workspace:
         chosen = [self.sensor(n) for n in names]
         q = inp.get("event_load_quantile", self.cfg["p0"]["qc"].get("event_load_quantile"))
         windows = self.event_windows(q)
+        raw = bool(inp.get("raw", False))
         payload = []
         for s in chosen:
             m = _mask(s, self.cal)
-            payload.append({"name": s.name, "t": s.t[m], "value": s.value[m], "unit": s.unit})
+            v = self.values(s, raw=raw)[m]
+            payload.append({"name": s.name, "t": s.t[m], "value": v, "unit": s.unit})
         out, index = self._call(view, "data_qc", inp, series=payload, event_windows=windows)
-        return self._out(index, self.qc_result(index, out))
+        return self._out(index, {**self.qc_result(index, out), "raw": raw})
 
     def qc_result(self, index: int, out: Any) -> dict[str, Any]:
         """A ``data_qc`` output as shown, each sensor's declared drift bound beside it.
@@ -1388,8 +1441,8 @@ class Workspace:
         geometry = self.cfg["plant_geometry"][str(self.manifest["plant"])]
         temp = self.series.get("temperature")
         t_op = float(geometry["T_op_K"])
-        if temp is not None and np.isfinite(temp.value[_mask(temp, self.cal)]).any():
-            t_op = float(np.nanmean(temp.value[_mask(temp, self.cal)]))
+        if temp is not None and np.isfinite(self.values(temp)[_mask(temp, self.cal)]).any():
+            t_op = float(np.nanmean(self.values(temp)[_mask(temp, self.cal)]))
         lt = np.asarray(loads.t, dtype=float)
         lk = lt < end_d
 
@@ -1457,22 +1510,23 @@ class Workspace:
         for s in self.series.values():
             if s.channel not in sim.outputs:
                 continue
-            m = _mask(s, self.cal) & np.isfinite(s.value)
+            v = self.values(s)
+            m = _mask(s, self.cal) & np.isfinite(v)
             if m.sum() < 1:
                 continue
             pred = np.interp(s.t[m], t_model, np.asarray(sim.outputs[s.channel], dtype=float))
-            z = (s.value[m] - pred) / s.sd[m]
+            z = (v[m] - pred) / s.sd[m]
             out[s.name] = {
                 "n": int(m.sum()),
                 "mean_predicted": _round(pred.mean()),
-                "mean_observed": _round(s.value[m].mean()),
+                "mean_observed": _round(v[m].mean()),
                 "mean_z": _round(z.mean()),
                 "rms_z": _round(math.sqrt(float(np.mean(z**2)))),
             }
             self.rec.produce(index, "mean_z", _f(z.mean()), "-", s.name)
             self.rec.produce(index, "rms_z", _f(math.sqrt(float(np.mean(z**2)))), "-", s.name)
             self.rec.produce(index, "mean_predicted", _f(pred.mean()), s.unit, s.name)
-            self.rec.produce(index, "mean_observed", _f(s.value[m].mean()), s.unit, s.name)
+            self.rec.produce(index, "mean_observed", _f(v[m].mean()), s.unit, s.name)
         return out
 
     def t_simulate(self, view: RoleView, inp: dict[str, Any]) -> dict[str, Any]:
@@ -1861,21 +1915,26 @@ class Workspace:
         sim = self.stored_result(self.sims, inp["prediction"], "simulate")
         if s.channel not in sim.outputs:
             raise ActionError(f"{s.name} observes {s.channel}, which the model does not output")
-        m = _mask(s, self.cal) & np.isfinite(s.value)
-        if m.sum() < 4:
-            raise ActionError(f"{s.name} has fewer than 4 samples in the calibration window")
+        # through the roles' quarantine mask, or the observed record with `raw` (B9)
+        raw = bool(inp.get("raw", False))
+        v = self.values(s, raw=raw)
+        m = _mask(s, self.cal) & np.isfinite(v)
+        if m.sum() < QUARANTINE_FLOOR:
+            raise ActionError(
+                f"{s.name} has fewer than {QUARANTINE_FLOOR} samples in the calibration window"
+            )
         t = s.t[m]
         pred = np.interp(
             t, np.asarray(sim.t, dtype=float), np.asarray(sim.outputs[s.channel], dtype=float)
         )
-        r = s.value[m] - pred
+        r = v[m] - pred
         stats = self.standardised(t, r / s.sd[m])
         args: dict[str, Any] = {"t": t, "residual": r, "covariates": self.covariates()}
         if "n_bins" in inp:
             args["n_bins"] = inp["n_bins"]
         out, index = self._call(view, "residual_diag", inp, **args)
         stats = {**stats, "prediction_call_index": int(inp["prediction"])}
-        return self._out(index, self.residual_result(index, out, s.name, stats))
+        return self._out(index, {**self.residual_result(index, out, s.name, stats), "raw": raw})
 
     def residual_result(
         self, index: int, out: Any, sensor: str | None, stats: dict[str, Any] | None
@@ -1994,10 +2053,38 @@ class Workspace:
                     f"quarantine window [{start}, {end}] reaches into the hold-out "
                     f"window (after {self.cal[1]:g} d), which is not yours to edit"
                 )
-        for start, end in windows:
-            inside = (s.t >= start) & (s.t < end)  # [start, end), as every window here (J13)
-            s.value = np.where(inside, np.nan, s.value)
-            s.quarantined.append([float(start), float(end)])
+        # B9: a quarantine is a mask the fits, the objective and the diagnostics read
+        # through, never a write to the series; `reset` lifts this sensor's mask first
+        reset = bool(inp.get("reset", False))
+        kept = [] if reset else list(self.masks.get(s.name, []))
+        mask = kept + windows
+        left = self.n_observed(s, self.cal, mask)
+        if windows and left < min(QUARANTINE_FLOOR, self.n_observed(s, self.cal, kept)):
+            raise ActionError(
+                f"the quarantine would leave {s.name} {left} sample(s) in the calibration "
+                f"window, fewer than {QUARANTINE_FLOOR} (residual_diag's minimum); to drop "
+                "a whole sensor, set its status to excluded"
+            )
+        # the objective floor: validate needs an objective sensor with a hold-out sample
+        if self.holdout_objective() and not self.holdout_objective(s.name, in_obj):
+            raise ActionError(
+                f"setting {s.name} out of the objective would leave no objective sensor with "
+                "a hold-out sample, and validate could not run; keep one in"
+            )
+        lifted = list(self.masks.pop(s.name, [])) if reset else []
+        if mask:
+            self.masks[s.name] = mask
+        if reset:
+            self.reversals.append(
+                {"sensor": s.name, "lifted": [list(w) for w in lifted], "role": view.role}
+            )
+            self.base.log.send(
+                "proposal",
+                view.role,
+                COORDINATOR,
+                "set_sensor_status.reversal",
+                {"sensor": s.name, "lifted": [list(w) for w in lifted]},
+            )
         s.status, s.in_objective = status, in_obj
         # the reason is free text: it goes to messages.jsonl as the role's own message and
         # is redacted in the projection; it never reaches state.json, whose note carries
@@ -2011,13 +2098,33 @@ class Workspace:
             "set_sensor_status.reason",
             {"sensor": s.name, "status": status, "in_objective": in_obj, "reason": reason},
         )
-        return {
+        out: dict[str, Any] = {
             "sensor": s.name,
             "status": s.status,
             "in_objective": s.in_objective,
-            "quarantined_windows": [list(w) for w in s.quarantined],
+            "quarantined_windows": self.quarantined_windows(s),
+            "calibration_samples_left": self.n_observed(s, self.cal),
             "objective_now": [x.name for x in self.objective()],
         }
+        if reset:
+            out["lifted"] = [list(w) for w in lifted]
+        return out
+
+    def holdout_objective(
+        self, name: str | None = None, in_objective: bool | None = None
+    ) -> list[str]:
+        """The objective sensors ``validate`` can test: a model output with a hold-out sample.
+
+        With ``name``, as if that sensor's ``in_objective`` were ``in_objective``.
+        """
+        out = []
+        for s in self.series.values():
+            inside = in_objective if s.name == name else s.in_objective
+            if not inside or s.channel not in self.outputs:
+                continue
+            if int(np.sum(np.isfinite(s.raw) & (s.t >= self.holdout[0]))) >= 1:
+                out.append(s.name)
+        return out
 
     def t_background(self, view: RoleView, inp: dict[str, Any]) -> dict[str, Any]:
         """The declared background band (a registry call)."""
@@ -3324,7 +3431,9 @@ class AgentRun:
                 "status": s.status,
                 "flags": list(s.flags),
                 "missing_fraction": _f(s.missing_fraction),
-                "quarantined_windows": [list(w) for w in s.quarantined],
+                "quarantined_windows": [list(w) for w in s.quarantined]
+                if ws is None
+                else ws.quarantined_windows(s),
                 "in_objective": bool(s.in_objective),
                 # templated from the typed status: the role's reason is free text and
                 # stays in messages.jsonl (§3.3)

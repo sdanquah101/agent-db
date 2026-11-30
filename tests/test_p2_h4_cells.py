@@ -64,12 +64,14 @@ FROZEN = {
         "frozen_record_sha256": COMMITTED_AGENT_FROZEN_SHA256,
         "config_sha256": COMMITTED_AGENT_CONFIG_SHA256,
         # the provenance key a run of the arm carries: agents.frozen alone (PR #45, N4)
-        "agents_frozen_sha256": "06291b87d19152513df4ba5d38fe419f055bb31455f41be2a0fb4ecdccf9cb41",
+        "agents_frozen_sha256": "712a98910458f6948022db6ca413bea2feba306a0155f0eb6b764664e5fba183",
     },
 }
-"""What each arm's record names today: the digests on ``main`` since the confidence rule
-re-dated the agent record (2026-11-17, the self-contained emit_finding schema;
-2026-11-11, the confidence rule; 2026-11-08, the secondary labels)."""
+"""What each arm's record names today: the digests on ``main`` since the tools were
+re-pinned for the quarantine as a mask (2026-11-30, B9, under the lifted freeze; the
+provenance key was ``06291b87…cb41`` before it), after the records of 2026-11-17 (the
+self-contained emit_finding schema), 2026-11-11 (the confidence rule) and 2026-11-08 (the
+secondary labels)."""
 H4_RUN_FROZEN = {
     "procedural": FROZEN["procedural"],
     "agents": {
