@@ -9433,3 +9433,75 @@ Running the seven remaining runs first was ruled out by the lead's stop.
 - The registry and its budgets.
 - Code writes the label.
 - The stores of 13–18 Nov stay untouched.
+
+## 2026-11-30 — RULING (the lead): the agent arm is rebuilt under option (c), with the coordinator's five conditions; PR 1, the wire-only model double
+
+**Ruling.** The lead, relayed by the coordinator on 30 Nov at 00:51 UTC, verbatim: **"merge 56,
+and c with the coordinator's conditions"**. PR #56 (`docs/p2_agents_redesign.md`) is merged,
+and `main` is at `4863d23`.
+
+The agent arm is rebuilt under option (c) of the redesign note's §3:
+- each label is admitted by its own code test on cited calls;
+- thresholds are calibrated on clean runs;
+- the null table reports and routes but does not veto;
+- compound faults are admitted together through the explain-away refit;
+- every run is scored under both the frozen and the new admission.
+
+**The five conditions, verbatim as relayed:**
+
+> - C1. FALSE-ALARM RATE PER RUN, NOT PER LABEL. Calibrate so that the chance of ANY false label on a clean run is at most alpha = 5%, splitting alpha across the labels. 5% per label over five labels would allow about 23% per run.
+> - C2. NO CHERRY-PICKING. Each admission test is recomputed by code with frozen settings on the target the agent names (channel, onset day, parameter). The agent's citations choose the target, not the statistic's settings (bins, windows, and so on). Any search the test allows, such as over onset days, is inside the calibrated statistic.
+> - C3. WRONG-FAULT ERRORS MEASURED SEPARATELY. Report a confusion matrix on the single-fault development cells (for example, `parameter` named when the fault is a sensor), separately from the clean false-alarm rate. Clean calibration does not bound mis-attribution.
+> - C4. PRE-REGISTRATION ORDER. Thresholds are frozen from clean seeds only (your §8 PR 5) BEFORE the offline floor on H4 is regenerated (PR 8). No threshold is adjusted after any H4 outcome is seen.
+> - C5. "SCORED TWICE" DOES NOT TOUCH eval/. The workflow records both labels (frozen admission and new). The reports apply the frozen eval to each. eval/ stays frozen.
+
+**Accepted with the ruling** (the coordinator's review of `98be079`):
+- **Routing.** Every specialist is routed in round 1, with per-role evaluation ceilings drawn
+  from a shared envelope. The registry still enforces the envelope.
+- **The freeze.** It is lifted once for the whole rebuild and re-frozen once at the end, on
+  these conditions:
+  - no live call until the re-freeze **and** a renewed approval, each on the lead's word
+    relayed by the coordinator;
+  - the coordinator reviews every PR;
+  - every PR proves the P0, P1 and procedural P2 digests unchanged (`c58306b4…40a0`,
+    `def3c42b…ba36`, `cf59bcbb…f404`), and the procedural `admit` and null rule untouched.
+- **Calibration.** A 5% false-alarm rate per run (C1), with at least 40 clean seeds per tier.
+  A compute estimate comes first, in PR 1's description, before PR 5 is built.
+- **Reasoning summaries (B13).** Only check whether `tools/llm.py`'s client can request them,
+  by reading the code and docs. No live call.
+
+**Decision (PR 1, the redesign note's §8, item 1).**
+- `tests/p2_model_double.py` adds `WireDouble`, a `tools.llm.ModelClient`:
+  - it translates the gateway's request with `to_responses_request` and reads only that wire
+    payload, re-read from JSON;
+  - it names the role from the system prompt's first sentence;
+  - it checks its own calls and findings against the tools and parameters sent;
+  - it answers as the provider does, with `from_responses_output`.
+- Two guards, each tested with negative controls:
+  - a source check: imports limited to the standard library and `tools.llm`, and no harness
+    name;
+  - a call profile: a call into the repository's code, `tests/p2_support.py`, `inspect`, a
+    `gc` scan or a frame walk raises `WireLeak`.
+- The reachability of `none`, end to end, with no stub of `evidence.admit_agent`:
+  - in-process through the real `P2AgentGateway` on the standing-null fixture
+    (`tests/test_p2_agents_double.py`);
+  - on a generated S0-01 B/B cell through the runner and the jail
+    (`tests/test_p2_agents_reach.py`).
+  - Controls: the verifier abstaining abstains, and a failed null is not `none`.
+
+**Reasons.** The offline model builds findings from code, so a dry run could not show that a
+live model cannot satisfy the schema it is sent (2026-11-13), nor any of the reachability
+defects of the redesign note. Every later PR's reachability test needs a double that a live
+model could stand in for. It is built first, and guarded so that it cannot quietly read the
+harness instead of the wire.
+
+**Alternatives.**
+- Keep `Script`/`OfflineModel`. Rejected: they are handed the harness's request or code's
+  answer, not the wire.
+- A double at the responder level, skipping the gateway. Rejected: it would bypass the
+  gateway's checks of the prompt, tools and history, which a live run goes through.
+
+**What does not change.**
+- No workflow code, configuration, prompt or frozen digest moves in this PR.
+- P0, P1, the procedural P2, `eval/`, the procedural `admit` and the null rule are untouched.
+- No live call.
