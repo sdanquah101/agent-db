@@ -4763,3 +4763,31 @@ points are recorded verbatim in the decisions entry.
 - **Frozen digests:** the agent arm's frozen record does not move. P0, P1 and the procedural P2
   digests are recomputed unchanged. No live call.
 - **Next:** the coordinator's review. Then §8 PR 3, quarantine as a mask (B9).
+
+**2026-11-30 — PR 3 of the rebuild, the quarantine as a mask (B9)
+(branch `claude/p2-agents-rebuild-3-quarantine`, cut from `main` at `4778f4a`; no open PR when it
+was cut).** This follows the lead's "merge 58".
+- **B9:**
+  - a role's quarantine is a mask the fits, the objective and the diagnostics read through,
+    and the series are never written;
+  - a floor of 4 calibration samples (drop a whole sensor with `excluded`);
+  - `raw: true` on `inspect_record`, `data_qc` and `residual_diag`, kept in the call's
+    arguments;
+  - an objective floor of one sensor with a hold-out sample;
+  - `reset: true` lifts the mask and is logged as a reversal.
+- **Tests:** `tests/test_p2_agents_quarantine.py`, 4 tests through the WireDouble and the real
+  gateway, each with its control. Five mutations, one per rule, are each caught.
+- **Frozen digests:** five roles' `tools_sha256` moved, and so did the agent record's digests
+  (the decisions entry lists each). P0, P1 and the procedural P2 digests are recomputed
+  unchanged. No live call.
+- **The approval (option (a), the lead's "do it", 2026-12-01):**
+  - the committed live approval names the previous agent record and is refused against the
+    new one, and tests show it (no live run can start);
+  - every approval check and its control now runs on the same record bound to the current
+    freeze by the real digest code, in `tmp_path`;
+  - the approval-checking code is unchanged;
+  - at the re-freeze, when the lead renews the approval, the tests on the committed record
+    return to asserting it is accepted. This is put to the
+  coordinator on #53 with three options; the PR opens once they rule.
+- **Next (the lead's "do it", 2026-12-01):** the coordinator's review. The power study of the
+  per-label admission tests comes first, ahead of §8 PRs 4, 6 and 7.

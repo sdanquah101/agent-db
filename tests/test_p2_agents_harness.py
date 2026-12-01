@@ -329,10 +329,12 @@ def test_a_qc_flagged_sensor_is_never_reinstated(monkeypatch):
         },
     )
     assert out["quarantined_windows"] == [[10.0, 20.0]] and "tan" in out["objective_now"]
-    # the window is [start, end): days 10..19 dropped, day 20 kept (J13)
+    # the window is [start, end): days 10..19 dropped, day 20 kept (J13), from what the
+    # tools read; the series itself is never written, the quarantine is a mask (B9)
     tan = ws.series["tan"]
-    dropped = np.isnan(tan.value) & (tan.t >= 9.0) & (tan.t <= 21.0)
+    dropped = np.isnan(ws.values(tan)) & (tan.t >= 9.0) & (tan.t <= 21.0)
     assert sorted(tan.t[dropped].tolist()) == [float(d) for d in range(10, 20)]
+    assert np.isfinite(tan.value[(tan.t >= 9.0) & (tan.t <= 21.0)]).all()
     with pytest.raises(agents.ActionError, match="hold-out"):
         ws.t_status(
             view,

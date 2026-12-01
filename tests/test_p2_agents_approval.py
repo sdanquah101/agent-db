@@ -3,11 +3,19 @@
 The lead's words of 2026-11-17 and 2026-11-18, "stop, and yes to the fix" and "fold", relayed
 by the coordinator at 18:12 and 01:32 UTC: the pilot of 2026-11-11 ("merge 50, approve the
 pilot, and match"; that record archived as ``p2_live_approval_agents_pilot1.yaml``) on the new
-agent freeze, in a fresh store. These tests pin the committed record and show
-:func:`tools.p2_live.require_live_approval` accepts exactly it against the committed agent
-configuration and refuses what it must: the previous agent freeze, other caps, a tampered
+agent freeze, in a fresh store.
+
+Under the lifted freeze (option (a), the lead's "do it", 2026-12-01) the committed record names
+the agent record of 2026-11-17, which the rebuild's first tool re-pin (B9) moved: it is refused
+as "another freeze", and every check and its control runs on :func:`current_approval`, the same
+record bound to the current freeze by the real digest code. At the re-freeze, when the lead
+renews the approval, the tests on the committed record return to asserting it is accepted.
+
+These tests pin the committed record and show
+:func:`tools.p2_live.require_live_approval` accepts exactly a record for the committed agent
+configuration and refuses what it must: the previous agent freezes, other caps, a tampered
 digest, the procedural configuration, a run it does not list, another store. Each refusal
-has the committed record as its control. The git-cleanliness check is tested on its own
+has that record as its control. The git-cleanliness check is tested on its own
 (``tests/test_p2_live.py``) and is stood down here, since a branch under review is not
 ``main``. **No test here reaches a model**: the record is read and checked, nothing runs.
 """
@@ -21,7 +29,12 @@ import pytest
 import yaml
 
 from scripts.p2_power import H4_CELLS, H4_REPLICATES
-from tests.test_p2_agents_freeze import COMMITTED_AGENT_CONFIG_SHA256, COMMITTED_AGENT_FROZEN_SHA256
+from tests.test_p2_agents_freeze import (
+    COMMITTED_AGENT_CONFIG_SHA256,
+    COMMITTED_AGENT_FROZEN_SHA256,
+    REBUILD_START_AGENT_CONFIG_SHA256,
+    REBUILD_START_AGENT_FROZEN_SHA256,
+)
 from tests.test_p2_live import COMMITTED_FROZEN_SHA256
 from tools import p2_live
 from tools.workflow_config import load_p2
@@ -51,6 +64,27 @@ COMMITTED_APPROVAL = REPO / "configs" / "workflows" / "p2_live_approval.yaml"
 def _committed() -> dict[str, Any]:
     """The committed record, read from its path in the tree whatever the check points at."""
     return yaml.safe_load(COMMITTED_APPROVAL.read_text(encoding="utf-8"))
+
+
+def current_approval(**edits: Any) -> dict[str, Any]:
+    """The committed record re-bound to the current agent record, as a renewal would write it.
+
+    Under the lifted freeze (option (a), the lead's "do it", 2026-12-01) the committed record
+    names the record of 2026-11-17 and is refused. Each check and its control runs on this
+    one instead: the same ruling, runs, caps and store, with the freeze and configuration
+    digests and the record's own digest computed by the real code (``frozen_record_sha256``,
+    ``config_digest``, ``approval_digest``). At the re-freeze, when the lead renews the
+    approval, the tests go back to the committed record.
+    """
+    arm = load_p2(p2_live.COMMITTED_P2_AGENTS)
+    rec = {
+        **_committed(),
+        "frozen_sha256": p2_live.frozen_record_sha256(arm),
+        "config_sha256": p2_live.config_digest(arm),
+        **edits,
+    }
+    rec["digest"] = p2_live.approval_digest(rec)
+    return rec
 
 
 @pytest.fixture
@@ -93,10 +127,13 @@ def test_the_committed_record_names_the_pilot_the_lead_approved():
     # the total is the proposers' and the verifier's caps added, as configured
     assert arm.agents.caps.max_usd == 0.5 and arm.agents.verifier_caps.max_usd == 0.5
     assert arm.agents.caps.max_requests == 200 and arm.agents.verifier_caps.max_requests == 40
-    assert (
-        rec["frozen_sha256"] == p2_live.frozen_record_sha256(arm) == COMMITTED_AGENT_FROZEN_SHA256
-    )
-    assert rec["config_sha256"] == p2_live.config_digest(arm) == COMMITTED_AGENT_CONFIG_SHA256
+    # the record names the freeze of 2026-11-17, which the rebuild's first tool re-pin (B9)
+    # moved; at the re-freeze, when the lead renews it, these return to the committed digests
+    assert rec["frozen_sha256"] == REBUILD_START_AGENT_FROZEN_SHA256
+    assert rec["frozen_sha256"] != p2_live.frozen_record_sha256(arm)
+    assert p2_live.frozen_record_sha256(arm) == COMMITTED_AGENT_FROZEN_SHA256
+    assert rec["config_sha256"] == REBUILD_START_AGENT_CONFIG_SHA256
+    assert rec["config_sha256"] != p2_live.config_digest(arm) == COMMITTED_AGENT_CONFIG_SHA256
     assert rec["frozen_sha256"] not in (PREVIOUS_AGENT_FROZEN_SHA256, OLDER_AGENT_FROZEN_SHA256)
     assert rec["runs_root"] == APPROVED_RUNS_ROOT
     # a fresh store: not the store of the first record, nor where it was set aside
@@ -106,12 +143,31 @@ def test_the_committed_record_names_the_pilot_the_lead_approved():
     assert p2_live.approval_digest(rec) == rec["digest"] == COMMITTED_APPROVAL_DIGEST
 
 
-def test_the_committed_record_is_accepted_for_every_approved_run(clean_tree):
+def test_the_committed_record_is_refused_as_another_freeze_until_the_re_freeze(clean_tree):
+    """Option (a), condition 2: the committed record is refused for the current record.
+
+    At the re-freeze, when the lead renews the approval, this returns to asserting the
+    committed record is accepted for every approved run.
+    """
     arm = load_p2(p2_live.COMMITTED_P2_AGENTS)
-    assert p2_live.require_live_approval(arm)["digest"] == COMMITTED_APPROVAL_DIGEST
+    assert p2_live.APPROVAL_FILE == COMMITTED_APPROVAL
+    with pytest.raises(ValueError, match="another freeze"):
+        p2_live.require_live_approval(arm)
+    for cell in H4_RUNS:
+        with pytest.raises(ValueError, match="another freeze"):
+            p2_live.require_live_approval(arm, cell, runs_root=Path(APPROVED_RUNS_ROOT))
+
+
+def test_a_record_for_the_current_freeze_is_accepted_for_every_approved_run(record_at):
+    """The control (condition 3): the same record, bound to the current freeze, is accepted."""
+    arm = load_p2(p2_live.COMMITTED_P2_AGENTS)
+    rec = record_at(current_approval())
+    assert rec["frozen_sha256"] == COMMITTED_AGENT_FROZEN_SHA256
+    assert rec["config_sha256"] == COMMITTED_AGENT_CONFIG_SHA256
+    assert p2_live.require_live_approval(arm)["digest"] == rec["digest"]
     for cell in H4_RUNS:
         got = p2_live.require_live_approval(arm, cell, runs_root=Path(APPROVED_RUNS_ROOT))
-        assert got["digest"] == COMMITTED_APPROVAL_DIGEST
+        assert got["digest"] == rec["digest"]
     # the negative controls: a run it does not list, and another store
     with pytest.raises(ValueError, match="does not list this run"):
         p2_live.require_live_approval(arm, {**H4_RUNS[0], "replicate": 2})
@@ -125,12 +181,18 @@ def test_the_committed_record_is_accepted_for_every_approved_run(clean_tree):
 
 def test_a_record_naming_the_previous_agent_freeze_is_refused(record_at):
     arm = load_p2(p2_live.COMMITTED_P2_AGENTS)
-    rec = _committed()
+    rec = current_approval()
     record_at(rec)
     assert p2_live.require_live_approval(arm)["digest"] == rec["digest"]  # the control
     stale = {**rec, "frozen_sha256": PREVIOUS_AGENT_FROZEN_SHA256}
     stale["digest"] = p2_live.approval_digest(stale)  # re-digested: the freeze alone differs
     record_at(stale)
+    with pytest.raises(ValueError, match="another freeze"):
+        p2_live.require_live_approval(arm)
+    # and the freeze of 2026-11-17 the committed record names, before the B9 re-pin
+    start = {**rec, "frozen_sha256": REBUILD_START_AGENT_FROZEN_SHA256}
+    start["digest"] = p2_live.approval_digest(start)
+    record_at(start)
     with pytest.raises(ValueError, match="another freeze"):
         p2_live.require_live_approval(arm)
     # and the procedural freeze, which the archived record names, is refused for the arm
@@ -143,7 +205,7 @@ def test_a_record_naming_the_previous_agent_freeze_is_refused(record_at):
 
 def test_a_record_naming_other_caps_is_refused(record_at):
     arm = load_p2(p2_live.COMMITTED_P2_AGENTS)
-    rec = _committed()
+    rec = current_approval()
     record_at(rec)
     assert p2_live.require_live_approval(arm)["digest"] == rec["digest"]  # the control
     for caps in (
@@ -161,7 +223,7 @@ def test_a_record_naming_other_caps_is_refused(record_at):
 
 def test_a_tampered_record_is_refused_on_its_digest(record_at):
     arm = load_p2(p2_live.COMMITTED_P2_AGENTS)
-    rec = _committed()
+    rec = current_approval()
     record_at(rec)
     assert p2_live.require_live_approval(arm)["digest"] == rec["digest"]  # the control
     for edit in (
@@ -200,8 +262,10 @@ def test_the_record_of_2026_11_11_is_archived_byte_for_byte_and_refused(record_a
     record_at(archived)
     with pytest.raises(ValueError, match="another freeze"):
         p2_live.require_live_approval(load_p2(p2_live.COMMITTED_P2_AGENTS))
-    # the control: the committed record at the same path is accepted
-    record_at(_committed())
-    assert p2_live.require_live_approval(load_p2(p2_live.COMMITTED_P2_AGENTS))["digest"] == (
-        COMMITTED_APPROVAL_DIGEST
+    # the control: the record for the current freeze at the same path is accepted (the
+    # committed record itself until the re-freeze renews it, option (a))
+    current = record_at(current_approval())
+    assert (
+        p2_live.require_live_approval(load_p2(p2_live.COMMITTED_P2_AGENTS))["digest"]
+        == (current["digest"])
     )
