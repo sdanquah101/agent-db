@@ -9699,7 +9699,8 @@ record's tools_sha256 moves: say exactly what moves, under the lifted freeze".
 - **The live approval** (`configs/workflows/p2_live_approval.yaml`, `96db9a43…`) still names
   `d167f1e4…`. `require_live_approval` refuses it as "another freeze". It is not renewed
   here: the lifted freeze allows no live call until the re-freeze and a renewed approval, each
-  on the lead's word. How the tests that load it are handled is put to the coordinator.
+  on the lead's word. The coordinator's option (a), of 2026-12-01 below, settles how the tests
+  that load it are handled.
 - **One test changes with the mechanism.** `test_a_qc_flagged_sensor_is_never_reinstated`
   checked the `[start, end)` window (J13) by finding NaN written into `tan.value`. It now finds
   the same days missing from `Workspace.values`, and adds that `tan.value` stays finite there.
@@ -9709,3 +9710,101 @@ record's tools_sha256 moves: say exactly what moves, under the lifted freeze".
   - `workflow.py`, `evidence.py` (the procedural `admit`, the null rule and `admit_agent`),
     `messages.py` and `eval/`.
 - No live call.
+
+## 2026-12-01 — RULING (the lead): "do it"; the power study comes first, fewer gates, and option (a) for PR 3
+
+**Ruling.** The lead, relayed by the coordinator on 1 Dec at 14:08 UTC, verbatim: **"do it"**.
+It answers three proposals the coordinator put to the lead after the lead said, verbatim: "Why
+are we going round and round? Seems the real issues are not what you are dealing with."
+
+**Why, as relayed.** The rebuild has spent a week on plumbing while the deciding question is
+untested: does any code test detect these faults in the data and name them correctly? The
+committed P0 sweep (`reports/p0_sweep_scored.csv` against `reports/p0_distinguishability.csv`)
+says:
+- 66 faulted runs; P0 names the fault in 8 and says `none` in 44;
+- the truth is distinguishable in 48 of the 66 by the evaluator-side upper bound, and P0 is
+  right in 7 of those 48;
+- influent: distinguishable in 20 of 21, P0 right in 0;
+- state: distinguishable in 7 of 7, P0 right in 0.
+
+The agent arm sits on the same detection code. If the per-label tests of option (c) have no
+power, no agent design helps.
+
+**The three points, verbatim as relayed:**
+
+> POINT 1. THE POWER STUDY COMES FIRST. It goes ahead of §8 PRs 4, 6, 7. Offline, no model call.
+> - Write the candidate per-label admission tests of option (c) as code: sensor, influent, initial_state, parameter, structural. Each is computed from registry tool outputs only (rule 2), with frozen settings. Each statistic takes its extreme over every target an agent could name: every channel, every onset day in the allowed window, every parameter (C2).
+> - Run them with no agent in the loop: the code steps, then the tests.
+> - Runs:
+>   - CLEAN: S0-01 and S1-01 seeds, per (plant, tier) cell.
+>   - FAULTED: fresh seeds of the SINGLE-fault scenarios only (S2, S3, S4, S5, S6 and S8-01), several seeds per cell.
+>   - NOT the 8 H4 runs and no S7 run: H4 stays unseen until the thresholds are frozen (C4).
+>   - Truth labels come from scenarios/*.yaml only. The study is evaluator-side: nothing under workflows/ reads it or truth_store/.
+> - Stage 1, small and fast. I want a first table within 24 h, partial if need be:
+>   - about 10 clean seeds and about 5 faulted seeds per single-fault cell, on the cells the development set uses (B/B first, then C/B, A/A);
+>   - time each code step first and run only the steps the tests need.
+> - Stage 2: the full calibration the lead accepted, 40 clean seeds × six cells. Start it in the background as soon as stage 1's code runs.
+> - Make every job restart-safe: one run per process, one result file per (cell, seed), and a rerun skips what is finished. Container restarts have killed long jobs here three times.
+> - OUTPUT: reports/p2_label_tests/ with one table, per label and cell:
+>   - the clean false-alarm rate at the run-level threshold (C1: at most 1 of n clean runs raises any label);
+>   - the hit rate on the faulted seeds of that label;
+>   - the wrong-fault confusion matrix (C3);
+>   - beside it, what P0 scored on the same scenarios, from the committed sweep.
+> - State plainly which labels have power and which do not. A test with no power is a finding to report, not something to tune until it passes.
+> - Do not adjust thresholds after looking at faulted outcomes: thresholds come from the clean runs only. If you change a test's definition after seeing faulted results, say so, and re-run it on fresh faulted seeds.
+> - Post progress in ONE comment on #53 when stage 1's table exists, and again at most once a day. Open a draft PR with the code, the report and decisions/milestones when stage 1 is done.
+>
+> POINT 2. FEWER GATES.
+> - The coordinator now merges a PR without waiting for the lead when all of these hold: it passes my review; CI is green; it touches nothing frozen (P0, P1, the procedural P2 admit and null rule, workflow.py, eval/, sim/, scenarios/, tools/impl/, tools/llm.py, tools/runner.py, the frozen configs). I report to the lead afterwards.
+> - The lead's word is still needed for: the label rule and its thresholds; the re-freeze; the approval; any live run.
+> - You still never merge.
+> - You need not wait for a merge to continue: branch the next PR from your previous branch and say so in its description.
+>
+> POINT 3. THE QUARANTINE PR (§8 PR 3): OPTION (a), with four conditions.
+> 1. The approval-checking code (require_live_approval, cell_of, the driver's gates) does not change.
+> 2. A test shows the committed approval is refused for the current record as "another freeze", and that a live run cannot start on it.
+> 3. Every refusal test and its control still runs, on an approval written in tmp_path by the real approval-writing code for the current record. No refusal or control is dropped.
+> 4. The decisions entry says that at the re-freeze, when the lead renews the approval, the tests on the committed record return to asserting it is accepted.
+
+**Decision (PR 3, option (a)).**
+- **Condition 1.** `tools/p2_live.py` and `scripts/p2_agents_pilot.py` are unchanged:
+  `git diff --stat` against `4778f4a` over `tools/` and `scripts/` is empty.
+- **Condition 2.** Two tests show the committed record refused for the current one:
+  - `test_the_committed_record_is_refused_as_another_freeze_until_the_re_freeze` refuses it
+    for the arm, and for each of the eight approved runs at the approved store.
+  - `test_a_live_run_cannot_start_on_the_committed_record_until_the_re_freeze`: with the
+    record on a clean tree and a key set, `pilot.run(live=True)` stops at the approval gate,
+    before any client or store.
+- **Condition 3.**
+  - **No agent-pilot approval-writing function exists in the code.** An approval is the
+    lead's record, written by hand on their word. So `current_approval()`
+    (`tests/test_p2_agents_approval.py`) takes the committed record and recomputes its
+    `frozen_sha256`, `config_sha256` and `digest` with the real
+    `p2_live.frozen_record_sha256`, `config_digest` and `approval_digest`. Its ruling,
+    runs, caps and store stay as they are.
+  - Every refusal test and its control runs on that record, written in `tmp_path`:
+    - the previous freezes (now also the freeze of 2026-11-17), other caps, a tampered
+      digest, the archived record, a run not listed and another store;
+    - each pilot flow through the approval gate (the test store's record, the dry run).
+  - None is dropped. Against `4778f4a`, the approval file has 8 tests (was 7) and 12
+    `pytest.raises` (was 9); the pilot file has 24 tests (was 23) and 16 `pytest.raises`
+    (was 15).
+  - The committed record's pins are kept: its digest `96db9a43…`, ruling, runs, caps and
+    store. Its `frozen_sha256` and `config_sha256` are pinned to `d167f1e4…65a8` and
+    `efebeff5…c7a1` (`REBUILD_START_AGENT_*` in `tests/test_p2_agents_freeze.py`), each
+    asserted different from the current record's.
+- **Condition 4.** **At the re-freeze, when the lead renews the approval, the tests on the
+  committed record return to asserting it is accepted.** That covers:
+  - the two refusal tests above;
+  - the pins in the freeze, approval and pilot tests;
+  - `current_approval()` and the flows that use it, which go back to the committed record.
+- Live runs stay blocked in the meantime. No live call.
+
+**Reasons.** The lifted freeze allows no live call before the re-freeze and a renewed approval.
+A stale approval that is refused is the safe state, and the tests now say so. They also keep
+every check of the approval logic running against a record that matches the current freeze.
+
+**Alternatives.**
+- **(b) Renew the approval in this PR.** Not taken: that is the lead's word, kept for the end.
+- **(c) Leave `raw` and `reset` out.** Not taken: it would have deferred two of the four tests
+  the coordinator asked for.

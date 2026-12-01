@@ -8,6 +8,12 @@ end on one cell with a mocked client and a faked launch; a cap hit is recorded; 
 approval, a missing key and a store that already holds the run each stop before any
 client. The git-cleanliness rule is tested on its own (``tests/test_p2_live.py``) and
 stood down here.
+
+Under the lifted freeze (option (a), the lead's "do it", 2026-12-01) the committed approval names
+the agent record of 2026-11-17 and is refused as "another freeze": a live run cannot start on
+it (tested here). The flows below run on the same record bound to the current freeze
+(:func:`tests.test_p2_agents_approval.current_approval`), re-pointed at a test store. At the
+re-freeze, when the lead renews the approval, they return to the committed record.
 """
 
 from __future__ import annotations
@@ -21,7 +27,11 @@ import pytest
 import yaml
 
 from scripts import p2_agents_pilot as pilot
-from tests.test_p2_agents_freeze import COMMITTED_AGENT_FROZEN_SHA256
+from tests.test_p2_agents_approval import current_approval
+from tests.test_p2_agents_freeze import (
+    COMMITTED_AGENT_FROZEN_SHA256,
+    REBUILD_START_AGENT_FROZEN_SHA256,
+)
 from tests.test_p2_h4_cells import FROZEN
 from tools import p2_live
 from tools.llm import ScriptedClient
@@ -105,10 +115,11 @@ def clean_tree(monkeypatch):
 
 
 def _record_for(store: Path, **edits: Any) -> dict[str, Any]:
-    """The committed record, re-pointed at a test store (re-digested)."""
-    rec = {**_committed_record(), "runs_root": str((store / "runs").resolve()), **edits}
-    rec["digest"] = p2_live.approval_digest(rec)
-    return rec
+    """The record for the current freeze, re-pointed at a test store (re-digested).
+
+    The committed record until the re-freeze renews it (option (a)): see the module note.
+    """
+    return current_approval(runs_root=str((store / "runs").resolve()), **edits)
 
 
 @pytest.fixture
@@ -206,12 +217,32 @@ def test_the_plan_is_the_pilot_the_lead_approved():
     plan = pilot.plan()
     assert plan["runs"] == rec["runs"] == pilot.approval_runs() and len(plan["runs"]) == 8
     assert plan["caps_per_run"] == rec["caps"]
-    assert plan["frozen_sha256"] == rec["frozen_sha256"] == COMMITTED_AGENT_FROZEN_SHA256
+    # the plan names the current freeze; the committed record still names the freeze of
+    # 2026-11-17 until the re-freeze renews it (option (a)), and then the two agree again
+    assert plan["frozen_sha256"] == COMMITTED_AGENT_FROZEN_SHA256
+    assert rec["frozen_sha256"] == REBUILD_START_AGENT_FROZEN_SHA256 != plan["frozen_sha256"]
     assert plan["model"] == "gpt-5.6-luna" and plan["arm"] == "agents"
     assert plan["proposer_caps"]["max_usd"] + plan["verifier_caps"]["max_usd"] == 1.0
     assert plan["max_total_usd"] == pilot.max_total_usd() == 8.0
     assert pilot.approved_store() == APPROVED_STORE
     assert REPO not in APPROVED_STORE.parents and APPROVED_STORE != REPO
+
+
+def test_a_live_run_cannot_start_on_the_committed_record_until_the_re_freeze(
+    monkeypatch, no_live_client
+):
+    """Option (a), condition 2: the committed record names another freeze, so no live run.
+
+    With the record on a clean tree and a key set, the live pilot is refused at its approval
+    gate before any client, store or result. At the re-freeze, when the lead renews the
+    approval, a run on the committed record passes this gate again.
+    """
+    monkeypatch.setattr(p2_live, "_git_clean", lambda p: (True, ""))
+    assert p2_live.APPROVAL_FILE == COMMITTED_APPROVAL
+    monkeypatch.setenv(pilot.KEY_VARIABLE, "sk-not-a-key")
+    with pytest.raises(SystemExit, match="another freeze"):
+        pilot.run(live=True)
+    assert not APPROVED_STORE.exists()
 
 
 def test_a_refused_approval_or_a_missing_key_builds_no_client(
@@ -307,6 +338,12 @@ def test_a_dry_run_passes_every_check_and_the_run_and_builds_no_client(
 
     monkeypatch.setattr(pilot, "scenario_for", short)
     monkeypatch.delenv(pilot.KEY_VARIABLE, raising=False)  # the dry run needs no key
+    # the record for the current freeze, at a temporary path (option (a): the committed one
+    # until the re-freeze renews it); it names the approved store, which the dry run refuses
+    approval = tmp_path / "p2_live_approval.yaml"
+    approval.write_text(yaml.safe_dump(current_approval()), encoding="utf-8")
+    monkeypatch.setattr(p2_live, "APPROVAL_FILE", approval)
+    assert pilot.approved_store() == APPROVED_STORE
     store = tmp_path / "scratch"
     pilot.run(live=False, store=store)
     rows = [json.loads(x) for x in (store / "results_dry.0.jsonl").read_text().splitlines()]

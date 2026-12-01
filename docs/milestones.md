@@ -4780,9 +4780,14 @@ was cut).** This follows the lead's "merge 58".
 - **Frozen digests:** five roles' `tools_sha256` moved, and so did the agent record's digests
   (the decisions entry lists each). P0, P1 and the procedural P2 digests are recomputed
   unchanged. No live call.
-- **Blocked:** the committed live approval names the previous agent record and is refused
-  against the new one. 29 tests fail on it: 6 in the approval file, 22 in the pilot
-  file and 1 freeze test that pins the approval. This is put to the
+- **The approval (option (a), the lead's "do it", 2026-12-01):**
+  - the committed live approval names the previous agent record and is refused against the
+    new one, and tests show it (no live run can start);
+  - every approval check and its control now runs on the same record bound to the current
+    freeze by the real digest code, in `tmp_path`;
+  - the approval-checking code is unchanged;
+  - at the re-freeze, when the lead renews the approval, the tests on the committed record
+    return to asserting it is accepted. This is put to the
   coordinator on #53 with three options; the PR opens once they rule.
-- **Next:** the coordinator's ruling on the approval, then their review. Then §8 PR 4, the
-  conclusion's meaning (B10, B12).
+- **Next (the lead's "do it", 2026-12-01):** the coordinator's review. The power study of the
+  per-label admission tests comes first, ahead of §8 PRs 4, 6 and 7.

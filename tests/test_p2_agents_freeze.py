@@ -57,6 +57,11 @@ REBUILD_START_AGENT_FROZEN_SHA256 = (
 )
 """The digest of the record of 2026-11-17 the committed approval names, before the rebuild's
 first tool re-pin (B9)."""
+REBUILD_START_AGENT_CONFIG_SHA256 = (
+    "efebeff51203879fc21491fd15a80f5180fe0df94220010a193e299b9608c7a1"
+)
+"""``config_digest`` of the agent configuration the committed approval names, before the
+rebuild's first tool re-pin (B9)."""
 SECONDARY_LABELS_AGENT_FROZEN_SHA256 = (
     "b02f19c73d09794ad8edf7317c55b3b4731de1b3227281cd23d51f2bc01d95ba"
 )
@@ -145,8 +150,12 @@ def test_the_procedural_freeze_its_digest_and_the_pilot_approval_are_unchanged()
     # ones; the procedural pilot's record is archived beside it, byte for byte, and still
     # names the procedural freeze and the pilot copy's digest under its own digest
     approval = yaml.safe_load(p2_live.APPROVAL_FILE.read_text(encoding="utf-8"))
-    assert approval["frozen_sha256"] == frozen_record_sha256(arm) == COMMITTED_AGENT_FROZEN_SHA256
-    assert approval["config_sha256"] == config_digest(arm)
+    # under the lifted freeze (option (a), 2026-12-01) the committed approval still names the
+    # record of 2026-11-17 and is refused for the current one; at the re-freeze, when the
+    # lead renews the approval, these return to asserting it names the committed record
+    assert approval["frozen_sha256"] == REBUILD_START_AGENT_FROZEN_SHA256
+    assert approval["frozen_sha256"] != frozen_record_sha256(arm) == COMMITTED_AGENT_FROZEN_SHA256
+    assert approval["config_sha256"] == REBUILD_START_AGENT_CONFIG_SHA256 != config_digest(arm)
     assert p2_live.approval_digest(approval) == approval["digest"]
     assert approval["frozen_sha256"] != frozen_record_sha256(load_p2())
     archived = yaml.safe_load(
