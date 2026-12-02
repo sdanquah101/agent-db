@@ -32,11 +32,20 @@ allows, every fitted parameter, every balance window.
 * ``structural.broad_misfit``: the median over channels of the after-fit ``rms_z``.
 * ``structural.serial``: the median over channels of ``|lag1_autocorrelation|``.
 
-**Calibration (C1, the lead's accepted method).** Per (plant, tier) cell, from the clean
-runs only: each statistic's clean-rank p-value (a clean run's computed leave-one-out), the
-run-level minimum across every statistic, and one threshold set so that at most 1 of the n
-clean runs raises any label. A label is raised on a run when one of its statistics' p-values
-is at or below the threshold. Faulted outcomes never set a threshold.
+**Calibration (C1; the coordinator's rule of 2 Dec, replacing the clean-rank minimum).** Per
+(plant, tier) cell, from the clean runs only:
+
+* each statistic is standardised against the clean runs as a robust z,
+  ``(x - median) / (1.4826 * MAD)`` with a floor on the scale (:data:`MAD_FLOOR`);
+* a run's score is its largest z;
+* each clean run is scored leave-one-out, and the threshold is the second-largest of those
+  scores, so at most 1 of the n clean runs exceeds it, and a new clean run exceeds it with
+  probability at most ``2 / (n + 1)`` (18.2% at n = 10, 4.9% at n = 40);
+* a label is raised on a run when one of its statistics' z exceeds the threshold.
+
+The clean-rank minimum first used here does not bound the rate: with nine statistics it raises
+a label whenever one statistic beats every clean run, and a new clean run does so often
+(``tests/test_p2_label_tests.py`` shows both). Faulted outcomes never set a threshold.
 
 **Restart-safe.** One run per process; one result file per (cell, seed), written
 atomically; a rerun skips every finished file. A failed run is recorded once in
@@ -462,52 +471,96 @@ def drive(store: Path, stage: int, part: str = "0/1") -> None:
 # ------------------------------------------------------------------ calibration and the table
 
 
-def clean_rank_p(value: float | None, reference: list[float]) -> float | None:
-    """``(1 + #{reference >= value}) / (len(reference) + 1)``; ``None`` for no value."""
-    if value is None or not reference:
-        return None
-    return (1 + sum(1 for x in reference if x >= value)) / (len(reference) + 1)
+MAD_FLOOR = 1e-6
+"""The smallest robust scale a statistic is standardised by, relative to ``max(1, |median|)``
+of its reference values: a statistic constant across the clean runs (a zero MAD) would
+otherwise make any departure infinitely anomalous."""
+
+
+def robust_z(
+    run: dict[str, float | None], reference: list[dict[str, float | None]]
+) -> dict[str, float | None]:
+    """Each statistic standardised against the reference clean runs.
+
+    ``z_s = (x_s - median) / max(1.4826 * MAD, MAD_FLOOR * max(1, |median|))``, every
+    statistic oriented "larger is more anomalous" (all nine are). ``None`` where the run or
+    every reference run lacks the statistic.
+    """
+    out: dict[str, float | None] = {}
+    for s in STATISTICS:
+        x = run.get(s)
+        ref = np.asarray([r[s] for r in reference if r.get(s) is not None], dtype=float)
+        if x is None or ref.size == 0:
+            out[s] = None
+            continue
+        med = float(np.median(ref))
+        mad = float(np.median(np.abs(ref - med)))
+        scale = max(1.4826 * mad, MAD_FLOOR * max(1.0, abs(med)))
+        out[s] = (float(x) - med) / scale
+    return out
+
+
+def score(z: dict[str, float | None]) -> float:
+    """The run's score: its largest standardised statistic (``-inf`` with none defined)."""
+    vals = [v for v in z.values() if v is not None]
+    return max(vals) if vals else -math.inf
 
 
 def calibrate(clean: list[dict[str, float | None]]) -> dict[str, Any]:
-    """The run-level threshold on the minimum clean-rank p-value (C1), from clean runs only.
+    """The run-level threshold (C1), from clean runs only (the coordinator's rule, 2 Dec).
 
-    Each clean run's p-values are leave-one-out (against the other clean runs). The
-    threshold is the largest value at which at most one clean run's minimum is at or below
-    it: just under the second-smallest clean minimum.
+    Each clean run is scored leave-one-out, against the other clean runs. The threshold is
+    the second-largest of those scores, so at most 1 of the n clean runs exceeds it; a new
+    clean run then exceeds it with probability at most ``2 / (n + 1)`` (exchangeability).
     """
     n = len(clean)
-    minima = []
-    for k, run in enumerate(clean):
-        others = [c for j, c in enumerate(clean) if j != k]
-        ps = [clean_rank_p(run[s], [o[s] for o in others if o[s] is not None]) for s in STATISTICS]
-        ps = [p for p in ps if p is not None]
-        minima.append(min(ps) if ps else 1.0)
-    ordered = sorted(minima)
-    if n < 2:
-        threshold = 0.0
-    else:
-        below = [m for m in ordered if m < ordered[1]]
-        threshold = max(below) if len(below) <= 1 and below else ordered[1] - 1e-12
-        if sum(1 for m in minima if m <= threshold) > 1:
-            threshold = ordered[0] - 1e-12
-    return {"n_clean": n, "threshold": threshold, "clean_minima": minima}
+    scores = [score(robust_z(c, [o for j, o in enumerate(clean) if j != k]))
+              for k, c in enumerate(clean)]  # fmt: skip
+    ordered = sorted(scores, reverse=True)
+    threshold = ordered[1] if n >= 2 else math.inf
+    return {"n_clean": n, "threshold": threshold, "clean_scores": scores,
+            "bound": 2 / (n + 1)}  # fmt: skip
 
 
 def raised(run: dict[str, float | None], clean: list[dict[str, float | None]], threshold: float,
            exclude: int | None = None) -> list[str]:  # fmt: skip
-    """The labels a run raises against the clean runs (``exclude``: its own index, LOO)."""
-    ref = [c for j, c in enumerate(clean) if j != exclude]
-    out = []
-    for label in LABELS:
-        ps = [
-            clean_rank_p(run[s], [o[s] for o in ref if o[s] is not None])
-            for s, lab in STATISTICS.items()
-            if lab == label
-        ]
-        if any(p is not None and p <= threshold for p in ps):
-            out.append(label)
-    return out
+    """The labels a run raises: one of the label's statistics standardised above the threshold.
+
+    The run is standardised against every clean run but itself (``exclude``: its own index).
+    """
+    z = robust_z(run, [c for j, c in enumerate(clean) if j != exclude])
+    return [
+        label
+        for label in LABELS
+        if any(v is not None and v > threshold for s, v in z.items() if STATISTICS[s] == label)
+    ]
+
+
+def cross_validated(clean: list[dict[str, float | None]]) -> dict[str, int]:
+    """Clean false alarms out of sample: calibrate on one half, count flags on the other.
+
+    The halves are the even- and odd-indexed clean runs (in their file order), each way.
+    """
+    halves = (clean[0::2], clean[1::2])
+    flagged = 0
+    for train, test in (halves, halves[::-1]):
+        if len(train) < 2:
+            continue
+        tau = calibrate(train)["threshold"]
+        flagged += sum(1 for run in test if raised(run, train, tau))
+    return {"flagged": flagged, "n": len(clean)}
+
+
+def clean_rank_p(value: float | None, reference: list[float]) -> float | None:
+    """``(1 + #{reference >= value}) / (len(reference) + 1)``; ``None`` for no value.
+
+    The replaced rule's p-value (the minimum over statistics of these, against one threshold
+    on the clean minima). It does not bound the false-alarm rate with nine statistics; it is
+    kept for the test that shows it fails (``tests/test_p2_label_tests.py``).
+    """
+    if value is None or not reference:
+        return None
+    return (1 + sum(1 for x in reference if x >= value)) / (len(reference) + 1)
 
 
 def p0_sweep(plant: str, tier: str) -> dict[str, dict[str, Any]]:
@@ -580,9 +633,25 @@ def table(store: Path) -> dict[str, Any]:
                     for label in LABELS
                 },
             }
+        # every run's standardised statistics, so a reader can recompute the table: a clean
+        # run against the other clean runs, a faulted run against all of them
+        runs = [
+            {"job": r["job"], "truth": r["truth"], "clean": True,
+             "z": robust_z(c, [o for j, o in enumerate(clean) if j != k]),
+             "raised": clean_raised[k]}
+            for k, (r, c) in enumerate(zip(clean_rows, clean, strict=True))
+        ] + [
+            {"job": r["job"], "truth": r["truth"], "clean": False,
+             "z": robust_z(r["statistics"], clean),
+             "raised": raised(r["statistics"], clean, tau)}
+            for r in faulted
+        ]  # fmt: skip
         cells[f"{plant}/{tier}"] = {
             **cal,
+            "indicative_only": cal["n_clean"] < STAGE2_CLEAN,
             "clean_runs_any_label": sum(1 for x in clean_raised if x),
+            "cross_validated": cross_validated(clean),
+            "runs": runs,
             "faulted_runs": len(faulted),
             "labels": per_label,
             "confusion": confusion,
@@ -599,10 +668,23 @@ def write_report(store: Path, out: Path = REPORT_DIR) -> dict[str, Any]:
     (out / "table.json").write_text(json.dumps(t, indent=1, sort_keys=True, default=str) + "\n")
     lines = ["# Option (c) label tests: power study", ""]
     for cell, c in t["cells"].items():
+        cv = c["cross_validated"]
         lines += [
-            f"## {cell}: {c['n_clean']} clean, {c['faulted_runs']} faulted; threshold "
-            f"p <= {c['threshold']:.4f}; clean runs raising any label: "
-            f"{c['clean_runs_any_label']} of {c['n_clean']}",
+            f"## {cell}: {c['n_clean']} clean, {c['faulted_runs']} faulted",
+            "",
+            f"- Threshold: a label is raised when one of its statistics' robust z exceeds "
+            f"{c['threshold']:.3f} (the second-largest leave-one-out clean score).",
+            f"- False-alarm bound for a new clean run at n = {c['n_clean']}: at most "
+            f"{c['bound']:.1%} (2/(n+1))."
+            + (
+                " **Indicative only**: the 5% claim (C1) needs 40 clean seeds (stage 2)."
+                if c["indicative_only"]
+                else ""
+            ),
+            f"- Clean runs raising any label, in sample (leave-one-out): "
+            f"{c['clean_runs_any_label']} of {c['n_clean']} (at most 1 by construction).",
+            f"- Clean runs raising any label, cross-validated (calibrated on half, counted on "
+            f"the other half, each way): {cv['flagged']} of {cv['n']}.",
             "",
             "| label | clean false alarms | hits on its faulted seeds | scenarios |",
             "|---|---|---|---|",

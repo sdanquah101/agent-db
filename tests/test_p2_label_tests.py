@@ -9,6 +9,8 @@ does not; the isolated-channel statistic ignores a channel with no coupled chann
 
 from __future__ import annotations
 
+import math
+
 import numpy as np
 import pytest
 
@@ -39,7 +41,8 @@ def test_at_most_one_clean_run_raises_any_label(n):
     cal = plt.calibrate(clean)
     raised = [plt.raised(c, clean, cal["threshold"], exclude=k) for k, c in enumerate(clean)]
     assert sum(1 for r in raised if r) <= 1
-    assert cal["n_clean"] == n and len(cal["clean_minima"]) == n
+    assert cal["n_clean"] == n and len(cal["clean_scores"]) == n
+    assert cal["bound"] == 2 / (n + 1)
 
 
 def test_a_faulted_run_beyond_every_clean_value_raises_its_label_and_only_it():
@@ -156,3 +159,79 @@ def test_a_step_on_one_channel_is_not_a_common_step():
     shared = plt.statistics(_snapshot(("ph", "alkalinity")))["statistics"]["parameter.common_step"]
     alone = plt.statistics(_snapshot(("ph",)))["statistics"]["parameter.common_step"]
     assert alone < shared / 3
+
+
+# ------------------------------------------------------------------ C1 out of sample
+
+
+def _noise(rng: np.random.Generator, heavy: bool) -> dict[str, float | None]:
+    draw = (lambda: float(rng.standard_t(3))) if heavy else (lambda: float(rng.normal()))
+    return {s: draw() for s in plt.STATISTICS}
+
+
+def _rank_rule_raises(new: dict, clean: list[dict]) -> bool:
+    """The replaced rule: one threshold on the minimum clean-rank p-value over the statistics.
+
+    The threshold sits just under the second-smallest leave-one-out clean minimum.
+    """
+    minima = []
+    for k, c in enumerate(clean):
+        others = [o for j, o in enumerate(clean) if j != k]
+        minima.append(min(plt.clean_rank_p(c[s], [o[s] for o in others]) for s in plt.STATISTICS))
+    ordered = sorted(minima)
+    below = [m for m in ordered if m < ordered[1]]
+    tau = max(below) if below else ordered[1] - 1e-12
+    p = min(plt.clean_rank_p(new[s], [c[s] for c in clean]) for s in plt.STATISTICS)
+    return p <= tau
+
+
+def _out_of_sample(rule, n: int, trials: int, heavy: bool, seed: int) -> float:
+    rng = np.random.default_rng(seed)
+    hits = 0
+    for _ in range(trials):
+        clean = [_noise(rng, heavy) for _ in range(n)]
+        hits += bool(rule(_noise(rng, heavy), clean))
+    return hits / trials
+
+
+def _new_rule_raises(new: dict, clean: list[dict]) -> bool:
+    return bool(plt.raised(new, clean, plt.calibrate(clean)["threshold"]))
+
+
+@pytest.mark.parametrize("heavy", [False, True])
+@pytest.mark.parametrize("n", [10, 40])
+def test_a_new_clean_run_raises_a_label_at_most_at_the_bound(n, heavy):
+    """C1 out of sample: on pure noise the false-alarm rate is at most 2/(n+1).
+
+    Within three Monte Carlo standard errors.
+    """
+    trials = 1500
+    bound = 2 / (n + 1)
+    rate = _out_of_sample(_new_rule_raises, n, trials, heavy, seed=11 + n)
+    assert rate <= bound + 3 * math.sqrt(bound * (1 - bound) / trials), rate
+
+
+@pytest.mark.parametrize("n", [10, 40])
+def test_the_replaced_rank_rule_fails_the_same_test(n):
+    """The control: the minimum clean-rank p-value rule raises far above 2/(n+1)."""
+    trials = 600
+    bound = 2 / (n + 1)
+    rate = _out_of_sample(_rank_rule_raises, n, trials, False, seed=7 + n)
+    assert rate > bound + 3 * math.sqrt(bound * (1 - bound) / trials), rate
+
+
+def test_the_cross_validated_count_calibrates_on_one_half_and_counts_the_other():
+    clean = _clean(20)
+    cv = plt.cross_validated(clean)
+    assert cv["n"] == 20 and 0 <= cv["flagged"] <= 20
+    # the control: a clean run far beyond the others is flagged out of sample
+    loud = [dict(c) for c in clean]
+    loud[3]["parameter.shift"] = 1e6
+    assert plt.cross_validated(loud)["flagged"] >= 1
+
+
+def test_a_constant_clean_statistic_is_standardised_by_the_floor():
+    clean = [{**_run(), "structural.serial": 0.5} for _ in range(5)]
+    z = plt.robust_z({**_run(), "structural.serial": 0.5 + 1e-3}, clean)
+    assert z["structural.serial"] == pytest.approx(1e-3 / (plt.MAD_FLOOR * 1.0))
+    assert plt.robust_z({**_run(), "structural.serial": 0.5}, clean)["structural.serial"] == 0.0
