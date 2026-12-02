@@ -179,32 +179,95 @@ def _isolated(values: dict[str, float], coupled: dict[str, list[str]]) -> float 
     return best
 
 
-def statistics(base: Any, outputs: dict[int, Any]) -> dict[str, Any]:
-    """Every statistic of one run, from the code steps' state and their tool outputs.
+def _plain(x: Any) -> Any:
+    """JSON values: numbers as floats (non-finite as ``None``), arrays as lists."""
+    if isinstance(x, dict):
+        return {str(k): _plain(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple, np.ndarray)):
+        return [_plain(v) for v in x]
+    if isinstance(x, (bool, np.bool_)):
+        return bool(x)
+    if isinstance(x, (int, float, np.integer, np.floating)):
+        return _finite(x)
+    return x
+
+
+SUMMARY_KEYS = ("step_z", "step_day", "early_bias_z", "late_bias_z", "lag1_autocorrelation",
+                "rmse_z", "bias_z", "n")  # fmt: skip
+"""The residual summaries the code steps write per channel (``step_residuals``)."""
+
+
+def snapshot(base: Any, outputs: dict[int, Any]) -> dict[str, Any]:
+    """What the statistics read of one run, as plain JSON: kept so they can be recomputed.
 
     ``base`` is the procedural workflow after :data:`STEPS`; ``outputs`` its recorder's
-    tool outputs by call index (``CodeRecorder``). Returns the statistics (``None`` where
-    a statistic has no target in this run) and, under ``detail``, each one's argmax target.
+    tool outputs by call index (``CodeRecorder``). Every value is a registry tool's output,
+    a summary the code steps computed from one, or the observations.
     """
-    coupled = {k: list(v) for k, v in base.cfg["coupled_channels"].items()}
-    res = dict(base.residuals or {})
+    channels: dict[str, Any] = {}
+    pred = base.reference_prediction
+    for name, r in (base.residuals or {}).items():
+        s = base.series[name]
+        entry = {k: r.get(k) for k in SUMMARY_KEYS}
+        out = outputs.get(r.get("call_index")) if r.get("call_index") is not None else None
+        entry["covariates"] = {
+            str(c.name): c.eta_squared for c in (getattr(out, "covariates", None) or [])
+        }
+        if pred is not None:
+            m = np.isfinite(s.raw) & (s.t >= base.cal[0]) & (s.t <= base.cal[1])
+            t = s.t[m]
+            resid = s.raw[m] - np.interp(
+                t, np.asarray(pred.t, dtype=float), np.asarray(pred.outputs[s.channel], dtype=float)
+            )
+            entry["t"], entry["z"] = t, resid / base.reference_sd.get(name, s.sd)[m]
+        channels[name] = entry
+    ref = base.reference or {}
+    env = (base.band or {}).get("cod_closure_windows") or {}
+    describe = next(
+        (o for o in outputs.values() if hasattr(o, "parameter_names") and hasattr(o, "defaults")),
+        None,
+    )
+    fim = next(
+        (o for o in outputs.values() if hasattr(o, "crlb_sd") and hasattr(o, "parameters")),
+        None,
+    )
+    fit = base.reference_fit
+    return _plain({
+        "coupled": base.cfg["coupled_channels"],
+        "channels": channels,
+        "after_fit": {c: ch["after_fit"] for c, ch in (ref.get("channels") or {}).items()},
+        "closure_envelope": [env.get("min"), env.get("max")],
+        "closures": [w.get("closure") for w in (base.window_closures or [])],
+        "defaults": None if describe is None
+        else dict(zip(describe.parameter_names, describe.defaults, strict=True)),
+        "crlb_sd": None if fim is None else dict(zip(fim.parameters, fim.crlb_sd, strict=True)),
+        "fit": None if fit is None else dict(zip(fit.parameters, fit.theta, strict=True)),
+        "at_bound": [] if fit is None else list(fit.at_bound),
+    })  # fmt: skip
+
+
+def statistics(snap: dict[str, Any]) -> dict[str, Any]:
+    """Every statistic of one run from its :func:`snapshot`.
+
+    Returns the statistics (``None`` where a statistic has no target in this run) and,
+    under ``detail``, the target each one's extreme was taken at.
+    """
+    coupled = {k: list(v) for k, v in snap["coupled"].items()}
+    res = snap["channels"]
     stats: dict[str, float | None] = dict.fromkeys(STATISTICS)
     detail: dict[str, Any] = {}
 
     step = {c: abs(_finite(r.get("step_z")) or 0.0) for c, r in res.items()}
     stats["sensor.isolated_step"] = _isolated(step, coupled)
-    ref = base.reference or {}
     rms = {
-        c: _finite(ch["after_fit"]["rms_z"])
-        for c, ch in (ref.get("channels") or {}).items()
-        if c in res and _finite(ch["after_fit"]["rms_z"]) is not None
+        c: v
+        for c, a in (snap.get("after_fit") or {}).items()
+        if c in res and (v := _finite(a.get("rms_z"))) is not None
     }
-    stats["sensor.isolated_misfit"] = _isolated(rms, coupled)  # type: ignore[arg-type]
+    stats["sensor.isolated_misfit"] = _isolated(rms, coupled)
 
-    env = (base.band or {}).get("cod_closure_windows") or {}
-    lo, hi = _finite(env.get("min")), _finite(env.get("max"))
-    closures = [_finite(w.get("closure")) for w in (base.window_closures or [])]
-    closures = [c for c in closures if c is not None]
+    lo, hi = (_finite(x) for x in snap.get("closure_envelope") or [None, None])
+    closures = [c for c in (_finite(x) for x in snap.get("closures") or []) if c is not None]
     if closures and lo is not None and hi is not None and hi > lo:
         excess = [max(c - hi, lo - c) / (hi - lo) for c in closures]
         stats["influent.closure"] = max(excess)
@@ -212,14 +275,12 @@ def statistics(base: Any, outputs: dict[int, Any]) -> dict[str, Any]:
 
     feed_best, feed_at = None, None
     for c, r in res.items():
-        out = outputs.get(r.get("call_index")) if r.get("call_index") is not None else None
-        for cov in getattr(out, "covariates", None) or []:
-            name = str(cov.name)
+        for name, eta in (r.get("covariates") or {}).items():
             if name != "feed_batch" and not name.startswith("feed_"):
                 continue
-            eta = _finite(cov.eta_squared)
-            if eta is not None and (feed_best is None or eta > feed_best):
-                feed_best, feed_at = eta, [c, name]
+            v = _finite(eta)
+            if v is not None and (feed_best is None or v > feed_best):
+                feed_best, feed_at = v, [c, name]
     stats["influent.feed_structure"] = feed_best
     detail["influent.feed_structure"] = feed_at
 
@@ -230,15 +291,32 @@ def statistics(base: Any, outputs: dict[int, Any]) -> dict[str, Any]:
     }
     if el:
         stats["initial_state.early_late"] = max(el.values())
-        detail["initial_state.early_late"] = max(el, key=el.get)  # type: ignore[arg-type]
+        detail["initial_state.early_late"] = max(el, key=el.__getitem__)
 
-    shift = _parameter_shift(base, outputs)
+    shift = {}
+    defaults, sd, fit = snap.get("defaults") or {}, snap.get("crlb_sd") or {}, snap.get("fit") or {}
+    for name, theta in fit.items():
+        s, d = _finite(sd.get(name)), _finite(defaults.get(name))
+        if s is not None and s > 0 and d is not None and _finite(theta) is not None:
+            shift[name] = abs(float(theta) - d) / s
     if shift:
         stats["parameter.shift"] = max(shift.values())
-        detail["parameter.shift"] = max(shift, key=shift.get)  # type: ignore[arg-type]
+        detail["parameter.shift"] = max(shift, key=shift.__getitem__)
 
-    common, day = _common_step(base)
-    stats["parameter.common_step"], detail["parameter.common_step"] = common, day
+    per_day: dict[float, list[float]] = {}
+    for r in res.values():
+        if r.get("t") is None:
+            continue
+        t = np.asarray(r["t"], dtype=float)
+        z = np.asarray([np.nan if v is None else v for v in r["z"]], dtype=float)
+        keep = np.isfinite(z)
+        for d, v in welch_steps(t[keep], z[keep]).items():
+            per_day.setdefault(d, []).append(v)
+    for d, vals in per_day.items():
+        if len(vals) >= 2:
+            second = sorted(vals)[-2]
+            if stats["parameter.common_step"] is None or second > stats["parameter.common_step"]:
+                stats["parameter.common_step"], detail["parameter.common_step"] = second, d
 
     if rms:
         stats["structural.broad_misfit"] = float(np.median(list(rms.values())))
@@ -246,57 +324,6 @@ def statistics(base: Any, outputs: dict[int, Any]) -> dict[str, Any]:
     if lag:
         stats["structural.serial"] = float(np.median(lag))
     return {"statistics": stats, "detail": detail}
-
-
-def _parameter_shift(base: Any, outputs: dict[int, Any]) -> dict[str, float]:
-    """``|theta - default| / crlb_sd`` per fitted parameter of the reference fit."""
-    fit = base.reference_fit
-    if fit is None:
-        return {}
-    describe = next(
-        (o for o in outputs.values() if hasattr(o, "parameter_names") and hasattr(o, "defaults")),
-        None,
-    )
-    fim = next(
-        (o for o in outputs.values() if hasattr(o, "crlb_sd") and hasattr(o, "parameters")),
-        None,
-    )
-    if describe is None or fim is None:
-        return {}
-    default = dict(zip(describe.parameter_names, map(float, describe.defaults), strict=True))
-    sd = dict(zip(fim.parameters, map(float, np.asarray(fim.crlb_sd, dtype=float)), strict=True))
-    out = {}
-    for name, theta in zip(fit.parameters, np.asarray(fit.theta, dtype=float), strict=True):
-        s = sd.get(name)
-        if s is not None and math.isfinite(s) and s > 0 and name in default:
-            out[name] = abs(float(theta) - default[name]) / s
-    return out
-
-
-def _common_step(base: Any) -> tuple[float | None, float | None]:
-    """The largest, over cut days, of the second-largest channel step ``|t|`` at that day."""
-    pred = base.reference_prediction
-    if pred is None:
-        return None, None
-    per_day: dict[float, list[float]] = {}
-    for name in base.residuals or {}:
-        s = base.series[name]
-        m = np.isfinite(s.raw) & (s.t >= base.cal[0]) & (s.t <= base.cal[1])
-        t = s.t[m]
-        r = s.raw[m] - np.interp(
-            t, np.asarray(pred.t, dtype=float), np.asarray(pred.outputs[s.channel], dtype=float)
-        )
-        z = r / base.reference_sd.get(name, s.sd)[m]
-        for d, v in welch_steps(t, z).items():
-            per_day.setdefault(d, []).append(v)
-    best, at = None, None
-    for d, vals in per_day.items():
-        if len(vals) < 2:
-            continue
-        second = sorted(vals)[-2]
-        if best is None or second > best:
-            best, at = second, d
-    return best, at
 
 
 # ------------------------------------------------------------------ one run (one process)
@@ -350,9 +377,8 @@ def run_one(sid: str, plant_id: str, tier: str, rep: int, store: Path) -> dict[s
             t0 = time.perf_counter()
             getattr(base, name)()
             timing[name] = round(time.perf_counter() - t0, 1)
-        computed = statistics(base, dict(base.rec.outputs))
         used = client.remaining()
-        record = {
+        meta = {
             "job": job_name(sid, plant_id, tier, rep),
             "scenario": sid,
             "plant": plant_id,
@@ -362,7 +388,6 @@ def run_one(sid: str, plant_id: str, tier: str, rep: int, store: Path) -> dict[s
             # the truth label from the scenario file only (never truth_store/)
             "truth": [TRUTH_TO_LABEL.get(x, x) for x in scenario.truth_label],
             "level": int(scenario.level),
-            **computed,
             "null": None
             if base.table is None
             else {k: base.table[k] for k in ("NB", "NM", "NS", "failed_channels", "null_rejected")},
@@ -371,10 +396,13 @@ def run_one(sid: str, plant_id: str, tier: str, rep: int, store: Path) -> dict[s
             "timing_s": {**timing, "total": round(time.perf_counter() - started, 1)},
             "evaluations_left": int(used.simulator_evals),
         }
+        snap = {"meta": _plain(meta), **snapshot(base, dict(base.rec.outputs))}
+        # kept before the statistics run: a definition can be recomputed without a rerun
+        _write(store / "snapshots" / f"{meta['job']}.json", snap)
     finally:
         server.stop()
         shutil.rmtree(sock_dir, ignore_errors=True)
-    return record
+    return {**snap["meta"], **statistics(snap)}
 
 
 def _write(path: Path, record: dict[str, Any]) -> None:
@@ -388,8 +416,13 @@ def one(argv: list[str]) -> int:
     """The child process: one job, its result file, its run directory removed."""
     sid, plant, tier, rep, store = argv[0], argv[1], argv[2], int(argv[3]), Path(argv[4])
     name = job_name(sid, plant, tier, rep)
+    kept = store / "snapshots" / f"{name}.json"
     try:
-        record = run_one(sid, plant, tier, rep, store)
+        if kept.is_file():  # the run is done: only its statistics are recomputed
+            snap = json.loads(kept.read_text())
+            record = {**snap["meta"], **statistics(snap)}
+        else:
+            record = run_one(sid, plant, tier, rep, store)
     except Exception as exc:  # recorded, reported, retried once
         _write(store / "failed" / f"{name}.json", {"job": name, "error": repr(exc)[:2000]})
         return 1
