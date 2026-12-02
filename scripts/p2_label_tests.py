@@ -435,8 +435,10 @@ def one(argv: list[str]) -> int:
 def drive(store: Path, stage: int, part: str = "0/1") -> None:
     """Run every job of this part that has no result, one process each."""
     i, n = (int(x) for x in part.split("/"))
+    # a stage-2 job stage 1 also runs is stage 1's: never two processes on one job
+    theirs = set(jobs(1)) if stage == 2 else set()
     for j, (sid, plant, tier, rep) in enumerate(jobs(stage)):
-        if j % n != i:
+        if j % n != i or (sid, plant, tier, rep) in theirs:
             continue
         name = job_name(sid, plant, tier, rep)
         if (store / "results" / f"{name}.json").is_file():

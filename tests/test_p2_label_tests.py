@@ -91,3 +91,68 @@ def test_the_jobs_are_fresh_single_fault_seeds_never_s7_or_h4():
             assert sid in plt.CLEAN or sid in plt.FAULTED
     assert all(sid in plt.CLEAN for sid, *_ in plt.jobs(2))  # stage 2 is clean only
     assert len({plt.job_name(*j) for j in plt.jobs(1)}) == len(plt.jobs(1))
+
+
+def _snapshot(step_on: tuple[str, ...]) -> dict:
+    rng = np.random.default_rng(3)
+    t = np.arange(40.0)
+    channels = {}
+    for c in ("ph", "alkalinity", "gas_flow", "ch4_fraction"):
+        z = rng.normal(0, 1, t.size)
+        if c in step_on:
+            z[20:] += 6.0
+        channels[c] = {
+            "step_z": 9.0 if c == "ph" else 1.0,
+            "early_bias_z": 5.0 if c == "gas_flow" else 0.5,
+            "late_bias_z": 0.5,
+            "lag1_autocorrelation": 0.2 if c != "ph" else 0.8,
+            "covariates": {"load": 0.9, "feed_batch": 0.1, "feed_maize": 0.4 if c == "ph" else 0.0},
+            "t": t.tolist(),
+            "z": z.tolist(),
+        }
+    return {
+        "coupled": {
+            "ph": ["alkalinity"],
+            "alkalinity": ["ph"],
+            "gas_flow": ["ch4_fraction"],
+            "ch4_fraction": ["gas_flow"],
+        },
+        "channels": channels,
+        "after_fit": {
+            "ph": {"rms_z": 4.0},
+            "alkalinity": {"rms_z": 1.0},
+            "gas_flow": {"rms_z": 1.5},
+            "ch4_fraction": {"rms_z": 1.2},
+        },
+        "closure_envelope": [-0.1, 0.1],
+        "closures": [0.0, 0.25, -0.05],
+        "defaults": {"k": 1.0, "K": 2.0},
+        "crlb_sd": {"k": 0.1, "K": 1.0},
+        "fit": {"k": 1.5, "K": 2.5},
+        "at_bound": [],
+    }
+
+
+def test_each_statistic_from_a_snapshot_takes_its_extreme_over_the_targets():
+    out = plt.statistics(_snapshot(("ph", "alkalinity")))
+    s, d = out["statistics"], out["detail"]
+    assert s["sensor.isolated_step"] == 8.0  # ph's 9 against alkalinity's 1
+    assert s["sensor.isolated_misfit"] == 3.0  # ph's rms 4 against alkalinity's 1
+    assert s["influent.closure"] == pytest.approx(0.75) and d["influent.closure"] == 1
+    assert s["influent.feed_structure"] == 0.4 and d["influent.feed_structure"] == [
+        "ph",
+        "feed_maize",
+    ]
+    assert s["initial_state.early_late"] == 4.5 and d["initial_state.early_late"] == "gas_flow"
+    assert s["parameter.shift"] == 5.0 and d["parameter.shift"] == "k"  # |1.5 - 1| / 0.1
+    assert s["structural.broad_misfit"] == pytest.approx(1.35)  # the median of 4, 1, 1.5, 1.2
+    assert s["structural.serial"] == pytest.approx(0.2)
+    # a step two channels share at day 20 is the common step
+    assert d["parameter.common_step"] == 20.0 and s["parameter.common_step"] > 10
+
+
+def test_a_step_on_one_channel_is_not_a_common_step():
+    """The control: the same step on ph alone; the second-largest channel step stays small."""
+    shared = plt.statistics(_snapshot(("ph", "alkalinity")))["statistics"]["parameter.common_step"]
+    alone = plt.statistics(_snapshot(("ph",)))["statistics"]["parameter.common_step"]
+    assert alone < shared / 3
