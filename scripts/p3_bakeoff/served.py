@@ -70,8 +70,20 @@ def sensor_spec() -> Any:
     return load_observation_config().sensors
 
 
+_LAST: dict[str, Any] = {}
+"""The model of the run last asked for: building it reads six configuration files, and a
+run asks for it once per twin and per signature."""
+
+
 def model_of(run: VisibleRun) -> Any:
     """The registry's fitted model of this run, built as the registry builds it."""
+    key = (id(run.feed_log), run.plant, run.duration_days, run.served_extensions)
+    if _LAST.get("key") != key:
+        _LAST["key"], _LAST["model"] = key, _build(run)
+    return _LAST["model"]
+
+
+def _build(run: VisibleRun) -> Any:
     plant = plant_of(run.plant)
     n = n_days(run) - 1
     log = {f: np.nan_to_num(np.asarray(v, dtype=float)[:n]) for f, v in run.feed_log.items()}
