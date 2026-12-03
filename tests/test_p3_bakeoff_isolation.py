@@ -31,7 +31,7 @@ DIAGNOSER_SIDE = ("visible", "contract", "series", "virtual_ph", "sawtooth", "ba
                   "features", "fastsim", "twins", "twin_stats", "signatures",
                   "arbiter")  # fmt: skip
 SCORING_SIDE = ("jobs", "generate", "run_features", "score", "report", "fastsim_report",
-                "combiner")
+                "combiner", "final")
 
 FORBIDDEN_IMPORTS = (
     "scenarios", "sim.run", "sim.faults", "sim.influent", "eval", "distinguish", "workflows",
