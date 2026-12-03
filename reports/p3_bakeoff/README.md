@@ -46,8 +46,8 @@ run reaches. "Over the bare threshold" counts are from the two final tests (40 r
 
 Two different failures, then. S5-02, S6-02, S3-02 and the plant-B gas-meter step are too
 small to see in a 180-day record at these sizes: no threshold on these statistics names
-them. S3-03 and S4-02 at tier B are detected with the right suspect and held back by the
-naming margin, which is what keeps wrong namings at 10 in 664; lowering it was tried on
+them. S4-02 at tier B and S3-03 at C/B are detected with the right suspect and held back by the
+naming margin (S3-03 at B/B sits in between), which is what keeps wrong namings at 10 in 664; lowering it was tried on
 the development seeds (margin 1.0 with the twins: 8 to 18 wrong per tier-B cell) and is not done here.
 
 ## What is in this folder

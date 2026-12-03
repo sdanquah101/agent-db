@@ -10082,9 +10082,10 @@ the most the data supports, and the interval says how much that is.
 Too small to see at the declared sizes: S5-02 (0.0 to 0.1 of the clean scatter), S6-02
 (the record is a clean record), S3-02 (0.1 to 0.5), the 8% gas-meter step at plant B
 (0.6 to 1.4, against a gas level that scatters 6.6% about its twins there and 4.5% at
-plant C). Seen but held back by the naming margin: S3-03 and S4-02 at tier B, over the
-bare threshold in 24 to 39 of 40 runs with the right suspect, at 1.1 to 1.45 times the
-threshold where naming needs 1.75.
+plant C). Seen but held back by the naming margin: S4-02 at tier B and S3-03 at C/B, over the bare
+threshold in 24 to 39 of 40 runs with the right suspect, at 1.1 to 1.45 times the
+threshold where naming needs 1.75. S3-03 at B/B is in between: over the bare threshold in
+7 to 8 of 40.
 
 **Alternatives.** Scoring the fair twins on replicates 300 to 339 as well, to pool two
 tests for them: rejected, those seeds were spent before the fair twins existed and the

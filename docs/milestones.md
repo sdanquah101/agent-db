@@ -4889,6 +4889,6 @@ was cut).** This follows the lead's "merge 58".
   S6-02, S3-02 and the plant-B gas-meter step are too small to see at their declared
   sizes. Whether P3 becomes a registered workflow. If it continues: replicates 300–339
   and 340–379 are both spent, so anything tuned needs new seeds; cheaper twins (the fair
-  methods cost 8–10 s per run); S3-03 and S4-02 at tier B, which are detected with the
-  right suspect and held back by the naming margin; C/B's model-free precision (160 of
+  methods cost 8–10 s per run); S4-02 at tier B and S3-03 at C/B, which are detected with
+  the right suspect and held back by the naming margin; C/B's model-free precision (160 of
   164 pooled).
