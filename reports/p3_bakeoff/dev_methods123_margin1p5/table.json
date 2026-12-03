@@ -1,0 +1,2333 @@
+{
+ "tag": "dev",
+ "cells": {
+  "B/B": {
+   "p0": [
+    {
+     "scenario": "S0-01",
+     "truth": "none",
+     "label": "none",
+     "right": true
+    },
+    {
+     "scenario": "S1-01",
+     "truth": "none",
+     "label": "none",
+     "right": true
+    },
+    {
+     "scenario": "S2-01",
+     "truth": "sensor",
+     "label": "none",
+     "right": false
+    },
+    {
+     "scenario": "S2-02",
+     "truth": "sensor",
+     "label": "sensor",
+     "right": true
+    },
+    {
+     "scenario": "S2-03",
+     "truth": "sensor",
+     "label": "parameter",
+     "right": false
+    },
+    {
+     "scenario": "S3-01",
+     "truth": "influent",
+     "label": "none",
+     "right": false
+    },
+    {
+     "scenario": "S3-02",
+     "truth": "influent",
+     "label": "none",
+     "right": false
+    },
+    {
+     "scenario": "S3-03",
+     "truth": "influent",
+     "label": "none",
+     "right": false
+    },
+    {
+     "scenario": "S4-01",
+     "truth": "state",
+     "label": "none",
+     "right": false
+    },
+    {
+     "scenario": "S4-02",
+     "truth": "state+sensor",
+     "label": "none",
+     "right": false
+    },
+    {
+     "scenario": "S5-02",
+     "truth": "parameter",
+     "label": "none",
+     "right": false
+    }
+   ],
+   "tables": {
+    "all": {
+     "n_clean": 80,
+     "n_faulted": 480,
+     "threshold": 2.9379777191331047,
+     "margin": 1.5,
+     "clean_above_threshold": 1,
+     "bound": 0.024691358024691357,
+     "n_statistics": 57,
+     "clean_named": 0,
+     "cross_validated": {
+      "flagged": 0,
+      "n": 80
+     },
+     "scale": "upper",
+     "faulted_named": 70,
+     "faulted_right": 70,
+     "precision": 1.0,
+     "coverage": 0.14583333333333334,
+     "seconds_per_run": 0.6849205357142857,
+     "by_scenario": {
+      "S0-01": {
+       "truth": "none",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S1-01": {
+       "truth": "none",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S2-01": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 39,
+       "wrong": 0,
+       "abstain": 1,
+       "named": {
+        "sensor": 39
+       }
+      },
+      "S2-02": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 30,
+       "wrong": 0,
+       "abstain": 10,
+       "named": {
+        "sensor": 30
+       }
+      },
+      "S2-03": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-01": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-02": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-03": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S4-01": {
+       "truth": "initial_state",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S4-02": {
+       "truth": "initial_state+sensor",
+       "runs": 40,
+       "right": 1,
+       "wrong": 0,
+       "abstain": 39,
+       "named": {
+        "initial_state": 1
+       }
+      },
+      "S5-02": {
+       "truth": "parameter",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S6-02": {
+       "truth": "structural",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S6-03": {
+       "truth": "structural",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S8-01": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      }
+     }
+    },
+    "method1_virtual_ph": {
+     "n_clean": 80,
+     "n_faulted": 480,
+     "threshold": 1.6057876699601321,
+     "margin": 1.5,
+     "clean_above_threshold": 1,
+     "bound": 0.024691358024691357,
+     "n_statistics": 4,
+     "clean_named": 0,
+     "cross_validated": {
+      "flagged": 1,
+      "n": 80
+     },
+     "scale": "upper",
+     "faulted_named": 25,
+     "faulted_right": 23,
+     "precision": 0.92,
+     "coverage": 0.04791666666666667,
+     "seconds_per_run": 0.6849205357142857,
+     "by_scenario": {
+      "S0-01": {
+       "truth": "none",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S1-01": {
+       "truth": "none",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S2-01": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 21,
+       "wrong": 0,
+       "abstain": 19,
+       "named": {
+        "sensor": 21
+       }
+      },
+      "S2-02": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S2-03": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-01": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 0,
+       "wrong": 1,
+       "abstain": 39,
+       "named": {
+        "sensor": 1
+       }
+      },
+      "S3-02": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-03": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S4-01": {
+       "truth": "initial_state",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S4-02": {
+       "truth": "initial_state+sensor",
+       "runs": 40,
+       "right": 2,
+       "wrong": 0,
+       "abstain": 38,
+       "named": {
+        "sensor": 2
+       }
+      },
+      "S5-02": {
+       "truth": "parameter",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S6-02": {
+       "truth": "structural",
+       "runs": 40,
+       "right": 0,
+       "wrong": 1,
+       "abstain": 39,
+       "named": {
+        "sensor": 1
+       }
+      },
+      "S6-03": {
+       "truth": "structural",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S8-01": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      }
+     }
+    },
+    "method2_sawtooth": {
+     "n_clean": 80,
+     "n_faulted": 480,
+     "threshold": 2.0772670750648334,
+     "margin": 1.5,
+     "clean_above_threshold": 1,
+     "bound": 0.024691358024691357,
+     "n_statistics": 20,
+     "clean_named": 0,
+     "cross_validated": {
+      "flagged": 0,
+      "n": 80
+     },
+     "scale": "upper",
+     "faulted_named": 73,
+     "faulted_right": 73,
+     "precision": 1.0,
+     "coverage": 0.15208333333333332,
+     "seconds_per_run": 0.6849205357142857,
+     "by_scenario": {
+      "S0-01": {
+       "truth": "none",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S1-01": {
+       "truth": "none",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S2-01": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 40,
+       "wrong": 0,
+       "abstain": 0,
+       "named": {
+        "sensor": 40
+       }
+      },
+      "S2-02": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 33,
+       "wrong": 0,
+       "abstain": 7,
+       "named": {
+        "sensor": 33
+       }
+      },
+      "S2-03": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-01": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-02": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-03": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S4-01": {
+       "truth": "initial_state",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S4-02": {
+       "truth": "initial_state+sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S5-02": {
+       "truth": "parameter",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S6-02": {
+       "truth": "structural",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S6-03": {
+       "truth": "structural",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S8-01": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      }
+     }
+    },
+    "method3_balances": {
+     "n_clean": 80,
+     "n_faulted": 480,
+     "threshold": 2.437191740366391,
+     "margin": 1.5,
+     "clean_above_threshold": 1,
+     "bound": 0.024691358024691357,
+     "n_statistics": 33,
+     "clean_named": 0,
+     "cross_validated": {
+      "flagged": 0,
+      "n": 80
+     },
+     "scale": "upper",
+     "faulted_named": 2,
+     "faulted_right": 2,
+     "precision": 1.0,
+     "coverage": 0.004166666666666667,
+     "seconds_per_run": 0.6849205357142857,
+     "by_scenario": {
+      "S0-01": {
+       "truth": "none",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S1-01": {
+       "truth": "none",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S2-01": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S2-02": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S2-03": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-01": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-02": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-03": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 1,
+       "wrong": 0,
+       "abstain": 39,
+       "named": {
+        "influent": 1
+       }
+      },
+      "S4-01": {
+       "truth": "initial_state",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S4-02": {
+       "truth": "initial_state+sensor",
+       "runs": 40,
+       "right": 1,
+       "wrong": 0,
+       "abstain": 39,
+       "named": {
+        "initial_state": 1
+       }
+      },
+      "S5-02": {
+       "truth": "parameter",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S6-02": {
+       "truth": "structural",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S6-03": {
+       "truth": "structural",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S8-01": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      }
+     }
+    },
+    "core": {
+     "n_clean": 80,
+     "n_faulted": 480,
+     "threshold": 1.7674591191445965,
+     "margin": 1.5,
+     "clean_above_threshold": 1,
+     "bound": 0.024691358024691357,
+     "n_statistics": 14,
+     "clean_named": 0,
+     "cross_validated": {
+      "flagged": 1,
+      "n": 80
+     },
+     "scale": "upper",
+     "faulted_named": 95,
+     "faulted_right": 94,
+     "precision": 0.9894736842105263,
+     "coverage": 0.19583333333333333,
+     "seconds_per_run": 0.6849205357142857,
+     "by_scenario": {
+      "S0-01": {
+       "truth": "none",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S1-01": {
+       "truth": "none",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S2-01": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 40,
+       "wrong": 0,
+       "abstain": 0,
+       "named": {
+        "sensor": 40
+       }
+      },
+      "S2-02": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 39,
+       "wrong": 0,
+       "abstain": 1,
+       "named": {
+        "sensor": 39
+       }
+      },
+      "S2-03": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-01": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-02": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 1,
+       "wrong": 0,
+       "abstain": 39,
+       "named": {
+        "influent": 1
+       }
+      },
+      "S3-03": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 4,
+       "wrong": 0,
+       "abstain": 36,
+       "named": {
+        "influent": 4
+       }
+      },
+      "S4-01": {
+       "truth": "initial_state",
+       "runs": 40,
+       "right": 0,
+       "wrong": 1,
+       "abstain": 39,
+       "named": {
+        "sensor": 1
+       }
+      },
+      "S4-02": {
+       "truth": "initial_state+sensor",
+       "runs": 40,
+       "right": 9,
+       "wrong": 0,
+       "abstain": 31,
+       "named": {
+        "sensor": 9
+       }
+      },
+      "S5-02": {
+       "truth": "parameter",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S6-02": {
+       "truth": "structural",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S6-03": {
+       "truth": "structural",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S8-01": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 1,
+       "wrong": 0,
+       "abstain": 39,
+       "named": {
+        "sensor": 1
+       }
+      }
+     }
+    }
+   }
+  },
+  "B/C": {
+   "p0": [
+    {
+     "scenario": "S0-01",
+     "truth": "none",
+     "label": "none",
+     "right": true
+    },
+    {
+     "scenario": "S1-01",
+     "truth": "none",
+     "label": "none",
+     "right": true
+    },
+    {
+     "scenario": "S2-01",
+     "truth": "sensor",
+     "label": "none",
+     "right": false
+    },
+    {
+     "scenario": "S2-02",
+     "truth": "sensor",
+     "label": "sensor",
+     "right": true
+    },
+    {
+     "scenario": "S2-03",
+     "truth": "sensor",
+     "label": "none",
+     "right": false
+    },
+    {
+     "scenario": "S3-01",
+     "truth": "influent",
+     "label": "none",
+     "right": false
+    },
+    {
+     "scenario": "S3-02",
+     "truth": "influent",
+     "label": "none",
+     "right": false
+    },
+    {
+     "scenario": "S3-03",
+     "truth": "influent",
+     "label": "none",
+     "right": false
+    },
+    {
+     "scenario": "S4-01",
+     "truth": "state",
+     "label": "none",
+     "right": false
+    },
+    {
+     "scenario": "S4-02",
+     "truth": "state+sensor",
+     "label": "none",
+     "right": false
+    },
+    {
+     "scenario": "S5-02",
+     "truth": "parameter",
+     "label": "none",
+     "right": false
+    }
+   ],
+   "tables": {
+    "all": {
+     "n_clean": 80,
+     "n_faulted": 480,
+     "threshold": 3.3150935550035068,
+     "margin": 1.5,
+     "clean_above_threshold": 1,
+     "bound": 0.024691358024691357,
+     "n_statistics": 71,
+     "clean_named": 1,
+     "cross_validated": {
+      "flagged": 1,
+      "n": 80
+     },
+     "scale": "upper",
+     "faulted_named": 92,
+     "faulted_right": 91,
+     "precision": 0.9891304347826086,
+     "coverage": 0.18958333333333333,
+     "seconds_per_run": 0.8422635714285714,
+     "by_scenario": {
+      "S0-01": {
+       "truth": "none",
+       "runs": 40,
+       "right": 0,
+       "wrong": 1,
+       "abstain": 39,
+       "named": {
+        "sensor": 1
+       }
+      },
+      "S1-01": {
+       "truth": "none",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S2-01": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 38,
+       "wrong": 0,
+       "abstain": 2,
+       "named": {
+        "sensor": 38
+       }
+      },
+      "S2-02": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 34,
+       "wrong": 0,
+       "abstain": 6,
+       "named": {
+        "sensor": 34
+       }
+      },
+      "S2-03": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-01": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-02": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-03": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S4-01": {
+       "truth": "initial_state",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S4-02": {
+       "truth": "initial_state+sensor",
+       "runs": 40,
+       "right": 6,
+       "wrong": 0,
+       "abstain": 34,
+       "named": {
+        "sensor": 4,
+        "initial_state": 2
+       }
+      },
+      "S5-02": {
+       "truth": "parameter",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S6-02": {
+       "truth": "structural",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S6-03": {
+       "truth": "structural",
+       "runs": 40,
+       "right": 13,
+       "wrong": 1,
+       "abstain": 26,
+       "named": {
+        "structural": 13,
+        "initial_state": 1
+       }
+      },
+      "S8-01": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      }
+     }
+    },
+    "method1_virtual_ph": {
+     "n_clean": 80,
+     "n_faulted": 480,
+     "threshold": 1.6717868648605434,
+     "margin": 1.5,
+     "clean_above_threshold": 1,
+     "bound": 0.024691358024691357,
+     "n_statistics": 5,
+     "clean_named": 0,
+     "cross_validated": {
+      "flagged": 1,
+      "n": 80
+     },
+     "scale": "upper",
+     "faulted_named": 19,
+     "faulted_right": 19,
+     "precision": 1.0,
+     "coverage": 0.03958333333333333,
+     "seconds_per_run": 0.8422635714285714,
+     "by_scenario": {
+      "S0-01": {
+       "truth": "none",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S1-01": {
+       "truth": "none",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S2-01": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 17,
+       "wrong": 0,
+       "abstain": 23,
+       "named": {
+        "sensor": 17
+       }
+      },
+      "S2-02": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S2-03": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-01": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-02": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-03": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S4-01": {
+       "truth": "initial_state",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S4-02": {
+       "truth": "initial_state+sensor",
+       "runs": 40,
+       "right": 2,
+       "wrong": 0,
+       "abstain": 38,
+       "named": {
+        "sensor": 2
+       }
+      },
+      "S5-02": {
+       "truth": "parameter",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S6-02": {
+       "truth": "structural",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S6-03": {
+       "truth": "structural",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S8-01": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      }
+     }
+    },
+    "method2_sawtooth": {
+     "n_clean": 80,
+     "n_faulted": 480,
+     "threshold": 3.3150935550035068,
+     "margin": 1.5,
+     "clean_above_threshold": 1,
+     "bound": 0.024691358024691357,
+     "n_statistics": 25,
+     "clean_named": 1,
+     "cross_validated": {
+      "flagged": 1,
+      "n": 80
+     },
+     "scale": "upper",
+     "faulted_named": 72,
+     "faulted_right": 72,
+     "precision": 1.0,
+     "coverage": 0.15,
+     "seconds_per_run": 0.8422635714285714,
+     "by_scenario": {
+      "S0-01": {
+       "truth": "none",
+       "runs": 40,
+       "right": 0,
+       "wrong": 1,
+       "abstain": 39,
+       "named": {
+        "sensor": 1
+       }
+      },
+      "S1-01": {
+       "truth": "none",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S2-01": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 38,
+       "wrong": 0,
+       "abstain": 2,
+       "named": {
+        "sensor": 38
+       }
+      },
+      "S2-02": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 34,
+       "wrong": 0,
+       "abstain": 6,
+       "named": {
+        "sensor": 34
+       }
+      },
+      "S2-03": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-01": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-02": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-03": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S4-01": {
+       "truth": "initial_state",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S4-02": {
+       "truth": "initial_state+sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S5-02": {
+       "truth": "parameter",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S6-02": {
+       "truth": "structural",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S6-03": {
+       "truth": "structural",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S8-01": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      }
+     }
+    },
+    "method3_balances": {
+     "n_clean": 80,
+     "n_faulted": 480,
+     "threshold": 2.220706412515596,
+     "margin": 1.5,
+     "clean_above_threshold": 1,
+     "bound": 0.024691358024691357,
+     "n_statistics": 41,
+     "clean_named": 0,
+     "cross_validated": {
+      "flagged": 1,
+      "n": 80
+     },
+     "scale": "upper",
+     "faulted_named": 70,
+     "faulted_right": 69,
+     "precision": 0.9857142857142858,
+     "coverage": 0.14375,
+     "seconds_per_run": 0.8422635714285714,
+     "by_scenario": {
+      "S0-01": {
+       "truth": "none",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S1-01": {
+       "truth": "none",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S2-01": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S2-02": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S2-03": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-01": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-02": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-03": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 1,
+       "wrong": 0,
+       "abstain": 39,
+       "named": {
+        "influent": 1
+       }
+      },
+      "S4-01": {
+       "truth": "initial_state",
+       "runs": 40,
+       "right": 9,
+       "wrong": 0,
+       "abstain": 31,
+       "named": {
+        "initial_state": 9
+       }
+      },
+      "S4-02": {
+       "truth": "initial_state+sensor",
+       "runs": 40,
+       "right": 34,
+       "wrong": 0,
+       "abstain": 6,
+       "named": {
+        "sensor": 32,
+        "initial_state": 2
+       }
+      },
+      "S5-02": {
+       "truth": "parameter",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S6-02": {
+       "truth": "structural",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S6-03": {
+       "truth": "structural",
+       "runs": 40,
+       "right": 25,
+       "wrong": 1,
+       "abstain": 14,
+       "named": {
+        "structural": 25,
+        "initial_state": 1
+       }
+      },
+      "S8-01": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      }
+     }
+    },
+    "core": {
+     "n_clean": 80,
+     "n_faulted": 480,
+     "threshold": 1.999945626395376,
+     "margin": 1.5,
+     "clean_above_threshold": 1,
+     "bound": 0.024691358024691357,
+     "n_statistics": 19,
+     "clean_named": 0,
+     "cross_validated": {
+      "flagged": 1,
+      "n": 80
+     },
+     "scale": "upper",
+     "faulted_named": 164,
+     "faulted_right": 161,
+     "precision": 0.9817073170731707,
+     "coverage": 0.33541666666666664,
+     "seconds_per_run": 0.8422635714285714,
+     "by_scenario": {
+      "S0-01": {
+       "truth": "none",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S1-01": {
+       "truth": "none",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S2-01": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 40,
+       "wrong": 0,
+       "abstain": 0,
+       "named": {
+        "sensor": 40
+       }
+      },
+      "S2-02": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 39,
+       "wrong": 0,
+       "abstain": 1,
+       "named": {
+        "sensor": 39
+       }
+      },
+      "S2-03": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 1,
+       "abstain": 39,
+       "named": {
+        "initial_state": 1
+       }
+      },
+      "S3-01": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-02": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-03": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 2,
+       "wrong": 0,
+       "abstain": 38,
+       "named": {
+        "influent": 2
+       }
+      },
+      "S4-01": {
+       "truth": "initial_state",
+       "runs": 40,
+       "right": 14,
+       "wrong": 0,
+       "abstain": 26,
+       "named": {
+        "initial_state": 14
+       }
+      },
+      "S4-02": {
+       "truth": "initial_state+sensor",
+       "runs": 40,
+       "right": 37,
+       "wrong": 0,
+       "abstain": 3,
+       "named": {
+        "sensor": 35,
+        "initial_state": 2
+       }
+      },
+      "S5-02": {
+       "truth": "parameter",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S6-02": {
+       "truth": "structural",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S6-03": {
+       "truth": "structural",
+       "runs": 40,
+       "right": 29,
+       "wrong": 1,
+       "abstain": 10,
+       "named": {
+        "structural": 29,
+        "initial_state": 1
+       }
+      },
+      "S8-01": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 1,
+       "abstain": 39,
+       "named": {
+        "initial_state": 1
+       }
+      }
+     }
+    }
+   }
+  },
+  "B/A": {
+   "p0": [
+    {
+     "scenario": "S0-01",
+     "truth": "none",
+     "label": "none",
+     "right": true
+    },
+    {
+     "scenario": "S1-01",
+     "truth": "none",
+     "label": "none",
+     "right": true
+    },
+    {
+     "scenario": "S2-01",
+     "truth": "sensor",
+     "label": "sensor",
+     "right": true
+    },
+    {
+     "scenario": "S2-02",
+     "truth": "sensor",
+     "label": "none",
+     "right": false
+    },
+    {
+     "scenario": "S2-03",
+     "truth": "sensor",
+     "label": "none",
+     "right": false
+    },
+    {
+     "scenario": "S3-01",
+     "truth": "influent",
+     "label": "none",
+     "right": false
+    },
+    {
+     "scenario": "S3-02",
+     "truth": "influent",
+     "label": "parameter",
+     "right": false
+    },
+    {
+     "scenario": "S3-03",
+     "truth": "influent",
+     "label": "none",
+     "right": false
+    },
+    {
+     "scenario": "S4-01",
+     "truth": "state",
+     "label": "none",
+     "right": false
+    },
+    {
+     "scenario": "S4-02",
+     "truth": "state+sensor",
+     "label": "parameter",
+     "right": false
+    },
+    {
+     "scenario": "S5-02",
+     "truth": "parameter",
+     "label": "state",
+     "right": false
+    }
+   ],
+   "tables": {
+    "all": {
+     "n_clean": 80,
+     "n_faulted": 480,
+     "threshold": 3.369847977770306,
+     "margin": 1.5,
+     "clean_above_threshold": 1,
+     "bound": 0.024691358024691357,
+     "n_statistics": 37,
+     "clean_named": 0,
+     "cross_validated": {
+      "flagged": 1,
+      "n": 80
+     },
+     "scale": "upper",
+     "faulted_named": 33,
+     "faulted_right": 33,
+     "precision": 1.0,
+     "coverage": 0.06875,
+     "seconds_per_run": 0.49063642857142864,
+     "by_scenario": {
+      "S0-01": {
+       "truth": "none",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S1-01": {
+       "truth": "none",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S2-01": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 33,
+       "wrong": 0,
+       "abstain": 7,
+       "named": {
+        "sensor": 33
+       }
+      },
+      "S2-02": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S2-03": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-01": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-02": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-03": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S4-01": {
+       "truth": "initial_state",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S4-02": {
+       "truth": "initial_state+sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S5-02": {
+       "truth": "parameter",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S6-02": {
+       "truth": "structural",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S6-03": {
+       "truth": "structural",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S8-01": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      }
+     }
+    },
+    "method1_virtual_ph": {
+     "n_clean": 80,
+     "n_faulted": 480,
+     "threshold": -Infinity,
+     "margin": 1.5,
+     "clean_above_threshold": 0,
+     "bound": 0.024691358024691357,
+     "n_statistics": 0,
+     "clean_named": 0,
+     "cross_validated": {
+      "flagged": 0,
+      "n": 80
+     },
+     "scale": "upper",
+     "faulted_named": 0,
+     "faulted_right": 0,
+     "precision": null,
+     "coverage": 0.0,
+     "seconds_per_run": 0.49063642857142864,
+     "by_scenario": {
+      "S0-01": {
+       "truth": "none",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S1-01": {
+       "truth": "none",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S2-01": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S2-02": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S2-03": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-01": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-02": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-03": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S4-01": {
+       "truth": "initial_state",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S4-02": {
+       "truth": "initial_state+sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S5-02": {
+       "truth": "parameter",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S6-02": {
+       "truth": "structural",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S6-03": {
+       "truth": "structural",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S8-01": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      }
+     }
+    },
+    "method2_sawtooth": {
+     "n_clean": 80,
+     "n_faulted": 480,
+     "threshold": 2.216864841967459,
+     "margin": 1.5,
+     "clean_above_threshold": 1,
+     "bound": 0.024691358024691357,
+     "n_statistics": 15,
+     "clean_named": 1,
+     "cross_validated": {
+      "flagged": 1,
+      "n": 80
+     },
+     "scale": "upper",
+     "faulted_named": 38,
+     "faulted_right": 38,
+     "precision": 1.0,
+     "coverage": 0.07916666666666666,
+     "seconds_per_run": 0.49063642857142864,
+     "by_scenario": {
+      "S0-01": {
+       "truth": "none",
+       "runs": 40,
+       "right": 0,
+       "wrong": 1,
+       "abstain": 39,
+       "named": {
+        "sensor": 1
+       }
+      },
+      "S1-01": {
+       "truth": "none",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S2-01": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 38,
+       "wrong": 0,
+       "abstain": 2,
+       "named": {
+        "sensor": 38
+       }
+      },
+      "S2-02": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S2-03": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-01": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-02": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-03": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S4-01": {
+       "truth": "initial_state",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S4-02": {
+       "truth": "initial_state+sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S5-02": {
+       "truth": "parameter",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S6-02": {
+       "truth": "structural",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S6-03": {
+       "truth": "structural",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S8-01": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      }
+     }
+    },
+    "method3_balances": {
+     "n_clean": 80,
+     "n_faulted": 480,
+     "threshold": 2.211993667677046,
+     "margin": 1.5,
+     "clean_above_threshold": 1,
+     "bound": 0.024691358024691357,
+     "n_statistics": 22,
+     "clean_named": 1,
+     "cross_validated": {
+      "flagged": 0,
+      "n": 80
+     },
+     "scale": "upper",
+     "faulted_named": 1,
+     "faulted_right": 1,
+     "precision": 1.0,
+     "coverage": 0.0020833333333333333,
+     "seconds_per_run": 0.49063642857142864,
+     "by_scenario": {
+      "S0-01": {
+       "truth": "none",
+       "runs": 40,
+       "right": 0,
+       "wrong": 1,
+       "abstain": 39,
+       "named": {
+        "influent": 1
+       }
+      },
+      "S1-01": {
+       "truth": "none",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S2-01": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S2-02": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S2-03": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-01": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-02": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-03": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 1,
+       "wrong": 0,
+       "abstain": 39,
+       "named": {
+        "influent": 1
+       }
+      },
+      "S4-01": {
+       "truth": "initial_state",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S4-02": {
+       "truth": "initial_state+sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S5-02": {
+       "truth": "parameter",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S6-02": {
+       "truth": "structural",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S6-03": {
+       "truth": "structural",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S8-01": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      }
+     }
+    },
+    "core": {
+     "n_clean": 80,
+     "n_faulted": 480,
+     "threshold": 2.216864841967459,
+     "margin": 1.5,
+     "clean_above_threshold": 1,
+     "bound": 0.024691358024691357,
+     "n_statistics": 10,
+     "clean_named": 1,
+     "cross_validated": {
+      "flagged": 1,
+      "n": 80
+     },
+     "scale": "upper",
+     "faulted_named": 39,
+     "faulted_right": 39,
+     "precision": 1.0,
+     "coverage": 0.08125,
+     "seconds_per_run": 0.49063642857142864,
+     "by_scenario": {
+      "S0-01": {
+       "truth": "none",
+       "runs": 40,
+       "right": 0,
+       "wrong": 1,
+       "abstain": 39,
+       "named": {
+        "sensor": 1
+       }
+      },
+      "S1-01": {
+       "truth": "none",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S2-01": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 38,
+       "wrong": 0,
+       "abstain": 2,
+       "named": {
+        "sensor": 38
+       }
+      },
+      "S2-02": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S2-03": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-01": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-02": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S3-03": {
+       "truth": "influent",
+       "runs": 40,
+       "right": 1,
+       "wrong": 0,
+       "abstain": 39,
+       "named": {
+        "influent": 1
+       }
+      },
+      "S4-01": {
+       "truth": "initial_state",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S4-02": {
+       "truth": "initial_state+sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S5-02": {
+       "truth": "parameter",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S6-02": {
+       "truth": "structural",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S6-03": {
+       "truth": "structural",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      },
+      "S8-01": {
+       "truth": "sensor",
+       "runs": 40,
+       "right": 0,
+       "wrong": 0,
+       "abstain": 40,
+       "named": {}
+      }
+     }
+    }
+   }
+  }
+ }
+}

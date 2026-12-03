@@ -1,0 +1,206 @@
+{
+ "plant": "B",
+ "scenario": "S0-01",
+ "replicate": 200,
+ "days": 200,
+ "sim_seconds": 11.802226345000008,
+ "sim_rhs_evaluations": 31520,
+ "sim_solver": {
+  "method": "BDF",
+  "rtol": 1e-06
+ },
+ "stand_in": [
+  {
+   "rtol": 0.01,
+   "success": true,
+   "steps": 1281,
+   "rhs_evaluations": 14931,
+   "seconds": 0.05661792899991269,
+   "speed_up": 208.45386882692597,
+   "channels": {
+    "pH": {
+     "max_gap": 0.0005234160294254053,
+     "kind": "abs",
+     "declared_noise": 0.02,
+     "gap_over_noise": 0.026170801471270266
+    },
+    "q_gas_stp_dry": {
+     "max_gap": 0.0021322639746457206,
+     "kind": "rel",
+     "declared_noise": 0.021,
+     "gap_over_noise": 0.10153637974503431
+    },
+    "ch4_fraction": {
+     "max_gap": 0.00044507831337581294,
+     "kind": "abs",
+     "declared_noise": 0.01,
+     "gap_over_noise": 0.044507831337581294
+    },
+    "alkalinity_total": {
+     "max_gap": 7.142149472361137e-05,
+     "kind": "rel",
+     "declared_noise": 0.05,
+     "gap_over_noise": 0.0014284298944722273
+    },
+    "vfa_titrimetric": {
+     "max_gap": 0.0025556085023900055,
+     "kind": "rel",
+     "declared_noise": 0.08,
+     "gap_over_noise": 0.03194510627987507
+    },
+    "tan": {
+     "max_gap": 0.00037372497525178794,
+     "kind": "rel",
+     "declared_noise": 0.05,
+     "gap_over_noise": 0.007474499505035759
+    },
+    "cod_total": {
+     "max_gap": 0.00037252499924256277,
+     "kind": "rel",
+     "declared_noise": 0.05,
+     "gap_over_noise": 0.007450499984851255
+    },
+    "vfa_ac": {
+     "max_gap": 0.006875917155935607,
+     "kind": "rel",
+     "declared_noise": 0.08,
+     "gap_over_noise": 0.08594896444919509
+    },
+    "h2_ppm": {
+     "max_gap": 0.0015819028343185826,
+     "kind": "rel",
+     "declared_noise": 0.15,
+     "gap_over_noise": 0.010546018895457218
+    }
+   }
+  },
+  {
+   "rtol": 0.001,
+   "success": true,
+   "steps": 3671,
+   "rhs_evaluations": 42982,
+   "seconds": 0.1754688510000051,
+   "speed_up": 67.26109094428199,
+   "channels": {
+    "pH": {
+     "max_gap": 0.00020726401142034945,
+     "kind": "abs",
+     "declared_noise": 0.02,
+     "gap_over_noise": 0.010363200571017472
+    },
+    "q_gas_stp_dry": {
+     "max_gap": 0.0005084802280534984,
+     "kind": "rel",
+     "declared_noise": 0.021,
+     "gap_over_noise": 0.02421334419302373
+    },
+    "ch4_fraction": {
+     "max_gap": 0.0001523701883094919,
+     "kind": "abs",
+     "declared_noise": 0.01,
+     "gap_over_noise": 0.01523701883094919
+    },
+    "alkalinity_total": {
+     "max_gap": 1.118499871322065e-05,
+     "kind": "rel",
+     "declared_noise": 0.05,
+     "gap_over_noise": 0.00022369997426441302
+    },
+    "vfa_titrimetric": {
+     "max_gap": 0.00046262643522432256,
+     "kind": "rel",
+     "declared_noise": 0.08,
+     "gap_over_noise": 0.005782830440304032
+    },
+    "tan": {
+     "max_gap": 4.560433527434071e-05,
+     "kind": "rel",
+     "declared_noise": 0.05,
+     "gap_over_noise": 0.0009120867054868143
+    },
+    "cod_total": {
+     "max_gap": 6.838810891196534e-05,
+     "kind": "rel",
+     "declared_noise": 0.05,
+     "gap_over_noise": 0.0013677621782393068
+    },
+    "vfa_ac": {
+     "max_gap": 0.0012627135179810178,
+     "kind": "rel",
+     "declared_noise": 0.08,
+     "gap_over_noise": 0.015783918974762723
+    },
+    "h2_ppm": {
+     "max_gap": 0.0002822474152919252,
+     "kind": "rel",
+     "declared_noise": 0.15,
+     "gap_over_noise": 0.0018816494352795015
+    }
+   }
+  },
+  {
+   "rtol": 0.0001,
+   "success": true,
+   "steps": 11840,
+   "rhs_evaluations": 117847,
+   "seconds": 0.45310385600009795,
+   "speed_up": 26.047508068431572,
+   "channels": {
+    "pH": {
+     "max_gap": 4.544014286889109e-05,
+     "kind": "abs",
+     "declared_noise": 0.02,
+     "gap_over_noise": 0.0022720071434445543
+    },
+    "q_gas_stp_dry": {
+     "max_gap": 7.08514974270269e-05,
+     "kind": "rel",
+     "declared_noise": 0.021,
+     "gap_over_noise": 0.0033738808298584234
+    },
+    "ch4_fraction": {
+     "max_gap": 3.458599060979228e-05,
+     "kind": "abs",
+     "declared_noise": 0.01,
+     "gap_over_noise": 0.0034585990609792283
+    },
+    "alkalinity_total": {
+     "max_gap": 2.5676720254441676e-06,
+     "kind": "rel",
+     "declared_noise": 0.05,
+     "gap_over_noise": 5.135344050888335e-05
+    },
+    "vfa_titrimetric": {
+     "max_gap": 5.472352110935663e-05,
+     "kind": "rel",
+     "declared_noise": 0.08,
+     "gap_over_noise": 0.0006840440138669579
+    },
+    "tan": {
+     "max_gap": 5.295309447705954e-06,
+     "kind": "rel",
+     "declared_noise": 0.05,
+     "gap_over_noise": 0.00010590618895411907
+    },
+    "cod_total": {
+     "max_gap": 8.237462084004221e-06,
+     "kind": "rel",
+     "declared_noise": 0.05,
+     "gap_over_noise": 0.00016474924168008442
+    },
+    "vfa_ac": {
+     "max_gap": 0.00017070802733054613,
+     "kind": "rel",
+     "declared_noise": 0.08,
+     "gap_over_noise": 0.0021338503416318266
+    },
+    "h2_ppm": {
+     "max_gap": 5.8715330663483556e-05,
+     "kind": "rel",
+     "declared_noise": 0.15,
+     "gap_over_noise": 0.00039143553775655704
+    }
+   }
+  }
+ ]
+}

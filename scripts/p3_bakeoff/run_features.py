@@ -1,0 +1,59 @@
+"""Scoring side: run the diagnosers over a set and keep one result file per run.
+
+The diagnoser is handed the run directory and nothing else; what the job is (scenario,
+truth label, set) is joined here, from the job index, after the diagnoser has returned.
+Restart-safe: a run with a result file is skipped.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import zlib
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+if str(REPO) not in sys.path:
+    sys.path.insert(0, str(REPO))
+
+from scripts.p3_bakeoff import features  # noqa: E402
+from scripts.p3_bakeoff.generate import DEFAULT_STORE, write_json  # noqa: E402
+
+
+def drive(store: Path, which: str, part: str, tag: str) -> int:
+    """Compute every missing result of a set; returns how many were written."""
+    i, n = (int(x) for x in part.split("/"))
+    done = 0
+    for path in sorted((store / "index").glob("*.json")):
+        if zlib.crc32(path.name.encode()) % n != i:  # by name: the index grows while we run
+            continue
+        job = json.loads(path.read_text())
+        if job["set"] != which:
+            continue
+        for tier, run_id in job["runs"].items():
+            out = store / "features" / tag / f"{job['job']}-{tier}.json"
+            if out.is_file():
+                continue
+            result = features.compute_dir(store / "runs" / run_id)
+            meta = {k2: job[k2] for k2 in ("job", "scenario", "base", "plant", "replicate",
+                                           "set", "truth")}  # fmt: skip
+            write_json(out, {**meta, "tier": tier, **result})
+            done += 1
+    return done
+
+
+def main(argv: list[str] | None = None) -> int:
+    """``--set dev|final|variant [--part i/n] [--tag name]``."""
+    ap = argparse.ArgumentParser(prog="p3_bakeoff.run_features")
+    ap.add_argument("--store", type=Path, default=DEFAULT_STORE)
+    ap.add_argument("--set", dest="which", required=True)
+    ap.add_argument("--part", default="0/1")
+    ap.add_argument("--tag", default=None, help="results folder (default: the set's name)")
+    a = ap.parse_args(argv)
+    print(drive(a.store, a.which, a.part, a.tag or a.which))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
