@@ -122,15 +122,16 @@ def one(job: Job, store: Path, book_only: bool = False) -> int:
     return 0
 
 
-def drive(store: Path, which: str, plants: tuple[str, ...], part: str,
-          books: bool = False) -> None:  # fmt: skip
+def drive(store: Path, which: str, plants: tuple[str, ...], part: str, books: bool = False,
+          only: tuple[str, ...] | None = None) -> None:  # fmt: skip
     """Run every unfinished job of this part, one process each.
 
     With ``books``, only the missing assay books of already generated jobs are written.
+    ``only`` restricts the pass to the named scenarios.
     """
     i, n = (int(x) for x in part.split("/"))
     for k, job in enumerate(jobs(which, plants)):
-        if k % n != i:
+        if k % n != i or (only is not None and job.scenario not in only):
             continue
         done = (store / "index" / f"{job.name}.json").is_file()
         if books:
@@ -160,8 +161,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--set", dest="which", required=True)
     ap.add_argument("--plants", default=",".join(PLANTS))
     ap.add_argument("--part", default="0/1")
+    ap.add_argument("--scenarios", default=None, help="comma-separated; default all")
     a = ap.parse_args(argv)
-    drive(a.store, a.which, tuple(a.plants.split(",")), a.part, books=a.cmd == "books")
+    only = tuple(a.scenarios.split(",")) if a.scenarios else None
+    drive(a.store, a.which, tuple(a.plants.split(",")), a.part, books=a.cmd == "books",
+          only=only)  # fmt: skip
     return 0
 
 
