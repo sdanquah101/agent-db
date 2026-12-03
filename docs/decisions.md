@@ -9902,11 +9902,14 @@ calibration rule and does not edit `scripts/p2_label_tests.py`.
    resolution as a floor. The bound holds for any score that treats the clean runs
    exchangeably, and `tests/test_p3_bakeoff_methods.py` measures it on Gaussian and
    heavy-tailed noise.
-5. **A naming margin of 1.5, chosen on the development seeds.** A fault is named only when
-   the score exceeds 1.5 times the threshold. Reason: at margin 1 the clean rate is inside
-   5%, but about 2% of other-fault runs also cross the threshold, and with coverage near
-   30% that alone holds precision near 93%. The threshold still comes from clean runs
-   only; the margin is a design constant, and the final-test seeds are what tests it.
+5. **A naming margin of 1.75, chosen on the development seeds and then frozen.** A fault is
+   named only when the score exceeds 1.75 times the threshold. Reason: at margin 1 the
+   clean rate is inside 5%, but about 2% of other-fault runs also cross the threshold, and
+   with coverage near 30% that alone holds precision near 93%. The first report used 1.5,
+   where the development precision over plant B's three cells was 98.0% (296 right, 6
+   wrong), on the line of the target; at 1.75 it is 99.6% (253 right, 1 wrong), for about
+   four points of coverage. The threshold still comes from clean runs only; the margin is
+   a design constant, and the final-test seeds are what tests it.
 6. **The answer of a run** is the label of its single most anomalous statistic, or an
    abstention. That is the explain-away rule in its simplest form: one fault tripping
    several specialists is named once. A named answer is right when it is in the scenario's
@@ -9927,6 +9930,28 @@ calibration rule and does not edit `scripts/p2_label_tests.py`.
    brief's list of what a diagnoser may read. Put to the coordinator on PR #60; twin
    results are reported separately so they can be dropped.
 
+10. **Which statistics enter the combiner is a rule** (`combiner.select`): a statistic
+    enters a cell when, on some development scenario whose truth carries the statistic's
+    own label, it puts at least 25% of that scenario's runs beyond every clean run. The
+    rule reads faulted development outcomes to choose statistics and sets no threshold. A
+    statistic with no power would only raise the joint threshold for the others.
+11. **The final test is scored by a frozen detector** (`final.py`): the cell's statistic
+    list, the clean runs' location and scale, the threshold and the margin all come from
+    the cell's development rows. A test shows that the final-test seeds set nothing
+    (`tests/test_p3_final.py`).
+12. **The signature decomposition (method 7)** fits the nuisances first (the active volume
+    and each feed's strength and inert share), scans each family of causes over its
+    candidates, and judges each family against the same scan on the run's own twins. A
+    second cause is looked for after conditioning on the first. What no signature explains
+    is the structural remainder. The imperfect-mixing truth is not simulated: the
+    two-zone reactor is not ported to the stand-in.
+13. **The assay arbiter (method 8) sees assays through a metered desk.** The generator
+    records what `tools.assays.AssayServer` would answer for every (assay, day), from the
+    truth it has in memory, on the scoring side. The arbiter is served single answers
+    against the scenario's assay budget and never sees the book. It has a plan for a
+    suspected structural, initial-state or influent cause (one VFA speciation each) and
+    none for a suspected sensor or parameter.
+
 **Findings recorded here because they bound what any diagnoser can do.**
 
 - S6-02 (precipitation omitted from the *fitted* model) leaves the record unchanged: the
@@ -9935,7 +9960,14 @@ calibration rule and does not edit `scripts/p2_label_tests.py`.
 - Clean runs already carry unrecorded deliveries, mis-logged masses and per-delivery
   solids scatter (30% on FOG, which is over half of Plant B's COD and is assayed weekly).
   A feed-to-gas regression therefore has a day-to-day residual near 24%, and an 8%
-  gas-meter step is about two standard errors even when its day is known.
+  gas-meter step is about two standard errors even when its day is known. Against a run's
+  own twins the residual is near 11%; the signature fit then finds day 60 and a size near
+  8% in about half of the S2-03 runs, but clean runs yield spurious best steps of 6 to 11%
+  as often, so the step cannot be named at the margin.
+- S5-02 (hydrolysis x0.6 from day 120) moves gas by 0.3 to 0.6% and digestate COD by 0.9%
+  on these feed logs, by the stand-in. Its whole signature is 0.7 of the twins' scatter,
+  against 7 to 11 for the other simulated causes. Hydrolysis is not rate-limiting at this
+  retention time, so no diagnoser can name S5-02 from this record.
 
 **Alternatives considered.**
 - One threshold per statistic at the clean maximum: its family-wise bound is k/(n+1) for k
