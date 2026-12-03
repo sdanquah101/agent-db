@@ -4,7 +4,7 @@ Visible = some statistic of the run's own truth label lies beyond every clean ru
 
 ## B/B
 
-| scenario | model-free | with oracle twins and signatures | evaluator: truth admissible (one run, best case) |
+| scenario | model-free | with ORACLE twins and signatures | evaluator: truth admissible (one run, best case) |
 |---|---|---|---|
 | S2-01 | 40 / 40 (100%; chance 10 / 40) | 40 / 40 (100%; chance 18 / 40) | yes |
 | S2-02 | 40 / 40 (100%; chance 10 / 40) | 40 / 40 (100%; chance 18 / 40) | yes |
@@ -21,7 +21,7 @@ Visible = some statistic of the run's own truth label lies beyond every clean ru
 
 ## C/B
 
-| scenario | model-free | with oracle twins and signatures | evaluator: truth admissible (one run, best case) |
+| scenario | model-free | with ORACLE twins and signatures | evaluator: truth admissible (one run, best case) |
 |---|---|---|---|
 | S2-01 | 40 / 40 (100%; chance 17 / 40) | 40 / 40 (100%; chance 19 / 40) | yes |
 | S2-02 | 40 / 40 (100%; chance 17 / 40) | 40 / 40 (100%; chance 19 / 40) | yes |

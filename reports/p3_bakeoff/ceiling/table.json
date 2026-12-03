@@ -1,7 +1,7 @@
 {
  "tags": {
   "model-free": "dev",
-  "with oracle twins and signatures": "dev+dev_oracle"
+  "with ORACLE twins and signatures": "dev+dev_oracle"
  },
  "cells": {
   "B/B": {
@@ -93,7 +93,7 @@
       40
      ]
     },
-    "with oracle twins and signatures": {
+    "with ORACLE twins and signatures": {
      "S2-01": [
       40,
       40,
@@ -258,7 +258,7 @@
       40
      ]
     },
-    "with oracle twins and signatures": {
+    "with ORACLE twins and signatures": {
      "S2-01": [
       40,
       40,
