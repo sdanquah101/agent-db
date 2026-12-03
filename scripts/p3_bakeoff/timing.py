@@ -54,7 +54,8 @@ def main(argv: list[str] | None = None) -> int:
         pool.map(_one, dirs, chunksize=8)
     pooled = time.perf_counter() - t0
     report = {"runs": len(dirs), "sets": a.sets, "statistics": n, "single_core_s": single,
-              "workers": a.workers, "pool_s": pooled, "s_per_run_single": single / len(dirs)}  # fmt: skip
+              "workers": a.workers, "pool_s": pooled,
+              "s_per_run_single": single / len(dirs)}  # fmt: skip
     out = REPO / "reports" / "p3_bakeoff" / "timing.json"
     out.write_text(json.dumps(report, indent=1) + "\n")
     print(json.dumps(report, indent=1))
