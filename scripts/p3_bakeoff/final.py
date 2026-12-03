@@ -183,7 +183,7 @@ def write(result: dict[str, Any], out_dir: Path) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """``--dev TAG --test TAG --name N [--cells ..] [--families "methods 1-3,twins+signatures"]``."""
+    """``--dev TAG --test TAG --name N [--cells ..] [--families "methods 1-3,..."]``."""
     ap = argparse.ArgumentParser(prog="p3_bakeoff.final")
     ap.add_argument("--store", type=Path, default=DEFAULT_STORE)
     ap.add_argument("--dev", required=True)
