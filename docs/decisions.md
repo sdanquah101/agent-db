@@ -10046,3 +10046,47 @@ ruled on the two open questions.
 precipitation changes its alkalinity by 0.3 to 0.4% on a Plant B feed log, against a
 declared titration noise of 5%. So even a diagnoser that is told the served model lacks
 precipitation cannot see S6-02 in this record.
+
+## 2026-12-03 — RULING (the coordinator, relayed 23:45 UTC): the `served.py` exception is accepted; PR #60 closes with pooled numbers and no new experiments
+
+**Decision.**
+- **The exception stands, on terms.** `scripts/p3_bakeoff/served.py` alone may import
+  `tools.fitted` and reach `compile_extended` and the declared feed mapping through it,
+  with the fitted model's own arguments. The fitted model is what the registry serves
+  every workflow, so configuring a stand-in to it is fair. Every other fair module stays
+  barred (`tests/test_p3_bakeoff_isolation.py`).
+- **The rebuilt extension set is tested against the registry's.**
+  `tests/test_p3_served_extensions.py` generates runs with their truth stores, opens the
+  registry on the privileged side and checks that the set the scoring driver rebuilds
+  from the scenario is the set the registry serves, for a clean run, both `omitted_*`
+  rows and a Level-6 row that removes nothing. Control: without the job's faults the
+  rebuilt set is not the registry's. A second test fails if a new `omitted_*` fault type
+  is not in the driver's map. The test, not a diagnoser, is what touches the truth store,
+  and only through `tools.privileged.open_registry`.
+- **The headline is the two final tests pooled, with a 95% Wilson interval**
+  (`reports/p3_bakeoff/README.md`): model-free 654 right, 10 wrong, 98.5% (97.3% to
+  99.2%), 1 of 640 clean runs named; fair twins at the two tier-B cells 251 right, 3
+  wrong, 98.8% (96.6% to 99.6%), 0 of 160. The point estimates meet 98%; neither interval
+  excludes 97%. The fair twins have one final test only (replicates 340 to 379).
+- **A refused run abstains.** The fitted model raises on one feed log (S6-02, plant B,
+  replicate 353: an empty first window of the declared buffer). The twin methods record
+  the refusal and contribute nothing; the run keeps its model-free statistics. Made after
+  seeing the second final test, as a crash fix.
+- **Work stops here.** No new methods; the lead decides the fault sizes and whether P3
+  becomes a registered workflow.
+
+**Reason.** Two tests of about 330 namings each cannot separate 98% from 97%; pooling is
+the most the data supports, and the interval says how much that is.
+
+**What the unnamed scenarios divide into** (`reports/p3_bakeoff/unnamed/`, README table).
+Too small to see at the declared sizes: S5-02 (0.0 to 0.1 of the clean scatter), S6-02
+(the record is a clean record), S3-02 (0.1 to 0.5), the 8% gas-meter step at plant B
+(0.6 to 1.4, against a gas level that scatters 6.6% about its twins there and 4.5% at
+plant C). Seen but held back by the naming margin: S3-03 and S4-02 at tier B, over the
+bare threshold in 24 to 39 of 40 runs with the right suspect, at 1.1 to 1.45 times the
+threshold where naming needs 1.75.
+
+**Alternatives.** Scoring the fair twins on replicates 300 to 339 as well, to pool two
+tests for them: rejected, those seeds were spent before the fair twins existed and the
+ruling asks for no new experiments. Lowering the margin for S3-03 and S4-02: rejected, it
+is frozen and at margin 1.0 the wrong namings rise to 8 to 18 per tier-B cell.

@@ -4875,10 +4875,20 @@ was cut).** This follows the lead's "merge 58".
   - One run (S6-02, plant B, replicate 353) is refused by the fitted model's buffer; a
     refused run now gets no twin statistics (`9e08589`), a crash fix made after seeing the
     new seeds.
-- **Open.** The coordinator's answer on the `served.py` exception (it reaches
-  `compile_extended` and the feed mapping through `tools.fitted`); the wall-time number
-  for diagnosing everything (`timing.py`), which needs an idle machine.
-- **Next.** Replicates 300–339 and 340–379 are both spent: anything tuned from now on
-  needs new seeds. Candidates: cheaper twins (fewer than 30, or a coarser tolerance) to
-  bring the fair methods under a few seconds; the fair methods at B/C and B/A; C/B's
-  model-free precision, which sat at 97.5–97.6% on both tests.
+- **Wall time, model-free, 2240 runs (all four cells):** 12 min 5 s on one core, 3 min 2 s
+  on four (`reports/p3_bakeoff/timing.json`).
+- **Closing ruling (the coordinator, 23:45 UTC).** The `served.py` exception is accepted;
+  `tests/test_p3_served_extensions.py` checks the rebuilt extension set against the
+  registry's. The README leads with the two final tests pooled: model-free 654 right, 10
+  wrong, 98.5% (95% Wilson 97.3% to 99.2%), 1 of 640 clean runs named; fair twins 251 / 3,
+  98.8% (96.6% to 99.6%), 0 of 160. A table says what is not named and why
+  (`reports/p3_bakeoff/unnamed/`).
+- **Blocked.** Nothing. PR #60 is a draft, marked READY FOR REVIEW by comment; the
+  coordinator marks it ready and merges.
+- **Next (the lead decides; this session starts none of it).** The fault sizes: S5-02,
+  S6-02, S3-02 and the plant-B gas-meter step are too small to see at their declared
+  sizes. Whether P3 becomes a registered workflow. If it continues: replicates 300–339
+  and 340–379 are both spent, so anything tuned needs new seeds; cheaper twins (the fair
+  methods cost 8–10 s per run); S3-03 and S4-02 at tier B, which are detected with the
+  right suspect and held back by the naming margin; C/B's model-free precision (160 of
+  164 pooled).
