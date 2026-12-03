@@ -59,7 +59,13 @@ def drive(store: Path, which: str, part: str, tag: str,
             if "oracle" in methods:
                 from scripts.p3_bakeoff import oracle  # the upper bound; never a diagnoser
 
-                extra = {"oracle": oracle.scores}
+                def _oracle(run, _scores=oracle.scores):
+                    try:
+                        return _scores(run)
+                    except ValueError as exc:  # the plant refuses the feed log
+                        raise features.Refused(str(exc)) from exc
+
+                extra = {"oracle": _oracle}
             result = features.compute_dir(store / "runs" / run_id, methods, extra,
                                           served_extensions(job))  # fmt: skip
             meta = {k2: job[k2] for k2 in ("job", "scenario", "base", "plant", "replicate",

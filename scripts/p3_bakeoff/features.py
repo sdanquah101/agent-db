@@ -15,7 +15,17 @@ def _fair(run: VisibleRun) -> dict[str, Any]:
     """Methods 6f and 7f: twins and signatures on the registry's fitted model."""
     from scripts.p3_bakeoff import served  # numba is optional: imported on use
 
-    return served.scores(run)
+    try:
+        return served.scores(run)
+    except ValueError as exc:
+        # the registry's fitted model refuses some feed logs (an empty first window of the
+        # declared buffer). A diagnoser that cannot build its twins says nothing: the run
+        # keeps its model-free statistics and the refusal is recorded beside them.
+        raise Refused(str(exc)) from exc
+
+
+class Refused(Exception):
+    """A method could not be run on this record; it contributes no statistic."""
 
 
 METHODS = {"virtual_ph": virtual_ph.scores, "sawtooth": sawtooth.scores,
@@ -34,13 +44,19 @@ def compute(run: VisibleRun, methods: tuple[str, ...] = MODEL_FREE,
     """
     stats: dict[str, Any] = {}
     seconds: dict[str, float] = {}
+    refused: dict[str, str] = {}
     for method in methods:
         fn = {**METHODS, **(extra or {})}[method]
         t0 = time.perf_counter()
-        for key, value in fn(run).items():
+        try:
+            found = fn(run)
+        except Refused as exc:
+            found, refused[method] = {}, str(exc)
+        for key, value in found.items():
             stats[key] = {**value, "method": method}
         seconds[method] = round(time.perf_counter() - t0, 4)
-    return {"plant": run.plant, "tier": run.tier, "statistics": stats, "seconds": seconds}
+    return {"plant": run.plant, "tier": run.tier, "statistics": stats, "seconds": seconds,
+            "refused": refused}  # fmt: skip
 
 
 def compute_dir(run_dir: Path, methods: tuple[str, ...] = MODEL_FREE,
