@@ -88,7 +88,7 @@ def drive(store: Path, which: str, plants: tuple[str, ...], part: str) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """``one <scenario> <plant> <rep> <set> <store>``, or ``run --set S [--plants ..] [--part i/n]``."""
+    """``one <scenario> <plant> <rep> <set> <store>``, or ``run --set S [--part i/n]``."""
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv and argv[0] == "one":
         return one(Job(argv[1], argv[2], int(argv[3]), argv[4]), Path(argv[5]))
