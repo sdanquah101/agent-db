@@ -42,7 +42,7 @@ ORACLE_SIDE = ("oracle",)
 no run's truth either, but no fair module may import it."""
 SCORING_SIDE = (
     "jobs", "generate", "run_features", "score", "report", "fastsim_report", "combiner",
-    "final",
+    "final", "ceiling", "timing",
 )  # fmt: skip
 
 FORBIDDEN_IMPORTS = (

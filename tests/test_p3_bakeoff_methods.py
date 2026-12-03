@@ -314,9 +314,11 @@ def test_a_second_label_is_reported_only_after_explain_away():
     rows = _clean(40, keys=("sensor.a", "influent.b"))
     det = combiner.fit(rows, ["sensor.a", "influent.b"], margin=1.5)
     both = {"sensor.a": {"value": 600.0}, "influent.b": {"value": 50.0}}
-    assert combiner.decide(det, both)["second"]["label"] == "influent"
+    assert combiner.decide(det, both, second_label=True)["second"]["label"] == "influent"
     # the same reading, but the second statistic is explained by the first: named once
     given = {"lead": "sensor.a", "value": 0.1}
     explained = {"sensor.a": {"value": 600.0}, "influent.b": {"value": 50.0, "given": given}}
-    out = combiner.decide(det, explained)
+    out = combiner.decide(det, explained, second_label=True)
     assert out["label"] == "sensor" and out["second"] is None
+    # and by default no second label is reported at all: it is switched off
+    assert not combiner.SECOND_LABEL and combiner.decide(det, both)["second"] is None

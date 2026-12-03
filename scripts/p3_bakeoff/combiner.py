@@ -11,7 +11,8 @@ reads faulted development outcomes to *choose statistics*; it sets no threshold.
 naming margin above it.
 
 **Explain-away.** One fault trips several specialists; it is named once, by the most
-anomalous. A *second* label is reported only when a statistic of another label clears the
+anomalous. A *second* label is switched off (:data:`SECOND_LABEL`); when on, it is reported
+only when a statistic of another label clears the
 naming margin too, and for the signature families the value used there is the one
 conditional on the leading cause (``given``), so a cause already explained is not counted
 again.
@@ -31,6 +32,11 @@ from scripts.p3_bakeoff import score
 MIN_POWER = 0.25
 SCALE = "upper"
 MARGIN = 1.75
+SECOND_LABEL = False
+"""Whether a second label is reported. **Off** (the coordinator's ruling, 2026-12-03): on
+the first final test all 7 second labels at C/B were wrong, because the conditioning on
+the leading cause reaches the signature families and not the plain twin step statistics.
+The code path stays, behind this switch, for whoever fixes that."""
 
 
 def select(rows: list[dict[str, Any]], min_power: float = MIN_POWER,
@@ -85,7 +91,8 @@ def conditional(stats: dict[str, Any], lead_key: str) -> dict[str, Any]:
     return out
 
 
-def decide(detector: Detector, stats: dict[str, Any]) -> dict[str, Any]:
+def decide(detector: Detector, stats: dict[str, Any],
+           second_label: bool | None = None) -> dict[str, Any]:  # fmt: skip
     """Name a fault, abstain, or flag the band between the threshold and the margin.
 
     Returns ``label`` (``none`` for an abstention), the statistic behind it, its z as a
@@ -107,6 +114,8 @@ def decide(detector: Detector, stats: dict[str, Any]) -> dict[str, Any]:
         out["band"] = True
         return out
     out["label"] = label
+    if not (SECOND_LABEL if second_label is None else second_label):
+        return out
     z2 = detector.reference.z(conditional(stats, key))
     others = {k: v for k, v in z2.items() if score.label_of(k) != label}
     k2, s2 = score.top(others)
