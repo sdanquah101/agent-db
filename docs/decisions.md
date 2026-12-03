@@ -9922,7 +9922,7 @@ calibration rule and does not edit `scripts/p2_label_tests.py`.
    `sim.adm1` compiles, with its own extrapolated implicit Euler integrator.
    `tests/test_p3_fastsim.py` holds it to `sim/`. `numba` is an optional extra (`fast`);
    nothing under `sim/`, `tools/` or `workflows/` imports it.
-9. **Personal clean twins draw from declared configuration.** A twin takes the run's own
+9. **(Superseded by the ruling below: these twins are the ORACLE.)** A twin takes the run's own
    feed log and solids assays and draws the rest from the feed catalogue's declared
    spread, the generator's declared solids scatter, the plant's declared volume-error
    range and the staging constants of `configs/runs/harness.yaml`. These are the same for
@@ -9978,3 +9978,71 @@ calibration rule and does not edit `scripts/p2_label_tests.py`.
   rejected, a workflow is not handed it.
 - Porting the stand-in by re-typing the model's constants: rejected, they are read off the
   compiled model so the stand-in cannot drift from `sim/`.
+
+
+## 2026-12-03 — RULING (the coordinator, relayed 13:15 UTC): methods 6 and 7 as built are an oracle upper bound; fair versions on the registry's fitted model; a second final test
+
+**The ruling.** The coordinator recomputed both final-test tables from the committed
+`runs.csv` files (317 right / 5 wrong model-free; 243 / 1 with methods 6 and 7) and then
+ruled on the two open questions.
+
+1. **A diagnoser may know the fitted model it is served**: the registry's declared model
+   and which extensions it carries. It may not use the truth model. S6-02 stays in its own
+   row as "not visible in the observations" for the model-free methods.
+2. **Methods 6 and 7 as built are an ORACLE UPPER BOUND, not a workflow result.** They
+   compile the truth model, take the truth's inert nitrogen, draw fractionations and the
+   volume error with the generator's and the harness's own samplers, use the generator's
+   solids scatter and the simulator's observation model. No other workflow is given any of
+   that. Their numbers are kept and relabelled "oracle" everywhere. **The headline is the
+   model-free row.**
+
+**What was done about it.**
+
+- **One module holds the truth machinery**: `scripts/p3_bakeoff/oracle.py` (was
+  `twins.py`). The twin and signature statistics take a backend and import neither.
+  Feature tags and report folders are renamed (`*_oracle`, `final_oracle67`,
+  `variant_oracle67`); the tables are regenerated under the new names with identical
+  numbers and say "oracle upper bound" in their first line.
+- **The fair backend, `scripts/p3_bakeoff/served.py`** (methods 6f and 7f):
+  - the model is `tools.fitted.FittedADM1` as the registry builds it for the run (BSM2
+    parameters, the extensions declared as fitted, the declared geometry, the feed log
+    through the declared catalogue and blend tank, the registry's staging constants); the
+    stand-in is configured to exactly that model and reproduces the registry's `simulate`
+    to under 5e-4 relative on every channel (`tests/test_p3_served.py`);
+  - **drawn from declared ranges:** the active-volume error (the plant contract's
+    `hidden_active_volume`), each feed's fractionation (a Dirichlet about the catalogue
+    entry with the catalogue's own concentration), sensor noise and drift (the declared
+    `cv`, `sd_abs`, drift sd and bound);
+  - **taken from the run's own record:** solids on assayed days (its assays), and which
+    samples are missing (its mask);
+  - **estimated, not declared:** the solids scatter of unassayed deliveries, from the
+    scatter and lag-one correlation of that feed's own assays in the same run. Nothing is
+    taken from the cell's clean development runs beyond what every method already takes
+    (the calibration of each statistic);
+  - **not known, so not used:** the truth model and its inert nitrogen, the generator's
+    statistics, the assay noise, the recalibration cadence (a fair twin's drift is never
+    reset), fouling, flatlines, the missingness mechanism, unrecorded deliveries and
+    mis-logged masses.
+- **The served model's extensions** reach a diagnoser as `VisibleRun.served_extensions`.
+  The registry's privileged side reads that set from the truth store; the bake-off deletes
+  the truth store, so the scoring driver rebuilds the same set from the job's scenario
+  (the plant's declared extensions less what a Level-6 row removes).
+- **`tests/test_p3_bakeoff_isolation.py`** now bars the fair modules from `sim.influent`,
+  the hidden-geometry and true-fractionation samplers, the truth parameters, the
+  observation simulator, the model compiler and the `oracle` module, with negative
+  controls, and checks that `oracle.py` is exactly what they may not be.
+- **One exception, put to the coordinator.** `served.py` imports `tools.fitted` and
+  reaches the model compiler and the declared feed mapping *through* it, with the fitted
+  model's own arguments: a stand-in cannot be configured to the registry's model without
+  that model's compiled structure, and a twin cannot be fed another fractionation without
+  the mapping the fitted model itself uses. No other fair module may do either.
+- **The second label is switched off** (`combiner.SECOND_LABEL = False`): 7 of 7 were
+  wrong at C/B, because the conditioning reaches the signature families and not the plain
+  twin step statistics. The code path stays behind the switch.
+- **A second final test, replicates 340 to 379.** Everything tuned after the first final
+  test is scored there; 300 to 339 are not reused for anything tuned from now on.
+
+**A finding the fair backend gave at once.** Serving the fitted model without
+precipitation changes its alkalinity by 0.3 to 0.4% on a Plant B feed log, against a
+declared titration noise of 5%. So even a diagnoser that is told the served model lacks
+precipitation cannot see S6-02 in this record.
