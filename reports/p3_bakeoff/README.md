@@ -8,7 +8,8 @@ reinforcement-learning P3. No model is called anywhere in it.
 |---|---|---|
 | `fastsim.json` | the fast stand-in against `sim/` on one clean Plant B truth: wall times, speed-up, and each channel's largest gap beside its declared noise | `fastsim_report.py` |
 | `dev_methods123_margin1/`, `dev_methods123_margin1p5/` | methods 1 to 3 on the development seeds (replicates 200–239), plant B's three cells, at naming margins 1 and 1.5; the first report on PR #60 | `report.py` |
-| `final_*/`, `variant_*/` | the frozen detector on the final-test seeds (replicates 300–339) and on the held-out variants | `final.py` |
+| `final_methods123/`, `variant_methods123/` | the frozen model-free detector (methods 1–3 through the combiner) on the final-test seeds (replicates 300–339) and on the held-out variants (300–319), four cells | `final.py` |
+| `final_methods123_67/`, `variant_methods123_67/` | the same with the model-based methods (twins and signatures), cells B/B and C/B | `final.py` |
 
 Every folder holds `table.md` (the tables), `table.json` (the same, machine-readable) and
 `runs.csv` (one row per run: the answer, the statistic behind it and its z over the

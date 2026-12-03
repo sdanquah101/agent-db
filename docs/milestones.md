@@ -4815,16 +4815,35 @@ was cut).** This follows the lead's "merge 58".
     `tests/test_p3_fastsim.py`, `tests/test_p3_bakeoff_methods.py`.
 - **First result (development seeds, B/B, methods 1–3, naming margin 1.5; indicative).**
   94 of 480 faulted runs named right, 1 wrong (precision 98.9%), 0 of 80 clean runs named.
-  The pH drift (40 of 40) and the CH4 flatline (39 of 40) carry it; informative
-  missingness 9, moisture drift 4. P0 on the same cell: 1 of 9 scenarios. The nine generic
-  statistics: 0 of 42 (the launch brief's figure).
-- **What does not work, model-free at B/B:** the 8% gas-meter step (S2-03, S8-01), the
-  hydrolysis change (S5-02), the mislabelled feed (S3-01), the single unrecorded delivery
-  (S3-02), the biomass mis-initialisation (S4-01; visible at tier C), imperfect mixing
-  (S6-03; visible at tier C). S6-02 leaves the record unchanged.
+  P0 on the same cell: 1 of 9 scenarios. The nine generic statistics: 0 of 42 (the launch
+  brief's figure).
+- **Also built:** method 7, the sensitivity-signature decomposition (`signatures.py`);
+  method 8, the assay arbiter behind a metered desk (`arbiter.py`); method 9, the combiner
+  (`combiner.py`: a selection rule, one joint threshold, a naming margin frozen at 1.75);
+  and the frozen-detector final path (`final.py`).
+- **Final test (replicates 300–339, scored once, detectors frozen on development seeds).**
+  - Methods 1–3, four cells: 317 right, 5 wrong (98.4%); 0 of 320 clean runs named.
+    Per cell: B/B 74 right / 1 wrong, C/B 77 / 2 (97.5%, under the target), B/C 131 / 2,
+    B/A 35 / 0. Coverage 15%, 16%, 27% and 7%.
+  - With methods 6–7 at the two tier-B cells: B/B 90 / 1, C/B 153 / 0 (coverage 19% and
+    32%). They add the biomass fault at tier B, and on plant C the mislabelled feed and
+    the 8% gas-meter step.
+  - Held-out variants (replicates 300–319, not independent of the final test): 92 right,
+    2 wrong, model-free; the two wrong are the same two seeds that were wrong above.
+  - Without the margin the clean rate on fresh seeds is 4.2% (6.3% at B/C), above the
+    rule's 2.5%: the statistic list was chosen on the development seeds.
+  - The arbiter settles under 10% of band cases: most suspect a sensor or a parameter,
+    for which no single assay helps.
+  - One generator failure, listed and skipped: `S4-02` plant B replicate 326 (the known
+    buffer issue).
+- **What does not work on fresh seeds:** S5-02 (its signature is 0.7 of the twins'
+  scatter), S6-02 (the record is unchanged), S3-02, the gas-meter step on plant B, the
+  moisture drift, mixing and missingness at tier B, and everything but the pH drift at
+  tier A. A reported second label is wrong on 7 of 153 named C/B runs.
 - **Blocked / open (both put to the coordinator on PR #60).**
   - Whether a diagnoser may know which extensions the fitted model carries (S6-02).
   - Whether the twins may draw from the generator's declared statistics.
-- **Next.** Score methods 6 (twins) on the development seeds; build 7 (sensitivity
-  signatures), 8 (assay arbiter) and 9 (the combiner); cells C/B, B/C, B/A; then the
-  final-test seeds and the variants, once.
+- **Next.** The coordinator's review. If the work continues: the explain-away for the
+  twin step statistics; mis-logs and unrecorded deliveries in the twins (their null is
+  under-dispersed for time-structured statistics); the model-based methods on B/C and
+  B/A; fresh replicates for the variants.
