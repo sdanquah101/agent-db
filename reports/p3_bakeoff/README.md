@@ -29,7 +29,7 @@ threshold), so a reader can recompute any table.
    observations only, one job per process, into `$P3_STORE` (default `/home/user/p3_store`,
    never committed). Each job's truth store is deleted unread; its assay book and its index
    entry (scenario, truth label from the scenario file) stay on the scoring side.
-2. `python scripts/p3_bakeoff/run_features.py --set S [--methods model]` runs the
+2. `python scripts/p3_bakeoff/run_features.py --set S [--methods fair|oracle]` runs the
    diagnosers on each run's visible record and writes one result file per run.
 3. `python scripts/p3_bakeoff/report.py` / `final.py` calibrate on clean runs only and
    tabulate.
