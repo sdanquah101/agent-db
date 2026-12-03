@@ -4847,3 +4847,38 @@ was cut).** This follows the lead's "merge 58".
   twin step statistics; mis-logs and unrecorded deliveries in the twins (their null is
   under-dispersed for time-structured statistics); the model-based methods on B/C and
   B/A; fresh replicates for the variants.
+
+#### Follow-up, same session — the coordinator's ruling of 2026-12-03 13:15 UTC
+
+- **Ruling.** A diagnoser may know the fitted model it is served, not the truth model.
+  Methods 6–7 as first built drew their twins from the simulator's own model and hidden
+  sampling: they are an **oracle upper bound**, not a result. The headline is the
+  model-free row. The two questions above are answered; the numbers quoted above "with
+  methods 6–7" are oracle numbers.
+- **Done.**
+  - CI: `ruff format --check` failed on `db5ba4d`; fixed in `9c79e92`.
+  - Oracle relabelled in every table, folder name, the decisions log and the PR
+    description; its `sim/` imports sit behind `scripts/p3_bakeoff/oracle.py`, and
+    `tests/test_p3_bakeoff_isolation.py` forbids them elsewhere (with a negative control).
+  - Fair 6f–7f (`served.py`): twins from `tools.fitted.FittedADM1` and declared ranges;
+    feed-solids scatter estimated from the run's own assays, thresholds from the cell's
+    clean development runs. Equivalence with the registry's model is tested.
+  - Second label switched off (`combiner.SECOND_LABEL = False`).
+  - Coverage-ceiling table per scenario and cell (`reports/p3_bakeoff/ceiling/`).
+- **Second final test (replicates 340–379, scored once, frozen on development seeds).**
+  - Model-free, four cells: 337 right, 5 wrong (98.5%); 1 of 320 clean runs named.
+    B/B 78 / 1, C/B 83 / 2 (97.6%, under the target again), B/C 139 / 2, B/A 37 / 0.
+  - Fair 1–3 + 6f–7f: B/B 94 right / 0 wrong, C/B 157 / 3 (98.1%); no clean run named.
+  - Oracle 1–3 + 6–7: B/B 92 / 1, C/B 145 / 2; one clean run named at C/B.
+  - The fair twins lose nothing against the oracle. They cost 8–10 s per run; the
+    model-free pipeline 0.5–0.7 s.
+  - One run (S6-02, plant B, replicate 353) is refused by the fitted model's buffer; a
+    refused run now gets no twin statistics (`9e08589`), a crash fix made after seeing the
+    new seeds.
+- **Open.** The coordinator's answer on the `served.py` exception (it reaches
+  `compile_extended` and the feed mapping through `tools.fitted`); the wall-time number
+  for diagnosing everything (`timing.py`), which needs an idle machine.
+- **Next.** Replicates 300–339 and 340–379 are both spent: anything tuned from now on
+  needs new seeds. Candidates: cheaper twins (fewer than 30, or a coarser tolerance) to
+  bring the fair methods under a few seconds; the fair methods at B/C and B/A; C/B's
+  model-free precision, which sat at 97.5–97.6% on both tests.
