@@ -232,3 +232,91 @@ def test_the_out_of_sample_clean_rate_is_inside_the_bound():
     # the control: the largest clean statistic itself, as a threshold on raw values, is not
     # what bounds it; a threshold at the clean median flags half of all new runs
     assert score.top(score.Reference(runs[:n], keys).z(runs[n]))[1] > -10
+
+
+# ------------------------------------------------------------------ methods 8 and 9
+
+
+def _book(acetate, budget=2):
+    days = 201
+    return {"budget_units": budget, "assays": {"vfa_speciation": {
+        "unit_cost": 2, "turnaround_d": 3.0,
+        "values": {"vfa_ac": [acetate] * days, "vfa_pro": [0.01] * days}}}}  # fmt: skip
+
+
+def _clean_assays(n=40, seed=6):
+    from scripts.p3_bakeoff import arbiter
+
+    rng = np.random.default_rng(seed)
+    books = []
+    for _ in range(n):
+        b = _book(0.05)
+        for channel, level in (("vfa_ac", 0.05), ("vfa_pro", 0.01)):
+            b["assays"]["vfa_speciation"]["values"][channel] = list(
+                level * np.exp(0.1 * rng.normal(size=201)))  # fmt: skip
+        books.append(b)
+    return arbiter.CleanAssays.from_books(books)
+
+
+def test_one_assay_settles_a_structural_suspicion_either_way():
+    from scripts.p3_bakeoff import arbiter
+
+    clean = _clean_assays()
+    high = arbiter.arbitrate("structural", {}, arbiter.open_desk(_book(0.25)), clean, 200)
+    assert (high["settled"], high["label"], high["asked"]) == (
+        "named", "structural", ("vfa_speciation", 150))  # fmt: skip
+    # the control: the same suspicion on a digester whose acetate is ordinary is cleared
+    plain = arbiter.arbitrate("structural", {}, arbiter.open_desk(_book(0.05)), clean, 200)
+    assert (plain["settled"], plain["label"]) == ("cleared", "none")
+
+
+def test_the_arbiter_asks_once_inside_the_budget_and_has_no_plan_for_a_sensor():
+    from scripts.p3_bakeoff import arbiter
+
+    clean = _clean_assays()
+    desk = arbiter.open_desk(_book(0.25, budget=2))
+    assert arbiter.arbitrate("initial_state", {}, desk, clean, 200)["asked"][1] == 5
+    assert desk.spent == 2 and desk.asked == [("vfa_speciation", 5)]
+    with pytest.raises(arbiter.BudgetExceeded):
+        desk.request("vfa_speciation", 6)  # the budget is spent
+    poor = arbiter.open_desk(_book(0.25, budget=1))
+    broke = arbiter.arbitrate("structural", {}, poor, clean, 200)
+    assert broke["settled"] == "no_budget" and broke["label"] == "none"
+    assert arbiter.arbitrate("sensor", {}, arbiter.open_desk(_book(0.25)), clean, 200)[
+        "settled"] == "no_plan"  # fmt: skip
+    after = arbiter.plan("influent", {"candidate": "fog day 90"}, 200)
+    assert after == ("vfa_speciation", 92) and not hasattr(desk, "book")
+
+
+def test_the_combiner_keeps_statistics_with_power_and_reports_the_band():
+    from scripts.p3_bakeoff import combiner
+
+    rows = _clean(40, keys=("sensor.a", "influent.b", "structural.c"))
+    rows += [_faulted(f"s{i}", "sensor", **{"sensor.a": 40.0}) for i in range(8)]
+    rows += [_faulted(f"w{i}", "sensor", **{"sensor.a": 0.0}) for i in range(8)]
+    keys = combiner.select(rows)
+    assert keys == ["sensor.a"]  # the two statistics with no power are left out
+    det = combiner.fit(rows, keys, margin=1.75)
+    named = combiner.decide(det, _stats(**{"sensor.a": 40.0}))
+    assert named["label"] == "sensor" and not named["band"] and named["second"] is None
+    quiet = combiner.decide(det, _stats(**{"sensor.a": 0.0}))
+    assert quiet["label"] == "none" and not quiet["band"]  # the control abstains
+    # between the threshold and the margin: suspected, not named, handed to the arbiter
+    edge = det.reference.params["sensor.a"]
+    between = edge[2] + edge[3] * det.threshold * 1.3
+    band = combiner.decide(det, _stats(**{"sensor.a": between}))
+    assert band["label"] == "none" and band["band"] and band["suspect"] == "sensor"
+
+
+def test_a_second_label_is_reported_only_after_explain_away():
+    from scripts.p3_bakeoff import combiner
+
+    rows = _clean(40, keys=("sensor.a", "influent.b"))
+    det = combiner.fit(rows, ["sensor.a", "influent.b"], margin=1.5)
+    both = {"sensor.a": {"value": 600.0}, "influent.b": {"value": 50.0}}
+    assert combiner.decide(det, both)["second"]["label"] == "influent"
+    # the same reading, but the second statistic is explained by the first: named once
+    given = {"lead": "sensor.a", "value": 0.1}
+    explained = {"sensor.a": {"value": 600.0}, "influent.b": {"value": 50.0, "given": given}}
+    out = combiner.decide(det, explained)
+    assert out["label"] == "sensor" and out["second"] is None

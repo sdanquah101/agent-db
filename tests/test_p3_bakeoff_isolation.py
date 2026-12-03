@@ -28,8 +28,10 @@ from tests.conftest import REPO_ROOT
 
 PACKAGE = REPO_ROOT / "scripts" / "p3_bakeoff"
 DIAGNOSER_SIDE = ("visible", "contract", "series", "virtual_ph", "sawtooth", "balances",
-                  "features", "fastsim", "twins", "twin_stats", "signatures")  # fmt: skip
-SCORING_SIDE = ("jobs", "generate", "run_features", "score", "report", "fastsim_report")
+                  "features", "fastsim", "twins", "twin_stats", "signatures",
+                  "arbiter")  # fmt: skip
+SCORING_SIDE = ("jobs", "generate", "run_features", "score", "report", "fastsim_report",
+                "combiner")
 
 FORBIDDEN_IMPORTS = (
     "scenarios", "sim.run", "sim.faults", "sim.influent", "eval", "distinguish", "workflows",
