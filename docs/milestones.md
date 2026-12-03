@@ -4791,3 +4791,40 @@ was cut).** This follows the lead's "merge 58".
   coordinator on #53 with three options; the PR opens once they rule.
 - **Next (the lead's "do it", 2026-12-01):** the coordinator's review. The power study of the
   per-label admission tests comes first, ahead of §8 PRs 4, 6 and 7.
+
+### Session 2026-12-03 — the P3 bake-off: fast, purpose-built diagnosers (`claude/p3-fast-diagnosers-bakeoff`, from the unmerged `claude/p2-label-power-study` at `b8ff888`; draft PR #60; work in progress)
+
+*"P3" here is the fast diagnosers, not the proposal's deferred reinforcement-learning P3
+(decisions, 2026-12-03). A component session; the coordinator is
+`session_01Cu6G2kQjP2QSzvtkyP8cPr`. No model call.*
+
+- **Done.**
+  - `scripts/p3_bakeoff/`: a restart-safe observation generator (development replicates
+    200–239, final test 300–339, nine held-out variants built in memory), the visible-run
+    loader, and the launch's methods 1 to 3: virtual pH by charge balance, the
+    cadence-searching recalibration sawtooth filter (plus flatline, step, drift), and
+    balance triangulation (a per-run feed-to-gas regression, feed-assay windows and trends,
+    missingness, levels).
+  - The scoring side: the power study's clean-only calibration with a naming margin, tables
+    per fault type beside P0, a compact per-run CSV.
+  - Method 5, the fast stand-in (`fastsim.py`): 67 times faster than `sim/` on a 200-day
+    Plant B truth at 2.4% of the declared noise (208 times at 10%); the right-hand side
+    agrees with `sim.adm1`'s to 1e-12.
+  - Method 6, personal clean twins (`twins.py`, `twin_stats.py`): about 0.15 s per twin.
+  - Tests: `tests/test_p3_bakeoff_isolation.py` (rule 1, with negative controls),
+    `tests/test_p3_fastsim.py`, `tests/test_p3_bakeoff_methods.py`.
+- **First result (development seeds, B/B, methods 1–3, naming margin 1.5; indicative).**
+  94 of 480 faulted runs named right, 1 wrong (precision 98.9%), 0 of 80 clean runs named.
+  The pH drift (40 of 40) and the CH4 flatline (39 of 40) carry it; informative
+  missingness 9, moisture drift 4. P0 on the same cell: 1 of 9 scenarios. The nine generic
+  statistics: 0 of 42 (the launch brief's figure).
+- **What does not work, model-free at B/B:** the 8% gas-meter step (S2-03, S8-01), the
+  hydrolysis change (S5-02), the mislabelled feed (S3-01), the single unrecorded delivery
+  (S3-02), the biomass mis-initialisation (S4-01; visible at tier C), imperfect mixing
+  (S6-03; visible at tier C). S6-02 leaves the record unchanged.
+- **Blocked / open (both put to the coordinator on PR #60).**
+  - Whether a diagnoser may know which extensions the fitted model carries (S6-02).
+  - Whether the twins may draw from the generator's declared statistics.
+- **Next.** Score methods 6 (twins) on the development seeds; build 7 (sensitivity
+  signatures), 8 (assay arbiter) and 9 (the combiner); cells C/B, B/C, B/A; then the
+  final-test seeds and the variants, once.

@@ -9860,3 +9860,89 @@ Every table states the bound that goes with its n.
 
 **Nothing was rerun.** The runs keep their statistics, and only the calibration and the table
 changed. No faulted outcome had been looked at.
+
+## 2026-12-03 — The P3 bake-off: fast, purpose-built diagnosers tested head to head (the lead's "launch")
+
+**What "P3" means here.** The fast diagnosers of `scripts/p3_bakeoff/`. It is **not** the
+proposal's deferred reinforcement-learning P3; nothing here learns a policy and no model is
+called.
+
+**Why.** P0 names the right fault in 8 of 66 faulted runs and says "none" in 44. The
+evaluator's best case (`docs/distinguishability.md`) finds the truth distinguishable in 48 of
+66. The power study's nine generic after-fit statistics raise the true label on 0 of 42
+faulted runs at B/B. The lead asked for fast specialists built for each fault's own
+signature, with a stated target: precision of at least 98% when a fault is named, abstention
+otherwise, at most 5% of clean runs raising any label, seconds per run or less.
+
+**Built on an unmerged branch.** `claude/p3-fast-diagnosers-bakeoff` is cut from
+`claude/p2-label-power-study` at `b8ff888`, by the launch brief. It reuses that branch's
+calibration rule and does not edit `scripts/p2_label_tests.py`.
+
+**Decisions.**
+
+1. **Two sides, kept apart (rule 1).** Diagnoser-side modules read a run through
+   `scripts/p3_bakeoff/visible.py` only: the four observation files and six fields of the
+   redacted manifest (plant, tier, horizon, day count, calendar phase). The scoring side
+   reads truth labels from `scenarios/*.yaml` through the generator's own job index. Nothing
+   reads `truth_store/`: each generation job deletes its truth store unread.
+   `tests/test_p3_bakeoff_isolation.py` checks the imports statically, the loader's refusals
+   at run time, and that the statistics are identical for a copy of the run with no truth
+   store beside it; each check has a negative control.
+2. **The recalibration cadence is searched, not read.** The redacted manifest does not
+   carry it, and neither does the contract the runner hands a workflow
+   (`tools.workflow_config.sandbox_config`: noise `cv`, `sd_abs`, drift bound and sd, plant
+   geometry). The sawtooth filter searches period (14 to 100 d) and phase.
+3. **The declared contract a diagnoser uses:** the declared sensor noise, the declared
+   plant geometry, and the fitted model's declared acid-base constants (for virtual pH).
+4. **Calibration: the power study's rule, with two changes that do not touch its bound.**
+   Robust z against the cell's clean runs; a run's score is its largest z; the threshold is
+   the second-largest leave-one-out clean score; bound 2/(n+1). The changes: a two-sided
+   statistic is folded about the clean median, and the scale of a statistic is its
+   third-largest clean excursion above the clean median (`upper`), with a count's own
+   resolution as a floor. The bound holds for any score that treats the clean runs
+   exchangeably, and `tests/test_p3_bakeoff_methods.py` measures it on Gaussian and
+   heavy-tailed noise.
+5. **A naming margin of 1.5, chosen on the development seeds.** A fault is named only when
+   the score exceeds 1.5 times the threshold. Reason: at margin 1 the clean rate is inside
+   5%, but about 2% of other-fault runs also cross the threshold, and with coverage near
+   30% that alone holds precision near 93%. The threshold still comes from clean runs
+   only; the margin is a design constant, and the final-test seeds are what tests it.
+6. **The answer of a run** is the label of its single most anomalous statistic, or an
+   abstention. That is the explain-away rule in its simplest form: one fault tripping
+   several specialists is named once. A named answer is right when it is in the scenario's
+   truth label set (S4-02 carries two).
+7. **Seeds.** Development replicates 200 to 239, final test 300 to 339 (scored once),
+   and nine held-out variants with other onsets and magnitudes, built in memory with
+   `model_copy` on the scenario objects; `scenarios/` is not edited.
+8. **The fast stand-in lives outside `sim/`** (`scripts/p3_bakeoff/fastsim.py`): a
+   numba-compiled port of the extended right-hand side, every number read off the model
+   `sim.adm1` compiles, with its own extrapolated implicit Euler integrator.
+   `tests/test_p3_fastsim.py` holds it to `sim/`. `numba` is an optional extra (`fast`);
+   nothing under `sim/`, `tools/` or `workflows/` imports it.
+9. **Personal clean twins draw from declared configuration.** A twin takes the run's own
+   feed log and solids assays and draws the rest from the feed catalogue's declared
+   spread, the generator's declared solids scatter, the plant's declared volume-error
+   range and the staging constants of `configs/runs/harness.yaml`. These are the same for
+   every run and carry no run's truth, but the generator's statistics are not on the
+   brief's list of what a diagnoser may read. Put to the coordinator on PR #60; twin
+   results are reported separately so they can be dropped.
+
+**Findings recorded here because they bound what any diagnoser can do.**
+
+- S6-02 (precipitation omitted from the *fitted* model) leaves the record unchanged: the
+  truth always precipitates (`sim/faults/plan.py`). A diagnoser reading observations alone
+  cannot see it. Put to the coordinator on PR #60.
+- Clean runs already carry unrecorded deliveries, mis-logged masses and per-delivery
+  solids scatter (30% on FOG, which is over half of Plant B's COD and is assayed weekly).
+  A feed-to-gas regression therefore has a day-to-day residual near 24%, and an 8%
+  gas-meter step is about two standard errors even when its day is known.
+
+**Alternatives considered.**
+- One threshold per statistic at the clean maximum: its family-wise bound is k/(n+1) for k
+  statistics, above 5% for more than four statistics at n = 80. Rejected for the joint rule.
+- Tuning a threshold per statistic on the other-fault runs: rejected, thresholds come from
+  clean runs only.
+- Reading the tier's recalibration interval from `configs/observation/sensors.yaml`:
+  rejected, a workflow is not handed it.
+- Porting the stand-in by re-typing the model's constants: rejected, they are read off the
+  compiled model so the stand-in cannot drift from `sim/`.
