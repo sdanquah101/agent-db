@@ -42,8 +42,25 @@ Z90 = 1.2816
 
 
 def load(store: Path, tag: str) -> list[dict[str, Any]]:
-    """Every result of a tag."""
-    return [json.loads(p.read_text()) for p in sorted((store / "features" / tag).glob("*.json"))]
+    """Every result of a tag; ``a+b`` merges the statistics of two tags run by run.
+
+    A run missing from any of the merged tags is left out, so every row carries every
+    method's statistics.
+    """
+    tags = tag.split("+")
+    merged: dict[str, dict[str, Any]] = {}
+    for i, name in enumerate(tags):
+        seen = set()
+        for p in sorted((store / "features" / name).glob("*.json")):
+            row = json.loads(p.read_text())
+            seen.add(p.name)
+            if i == 0:
+                merged[p.name] = row
+            elif p.name in merged:
+                merged[p.name]["statistics"].update(row["statistics"])
+                merged[p.name]["seconds"].update(row["seconds"])
+        merged = {k: v for k, v in merged.items() if k in seen}
+    return list(merged.values())
 
 
 def label_of(key: str) -> str:

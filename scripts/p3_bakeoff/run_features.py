@@ -21,7 +21,9 @@ from scripts.p3_bakeoff import features  # noqa: E402
 from scripts.p3_bakeoff.generate import DEFAULT_STORE, write_json  # noqa: E402
 
 
-def drive(store: Path, which: str, part: str, tag: str) -> int:
+def drive(store: Path, which: str, part: str, tag: str,
+          methods: tuple[str, ...] = features.MODEL_FREE, tiers: tuple[str, ...] = ("A", "B", "C"),
+          plants: tuple[str, ...] = ("B", "C")) -> int:  # fmt: skip
     """Compute every missing result of a set; returns how many were written."""
     i, n = (int(x) for x in part.split("/"))
     done = 0
@@ -29,13 +31,13 @@ def drive(store: Path, which: str, part: str, tag: str) -> int:
         if zlib.crc32(path.name.encode()) % n != i:  # by name: the index grows while we run
             continue
         job = json.loads(path.read_text())
-        if job["set"] != which:
+        if job["set"] != which or job["plant"] not in plants:
             continue
         for tier, run_id in job["runs"].items():
             out = store / "features" / tag / f"{job['job']}-{tier}.json"
-            if out.is_file():
+            if tier not in tiers or out.is_file():
                 continue
-            result = features.compute_dir(store / "runs" / run_id)
+            result = features.compute_dir(store / "runs" / run_id, methods)
             meta = {k2: job[k2] for k2 in ("job", "scenario", "base", "plant", "replicate",
                                            "set", "truth")}  # fmt: skip
             write_json(out, {**meta, "tier": tier, **result})
@@ -44,14 +46,18 @@ def drive(store: Path, which: str, part: str, tag: str) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """``--set dev|final|variant [--part i/n] [--tag name]``."""
+    """``--set dev|final|variant [--part i/n] [--tag name] [--methods ..] [--tiers ..]``."""
     ap = argparse.ArgumentParser(prog="p3_bakeoff.run_features")
     ap.add_argument("--store", type=Path, default=DEFAULT_STORE)
     ap.add_argument("--set", dest="which", required=True)
     ap.add_argument("--part", default="0/1")
     ap.add_argument("--tag", default=None, help="results folder (default: the set's name)")
+    ap.add_argument("--methods", default=",".join(features.MODEL_FREE))
+    ap.add_argument("--tiers", default="A,B,C")
+    ap.add_argument("--plants", default="B,C")
     a = ap.parse_args(argv)
-    print(drive(a.store, a.which, a.part, a.tag or a.which))
+    print(drive(a.store, a.which, a.part, a.tag or a.which, tuple(a.methods.split(",")),
+                tuple(a.tiers.split(",")), tuple(a.plants.split(","))))
     return 0
 
 

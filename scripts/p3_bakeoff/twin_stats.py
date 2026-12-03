@@ -123,10 +123,20 @@ def seeds(run: VisibleRun, k: int) -> list[int]:
     return [base * 1000 + i for i in range(k)]
 
 
-def scores(run: VisibleRun, k: int = N_TWINS, rtol: float = 1e-2) -> dict[str, dict[str, Any]]:
-    """The personal z of every shape statistic, against ``k`` twins."""
-    clones = [twins.twin(run, s, rtol) for s in seeds(run, k)]
-    res = residuals(run, clones)
+def clone(run: VisibleRun, k: int = N_TWINS, rtol: float = 1e-2) -> list[VisibleRun]:
+    """The run's ``k`` twins."""
+    return [twins.twin(run, s, rtol) for s in seeds(run, k)]
+
+
+def scores(run: VisibleRun, k: int = N_TWINS, rtol: float = 1e-2,
+           res: dict[str, np.ndarray] | None = None) -> dict[str, dict[str, Any]]:  # fmt: skip
+    """The personal z of every shape statistic, against ``k`` twins.
+
+    ``res`` takes residuals already computed (the signatures share one set of twins).
+    """
+    if res is None:
+        res = residuals(run, clone(run, k, rtol))
+    k = next(iter(res.values())).shape[0] - 1 if res else k
     mine = shapes(run, res, 0)
     theirs = [shapes(run, res, i) for i in range(1, k + 1)]
     out: dict[str, dict[str, Any]] = {}

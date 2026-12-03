@@ -102,9 +102,29 @@ def solids(run: VisibleRun, feed: str, ctx: Context, rng: np.random.Generator,
     return np.exp(log_ts + sd * rng.normal(size=n))
 
 
+def nominal_solids(run: VisibleRun, ctx: Context, n: int) -> dict[str, np.ndarray]:
+    """Each feed's total solids per day as its assays alone say (no draw)."""
+    out = {}
+    for feed in ctx.feed_ids:
+        got = run.assays.get((feed, "ts"))
+        if got is None or got[0].size == 0:
+            out[feed] = np.full(n, ctx.catalogue.feeds[feed].ts)
+            continue
+        t, _report, value, _unit = got
+        ok = np.isfinite(value) & (value > 0)
+        out[feed] = np.exp(np.interp(np.arange(n, dtype=float), t[ok], np.log(value[ok])))
+    return out
+
+
 def influent(run: VisibleRun, ctx: Context, fractions: dict[str, Any],
-             rng: np.random.Generator) -> dict[str, Any]:  # fmt: skip
-    """The twin's fed influent: the logged masses at drawn solids, through the blend tank."""
+             ts: dict[str, np.ndarray], extra: tuple[str, int, float] | None = None,
+             window: tuple[str, int, int, Any] | None = None) -> dict[str, Any]:  # fmt: skip
+    """The fed influent: the logged masses at the given solids, through the blend tank.
+
+    ``extra`` adds one delivery the log does not show, ``(feed, day, kg wet)``; ``window``
+    gives one feed another fractionation over ``[start, end)`` days. Both are for the
+    signatures of :mod:`scripts.p3_bakeoff.signatures`; a twin uses neither.
+    """
     from sim.adm1.schema import Influent
     from sim.influent.mapping import feed_concentrations
     from sim.plants.equalisation import apply_equalisation
@@ -123,10 +143,14 @@ def influent(run: VisibleRun, ctx: Context, fractions: dict[str, Any],
         if logged is not None:
             mass[: min(n, logged.size)] = np.nan_to_num(logged[:n])
         recipe[feed] = float(mass[: min(n, REFERENCE_WINDOW_D)].mean())
-        ts = solids(run, feed, ctx, rng, n)
+        if extra is not None and extra[0] == feed and 0 <= extra[1] < n:
+            mass[extra[1]] += extra[2]
         q = mass / spec.density
         for d in np.flatnonzero(q > 0):
-            c = feed_concentrations(spec, fractions[feed], float(ts[d]))
+            frac = fractions[feed]
+            if window is not None and window[0] == feed and window[1] <= d < window[2]:
+                frac = window[3]
+            c = feed_concentrations(spec, frac, float(ts[feed][d]))
             q_total[d] += q[d]
             load_total[d] += q[d] * c
             if feed in buffered:
@@ -142,26 +166,45 @@ def influent(run: VisibleRun, ctx: Context, fractions: dict[str, Any],
     return {"influent": series, "recipe": recipe}
 
 
-def simulate(run: VisibleRun, seed: int, rtol: float = 1e-2) -> dict[str, Any]:
-    """One twin's truth channels (daily), from a seed.
+BIOMASS = ("X_su", "X_aa", "X_fa", "X_c4", "X_pro", "X_ac", "X_h2", "X_sao")
+"""The states a mis-initialised digester has too little of (``sim.faults``' own list)."""
 
-    Returns ``channels`` (the simulator's own channel series on the stand-in's
-    trajectory) and what was drawn.
+
+def simulate_given(
+    run: VisibleRun, *, fractions: dict[str, Any], volume_error: float,
+    ts: dict[str, np.ndarray], kinetics: tuple[int, dict[str, float]] | None = None,
+    biomass: float = 1.0, extra: tuple[str, int, float] | None = None,
+    window: tuple[str, int, int, Any] | None = None, rtol: float = 1e-2,
+) -> Any:  # fmt: skip
+    """The truth channels (daily) of one fully specified clean digester on this run's log.
+
+    Args:
+        run: The run whose feed log and assays are used.
+        fractions: Each feed's COD fractionation.
+        volume_error: Relative error of the active volume against the declared one.
+        ts: Each feed's total solids per day.
+        kinetics: ``(onset day, {parameter: factor})``, a kinetic change from that day.
+        biomass: Factor on every biomass state at day 0.
+        extra: One unlogged delivery ``(feed, day, kg wet)``.
+        window: One feed's fractionation over a window ``(feed, start, end, fractionation)``.
+        rtol: The stand-in's relative tolerance.
+
+    Returns:
+        The simulator's own channel series on the stand-in's trajectory.
     """
     from sim.adm1 import compile_extended, extended_state, load_initial_state
     from sim.adm1.extensions import ExtendedResult, derived_extended
-    from sim.adm1.schema import N_STATES, SolverStats
-    from sim.influent import sample_true_fractionations, truth_parameters
+    from sim.adm1.schema import N_STATES, PlantGeometry, SolverStats
+    from sim.influent import truth_parameters
     from sim.influent.mapping import extension_influent, mix_feeds
     from sim.observation import channel_series, influent_inert_cod_equivalent
-    from sim.plants import sample_hidden_geometry, true_geometry
 
     ctx = context(run.plant)
-    rng = np.random.default_rng([int(seed), 7])
-    fractions = sample_true_fractionations(ctx.catalogue, ctx.feed_ids, int(seed)).fractionations
-    hidden = sample_hidden_geometry(ctx.plant, int(seed))
-    geometry = true_geometry(ctx.plant, hidden)
-    fed = influent(run, ctx, fractions, rng)
+    geometry = PlantGeometry(
+        V_liq=ctx.plant.geometry.V_liq_declared * (1.0 + volume_error),
+        V_gas=ctx.plant.geometry.V_gas, T_op=ctx.plant.temperature.setpoint_K,
+    )  # fmt: skip
+    fed = influent(run, ctx, fractions, ts, extra, window)
     recipe = fed["recipe"]
     params = truth_parameters(ctx.params, ctx.catalogue, recipe, fractions)
     enabled = tuple(ctx.plant.truth_model.extensions)
@@ -178,22 +221,57 @@ def simulate(run: VisibleRun, seed: int, rtol: float = 1e-2) -> dict[str, Any]:
     burn_days = float(ctx.staging["burn_in_days"])
     burn = fast.simulate(y0, np.array([0.0, burn_days]), burn_conc[None, :],
                          np.array([burn_q]), u_ext, rtol=rtol, atol=rtol * 1e-3)  # fmt: skip
+    start = burn["y"][:, -1].copy()
+    if biomass != 1.0:
+        start[[i for i, name in enumerate(model.state_names) if name in BIOMASS]] *= biomass
     series = fed["influent"]
     n = series.q.size
     edges = np.arange(0.0, n + 1.0)
-    out = fast.simulate(burn["y"][:, -1], edges, series.concentrations, series.q, u_ext,
-                        rtol=rtol, atol=rtol * 1e-3)  # fmt: skip
-    if not (burn["success"] and out["success"]):
-        raise RuntimeError("the stand-in failed to integrate a twin")
-    stats = SolverStats(nfev=out["n_rhs"], njev=0, nlu=0, n_steps=out["n_steps"], n_segments=n,
-                        min_step=0.0, max_step=1.0, wall_s=0.0)  # fmt: skip
-    result = ExtendedResult(t=edges, y=out["y"], state_names=model.state_names,
-                            derived=derived_extended(out["y"], model), success=True, message="",
+    cut = n if kinetics is None else int(np.clip(kinetics[0], 0, n))
+    parts, ok, steps, calls = [start[:, None]], burn["success"], 0, 0
+    state = start
+    for lo, hi, changed in ((0, cut, False), (cut, n, True)):
+        if hi <= lo:
+            continue
+        engine = fast
+        if changed:
+            kin = params.kinetics.model_copy(update={
+                k: getattr(params.kinetics, k) * f for k, f in kinetics[1].items()})  # fmt: skip
+            engine = fastsim.pack(compile_extended(
+                params.model_copy(update={"kinetics": kin}), geometry, ctx.matrix, ctx.solver,
+                ctx.extensions, enabled))  # fmt: skip
+        out = engine.simulate(state, edges[lo : hi + 1], series.concentrations[lo:hi],
+                              series.q[lo:hi], u_ext, rtol=rtol, atol=rtol * 1e-3)  # fmt: skip
+        parts.append(out["y"][:, 1:])
+        state = out["y"][:, -1]
+        ok, steps, calls = ok and out["success"], steps + out["n_steps"], calls + out["n_rhs"]
+    if not ok:
+        raise RuntimeError("the stand-in failed to integrate a clean digester")
+    y = np.concatenate(parts, axis=1)
+    stats = SolverStats(nfev=calls, njev=0, nlu=0, n_steps=steps, n_segments=n, min_step=0.0,
+                        max_step=1.0, wall_s=0.0)  # fmt: skip
+    result = ExtendedResult(t=edges, y=y, state_names=model.state_names,
+                            derived=derived_extended(y, model), success=True, message="",
                             stats=stats)  # fmt: skip
     inert = influent_inert_cod_equivalent(ctx.catalogue, recipe, fractions)
     # the ash tracer is not carried: digestate TS is the one channel a twin does not have
-    channels = channel_series(result, T_op=geometry.T_op, inert_cod_equivalent=inert,
-                              ash=np.zeros(edges.size), physchem=params.physchem)  # fmt: skip
+    return channel_series(result, T_op=geometry.T_op, inert_cod_equivalent=inert,
+                          ash=np.zeros(edges.size), physchem=params.physchem)  # fmt: skip
+
+
+def simulate(run: VisibleRun, seed: int, rtol: float = 1e-2) -> dict[str, Any]:
+    """One twin's truth channels (daily), from a seed: every hidden quantity drawn afresh."""
+    from sim.influent import sample_true_fractionations
+    from sim.plants import sample_hidden_geometry
+
+    ctx = context(run.plant)
+    rng = np.random.default_rng([int(seed), 7])
+    fractions = sample_true_fractionations(ctx.catalogue, ctx.feed_ids, int(seed)).fractionations
+    hidden = sample_hidden_geometry(ctx.plant, int(seed))
+    n = n_days(run) - 1
+    ts = {feed: solids(run, feed, ctx, rng, n) for feed in ctx.feed_ids}
+    error = float(hidden.error_fraction)
+    channels = simulate_given(run, fractions=fractions, volume_error=error, ts=ts, rtol=rtol)
     return {"channels": channels, "volume_error": float(hidden.error_fraction)}
 
 

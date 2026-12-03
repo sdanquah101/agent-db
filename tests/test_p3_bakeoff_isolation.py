@@ -28,7 +28,7 @@ from tests.conftest import REPO_ROOT
 
 PACKAGE = REPO_ROOT / "scripts" / "p3_bakeoff"
 DIAGNOSER_SIDE = ("visible", "contract", "series", "virtual_ph", "sawtooth", "balances",
-                  "features", "fastsim", "twins", "twin_stats")  # fmt: skip
+                  "features", "fastsim", "twins", "twin_stats", "signatures")  # fmt: skip
 SCORING_SIDE = ("jobs", "generate", "run_features", "score", "report", "fastsim_report")
 
 FORBIDDEN_IMPORTS = (
