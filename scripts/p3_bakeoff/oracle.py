@@ -1,21 +1,21 @@
-"""Method 6: personal clean twins.
+"""ORACLE twins: clean digesters built with the truth model and the generator's distributions.
 
-Runs differ from each other more than the faults shift them, mostly because each run has
-its own deliveries. A twin is a **fault-free digester fed this run's own feed log**: the
-logged masses and the run's own solids assays, a fresh draw of everything a workflow is
-not told (each feed's true fractionation about its catalogue entry, the solids of the
-deliveries nobody assayed, the active-volume error), integrated by the fast stand-in from
-a burn-in on the log's mean recipe, and observed through the declared instrument model
-with fresh noise, drift and gaps. Many twins make a **personal null**: what this run's
-record would look like if nothing were wrong, given what was actually fed.
+**This is an upper bound, not a workflow** (the coordinator's ruling, 2026-12-03). A twin
+here is a fault-free digester fed the run's own feed log, but it is built with machinery no
+workflow is given: the plant's *truth* extensions compiled as the truth model, the truth
+parameters' inert nitrogen (``sim.influent.truth_parameters``), each feed's fractionation
+drawn by the generator's own sampler, the active-volume error drawn by the harness's own
+sampler, the generator's declared solids scatter for deliveries nobody assayed, the staging
+constants of ``configs/runs/harness.yaml``, and the simulator's own observation model with
+its drift, gaps and recalibration. Every other workflow (P0, P1, P2) gets the *fitted*
+model through the registry and none of these distributions.
 
-Everything a twin is built from is declared and the same for every run: the plant
-contract, the feed catalogue and its declared spread, the generator's declared delivery
-statistics, the model's parameters and extensions, the staging constants of
-``configs/runs/harness.yaml`` and the sensor specifications. Nothing of the run is read
-but its visible record. Two things the truth generator does are left out on purpose and
-said so in the report: a twin has no unrecorded delivery and no mis-logged mass (it takes
-the log at its word).
+So every number produced with this module is labelled "oracle" wherever it appears. The
+fair counterpart is :mod:`scripts.p3_bakeoff.served`. Nothing of a run is read here but its
+visible record; what makes it an oracle is what it knows about how the benchmark is made.
+A twin has no unrecorded delivery and no mis-logged mass (it takes the log at its word).
+
+This is the one module of the package that imports the truth machinery of ``sim/``.
 """
 
 from __future__ import annotations
@@ -301,3 +301,42 @@ def twin(run: VisibleRun, seed: int, rtol: float = 1e-2) -> VisibleRun:
     """One clean twin of ``run``: its feed log and assays, a fresh digester and instruments."""
     sim = simulate(run, seed, rtol)
     return dataclasses.replace(run, sensors=observe(run, sim["channels"], seed))
+
+
+# ------------------------------------------------------------------ the backend interface
+
+
+def feeds(run: VisibleRun) -> tuple[str, ...]:
+    """The plant's feed ids, in plant order."""
+    return context(run.plant).feed_ids
+
+
+def nominal(run: VisibleRun) -> dict[str, Any]:
+    """The nominal digester: catalogue fractionations, declared volume, assayed solids."""
+    ctx = context(run.plant)
+    return {
+        "fractions": {f: ctx.catalogue.feeds[f].fractionation for f in ctx.feed_ids},
+        "volume_error": 0.0,
+        "ts": nominal_solids(run, ctx, n_days(run) - 1),
+    }
+
+
+def channels(run: VisibleRun, rtol: float = 1e-2, **settings: Any) -> Any:
+    """The channel series of one fully specified digester (:func:`simulate_given`)."""
+    return simulate_given(run, rtol=rtol, **settings)
+
+
+def channel_of(run: VisibleRun, sensor: str) -> str:
+    """The channel a sensor reads."""
+    return context(run.plant).observation.sensors[sensor].channel
+
+
+def scores(run: VisibleRun) -> dict[str, Any]:
+    """Oracle methods 6 and 7 on one set of oracle twins."""
+    import sys
+
+    from scripts.p3_bakeoff import signatures, twin_stats
+
+    backend = sys.modules[__name__]
+    res = twin_stats.residuals(run, twin_stats.clone(run, backend=backend))
+    return {**twin_stats.scores(run, res=res), **signatures.scores(run, backend, res=res)}

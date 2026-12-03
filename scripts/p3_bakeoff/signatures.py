@@ -31,7 +31,6 @@ from typing import Any
 
 import numpy as np
 
-from scripts.p3_bakeoff import twins
 from scripts.p3_bakeoff.series import n_days
 from scripts.p3_bakeoff.twin_stats import CHANNELS, LINEAR, N_TWINS, clone, residuals
 from scripts.p3_bakeoff.visible import VisibleRun
@@ -65,28 +64,28 @@ def _shifted(frac: Any, to_inert: float) -> Any:
 class Signatures:
     """The nominal trace of a run and the signature of every simulated cause."""
 
-    def __init__(self, run: VisibleRun, names: list[str], rtol: float = 1e-2) -> None:
-        """Simulate the nominal digester and each cause on ``run``'s own feed log."""
-        self.run, self.names = run, names
-        self.ctx = twins.context(run.plant)
+    def __init__(self, run: VisibleRun, names: list[str], backend: Any,
+                 rtol: float = 1e-2) -> None:  # fmt: skip
+        """Simulate the nominal digester and each cause on ``run``'s own feed log.
+
+        ``backend`` is the module that simulates: the fair ``served`` or the ``oracle``.
+        """
+        self.run, self.names, self.backend = run, names, backend
+        self.feed_ids = tuple(backend.feeds(run))
         self.n = n_days(run) - 1
         self.rtol = rtol
-        self.base = {
-            "fractions": {f: self.ctx.catalogue.feeds[f].fractionation for f in self.ctx.feed_ids},
-            "volume_error": 0.0,
-            "ts": twins.nominal_solids(run, self.ctx, self.n),
-        }
+        self.base = backend.nominal(run)
         self.sizes = [run.sensors[name].t.size for name in names]
         self.nominal = self._trace()
         self.sims = 1
 
     def _trace(self, **changes: Any) -> np.ndarray:
-        channels = twins.simulate_given(self.run, **{**self.base, **changes}, rtol=self.rtol)
+        channels = self.backend.channels(self.run, rtol=self.rtol, **{**self.base, **changes})
         parts = []
         for name in self.names:
             s = self.run.sensors[name]
             day = np.clip(np.round(s.t).astype(int), 0, self.n)
-            channel = self.ctx.observation.sensors[name].channel
+            channel = self.backend.channel_of(self.run, name)
             parts.append(_f(name, np.asarray(channels[channel])[day]))
         return np.concatenate(parts)
 
@@ -106,7 +105,7 @@ class Signatures:
     def nuisances(self) -> dict[str, np.ndarray]:
         """What a clean run is free to differ in: volume, and each feed's strength and inerts."""
         out = {"volume": self.of(volume_error=0.10)}
-        for feed in self.ctx.feed_ids:
+        for feed in self.feed_ids:
             ts = dict(self.base["ts"])
             ts[feed] = ts[feed] * 1.2
             out[f"strength:{feed}"] = self.of(ts=ts)
@@ -126,7 +125,7 @@ class Signatures:
             f"x{b}": self.of(biomass=b) for b in (0.5, 0.25)}  # fmt: skip
         unrecorded: dict[str, np.ndarray] = {}
         window: dict[str, np.ndarray] = {}
-        for feed in self.ctx.feed_ids:
+        for feed in self.feed_ids:
             logged = np.nan_to_num(self.run.feed_log.get(feed, np.zeros(1)))
             if not (logged > 0).any():
                 continue
@@ -242,15 +241,16 @@ def decompose(res: dict[str, np.ndarray], sig: Signatures) -> dict[str, dict[str
     return out
 
 
-def scores(run: VisibleRun, k: int = N_TWINS, rtol: float = 1e-2,
+def scores(run: VisibleRun, backend: Any, k: int = N_TWINS, rtol: float = 1e-2,
            res: dict[str, np.ndarray] | None = None) -> dict[str, dict[str, Any]]:  # fmt: skip
     """The decomposition's statistics for one run (personal z per family)."""
     if res is None:
-        res = residuals(run, clone(run, k, rtol))
+        res = residuals(run, clone(run, k, rtol, backend=backend))
+    k = next(iter(res.values())).shape[0] - 1 if res else k
     names = [name for name in CHANNELS if name in res]
     if not names:
         return {}
-    sig = Signatures(run, names, rtol)
+    sig = Signatures(run, names, backend, rtol)
     out = decompose({name: res[name] for name in names}, sig)
     for entry in out.values():
         entry["simulations"] = sig.sims + k

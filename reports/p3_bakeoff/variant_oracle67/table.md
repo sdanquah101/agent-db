@@ -1,4 +1,6 @@
-# Frozen on `dev+dev_model`, scored on `variant+variant_model` (methods 1-3, methods 6-7; naming margin 1.75)
+# Frozen on `dev+dev_oracle`, scored on `variant+variant_oracle` (methods 1-3, twins+signatures; naming margin 1.75)
+
+**ORACLE UPPER BOUND, not a workflow result.** The twins and signatures in these tables are built with the truth model and the generator's distributions (`scripts/p3_bakeoff/oracle.py`), which no workflow is given.
 
 ## B/B
 

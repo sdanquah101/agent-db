@@ -1,5 +1,8 @@
 """Method 6's statistics: a run judged against its own clean twins.
 
+Backend-agnostic: the twins come from a backend module, the fair
+:mod:`scripts.p3_bakeoff.served` or the oracle :mod:`scripts.p3_bakeoff.oracle`.
+
 For every channel the run's record is compared with the mean of its twins, sample by
 sample (in the log for the multiplicative channels). What is left, ``r``, has the run's own
 feed dynamics taken out, so the shapes a fault leaves are looked for in ``r``:
@@ -24,7 +27,6 @@ from typing import Any
 
 import numpy as np
 
-from scripts.p3_bakeoff import twins
 from scripts.p3_bakeoff.balances import burst
 from scripts.p3_bakeoff.series import n_days, slope_t, welch_at, welch_scan
 from scripts.p3_bakeoff.visible import VisibleRun
@@ -126,9 +128,11 @@ def seeds(run: VisibleRun, k: int) -> list[int]:
     return [base * 1000 + i for i in range(k)]
 
 
-def clone(run: VisibleRun, k: int = N_TWINS, rtol: float = 1e-2) -> list[VisibleRun]:
-    """The run's ``k`` twins."""
-    return [twins.twin(run, s, rtol) for s in seeds(run, k)]
+def clone(
+    run: VisibleRun, k: int = N_TWINS, rtol: float = 1e-2, *, backend: Any
+) -> list[VisibleRun]:
+    """The run's ``k`` twins, built by ``backend`` (the fair ``served`` or the ``oracle``)."""
+    return [backend.twin(run, s, rtol) for s in seeds(run, k)]
 
 
 def scores(run: VisibleRun, k: int = N_TWINS, rtol: float = 1e-2,
@@ -138,7 +142,7 @@ def scores(run: VisibleRun, k: int = N_TWINS, rtol: float = 1e-2,
     ``res`` takes residuals already computed (the signatures share one set of twins).
     """
     if res is None:
-        res = residuals(run, clone(run, k, rtol))
+        raise ValueError("pass the residuals against the run's twins (residuals(run, clone(...)))")
     k = next(iter(res.values())).shape[0] - 1 if res else k
     mine = shapes(run, res, 0)
     theirs = [shapes(run, res, i) for i in range(1, k + 1)]

@@ -26,8 +26,15 @@ TIERS = ("A", "B", "C")
 CELLS = (("B", "B"), ("C", "B"), ("B", "C"), ("B", "A"))
 """The cells scored, in the launch's order."""
 
-SETS = {"dev": range(200, 240), "final": range(300, 340), "variant": range(300, 320)}
-"""Replicates per set. The variant set reuses final-test replicates on altered faults."""
+SETS = {
+    "dev": range(200, 240),
+    "final": range(300, 340),
+    "variant": range(300, 320),
+    "final2": range(340, 380),
+}
+"""Replicates per set. The variant set reuses final-test replicates on altered faults.
+``final2`` is the second final test (the coordinator's ruling of 2026-12-03): the seeds
+anything tuned after the first final test is scored on."""
 
 TRUTH_TO_LABEL = {"state": "initial_state"}
 
@@ -82,5 +89,5 @@ def load(job: Job) -> Any:
 
 def jobs(which: str, plants: tuple[str, ...] = PLANTS) -> list[Job]:
     """Every job of a set, plant by plant, replicate by replicate, clean first."""
-    ids = (*CLEAN, *FAULTED) if which in ("dev", "final") else tuple(VARIANTS)
+    ids = tuple(VARIANTS) if which == "variant" else (*CLEAN, *FAULTED)
     return [Job(s, p, r, which) for p in plants for r in SETS[which] for s in ids]

@@ -35,11 +35,14 @@ FAMILIES = {
                     "influent.assay_", "influent.feed_", "influent.gas_burst", "influent.ts_trend",
                     "initial_state.early", "parameter.gas_solids", "structural.level:",
                     "structural.flow_slope", "structural.yield_level"),
-    "methods 6-7": ("sensor.twin_", "sensor.sig_", "influent.twin_", "influent.sig_",
+    "twins+signatures": ("sensor.twin_", "sensor.sig_", "influent.twin_", "influent.sig_",
                     "initial_state.twin_", "initial_state.sig_", "parameter.twin_",
                     "parameter.sig_", "structural.twin_", "structural.sig_"),
 }  # fmt: skip
-"""Statistic families by key prefix: the model-free specialists and the model-based ones."""
+"""Statistic families by key prefix: the model-free specialists and the model-based ones.
+The model-based keys are the same for the fair backend and the oracle; which one a table
+holds is decided by the tag its rows were computed under (``*_fair`` or ``*_oracle``), and
+the report folder says so in its name."""
 
 
 def cell_rows(rows: list[dict[str, Any]], cell: str) -> list[dict[str, Any]]:
@@ -123,6 +126,14 @@ def markdown(result: dict[str, Any]) -> list[str]:
     """The tables as markdown."""
     head = f"# Frozen on `{result['dev_tag']}`, scored on `{result['test_tag']}` "
     lines = [head + f"({', '.join(result['families'])}; naming margin {result['margin']:g})", ""]
+    if "oracle" in result["test_tag"] or "oracle" in result["dev_tag"]:
+        lines += ["**ORACLE UPPER BOUND, not a workflow result.** The twins and signatures in "
+                  "these tables are built with the truth model and the generator's "
+                  "distributions (`scripts/p3_bakeoff/oracle.py`), which no workflow is given.",
+                  ""]  # fmt: skip
+    elif "fair" in result["test_tag"]:
+        lines += ["FAIR twins and signatures: the registry's fitted model, declared ranges, and "
+                  "the run's own assays (`scripts/p3_bakeoff/served.py`).", ""]  # fmt: skip
     for cell, t in result["cells"].items():
         prec = "n/a" if t["precision"] is None else f"{t['precision']:.1%}"
         a = t["arbiter"]
@@ -172,7 +183,7 @@ def write(result: dict[str, Any], out_dir: Path) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """``--dev TAG --test TAG --name N [--cells ..] [--families "methods 1-3,methods 6-7"]``."""
+    """``--dev TAG --test TAG --name N [--cells ..] [--families "methods 1-3,twins+signatures"]``."""
     ap = argparse.ArgumentParser(prog="p3_bakeoff.final")
     ap.add_argument("--store", type=Path, default=DEFAULT_STORE)
     ap.add_argument("--dev", required=True)

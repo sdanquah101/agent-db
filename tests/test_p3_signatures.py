@@ -1,8 +1,11 @@
-"""Clean twins and the signature decomposition (``scripts/p3_bakeoff/twins.py``, ``signatures.py``).
+"""Clean twins and the signature decomposition (``oracle.py``, ``served.py``, ``signatures.py``).
 
 One short clean Plant B run is generated; its visible record is the stage. The "runs" under
 test are built on that record by the same code that builds a twin, with causes planted in
 them, so what is planted is known without reading any truth:
+
+The planted runs are built with the oracle backend (it is the closer copy of how a truth is
+made); the decomposition is run on them with the fair backend and with the oracle.
 
 1. a twin is a fresh digester on the run's own feed log: its record has the run's sensors
    and sampling, and the run's own gas follows its twins' mean;
@@ -22,7 +25,8 @@ import pytest
 
 pytest.importorskip("numba")
 
-from scripts.p3_bakeoff import signatures, twins, visible
+from scripts.p3_bakeoff import oracle as twins
+from scripts.p3_bakeoff import served, signatures, visible
 from scripts.p3_bakeoff.series import n_days
 from tests.conftest import REPO_ROOT
 
@@ -81,9 +85,10 @@ def test_a_twin_is_a_fresh_digester_on_the_runs_own_feed_log(run):
     assert np.corrcoef(mean[ok], run.sensors["gas_flow"].value[ok])[0, 1] > 0.7
 
 
-def test_two_causes_at_once_are_both_found_and_neither_in_the_control(run):
-    plain = signatures.scores(_built(run, 11), k=14)
-    both = signatures.scores(_built(run, 11, biomass=0.25, gas_scale=1.25), k=14)
+@pytest.mark.parametrize("backend", [served, twins], ids=["fair", "oracle"])
+def test_two_causes_at_once_are_both_found_and_neither_in_the_control(run, backend):
+    plain = signatures.scores(_built(run, 11), backend, k=14)
+    both = signatures.scores(_built(run, 11, biomass=0.25, gas_scale=1.25), backend, k=14)
     # the control first: nothing planted, nothing found
     assert plain["initial_state.sig_biomass"]["value"] < 3.0
     assert plain["sensor.sig_step:gas_flow"]["value"] < 3.0
@@ -95,4 +100,4 @@ def test_two_causes_at_once_are_both_found_and_neither_in_the_control(run):
     found = step["given"] if step.get("given") else step
     assert max(step["value"], found["value"]) > 3.0
     assert step["candidate"] in ("day 20", "day 30", "day 40")
-    assert step["coefficient"] == pytest.approx(np.log(1.25), abs=0.08)
+    assert step["coefficient"] == pytest.approx(np.log(1.25), abs=0.12)

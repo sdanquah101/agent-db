@@ -20,6 +20,24 @@ if str(REPO) not in sys.path:
 from scripts.p3_bakeoff import features  # noqa: E402
 from scripts.p3_bakeoff.generate import DEFAULT_STORE, write_json  # noqa: E402
 
+OMITS = {"omitted_precipitation": "precipitation", "omitted_sao": "sao"}
+"""Fault type -> the extension the fitted model served for that run lacks."""
+
+
+def served_extensions(job: dict) -> tuple[str, ...]:
+    """The extensions the registry's fitted model of a job carries.
+
+    The registry declares its model to every workflow (the coordinator's ruling,
+    2026-12-03), and its privileged side takes this set from the run's truth store. That
+    store is deleted here, so the same set is rebuilt from the job's scenario: the plant
+    contract's declared extensions, less what a Level-6 row removes.
+    """
+    from sim.plants import load_plant_config
+
+    declared = tuple(load_plant_config(job["plant"]).truth_model.extensions)
+    gone = {OMITS[f["type"]] for f in job.get("faults", []) if f["type"] in OMITS}
+    return tuple(e for e in declared if e not in gone)
+
 
 def drive(store: Path, which: str, part: str, tag: str,
           methods: tuple[str, ...] = features.MODEL_FREE, tiers: tuple[str, ...] = ("A", "B", "C"),
@@ -37,7 +55,13 @@ def drive(store: Path, which: str, part: str, tag: str,
             out = store / "features" / tag / f"{job['job']}-{tier}.json"
             if tier not in tiers or out.is_file():
                 continue
-            result = features.compute_dir(store / "runs" / run_id, methods)
+            extra = None
+            if "oracle" in methods:
+                from scripts.p3_bakeoff import oracle  # the upper bound; never a diagnoser
+
+                extra = {"oracle": oracle.scores}
+            result = features.compute_dir(store / "runs" / run_id, methods, extra,
+                                          served_extensions(job))  # fmt: skip
             meta = {k2: job[k2] for k2 in ("job", "scenario", "base", "plant", "replicate",
                                            "set", "truth")}  # fmt: skip
             write_json(out, {**meta, "tier": tier, **result})

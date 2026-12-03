@@ -1,9 +1,9 @@
 {
- "dev_tag": "dev+dev_model",
- "test_tag": "final+final_model",
+ "dev_tag": "dev+dev_oracle",
+ "test_tag": "final+final_oracle",
  "families": [
   "methods 1-3",
-  "methods 6-7"
+  "twins+signatures"
  ],
  "margin": 1.75,
  "cells": {

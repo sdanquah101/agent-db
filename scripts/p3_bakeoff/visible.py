@@ -68,6 +68,10 @@ class VisibleRun:
     assays: dict[tuple[str, str], tuple[np.ndarray, np.ndarray, np.ndarray, str]]
     """(feed id, assay) -> (sample day, report day, value, unit)."""
     notes: tuple[tuple[int, str], ...] = field(default=())
+    served_extensions: tuple[str, ...] | None = None
+    """The extensions the fitted model served for this run carries: part of the registry's
+    declared model description, attached by whoever stands in for the registry. ``None``
+    when nobody said (the plant contract's declared set is then assumed)."""
 
 
 def _guard(run_dir: Path) -> Path:
