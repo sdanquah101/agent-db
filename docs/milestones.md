@@ -4807,7 +4807,8 @@ Offline throughout; no model call.
   n = 10) and is kept only as that test's control.
 - **Tests:** `tests/test_p2_label_tests.py`, 18 tests, each with its control.
 - **Stage 1, in progress:** B/B at 52 of 70 runs when this was written; C/B and A/A follow.
-  Stage 2 (40 clean seeds per cell) runs behind it.
+  Stage 2 (40 clean seeds per cell) was stopped at 03:35 UTC on 3 Dec with 14 clean B/A runs
+  finished, after the lead's "launch" of the fast-diagnoser bake-off (decisions, 2026-12-03).
 - **The first B/B look (10 clean, 42 faulted; indicative only, bound 18.2%):** the true label
   is raised on 0 of 42 faulted runs, a wrong label on 7 (6 of them `parameter`), and 1 of 10
   clean runs is flagged in sample (3 of 10 cross-validated). **None of the four labels with
@@ -4820,6 +4821,8 @@ Offline throughout; no model call.
   the patch and the raw statistics went to #53 as a comment; the container restarted after
   18:55 UTC on 2 Dec and the workers were restarted at 02:45 UTC, with no finished run lost.
 - **Blocked:** nothing. **Not done:** the committed `reports/p2_label_tests/` table (it is
-  written when a cell completes), C/B, A/A, stage 2.
+  written when a cell completes), C/B, A/A. §8 PRs 4, 6 and 7 are paused until the bake-off
+  reports.
 - **Next:** the B/B table on #53 when its 70 runs are done, then C/B and A/A. The statistics
-  are not to be tuned; the coordinator is discussing a new design with the lead.
+  are not to be tuned: stage 1 is the generic baseline the bake-off session
+  (cut from this branch at `b8ff888`, replicates 200 to 339) is compared against.

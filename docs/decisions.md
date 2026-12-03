@@ -9860,3 +9860,39 @@ Every table states the bound that goes with its n.
 
 **Nothing was rerun.** The runs keep their statistics, and only the calibration and the table
 changed. No faulted outcome had been looked at.
+
+## 2026-12-03 — The power study: stage 2 stopped, one ungeneratable seed kept out, and the scope after the lead's "launch" (the coordinator, relayed 03:30 UTC)
+
+**The lead's word (3 Dec, as relayed):** "launch". A new component session builds purpose-built
+fast diagnosers, cut from this branch at `b8ff888`, on replicates 200 to 339. This session's
+replicates stay below 100, and this branch takes added commits only, never rewritten history.
+
+**Decision 1: stage 2 is stopped.** Stage 2 was the 40-clean-seed calibration of the nine
+generic statistics in six cells. It was stopped at 03:35 UTC with 14 clean B/A runs finished;
+they stay in the store and a rerun would skip them.
+- **Reason:** at B/B (10 clean, 42 faulted) the true label is raised on 0 of 42 faulted runs.
+  The coordinator computed that from the posted raw statistics and this session's own table
+  gives the same. A tighter false-alarm bound on tests with no hits is not worth the roughly
+  100 CPU-hours.
+- **Consequence:** every stage 1 table stays "indicative only". Its bound is 2/(n+1) at
+  n = 10 clean runs, 18.2%, and the 5% claim (C1) is not made for these nine statistics.
+- **Alternative rejected:** keep stage 2 running at low priority. It would have slowed stage 1
+  and the new session's runs for a number nobody will use.
+
+**Decision 2: the nine statistics are not tuned.** A test without power is the finding. Stage 1
+finishes as designed (B/B, then C/B, then A/A) as the generic-statistics baseline the new
+diagnosers are compared against.
+
+**Decision 3: a seed the simulator refuses is left out, not replaced.** S3-03 at B/B,
+replicate 12, fails in `sim/plants/equalisation.py` with `no flow passes through the declared
+buffer in its first window`: its delivery draw puts no high-strength waste at plant B in the
+first 30 days, the window the blend tank's hold-up is set from. It is deterministic.
+- The simulator is frozen and was not changed. No seed was substituted, because the job list
+  was fixed before any result was seen. That cell has 4 faulted seeds and the table says so.
+- **Alternative rejected:** replicate 15 in its place. The refusal does not depend on any test
+  outcome, so it would not bias the hit rate, but it would change a frozen list for one run of
+  an indicative table.
+- **Open, for the lead:** whether the generator should guarantee a buffered delivery in the
+  first window. Any plant B seed can hit this, clean ones included.
+
+**Paused:** §8 PRs 4, 6 and 7 of the agent rebuild, until the bake-off reports.
