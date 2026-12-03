@@ -139,8 +139,11 @@ def scores(run: VisibleRun) -> dict[str, dict[str, Any]]:
         saw, steady = sawtooth(y)
         out[f"sensor.saw:{name}"] = {**saw, "target": name}
         out[f"sensor.sawc:{name}"] = {**steady, "target": name}
-        out[f"sensor.flat:{name}"] = {"value": flatline(run.sensors[name]), "target": name,
-                                      "floor": 1.0}
+        out[f"sensor.flat:{name}"] = {
+            "value": flatline(run.sensors[name]),
+            "target": name,
+            "floor": 1.0,
+        }
         step, cut, diff = welch_scan(days, y, 10)
         out[f"sensor.step:{name}"] = {"value": step, "target": name, "day": cut, "size": diff}
         out[f"sensor.drift:{name}"] = {"value": abs(slope_t(days, y)), "target": name}

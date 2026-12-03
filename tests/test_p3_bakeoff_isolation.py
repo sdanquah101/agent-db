@@ -30,8 +30,16 @@ PACKAGE = REPO_ROOT / "scripts" / "p3_bakeoff"
 DIAGNOSER_SIDE = ("visible", "contract", "series", "virtual_ph", "sawtooth", "balances",
                   "features", "fastsim", "twins", "twin_stats", "signatures",
                   "arbiter")  # fmt: skip
-SCORING_SIDE = ("jobs", "generate", "run_features", "score", "report", "fastsim_report",
-                "combiner", "final")
+SCORING_SIDE = (
+    "jobs",
+    "generate",
+    "run_features",
+    "score",
+    "report",
+    "fastsim_report",
+    "combiner",
+    "final",
+)
 
 FORBIDDEN_IMPORTS = (
     "scenarios", "sim.run", "sim.faults", "sim.influent", "eval", "distinguish", "workflows",
@@ -74,9 +82,9 @@ def reaches_truth(source: str, declared_only: tuple[str, ...] = ()) -> list[str]
             names = [node.module] + [f"{node.module}.{a.name}" for a in node.names]
         for name in names:
             lifted = any(name == d or name.startswith(d + ".") for d in declared_only)
-            if name.rsplit(".", 1)[-1] in FORBIDDEN_NAMES or (not lifted and any(
-                name == f or name.startswith(f + ".") for f in FORBIDDEN_IMPORTS
-            )):
+            if name.rsplit(".", 1)[-1] in FORBIDDEN_NAMES or (
+                not lifted and any(name == f or name.startswith(f + ".") for f in FORBIDDEN_IMPORTS)
+            ):
                 found.append(f"import {name}")
         if isinstance(node, ast.Attribute) and node.attr in FORBIDDEN_NAMES:
             found.append(f"attribute {node.attr}")

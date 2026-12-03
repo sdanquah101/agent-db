@@ -44,9 +44,7 @@ ALL = ("sao", "ionic_strength", "carbonate", "precipitation")
 def _model(enabled=ALL, **kinetics: float):
     params = load_parameters()
     if kinetics:
-        params = params.model_copy(
-            update={"kinetics": params.kinetics.model_copy(update=kinetics)}
-        )
+        params = params.model_copy(update={"kinetics": params.kinetics.model_copy(update=kinetics)})
     plant = declared_geometry(load_plant_config("B"))
     return compile_extended(params, plant, load_matrix(), load_solver_config(),
                             load_extensions(), enabled)  # fmt: skip

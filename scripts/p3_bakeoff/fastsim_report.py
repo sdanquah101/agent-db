@@ -64,8 +64,9 @@ def main(replicate: int = 200, rtols: tuple[float, ...] = (1e-2, 1e-3, 1e-4)) ->
     t_sim = time.perf_counter() - t0
     ref_ch = channel_series(ref, T_op=model.base.plant.T_op)
     fm = fastsim.pack(model)
-    fm.simulate(truth.initial_state, edges[:2], influent.concentrations[:1], influent.q[:1],
-                u_ext)  # compile outside the clock
+    fm.simulate(
+        truth.initial_state, edges[:2], influent.concentrations[:1], influent.q[:1], u_ext
+    )  # compile outside the clock
     noise = load_observation_config().sensors
     rows = []
     for rtol in rtols:
@@ -106,5 +107,7 @@ if __name__ == "__main__":
     print(f"sim: {r['sim_seconds']:.2f} s, {r['sim_rhs_evaluations']} rhs")
     for row in r["stand_in"]:
         worst = max(v["gap_over_noise"] for v in row["channels"].values())
-        print(f"rtol {row['rtol']:g}: {row['seconds']:.3f} s, x{row['speed_up']:.0f}, "
-              f"{row['steps']} steps, worst channel gap {worst:.3f} of its declared noise")
+        print(
+            f"rtol {row['rtol']:g}: {row['seconds']:.3f} s, x{row['speed_up']:.0f}, "
+            f"{row['steps']} steps, worst channel gap {worst:.3f} of its declared noise"
+        )

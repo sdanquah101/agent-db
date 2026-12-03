@@ -58,8 +58,9 @@ def build(store: Path, tag: str, cells: list[str], sets: list[str], margin: floa
         mine = [r for r in rows if r["plant"] == plant and r["tier"] == tier]
         if not mine:
             continue
-        tables = {name: score.cell_table(mine, SETS[name], margin=margin, scale=scale)
-                  for name in sets}
+        tables = {
+            name: score.cell_table(mine, SETS[name], margin=margin, scale=scale) for name in sets
+        }
         scenarios = {r["scenario"] for r in mine}
         out["cells"][cell] = {"tables": tables, "p0": p0_rows(plant, tier, scenarios),
                               "power": score.power_by_statistic(mine)}  # fmt: skip
@@ -126,9 +127,11 @@ def main(argv: list[str] | None = None) -> int:
     for cell, c in report["cells"].items():
         for name, t in c["tables"].items():
             prec = "n/a" if t["precision"] is None else f"{t['precision']:.0%}"
-            print(f"{cell} {name:20s} clean {t['clean_named']}/{t['n_clean']} named "
-                  f"{t['faulted_named']} right {t['faulted_right']} precision {prec} "
-                  f"coverage {t['coverage']:.0%}")
+            print(
+                f"{cell} {name:20s} clean {t['clean_named']}/{t['n_clean']} named "
+                f"{t['faulted_named']} right {t['faulted_right']} precision {prec} "
+                f"coverage {t['coverage']:.0%}"
+            )
     return 0
 
 

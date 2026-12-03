@@ -60,8 +60,11 @@ def residuals(run: VisibleRun, clones: list[VisibleRun]) -> dict[str, np.ndarray
         total = np.nansum(tw, axis=0)
         with np.errstate(invalid="ignore", divide="ignore"):
             mean_all = np.where(count >= 3, total / count, np.nan)
-            loo = np.where(count - np.isfinite(tw) >= 3,
-                           (total - np.nan_to_num(tw)) / (count - np.isfinite(tw)), np.nan)
+            loo = np.where(
+                count - np.isfinite(tw) >= 3,
+                (total - np.nan_to_num(tw)) / (count - np.isfinite(tw)),
+                np.nan,
+            )
         out[name] = np.vstack([x - mean_all, tw - loo])
     return out
 

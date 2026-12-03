@@ -84,37 +84,47 @@ def _charge(x, va, bu, pro, ac, ic, inn, cat, an, ca, kw, kva, kbu, kpro, kac, k
         co3 = 0.0
         d_hco3 = -ic * k1 / ((k1 + h) * (k1 + h))
         d_co3 = 0.0
-    vfa = (ac * kac / (kac + h) / COD_AC + pro * kpro / (kpro + h) / COD_PRO
-           + bu * kbu / (kbu + h) / COD_BU + va * kva / (kva + h) / COD_VA)
-    d_vfa = -(ac * kac / ((kac + h) * (kac + h)) / COD_AC
-              + pro * kpro / ((kpro + h) * (kpro + h)) / COD_PRO
-              + bu * kbu / ((kbu + h) * (kbu + h)) / COD_BU
-              + va * kva / ((kva + h) * (kva + h)) / COD_VA)
+    vfa = (
+        ac * kac / (kac + h) / COD_AC
+        + pro * kpro / (kpro + h) / COD_PRO
+        + bu * kbu / (kbu + h) / COD_BU
+        + va * kva / (kva + h) / COD_VA
+    )
+    d_vfa = -(
+        ac * kac / ((kac + h) * (kac + h)) / COD_AC
+        + pro * kpro / ((kpro + h) * (kpro + h)) / COD_PRO
+        + bu * kbu / ((kbu + h) * (kbu + h)) / COD_BU
+        + va * kva / ((kva + h) * (kva + h)) / COD_VA
+    )
     f = cat + 2.0 * ca + nh4 + h - hco3 - 2.0 * co3 - vfa - an - kw / h
     df = d_nh4 + 1.0 - d_hco3 - 2.0 * d_co3 - d_vfa + kw / (h * h)
     return f, df * h
 
 
 @njit(cache=True)
-def _solve_h(x0, lo, hi, va, bu, pro, ac, ic, inn, cat, an, ca, kw, kva, kbu, kpro, kac, k1,
-             kin, k2, carb):
+def _solve_h(
+    x0, lo, hi, va, bu, pro, ac, ic, inn, cat, an, ca, kw, kva, kbu, kpro, kac, k1, kin, k2, carb
+):
     """Root of the charge balance in ``x = ln [H+]``: Newton from ``x0``, bisection as guard.
 
     The residual increases with ``x`` (more protons, more positive charge), so the bracket
     is kept and a Newton step that leaves it is replaced by its midpoint.
     """
-    f_lo = _charge(lo, va, bu, pro, ac, ic, inn, cat, an, ca, kw, kva, kbu, kpro, kac, k1, kin,
-                   k2, carb)[0]
-    f_hi = _charge(hi, va, bu, pro, ac, ic, inn, cat, an, ca, kw, kva, kbu, kpro, kac, k1, kin,
-                   k2, carb)[0]
+    f_lo = _charge(
+        lo, va, bu, pro, ac, ic, inn, cat, an, ca, kw, kva, kbu, kpro, kac, k1, kin, k2, carb
+    )[0]
+    f_hi = _charge(
+        hi, va, bu, pro, ac, ic, inn, cat, an, ca, kw, kva, kbu, kpro, kac, k1, kin, k2, carb
+    )[0]
     if f_lo * f_hi > 0.0:
         return np.nan
     x = x0
     if not (lo < x < hi):
         x = 0.5 * (lo + hi)
     for _ in range(200):
-        f, df = _charge(x, va, bu, pro, ac, ic, inn, cat, an, ca, kw, kva, kbu, kpro, kac, k1,
-                        kin, k2, carb)
+        f, df = _charge(
+            x, va, bu, pro, ac, ic, inn, cat, an, ca, kw, kva, kbu, kpro, kac, k1, kin, k2, carb
+        )
         if f > 0.0:
             hi = x
         else:
@@ -159,8 +169,29 @@ def speciate(y, P, ints, guess, out):
         kw, kva, kbu, kpro = P[P_KW] / g11, P[P_KVA] / g11, P[P_KBU] / g11, P[P_KPRO] / g11
         kac, k1, kin = P[P_KAC] / g11, P[P_KCO2] / g11, P[P_KIN]
         k2 = P[P_KA2] / g2
-        x = _solve_h(x, lo, hi, va, bu, pro, ac, ic, inn, cat, an, ca, kw, kva, kbu, kpro, kac,
-                     k1, kin, k2, carb)
+        x = _solve_h(
+            x,
+            lo,
+            hi,
+            va,
+            bu,
+            pro,
+            ac,
+            ic,
+            inn,
+            cat,
+            an,
+            ca,
+            kw,
+            kva,
+            kbu,
+            kpro,
+            kac,
+            k1,
+            kin,
+            k2,
+            carb,
+        )
         h = np.exp(x)
         if carb:
             d = h * h + k1 * h + k1 * k2
@@ -170,8 +201,12 @@ def speciate(y, P, ints, guess, out):
             hco3 = ic * k1 / (k1 + h)
             co3 = 0.0
         nh3 = inn * kin / (kin + h)
-        vfa = (ac * kac / (kac + h) / COD_AC + pro * kpro / (kpro + h) / COD_PRO
-               + bu * kbu / (kbu + h) / COD_BU + va * kva / (kva + h) / COD_VA)
+        vfa = (
+            ac * kac / (kac + h) / COD_AC
+            + pro * kpro / (kpro + h) / COD_PRO
+            + bu * kbu / (kbu + h) / COD_BU
+            + va * kva / (kva + h) / COD_VA
+        )
         new = 0.5 * (cat + an + (inn - nh3) + h + kw / h + hco3 + 4.0 * co3 + 4.0 * ca + vfa)
         if not ionic_on:
             ionic = new
@@ -190,7 +225,15 @@ def speciate(y, P, ints, guess, out):
     guess[0] = x
     guess[1] = ionic
     out[0], out[1], out[2], out[3], out[4], out[5], out[6], out[7] = (
-        h, g1, g2, hco3, co3, co2, nh3, ionic)
+        h,
+        g1,
+        g2,
+        hco3,
+        co3,
+        co2,
+        nh3,
+        ionic,
+    )
     return ok and np.isfinite(x)
 
 
@@ -212,19 +255,39 @@ def _second(s, k):
 
 
 @njit(cache=True)
-def rhs(y, uc, uq, uext, nu, P, ints, codes, tr_liq, tr_gas, tr_cod, tr_kh, tr_free, guess, sp,
-        rho, dy):
+def rhs(
+    y, uc, uq, uext, nu, P, ints, codes, tr_liq, tr_gas, tr_cod, tr_kh, tr_free, guess, sp, rho, dy
+):
     """``dy/dt`` of the extended state into ``dy``; returns False if the speciation failed."""
     n_liq, n_std, n = ints[I_NLIQ], ints[I_NSTD], y.size
     yr = np.maximum(y, 0.0) if ints[I_CLIP] == 1 else y
     ok = speciate(yr, P, ints, guess, sp)
     s_h, g1, g2, s_co3, s_co2, s_nh3 = sp[0], sp[1], sp[2], sp[4], sp[5], sp[6]
     h_eff = s_h * g1
-    (S_su, S_aa, S_fa, S_va, S_bu, S_pro, S_ac, S_h2) = (yr[0], yr[1], yr[2], yr[3], yr[4],
-                                                         yr[5], yr[6], yr[7])
+    (S_su, S_aa, S_fa, S_va, S_bu, S_pro, S_ac, S_h2) = (
+        yr[0],
+        yr[1],
+        yr[2],
+        yr[3],
+        yr[4],
+        yr[5],
+        yr[6],
+        yr[7],
+    )
     S_IN = yr[10]
     X_xc, X_ch, X_pr, X_li, X_su, X_aa, X_fa, X_c4, X_pro, X_ac, X_h2 = (
-        yr[12], yr[13], yr[14], yr[15], yr[16], yr[17], yr[18], yr[19], yr[20], yr[21], yr[22])
+        yr[12],
+        yr[13],
+        yr[14],
+        yr[15],
+        yr[16],
+        yr[17],
+        yr[18],
+        yr[19],
+        yr[20],
+        yr[21],
+        yr[22],
+    )
     i_ph_aa = _hill(h_eff, P[23], P[24])
     i_ph_ac = _hill(h_eff, P[25], P[26])
     i_ph_h2 = _hill(h_eff, P[27], P[28])
@@ -258,8 +321,15 @@ def rhs(y, uc, uq, uext, nu, P, ints, codes, tr_liq, tr_gas, tr_cod, tr_kh, tr_f
         c = codes[j]
         if c == 0:
             x_sao = yr[ints[I_XSAO]]
-            rho[19 + j] = (P[P_KMSAO] * _monod(S_ac, P[P_KSSAO]) * x_sao * i_ph_h2 * i_in
-                           / (1.0 + s_nh3 / P[P_KINH3SAO]) / (1.0 + S_h2 / P[P_KIH2SAO]))
+            rho[19 + j] = (
+                P[P_KMSAO]
+                * _monod(S_ac, P[P_KSSAO])
+                * x_sao
+                * i_ph_h2
+                * i_in
+                / (1.0 + s_nh3 / P[P_KINH3SAO])
+                / (1.0 + S_h2 / P[P_KIH2SAO])
+            )
         elif c == 1:
             rho[19 + j] = P[P_KDECSAO] * yr[ints[I_XSAO]]
         else:
@@ -328,8 +398,25 @@ def _lu_solve(a, piv, b):
 
 
 @njit(cache=True)
-def integrate(y0, edges, U, Q, uext, nu, P, ints, codes, tr_liq, tr_gas, tr_cod, tr_kh, tr_free,
-              rtol, atol, guess0):
+def integrate(
+    y0,
+    edges,
+    U,
+    Q,
+    uext,
+    nu,
+    P,
+    ints,
+    codes,
+    tr_liq,
+    tr_gas,
+    tr_cod,
+    tr_kh,
+    tr_free,
+    rtol,
+    atol,
+    guess0,
+):
     """States at every edge under a piecewise-constant influent.
 
     ``U[k]``, ``Q[k]`` hold over ``[edges[k], edges[k+1])``. Each step is one implicit Euler
@@ -363,16 +450,50 @@ def integrate(y0, edges, U, Q, uext, nu, P, ints, codes, tr_liq, tr_gas, tr_cod,
         while t_end - t > 1e-12:
             h = min(h, t_end - t)
             if age >= JAC_MAX_AGE:
-                if not rhs(y, uc, uq, uext, nu, P, ints, codes, tr_liq, tr_gas, tr_cod, tr_kh,
-                           tr_free, guess, sp, rho, f0):
+                if not rhs(
+                    y,
+                    uc,
+                    uq,
+                    uext,
+                    nu,
+                    P,
+                    ints,
+                    codes,
+                    tr_liq,
+                    tr_gas,
+                    tr_cod,
+                    tr_kh,
+                    tr_free,
+                    guess,
+                    sp,
+                    rho,
+                    f0,
+                ):
                     return Y, n_steps, n_rhs, False
                 g_keep0, g_keep1 = guess[0], guess[1]
                 for j in range(n):
                     ypert[:] = y
                     eps = 1e-7 * max(abs(y[j]), 1e-9)
                     ypert[j] = y[j] + eps
-                    rhs(ypert, uc, uq, uext, nu, P, ints, codes, tr_liq, tr_gas, tr_cod, tr_kh,
-                        tr_free, guess, sp, rho, f1)
+                    rhs(
+                        ypert,
+                        uc,
+                        uq,
+                        uext,
+                        nu,
+                        P,
+                        ints,
+                        codes,
+                        tr_liq,
+                        tr_gas,
+                        tr_cod,
+                        tr_kh,
+                        tr_free,
+                        guess,
+                        sp,
+                        rho,
+                        f1,
+                    )
                     for i in range(n):
                         J[i, j] = (f1[i] - f0[i]) / eps
                 n_rhs += n + 1
@@ -406,8 +527,25 @@ def integrate(y0, edges, U, Q, uext, nu, P, ints, codes, tr_liq, tr_gas, tr_cod,
                         target[:] = start
                         stage_ok = False
                         for it in range(8):
-                            if not rhs(target, uc, uq, uext, nu, P, ints, codes, tr_liq, tr_gas,
-                                       tr_cod, tr_kh, tr_free, guess, sp, rho, f1):
+                            if not rhs(
+                                target,
+                                uc,
+                                uq,
+                                uext,
+                                nu,
+                                P,
+                                ints,
+                                codes,
+                                tr_liq,
+                                tr_gas,
+                                tr_cod,
+                                tr_kh,
+                                tr_free,
+                                guess,
+                                sp,
+                                rho,
+                                f1,
+                            ):
                                 break
                             n_rhs += 1
                             for i in range(n):

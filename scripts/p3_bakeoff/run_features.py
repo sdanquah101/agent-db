@@ -56,8 +56,17 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--tiers", default="A,B,C")
     ap.add_argument("--plants", default="B,C")
     a = ap.parse_args(argv)
-    print(drive(a.store, a.which, a.part, a.tag or a.which, tuple(a.methods.split(",")),
-                tuple(a.tiers.split(",")), tuple(a.plants.split(","))))
+    print(
+        drive(
+            a.store,
+            a.which,
+            a.part,
+            a.tag or a.which,
+            tuple(a.methods.split(",")),
+            tuple(a.tiers.split(",")),
+            tuple(a.plants.split(",")),
+        )
+    )
     return 0
 
 

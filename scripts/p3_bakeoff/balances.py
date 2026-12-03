@@ -319,7 +319,10 @@ def scores(run: VisibleRun) -> dict[str, dict[str, Any]]:
         if ts is not None and ts[0].size >= 8:
             with np.errstate(invalid="ignore", divide="ignore"):
                 out[f"influent.ts_trend:{feed}"] = {
-                    "value": slope_t(ts[0], np.log(ts[2])), "target": feed, "two_sided": True}
+                    "value": slope_t(ts[0], np.log(ts[2])),
+                    "target": feed,
+                    "two_sided": True,
+                }
         ratios = {}
         for num, den in (("cod", ("ts", "vs")), ("tkn", ("cod",)), ("tan", ("tkn",)), ("vs", ())):
             got = assay_ratio(run, feed, num, den)
@@ -375,7 +378,9 @@ def scores(run: VisibleRun) -> dict[str, dict[str, Any]]:
     for feed, x in drivers.items():
         if x.any():
             out[f"influent.feed_window:{feed}"] = {
-                **feed_window(e, x, fit["pred"], fit["rate"]), "target": feed}
+                **feed_window(e, x, fit["pred"], fit["rate"]),
+                "target": feed,
+            }
     early = e[:21][np.isfinite(e[:21])]
     later = e[35:90][np.isfinite(e[35:90])]
     if early.size >= 8 and later.size >= 20:
@@ -387,7 +392,9 @@ def scores(run: VisibleRun) -> dict[str, dict[str, Any]]:
     sm = np.convolve(flow, np.ones(7) / 7.0, mode="same")
     with np.errstate(invalid="ignore", divide="ignore"):
         out["structural.flow_slope"] = {
-            "value": -slope_t(np.log(np.where(sm > 0, sm, np.nan)), e), "target": "mixing"}
+            "value": -slope_t(np.log(np.where(sm > 0, sm, np.nan)), e),
+            "target": "mixing",
+        }
     okg = np.isfinite(gas)
     out["structural.yield_level"] = {
         "value": float(np.log(np.nansum(gas[okg]) / max(float(total[okg].sum()), 1e-9))),
