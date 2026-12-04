@@ -77,6 +77,7 @@ the development seeds (margin 1.0 with the twins: 8 to 18 wrong per tier-B cell)
 | `ceiling/` | coverage ceiling per scenario and cell: in how many development runs the fault is visible at all, model-free, fair and oracle, beside the evaluator's `reports/p0_distinguishability.csv` | `ceiling.py` |
 | `unnamed/` | what no method here can name, and why: per scenario and cell, the best own-label statistic's shift on the clean runs' scale, development seeds | `unnamed.py` |
 | `information_budget/` | **EVALUATOR-SIDE** (the transfer study's step 2): d' of each fault with all else known and after the declared nuisance is projected off, per scenario and cell, ten seeds (replicates 400–409), with the fixed classes; `against_detectors.md` sets it beside what the detectors caught | `budget.py` |
+| `pca_baseline/` | the standard baseline (the transfer study's step 3): PCA monitoring with Hotelling's T2 and the SPE, fitted on clean development runs, settings frozen there (`settings.json`), scored once on replicates 300–379, beside the model-free detectors | `pca_baseline.py` |
 | `timing.json` | measured wall time to diagnose every run of every cell with the model-free pipeline, one core and four | `timing.py` |
 
 The headline is the **model-free** row. Replicates 300–339 were scored once for the first

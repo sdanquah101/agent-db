@@ -10199,3 +10199,56 @@ lead fixed, so not done here.
 
 **Also in this change.** CI installs the `fast` extra in the pytest jobs, so the
 stand-in's tests (fastsim, twins, signatures, served model, budget) run there.
+
+## 2026-12-04 — The standard baseline (transfer study, step 3): PCA monitoring as built, frozen on development seeds, scored once
+
+Built by the fast-diagnoser session on `claude/p3-pca-baseline` (stacked on
+`claude/p3-information-budget`). `scripts/p3_bakeoff/pca.py` (diagnoser side) and
+`pca_baseline.py` (scoring side); results in `reports/p3_bakeoff/pca_baseline/`.
+
+**Decision.**
+- **One sample is one day; one model per (plant, tier) cell.** Columns: every sensor of
+  the tier, and each feed of the log. A daily sensor's gap holds the last reading (a
+  leading gap the first); a weekly laboratory channel holds each result until the next;
+  positive channels are in the log, pH, the methane fraction and temperature as they are;
+  a feed is the log of one plus its logged mass over the trailing 7 days. Columns are
+  standardised with the clean development days' mean and sd.
+- **Fitted on the clean development runs of the cell only** (S0-01 and S1-01, replicates
+  200 to 239: 80 runs).
+- **The same clean-run rule as every other detector.** Each clean run's two statistics
+  come from a model fitted without that run; both go on the clean runs' scale
+  (`score.Reference`, the `"upper"` scale the frozen detectors use); a run's score is the
+  larger; the threshold is the second-largest leave-one-out clean score.
+- **Settings, fixed on the development seeds and committed (`settings.json`, `f77a77b`)
+  before any final-test run was read by this code.** Eighteen were compared: 80, 90 or
+  95 % of the variance kept; a run summarised by its largest 1-day or 7-day mean of the
+  statistic, or by the share of its days beyond the clean days' 99th percentile (the
+  control-chart reading); feed log in or out. Kept: **80 %, the largest 7-day mean, feed
+  log in**, the setting that flags the most faulted development runs over the four cells
+  (86 of 1920). One setting for all cells.
+- **A sensor answer** is given where the flagging statistic's largest contribution is a
+  sensor channel carrying at least half of the positive contributions (0.5, not tuned).
+
+**Result (replicates 300 to 379, scored once).** The baseline is nearly silent.
+Faulted runs flagged: B/B 0 of 959, C/B 17 of 960, B/C 0 of 959, B/A 143 of 959. Clean
+runs flagged: 0, 3, 0 and 4 of 160. What it does catch is the pH drift at tier A, in 80 of
+80 runs, 76 of them with pH as the sensor answer, where the model-free detector names 72
+of 80. Elsewhere the model-free detector is over its bare threshold in 296, 366 and 421
+faulted runs where the baseline flags 0, 17 and 0.
+
+**Why it is silent, measured on the development seeds.** The run statistic is heavy-tailed
+on clean runs: at B/B the clean runs' largest 7-day mean of T2 has a median of 27 and its
+three largest values are 43, 266 and 335 (SPE: median 2.8; 8, 20, 85). The second-largest
+leave-one-out score is then set by two clean runs and sits above every faulted run. The
+control-chart reading does not rescue it (65 to 85 of 1920 flagged). A purpose-built
+statistic per fault does not have this problem because it is not moved by a clean run's
+start-up transient or a week without a delivery.
+
+**Reason.** The lead's "Go" asks for the textbook monitor under the same rule, as one more
+row. Giving it its own, kinder threshold rule would make the row incomparable.
+
+**Alternatives.** A limit from the F and chi-square approximations: assumes Gaussian,
+independent samples, which a digester's days are not, and would not be "the same rule".
+Centring each run on its own first weeks: a different method (it uses the run as its own
+reference), and it would hide a fault present from day 0. Dynamic PCA with lagged columns:
+more settings to choose on 80 clean runs; not tried.

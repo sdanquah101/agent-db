@@ -4955,3 +4955,17 @@ Offline throughout; no model call.
 - **Next.** Step 3 (the PCA baseline; settings already compared on the development seeds)
   and step 4 (the real-data exam; its layout goes to the coordinator before any exam value
   is scored), each on its own stacked branch.
+
+### Session 2026-12-04 — the transfer study, step 3: the PCA baseline (`claude/p3-pca-baseline`, stacked on `claude/p3-information-budget`; draft PR)
+
+- **Done.** `scripts/p3_bakeoff/pca.py` and `pca_baseline.py`, `tests/test_p3_pca.py`;
+  settings compared on the development seeds and committed (`f77a77b`) before the final
+  sets were read; scored once on replicates 300 to 379
+  (`reports/p3_bakeoff/pca_baseline/`).
+- **Result.** Faulted flagged: B/B 0 / 959, C/B 17 / 960, B/C 0 / 959, B/A 143 / 959; clean
+  flagged 0, 3, 0, 4 of 160. It catches the pH drift at tier A (80 of 80, 76 with the right
+  sensor answer; the model-free detector names 72) and almost nothing else: its run
+  statistic is heavy-tailed on clean runs, so the second-largest clean score sits above
+  the faulted runs.
+- **Blocked.** Nothing.
+- **Next.** Step 4, the real-data exam, on `claude/p3-real-data-exam`.

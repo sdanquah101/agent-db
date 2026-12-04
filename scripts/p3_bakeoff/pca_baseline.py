@@ -253,6 +253,49 @@ def markdown(result: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def beside_detectors(result: dict[str, Any]) -> str:
+    """The baseline beside the bake-off's model-free detector on the same runs."""
+    import csv
+
+    free: dict[str, dict[str, int]] = {}
+    for folder in ("final_methods123", "final2_methods123"):
+        path = REPO / "reports" / "p3_bakeoff" / folder / "runs.csv"
+        with path.open(encoding="utf-8", newline="") as fh:
+            for r in csv.DictReader(fh):
+                c = free.setdefault(r["cell"], {"clean": 0, "clean_over": 0, "clean_named": 0,
+                                                "faulted": 0, "over": 0, "named": 0,
+                                                "right": 0})  # fmt: skip
+                over = float(r["z_over_threshold"]) > 1.0
+                named = r["answer"] not in ("none", "abstain", "")
+                if r["truth"] == "none":
+                    c["clean"] += 1
+                    c["clean_over"] += int(over)
+                    c["clean_named"] += int(named)
+                else:
+                    c["faulted"] += 1
+                    c["over"] += int(over)
+                    c["named"] += int(named)
+                    c["right"] += int(r["answer"] in r["truth"].split("+"))
+    lines = [
+        "", "## Beside the model-free detectors, same runs (replicates 300 to 379)", "",
+        "\"Over the bare threshold\" is the model-free detector read as a detector: its "
+        "score beyond the clean-run threshold, before the naming margin. \"Named\" is after "
+        "the margin.", "",
+        "| cell | PCA: faulted flagged | PCA: clean flagged | model-free: faulted over the "
+        "bare threshold | model-free: clean over it | model-free: faulted named (right) | "
+        "model-free: clean named |",
+        "|---|---|---|---|---|---|---|",
+    ]  # fmt: skip
+    for cell, c in result["cells"].items():
+        f = free[cell]
+        lines.append(
+            f"| {cell} | {c['faulted_flagged']} / {c['faulted_runs']} | {c['clean_flagged']} / "
+            f"{c['clean_runs']} | {f['over']} / {f['faulted']} | {f['clean_over']} / "
+            f"{f['clean']} | {f['named']} ({f['right']}) / {f['faulted']} | "
+            f"{f['clean_named']} / {f['clean']} |")  # fmt: skip
+    return "\n".join(lines) + "\n"
+
+
 def runs_csv(result: dict[str, Any]) -> str:
     lines = ["cell,job,scenario,truth,flagged,statistic,z_over_threshold,sensor_answer"]
     for cell, c in result["cells"].items():
@@ -282,9 +325,9 @@ def main(argv: list[str] | None = None) -> int:
     slim = {**result, "cells": {c: {k: v for k, v in got.items() if k != "runs"}
                                 for c, got in result["cells"].items()}}  # fmt: skip
     (OUT / "table.json").write_text(json.dumps(slim, indent=1) + "\n")
-    (OUT / "table.md").write_text(markdown(result))
+    (OUT / "table.md").write_text(markdown(result) + beside_detectors(result))
     (OUT / "runs.csv").write_text(runs_csv(result))
-    print(markdown(result))
+    print(markdown(result) + beside_detectors(result))
     return 0
 
 
