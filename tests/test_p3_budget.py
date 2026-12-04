@@ -129,3 +129,26 @@ def test_the_classes_are_the_fixed_ones():
         "erased", "erased", "borderline", "borderline", "nameable", "nameable"]  # fmt: skip
     assert budget.dprime(np.zeros(5), np.ones(5)) == 0.0
     assert budget.dprime(np.array([3.0, 4.0]), np.array([1.0, 1.0])) == pytest.approx(5.0)
+
+
+def test_the_located_dprime_names_the_channel_and_the_days_it_was_put_in(config):
+    """A difference placed on gas flow on days 90 to 92, with no nuisance to project."""
+    from sim.observation import sample_times
+
+    sizes = [sample_times(config.sensors[s].sampling_interval_d, 180.0).size
+             for s in config.tiers["B"].sensors]  # fmt: skip
+    at = dict(zip(config.tiers["B"].sensors, np.cumsum([0, *sizes[:-1]]), strict=True))
+    delta = np.zeros(sum(sizes) + 5)  # five feed-assay samples at the end
+    delta[at["gas_flow"] + 90 : at["gas_flow"] + 93] = (3.0, 4.0, 3.0)
+    delta[at["ph"] + 10] = 1.0
+    arrays = {"delta_B": delta, "directions_B": np.zeros((delta.size, 0))}
+    got = budget.located({}, arrays, "B", config, 180.0)
+    assert got["share"]["gas_flow"] == pytest.approx(34.0 / 35.0)
+    assert got["share"]["ph"] == pytest.approx(1.0 / 35.0)
+    assert (got["first_day"], got["last_day"]) == (90, 91)  # 9 + 16 of 35 is over half
+    # the control: move it to the assay block and no sensor or day holds it
+    late = np.zeros_like(delta)
+    late[-2] = 5.0
+    moved = budget.located({}, {**arrays, "delta_B": late}, "B", config, 180.0)
+    assert moved["share"]["feed_assays"] == pytest.approx(1.0)
+    assert moved["share"]["gas_flow"] == 0.0

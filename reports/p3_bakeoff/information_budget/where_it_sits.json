@@ -1,0 +1,258 @@
+[
+ {
+  "scenario": "S3-02",
+  "cell": "B/B",
+  "seeds": 10,
+  "onset_days": [
+   90.0
+  ],
+  "top_channels": [
+   [
+    "gas_flow",
+    0.9819918448165812
+   ],
+   [
+    "ch4_fraction",
+    0.005936558126343718
+   ]
+  ],
+  "first_day": 91.0,
+  "last_day": 91.0,
+  "days": 1.0
+ },
+ {
+  "scenario": "S3-02",
+  "cell": "C/B",
+  "seeds": 10,
+  "onset_days": [
+   90.0
+  ],
+  "top_channels": [
+   [
+    "gas_flow",
+    0.9884247808849629
+   ],
+   [
+    "ch4_fraction",
+    0.005077297291709927
+   ]
+  ],
+  "first_day": 91.0,
+  "last_day": 91.0,
+  "days": 1.0
+ },
+ {
+  "scenario": "S3-02",
+  "cell": "B/C",
+  "seeds": 10,
+  "onset_days": [
+   90.0
+  ],
+  "top_channels": [
+   [
+    "gas_flow",
+    0.8047286019735753
+   ],
+   [
+    "vfa_ac",
+    0.144488248357998
+   ]
+  ],
+  "first_day": 91.0,
+  "last_day": 91.0,
+  "days": 1.0
+ },
+ {
+  "scenario": "S3-02",
+  "cell": "B/A",
+  "seeds": 10,
+  "onset_days": [
+   90.0
+  ],
+  "top_channels": [
+   [
+    "gas_flow",
+    0.9872977159371958
+   ],
+   [
+    "ph",
+    0.012702284062804142
+   ]
+  ],
+  "first_day": 91.0,
+  "last_day": 91.0,
+  "days": 1.0
+ },
+ {
+  "scenario": "S2-03",
+  "cell": "B/B",
+  "seeds": 10,
+  "onset_days": [
+   60.0
+  ],
+  "top_channels": [
+   [
+    "gas_flow",
+    0.7748228184628929
+   ],
+   [
+    "cod_total",
+    0.08351575680187906
+   ]
+  ],
+  "first_day": 11.0,
+  "last_day": 59.5,
+  "days": 51.0
+ },
+ {
+  "scenario": "S2-03",
+  "cell": "C/B",
+  "seeds": 10,
+  "onset_days": [
+   60.0
+  ],
+  "top_channels": [
+   [
+    "gas_flow",
+    0.7646488405730362
+   ],
+   [
+    "cod_total",
+    0.07539184186847667
+   ]
+  ],
+  "first_day": 22.5,
+  "last_day": 61.0,
+  "days": 48.0
+ },
+ {
+  "scenario": "S2-03",
+  "cell": "B/C",
+  "seeds": 10,
+  "onset_days": [
+   60.0
+  ],
+  "top_channels": [
+   [
+    "gas_flow",
+    0.8255022624544215
+   ],
+   [
+    "cod_total",
+    0.05810186137709383
+   ]
+  ],
+  "first_day": 0.0,
+  "last_day": 58.5,
+  "days": 56.5
+ },
+ {
+  "scenario": "S2-03",
+  "cell": "B/A",
+  "seeds": 10,
+  "onset_days": [
+   60.0
+  ],
+  "top_channels": [
+   [
+    "gas_flow",
+    0.900244842386162
+   ],
+   [
+    "ph",
+    0.099755157613838
+   ]
+  ],
+  "first_day": 22.5,
+  "last_day": 59.0,
+  "days": 37.0
+ },
+ {
+  "scenario": "S8-01",
+  "cell": "B/B",
+  "seeds": 10,
+  "onset_days": [
+   60.0,
+   0.0
+  ],
+  "top_channels": [
+   [
+    "gas_flow",
+    0.7997682563236329
+   ],
+   [
+    "cod_total",
+    0.07221152527778743
+   ]
+  ],
+  "first_day": 13.5,
+  "last_day": 59.5,
+  "days": 46.0
+ },
+ {
+  "scenario": "S8-01",
+  "cell": "C/B",
+  "seeds": 10,
+  "onset_days": [
+   60.0,
+   0.0
+  ],
+  "top_channels": [
+   [
+    "gas_flow",
+    0.761757785309001
+   ],
+   [
+    "cod_total",
+    0.09269260571069962
+   ]
+  ],
+  "first_day": 25.0,
+  "last_day": 60.0,
+  "days": 36.5
+ },
+ {
+  "scenario": "S8-01",
+  "cell": "B/C",
+  "seeds": 10,
+  "onset_days": [
+   60.0,
+   0.0
+  ],
+  "top_channels": [
+   [
+    "gas_flow",
+    0.8411853719904487
+   ],
+   [
+    "cod_total",
+    0.052852656694415814
+   ]
+  ],
+  "first_day": 3.0,
+  "last_day": 58.0,
+  "days": 53.0
+ },
+ {
+  "scenario": "S8-01",
+  "cell": "B/A",
+  "seeds": 10,
+  "onset_days": [
+   60.0,
+   0.0
+  ],
+  "top_channels": [
+   [
+    "gas_flow",
+    0.8893375256236724
+   ],
+   [
+    "ph",
+    0.11066247437632755
+   ]
+  ],
+  "first_day": 28.0,
+  "last_day": 59.0,
+  "days": 32.5
+ }
+]

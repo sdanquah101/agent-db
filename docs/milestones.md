@@ -4992,3 +4992,17 @@ Offline throughout; no model call.
 - **Blocked.** Nothing.
 - **Next (the lead decides).** The hand-built detectors do not transfer as built; the gate
   (step 7) will compare the reader against these numbers on the same frozen layout.
+
+## Milestone 9 — the transfer study (the lead's "Go", 2026-12-04; decisions entry of that date)
+
+### Session 2026-12-04 — the coordinator: the plan on record, #61 merged
+
+- **Done:** #61 (the power study) reviewed and merged at `dfc7eb0`: 18 tests pass, nothing
+  frozen touched, two of three deliberate breakages caught (the third is the review note in the
+  decisions entry). The plan, the criteria C-T1 to C-T3, the held-out seeds and real-data
+  periods are in `docs/decisions.md` (2026-12-04).
+- **In progress:** #60 (the bake-off) is being finished by its session for review.
+- **Step 5:** the lead said yes (decisions, same date); P0 on replicates 300 to 302, about 300
+  machine-hours. **Blocked on the lead:** "launch: reader" for step 6, asked after step 2 merges.
+- **Next:** review and merge #60; relay steps 2 to 4 to the fast-diagnoser session, on a new
+  branch from `main`, replicates 400 to 439 only.

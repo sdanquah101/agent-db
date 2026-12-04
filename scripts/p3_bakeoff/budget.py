@@ -484,6 +484,15 @@ def markdown(rows: list[dict[str, Any]]) -> str:
         "- *off one family*: the projection with that family alone, to show which one "
         "takes the fault away.",
         "",
+        "**What the budget leaves out**, in the order I think matters most: (1) each feed's "
+        "solids between assays, which move gas day by day and are the nearest look-alike of "
+        "an unrecorded delivery or a moisture drift; (2) the hidden active volume, a "
+        "run-long level in every channel; (3) mis-keyed log entries (2 % of days, about "
+        "30 %), each a one-day gas residual of its own; (4) the instruments' own drift (the "
+        "pH probe's random walk above all); (5) the Level-1 nuisances of clean runs (more "
+        "noise, more gaps); (6) everything non-linear: the directions are first-order. Each "
+        "of these lowers the true figure; none raises it.",
+        "",
         "| scenario | cell | seeds | all else known | nuisance-aware | class | "
         "range-weighted | class if range-weighted | off fractionation | off kinetics | "
         "off initial state | d' does not measure |",
@@ -496,6 +505,121 @@ def markdown(rows: list[dict[str, Any]]) -> str:
             f"{r['class_range_weighted']} | {_cell(r['off_fractionation'])} | "
             f"{_cell(r['off_kinetics'])} | {_cell(r['off_initial_state'])} | "
             f"{r['not_measured'] or '-'} |")  # fmt: skip
+    return "\n".join(lines) + "\n"
+
+
+# ------------------------------------------------------------------ where the d' sits
+
+AIMED = ("S3-02", "S2-03", "S8-01")
+"""The scenarios whose nuisance-aware d' is located by channel and day (the coordinator's
+request of 2026-12-04): the unrecorded delivery and the gas-meter step."""
+
+
+def located(meta: dict[str, Any], arrays: Any, tier: str, config: Any,
+            horizon: float) -> dict[str, Any]:  # fmt: skip
+    """Where one pair's nuisance-aware d' squared sits, by channel and by day.
+
+    Returns each channel's share and the shortest run of days that holds half of it. The
+    projected residual is split back into the tier's sensors (in the order they were
+    stacked, each at its own sample times) and the feed-assay block, which carries no day
+    here and is counted as a channel only.
+    """
+    from sim.observation import sample_times
+
+    delta, s = arrays[f"delta_{tier}"], arrays[f"directions_{tier}"]
+    coef, *_ = np.linalg.lstsq(s, delta, rcond=1e-10)
+    power = (delta - s @ coef) ** 2
+    total = float(power.sum())
+    by_channel: dict[str, float] = {}
+    days = np.zeros(round(horizon) + 1)
+    at = 0
+    for name in config.tiers[tier].sensors:
+        t = sample_times(config.sensors[name].sampling_interval_d, horizon)
+        part = power[at : at + t.size]
+        by_channel[name] = float(part.sum())
+        np.add.at(days, np.clip(np.floor(t).astype(int), 0, days.size - 1), part)
+        at += t.size
+    by_channel["feed_assays"] = float(power[at:].sum())
+    best = (0, days.size - 1)
+    cum = np.concatenate([[0.0], np.cumsum(days)])
+    half = 0.5 * float(days.sum())
+    for lo in range(days.size):
+        hi = int(np.searchsorted(cum, cum[lo] + half, side="left")) - 1
+        if hi < days.size and cum[hi + 1] - cum[lo] >= half and hi - lo < best[1] - best[0]:
+            best = (lo, hi)
+    share = {k: (v / total if total > 0 else 0.0) for k, v in by_channel.items()}
+    return {"share": share, "first_day": best[0], "last_day": best[1],
+            "onset": meta.get("onset")}  # fmt: skip
+
+
+def where(store: Path) -> list[dict[str, Any]]:
+    """Where the nuisance-aware d' sits, per aimed scenario and cell.
+
+    The two channels holding most of its square and the day range holding half of it,
+    as medians over the seeds.
+    """
+    from sim.observation import load_observation_config
+
+    config = load_observation_config()
+    root = store / "budget"
+    got: dict[tuple[str, str, str], list[dict[str, Any]]] = {}
+    onset: dict[str, Any] = {}
+    for path in sorted(root.glob("*.json")):
+        m = json.loads(path.read_text())
+        if m["scenario"] not in AIMED:
+            continue
+        scenario, _plant = load(Job(m["scenario"], m["plant"], m["replicate"], "budget"))
+        onset[m["scenario"]] = [float(f.onset_day) for f in scenario.faults]
+        arrays = np.load(root / f"{m['scenario']}-{m['plant']}-r{m['replicate']}.npz")
+        for tier in m["tiers"]:
+            got.setdefault((m["scenario"], m["plant"], tier), []).append(
+                located(m, arrays, tier, config, float(scenario.duration_days)))  # fmt: skip
+    out = []
+    for scenario in AIMED:
+        for plant, tier in CELLS:
+            rows = got.get((scenario, plant, tier))
+            if not rows:
+                continue
+            names = rows[0]["share"]
+            share = {k: float(np.median([r["share"][k] for r in rows])) for k in names}
+            top = sorted(share.items(), key=lambda kv: -kv[1])[:2]
+            out.append({
+                "scenario": scenario, "cell": f"{plant}/{tier}", "seeds": len(rows),
+                "onset_days": onset[scenario], "top_channels": top,
+                "first_day": float(np.median([r["first_day"] for r in rows])),
+                "last_day": float(np.median([r["last_day"] for r in rows])),
+                "days": float(np.median([r["last_day"] - r["first_day"] + 1 for r in rows])),
+            })  # fmt: skip
+    return out
+
+
+def where_markdown(rows: list[dict[str, Any]]) -> str:
+    lines = [
+        "# Where the nuisance-aware d' sits: the unrecorded delivery and the gas-meter step",
+        "",
+        "**EVALUATOR-SIDE.** For the scenarios the detectors miss although the budget calls "
+        "them nameable: of the squared d' left after the declared nuisance is projected off, "
+        "the two channels that hold the most, and the shortest run of days that holds half "
+        "(medians over ten seeds; day 0 is the first day of the run). No new simulation: "
+        "computed from the stored differences and directions.",
+        "",
+        "Read with care: the projection fits the nuisance to the whole run. For the "
+        "gas-meter step it takes up the level after the step, so what is left shows as a "
+        "deficit in the weeks *before* day 60: the information is the contrast across the "
+        "onset, not a feature of those days. For the unrecorded delivery it is one day of "
+        "gas, the day after the delivery.",
+        "",
+        "| scenario | cell | fault onset, day | channel with the most | second | half of it "
+        "lies in days | that is |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for r in rows:
+        (a, sa), (b, sb) = r["top_channels"]
+        onset = ", ".join(f"{d:.0f}" for d in r["onset_days"])
+        lines.append(
+            f"| {r['scenario']} | {r['cell']} | {onset} | `{a}` {100 * sa:.0f} % | "
+            f"`{b}` {100 * sb:.0f} % | {r['first_day']:.0f} to {r['last_day']:.0f} | "
+            f"{r['days']:.0f} days |")  # fmt: skip
     return "\n".join(lines) + "\n"
 
 
@@ -616,8 +740,12 @@ def main(argv: list[str] | None = None) -> int:
     compared = against_detectors(rows)
     (out / "against_detectors.json").write_text(json.dumps(compared, indent=1) + "\n")
     (out / "against_detectors.md").write_text(comparison_markdown(compared))
+    aimed = where(a.store)
+    (out / "where_it_sits.json").write_text(json.dumps(aimed, indent=1) + "\n")
+    (out / "where_it_sits.md").write_text(where_markdown(aimed))
     print(markdown(rows))
     print(comparison_markdown(compared))
+    print(where_markdown(aimed))
     return 0
 
 
