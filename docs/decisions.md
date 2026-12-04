@@ -10411,7 +10411,7 @@ times because the windows overlap.
 **What this says, plainly.** As built, the model-free detectors fail both transfer
 criteria on the one real plant where they can be tried. Zero-shot, the simulated clean
 population does not describe a real pH record. Calibrated on the plant's own history,
-the detector is quiet on five of six untouched stretches but then sees none of the
+the detector is quiet on 20 of 26 untouched windows but then sees none of the
 injected faults at the benchmark's magnitude: the statistics that survive the selection
 on Muscatine's channels (`sensor.saw:ph`, `sensor.step:ph`, `sensor.missing_clustered`)
 were chosen for power on simulated plants, and a real record's scatter swallows a
