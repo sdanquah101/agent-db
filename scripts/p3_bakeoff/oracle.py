@@ -175,6 +175,8 @@ def simulate_given(
     ts: dict[str, np.ndarray], kinetics: tuple[int, dict[str, float]] | None = None,
     biomass: float = 1.0, extra: tuple[str, int, float] | None = None,
     window: tuple[str, int, int, Any] | None = None, rtol: float = 1e-2,
+    constant_kinetics: dict[str, float] | None = None,
+    start_scale: dict[str, float] | None = None,
 ) -> Any:  # fmt: skip
     """The truth channels (daily) of one fully specified clean digester on this run's log.
 
@@ -188,6 +190,9 @@ def simulate_given(
         extra: One unlogged delivery ``(feed, day, kg wet)``.
         window: One feed's fractionation over a window ``(feed, start, end, fractionation)``.
         rtol: The stand-in's relative tolerance.
+        constant_kinetics: ``{parameter: factor}`` on the kinetics of the whole digester,
+            burn-in included: a plant whose constant is simply different.
+        start_scale: ``{state: factor}`` on single states at day 0, after the burn-in.
 
     Returns:
         The simulator's own channel series on the stand-in's trajectory.
@@ -207,6 +212,9 @@ def simulate_given(
     fed = influent(run, ctx, fractions, ts, extra, window)
     recipe = fed["recipe"]
     params = truth_parameters(ctx.params, ctx.catalogue, recipe, fractions)
+    if constant_kinetics:
+        moved = {k: getattr(params.kinetics, k) * f for k, f in constant_kinetics.items()}
+        params = params.model_copy(update={"kinetics": params.kinetics.model_copy(update=moved)})
     enabled = tuple(ctx.plant.truth_model.extensions)
     model = compile_extended(params, geometry, ctx.matrix, ctx.solver, ctx.extensions, enabled)
     fast = fastsim.pack(model)
@@ -224,6 +232,8 @@ def simulate_given(
     start = burn["y"][:, -1].copy()
     if biomass != 1.0:
         start[[i for i, name in enumerate(model.state_names) if name in BIOMASS]] *= biomass
+    for name, factor in (start_scale or {}).items():
+        start[model.index(name)] *= factor
     series = fed["influent"]
     n = series.q.size
     edges = np.arange(0.0, n + 1.0)
