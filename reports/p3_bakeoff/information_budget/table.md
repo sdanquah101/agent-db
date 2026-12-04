@@ -7,6 +7,8 @@
 - *range-weighted*: each nuisance free only as far as its declared range (for the initial state: as far as healthy digesters of the plant differ at day 0).
 - *off one family*: the projection with that family alone, to show which one takes the fault away.
 
+**What the budget leaves out**, in the order I think matters most: (1) each feed's solids between assays, which move gas day by day and are the nearest look-alike of an unrecorded delivery or a moisture drift; (2) the hidden active volume, a run-long level in every channel; (3) mis-keyed log entries (2 % of days, about 30 %), each a one-day gas residual of its own; (4) the instruments' own drift (the pH probe's random walk above all); (5) the Level-1 nuisances of clean runs (more noise, more gaps); (6) everything non-linear: the directions are first-order. Each of these lowers the true figure; none raises it.
+
 | scenario | cell | seeds | all else known | nuisance-aware | class | range-weighted | class if range-weighted | off fractionation | off kinetics | off initial state | d' does not measure |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | S2-01 | B/B | 10 | 97.6 (97.6 to 97.6) | 58.0 (53.3 to 59.3) | **nameable** | 76.1 (74.4 to 78.8) | nameable | 63.7 (58.1 to 67.3) | 76.7 (74.8 to 79.0) | 97.5 (97.3 to 97.5) | - |

@@ -10199,3 +10199,14 @@ lead fixed, so not done here.
 
 **Also in this change.** CI installs the `fast` extra in the pytest jobs, so the
 stand-in's tests (fastsim, twins, signatures, served model, budget) run there.
+
+**Added at the coordinator's request (2026-12-04, 04:30 UTC), from the stored arrays, with
+no new simulation** (`where_it_sits.md`). Where the nuisance-aware d' of the two most
+missed faults sits: the unrecorded delivery's is 80 to 99 % in the gas flow and half of it
+lies on one day, the day after the delivery; the gas-meter step's is 76 to 90 % in the gas
+flow, and because the projection takes up the level after the step, half of what is left
+shows as a deficit in the 32 to 56 days before day 60: the information is the contrast
+across the onset. The table's header now also says what the budget leaves out, in order:
+feed solids between assays, the hidden active volume, mis-keyed log entries, instrument
+drift, the Level-1 nuisances, and non-linearity. No detector is built for the 19 cells
+here (the coordinator's instruction).
