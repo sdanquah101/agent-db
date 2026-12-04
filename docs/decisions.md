@@ -10240,7 +10240,7 @@ faulted runs where the baseline flags 0, 17 and 0.
 on clean runs: at B/B the clean runs' largest 7-day mean of T2 has a median of 27 and its
 three largest values are 43, 266 and 335 (SPE: median 2.8; 8, 20, 85). The second-largest
 leave-one-out score is then set by two clean runs and sits above every faulted run. The
-control-chart reading does not rescue it (65 to 85 of 1920 flagged). A purpose-built
+control-chart reading does not rescue it (53 to 85 of 1920 flagged). A purpose-built
 statistic per fault does not have this problem because it is not moved by a clean run's
 start-up transient or a week without a delivery.
 
