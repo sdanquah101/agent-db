@@ -4927,3 +4927,31 @@ Offline throughout; no model call.
   methods cost 8–10 s per run); S4-02 at tier B and S3-03 at C/B, which are detected with
   the right suspect and held back by the naming margin; C/B's model-free precision (160 of
   164 pooled).
+
+### Session 2026-12-04 — the transfer study, step 2: the information budget (`claude/p3-information-budget`, from the bake-off's head `76f31c6`; draft PR)
+
+*Same session as the bake-off; steps 2 to 4 of the lead's "Go" (decisions, 2026-12-04).*
+
+- **Done.**
+  - `main` (the power study, #61) merged into the bake-off branch (`76f31c6`, a merge
+    commit; conflicts in the two logs only, both sides kept).
+  - `scripts/p3_bakeoff/budget.py`: each of the 12 faulted scenarios simulated with and
+    without its faults from the same seeds (`sim/`, called), on plants B and C, ten seeds
+    (replicates 400 to 409): 240 pairs, none refused. d' with all else known and after
+    projecting off fractionation, kinetics and the initial state, per cell, with the fixed
+    classes. `tests/test_p3_budget.py`: a zero-magnitude fault is exactly 0, a known step
+    gives the analytic value, the fault arithmetic is the simulator's.
+  - `reports/p3_bakeoff/information_budget/`: `table.md`/`.json` (one row per scenario
+    and cell) and `against_detectors.md` (the budget beside the final tests' namings and
+    the ceiling).
+  - CI installs the `fast` extra in the pytest jobs.
+- **Result.** Erased: S5-02 (d' 1.3 to 1.8), S6-02 (0), S6-03 at B/A. Nameable: everything
+  else that changes a value. Of 31 nameable cells the detectors catch 9, partly 3, miss 19
+  (S3-02 everywhere, the gas-meter step and S3-03 outside C/B, S3-01 on plant B, S6-03 at
+  tier B, S4-01 at B/A). The bake-off README's "too small to see" for S3-02 and the gas
+  step is corrected: not seen by those statistics.
+- **Not settled.** Whether the 19 are headroom or nuisance the budget does not charge for
+  (feed solids between assays, mis-keyed entries, the active volume, probe drift).
+- **Next.** Step 3 (the PCA baseline; settings already compared on the development seeds)
+  and step 4 (the real-data exam; its layout goes to the coordinator before any exam value
+  is scored), each on its own stacked branch.

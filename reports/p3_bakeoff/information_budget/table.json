@@ -1,0 +1,1874 @@
+[
+ {
+  "scenario": "S2-01",
+  "cell": "B/B",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 97.60251021362106,
+   "min": 97.60251021362104,
+   "max": 97.60251021362106
+  },
+  "nuisance_aware": {
+   "median": 58.01858635045072,
+   "min": 53.28928317141746,
+   "max": 59.282633347200964
+  },
+  "range_weighted": {
+   "median": 76.12042556108909,
+   "min": 74.38103889014873,
+   "max": 78.77341556385362
+  },
+  "off_fractionation": {
+   "median": 63.72601312533443,
+   "min": 58.12041415812225,
+   "max": 67.29471830415977
+  },
+  "off_kinetics": {
+   "median": 76.7060332132138,
+   "min": 74.80153492923654,
+   "max": 78.98952895426784
+  },
+  "off_initial_state": {
+   "median": 97.48156187464684,
+   "min": 97.29829744347133,
+   "max": 97.54027792311854
+  },
+  "class": "nameable",
+  "class_range_weighted": "nameable",
+  "class_all_else_known": "nameable",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S2-01",
+  "cell": "C/B",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 97.60251021362106,
+   "min": 97.60251021362106,
+   "max": 97.60251021362106
+  },
+  "nuisance_aware": {
+   "median": 63.546598522886086,
+   "min": 54.963265982370935,
+   "max": 64.73566923446235
+  },
+  "range_weighted": {
+   "median": 79.16637035198099,
+   "min": 77.34042473743486,
+   "max": 79.57678063443451
+  },
+  "off_fractionation": {
+   "median": 67.68422945873786,
+   "min": 62.29321034853195,
+   "max": 69.63202889051946
+  },
+  "off_kinetics": {
+   "median": 78.37553812706346,
+   "min": 76.08618930543004,
+   "max": 80.60178645657722
+  },
+  "off_initial_state": {
+   "median": 97.11676203566736,
+   "min": 96.73404324328294,
+   "max": 97.43649805175521
+  },
+  "class": "nameable",
+  "class_range_weighted": "nameable",
+  "class_all_else_known": "nameable",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S2-01",
+  "cell": "B/C",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 97.60251021362106,
+   "min": 97.60251021362104,
+   "max": 97.60251021362106
+  },
+  "nuisance_aware": {
+   "median": 65.33042288315163,
+   "min": 59.57112824393168,
+   "max": 68.63489451082756
+  },
+  "range_weighted": {
+   "median": 79.15733750709711,
+   "min": 77.08197280828699,
+   "max": 82.47585131365126
+  },
+  "off_fractionation": {
+   "median": 69.8498553822069,
+   "min": 66.44675805252797,
+   "max": 72.20288788933549
+  },
+  "off_kinetics": {
+   "median": 84.22646209002741,
+   "min": 81.01614931003547,
+   "max": 85.56600695799801
+  },
+  "off_initial_state": {
+   "median": 97.5885748891435,
+   "min": 97.55971261305594,
+   "max": 97.59725669744377
+  },
+  "class": "nameable",
+  "class_range_weighted": "nameable",
+  "class_all_else_known": "nameable",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S2-01",
+  "cell": "B/A",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 260.386731612807,
+   "min": 260.386731612807,
+   "max": 260.386731612807
+  },
+  "nuisance_aware": {
+   "median": 120.21535697684172,
+   "min": 81.01845960102158,
+   "max": 138.51268232883845
+  },
+  "range_weighted": {
+   "median": 155.28599978494958,
+   "min": 121.3433636653045,
+   "max": 178.14216319806107
+  },
+  "off_fractionation": {
+   "median": 134.42259283581103,
+   "min": 99.50641659269574,
+   "max": 166.58056107963876
+  },
+  "off_kinetics": {
+   "median": 179.04144151086837,
+   "min": 165.07166919904373,
+   "max": 186.481883019999
+  },
+  "off_initial_state": {
+   "median": 260.1326614154053,
+   "min": 259.40385782218186,
+   "max": 260.2795990957857
+  },
+  "class": "nameable",
+  "class_range_weighted": "nameable",
+  "class_all_else_known": "nameable",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S2-02",
+  "cell": "B/B",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 2.3303415737040942,
+   "min": 1.432066184940737,
+   "max": 4.662404308436479
+  },
+  "nuisance_aware": {
+   "median": 2.299219075737582,
+   "min": 1.4064001753715376,
+   "max": 4.529672809191804
+  },
+  "range_weighted": {
+   "median": 2.318856604725815,
+   "min": 1.4209170356432068,
+   "max": 4.621438222036863
+  },
+  "off_fractionation": {
+   "median": 2.3198881806370366,
+   "min": 1.4155731747193419,
+   "max": 4.552804371844039
+  },
+  "off_kinetics": {
+   "median": 2.315295688142553,
+   "min": 1.427321229255323,
+   "max": 4.624849420983116
+  },
+  "off_initial_state": {
+   "median": 2.3303297081061425,
+   "min": 1.4320660779701524,
+   "max": 4.662403631734329
+  },
+  "class": "borderline",
+  "class_range_weighted": "borderline",
+  "class_all_else_known": "borderline",
+  "not_measured": "ch4_analyser_flatline: a stuck reading: betrayed by the noise it lacks, not its mean"
+ },
+ {
+  "scenario": "S2-02",
+  "cell": "C/B",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 3.19921612870898,
+   "min": 1.9846127590337435,
+   "max": 8.200126439041258
+  },
+  "nuisance_aware": {
+   "median": 3.1309767402909126,
+   "min": 1.9588579316789305,
+   "max": 8.016158697410022
+  },
+  "range_weighted": {
+   "median": 3.1578021160850365,
+   "min": 1.9690178311265063,
+   "max": 8.080568147363955
+  },
+  "off_fractionation": {
+   "median": 3.156582963622006,
+   "min": 1.963242711343561,
+   "max": 8.076074890957084
+  },
+  "off_kinetics": {
+   "median": 3.1837477469732036,
+   "min": 1.9803192651599724,
+   "max": 8.121972129918449
+  },
+  "off_initial_state": {
+   "median": 3.1991559292425125,
+   "min": 1.9846101115241868,
+   "max": 8.194491925934852
+  },
+  "class": "borderline",
+  "class_range_weighted": "borderline",
+  "class_all_else_known": "borderline",
+  "not_measured": "ch4_analyser_flatline: a stuck reading: betrayed by the noise it lacks, not its mean"
+ },
+ {
+  "scenario": "S2-02",
+  "cell": "B/C",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 2.3303415737040942,
+   "min": 1.432066184940737,
+   "max": 4.662404308436479
+  },
+  "nuisance_aware": {
+   "median": 2.3083383011904193,
+   "min": 1.4156885778073298,
+   "max": 4.560547687526708
+  },
+  "range_weighted": {
+   "median": 2.32178935712327,
+   "min": 1.4241268644587157,
+   "max": 4.637111601958796
+  },
+  "off_fractionation": {
+   "median": 2.3228701833137424,
+   "min": 1.418232874747852,
+   "max": 4.58675446168046
+  },
+  "off_kinetics": {
+   "median": 2.320092582324607,
+   "min": 1.4309027350805592,
+   "max": 4.6592390016828205
+  },
+  "off_initial_state": {
+   "median": 2.3303405935260546,
+   "min": 1.4320661606224012,
+   "max": 4.662404286599822
+  },
+  "class": "borderline",
+  "class_range_weighted": "borderline",
+  "class_all_else_known": "borderline",
+  "not_measured": "ch4_analyser_flatline: a stuck reading: betrayed by the noise it lacks, not its mean"
+ },
+ {
+  "scenario": "S2-02",
+  "cell": "B/A",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "nuisance_aware": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "range_weighted": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "off_fractionation": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "off_kinetics": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "off_initial_state": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "class": "erased",
+  "class_range_weighted": "erased",
+  "class_all_else_known": "erased",
+  "not_measured": "ch4_analyser_flatline: a stuck reading: betrayed by the noise it lacks, not its mean"
+ },
+ {
+  "scenario": "S2-03",
+  "cell": "B/B",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 45.23558890300163,
+   "min": 45.23558890300163,
+   "max": 45.235588903001634
+  },
+  "nuisance_aware": {
+   "median": 21.09609058575824,
+   "min": 15.997314338878637,
+   "max": 22.684889191254328
+  },
+  "range_weighted": {
+   "median": 24.953815763881952,
+   "min": 19.520067771673325,
+   "max": 25.332760560449838
+  },
+  "off_fractionation": {
+   "median": 24.534373233077503,
+   "min": 19.312050438957385,
+   "max": 25.24096423706622
+  },
+  "off_kinetics": {
+   "median": 27.431038180064178,
+   "min": 24.058545014871516,
+   "max": 28.635291365343544
+  },
+  "off_initial_state": {
+   "median": 45.234328336138525,
+   "min": 45.22337450692825,
+   "max": 45.235493546458905
+  },
+  "class": "nameable",
+  "class_range_weighted": "nameable",
+  "class_all_else_known": "nameable",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S2-03",
+  "cell": "C/B",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 45.23558890300163,
+   "min": 45.23558890300163,
+   "max": 45.23558890300163
+  },
+  "nuisance_aware": {
+   "median": 17.359829439210763,
+   "min": 15.697326138599978,
+   "max": 19.013797950420344
+  },
+  "range_weighted": {
+   "median": 25.440914816556038,
+   "min": 21.909989644120287,
+   "max": 26.080338754592383
+  },
+  "off_fractionation": {
+   "median": 25.18249062904657,
+   "min": 21.39909684794651,
+   "max": 25.670658041221582
+  },
+  "off_kinetics": {
+   "median": 26.335878545587413,
+   "min": 25.32410009950101,
+   "max": 27.240051195766295
+  },
+  "off_initial_state": {
+   "median": 45.191876250620496,
+   "min": 45.165961245329484,
+   "max": 45.224105948359565
+  },
+  "class": "nameable",
+  "class_range_weighted": "nameable",
+  "class_all_else_known": "nameable",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S2-03",
+  "cell": "B/C",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 45.23558890300163,
+   "min": 45.23558890300163,
+   "max": 45.235588903001634
+  },
+  "nuisance_aware": {
+   "median": 24.277703085178874,
+   "min": 18.71715161033175,
+   "max": 25.8473717029508
+  },
+  "range_weighted": {
+   "median": 27.387613651533236,
+   "min": 22.79085718529267,
+   "max": 28.691235889446784
+  },
+  "off_fractionation": {
+   "median": 25.92242883336719,
+   "min": 20.792901938421206,
+   "max": 27.288561469527213
+  },
+  "off_kinetics": {
+   "median": 31.793511455698663,
+   "min": 30.011829584852887,
+   "max": 33.22344224496388
+  },
+  "off_initial_state": {
+   "median": 45.235455691917494,
+   "min": 45.23457254525684,
+   "max": 45.23557027195248
+  },
+  "class": "nameable",
+  "class_range_weighted": "nameable",
+  "class_all_else_known": "nameable",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S2-03",
+  "cell": "B/A",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 45.23558890300163,
+   "min": 45.23558890300163,
+   "max": 45.235588903001634
+  },
+  "nuisance_aware": {
+   "median": 16.805536778358057,
+   "min": 13.377237509132424,
+   "max": 18.172115721094837
+  },
+  "range_weighted": {
+   "median": 22.990006245614637,
+   "min": 17.104692632977606,
+   "max": 23.55340920195756
+  },
+  "off_fractionation": {
+   "median": 22.61763812314338,
+   "min": 17.268194794943728,
+   "max": 23.334520263584096
+  },
+  "off_kinetics": {
+   "median": 23.69281436641189,
+   "min": 20.93226259336546,
+   "max": 25.211546298319117
+  },
+  "off_initial_state": {
+   "median": 45.22914727751409,
+   "min": 45.19021952259134,
+   "max": 45.234489335884206
+  },
+  "class": "nameable",
+  "class_range_weighted": "nameable",
+  "class_all_else_known": "nameable",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S3-01",
+  "cell": "B/B",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 14.622947038688054,
+   "min": 5.34488391996626,
+   "max": 42.35406610971031
+  },
+  "nuisance_aware": {
+   "median": 10.803312807724897,
+   "min": 4.248644883270258,
+   "max": 30.94782932605674
+  },
+  "range_weighted": {
+   "median": 11.686470802894714,
+   "min": 4.593321950226253,
+   "max": 34.14337920551146
+  },
+  "off_fractionation": {
+   "median": 11.495916814570226,
+   "min": 4.598779766456354,
+   "max": 32.97747579385567
+  },
+  "off_kinetics": {
+   "median": 12.205362421874867,
+   "min": 4.436646730245766,
+   "max": 34.92734642175904
+  },
+  "off_initial_state": {
+   "median": 14.621051964565702,
+   "min": 5.344681419214355,
+   "max": 42.33427742143063
+  },
+  "class": "nameable",
+  "class_range_weighted": "nameable",
+  "class_all_else_known": "nameable",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S3-01",
+  "cell": "C/B",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 62.25158979359436,
+   "min": 9.35103723017559,
+   "max": 156.06993889186862
+  },
+  "nuisance_aware": {
+   "median": 41.74823394119957,
+   "min": 7.209803284637753,
+   "max": 92.13752833589157
+  },
+  "range_weighted": {
+   "median": 47.38982839595256,
+   "min": 7.415475138136735,
+   "max": 102.13938355494697
+  },
+  "off_fractionation": {
+   "median": 47.37038945589799,
+   "min": 7.27154084345582,
+   "max": 102.57853144852517
+  },
+  "off_kinetics": {
+   "median": 49.33311355064811,
+   "min": 8.610776537680696,
+   "max": 110.23912009715124
+  },
+  "off_initial_state": {
+   "median": 62.07667409792275,
+   "min": 9.341378852855888,
+   "max": 155.06107168714775
+  },
+  "class": "nameable",
+  "class_range_weighted": "nameable",
+  "class_all_else_known": "nameable",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S3-01",
+  "cell": "B/C",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 16.33158620765694,
+   "min": 5.6646821864632715,
+   "max": 44.660066467562444
+  },
+  "nuisance_aware": {
+   "median": 12.369019080174455,
+   "min": 4.542533131905231,
+   "max": 34.31494311308807
+  },
+  "range_weighted": {
+   "median": 13.189711197078896,
+   "min": 4.858535931341636,
+   "max": 35.91837032387748
+  },
+  "off_fractionation": {
+   "median": 12.84621592241638,
+   "min": 4.869759236383113,
+   "max": 35.63842651978507
+  },
+  "off_kinetics": {
+   "median": 14.007437651088356,
+   "min": 4.857263208159308,
+   "max": 37.30068592412675
+  },
+  "off_initial_state": {
+   "median": 16.33095509074198,
+   "min": 5.66458196131297,
+   "max": 44.657811902951785
+  },
+  "class": "nameable",
+  "class_range_weighted": "nameable",
+  "class_all_else_known": "nameable",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S3-01",
+  "cell": "B/A",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 13.645721913663266,
+   "min": 4.801081538073079,
+   "max": 31.96599279046156
+  },
+  "nuisance_aware": {
+   "median": 9.934148228569132,
+   "min": 3.632627790703936,
+   "max": 23.12102693345947
+  },
+  "range_weighted": {
+   "median": 10.900446042630268,
+   "min": 4.125327327138347,
+   "max": 25.434364630067602
+  },
+  "off_fractionation": {
+   "median": 10.640011362265195,
+   "min": 3.898482735672846,
+   "max": 24.360552508369093
+  },
+  "off_kinetics": {
+   "median": 11.272534816021162,
+   "min": 3.934931298694123,
+   "max": 26.44830252053548
+  },
+  "off_initial_state": {
+   "median": 13.644689479787282,
+   "min": 4.799511043899502,
+   "max": 31.962389246161287
+  },
+  "class": "nameable",
+  "class_range_weighted": "nameable",
+  "class_all_else_known": "nameable",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S3-02",
+  "cell": "B/B",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 51.81205505007451,
+   "min": 39.37532125698192,
+   "max": 91.59522512965519
+  },
+  "nuisance_aware": {
+   "median": 50.79105889651698,
+   "min": 38.26645436228973,
+   "max": 89.46665766689502
+  },
+  "range_weighted": {
+   "median": 51.03013556938237,
+   "min": 38.95528200027821,
+   "max": 90.39712035232233
+  },
+  "off_fractionation": {
+   "median": 50.98329648838423,
+   "min": 38.87487871121347,
+   "max": 90.07103227528746
+  },
+  "off_kinetics": {
+   "median": 51.45325200172676,
+   "min": 38.77562251119786,
+   "max": 90.72441577570385
+  },
+  "off_initial_state": {
+   "median": 51.811053319656175,
+   "min": 39.37433907409906,
+   "max": 91.5942088277535
+  },
+  "class": "nameable",
+  "class_range_weighted": "nameable",
+  "class_all_else_known": "nameable",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S3-02",
+  "cell": "C/B",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 22.85816563819432,
+   "min": 16.95926452709028,
+   "max": 46.40211155867955
+  },
+  "nuisance_aware": {
+   "median": 22.51614205705382,
+   "min": 16.083036813001915,
+   "max": 45.19004824379523
+  },
+  "range_weighted": {
+   "median": 22.674497571325364,
+   "min": 16.697360801443228,
+   "max": 45.846529825034104
+  },
+  "off_fractionation": {
+   "median": 22.710122563930618,
+   "min": 16.75410336116271,
+   "max": 46.08355409419561
+  },
+  "off_kinetics": {
+   "median": 22.59714375466893,
+   "min": 16.515717628046094,
+   "max": 45.89236176095461
+  },
+  "off_initial_state": {
+   "median": 22.85666229185569,
+   "min": 16.956468511778233,
+   "max": 46.4011869389869
+  },
+  "class": "nameable",
+  "class_range_weighted": "nameable",
+  "class_all_else_known": "nameable",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S3-02",
+  "cell": "B/C",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 58.348763652011414,
+   "min": 43.713047866024624,
+   "max": 100.53315820254471
+  },
+  "nuisance_aware": {
+   "median": 56.73169038381671,
+   "min": 42.39783496871129,
+   "max": 97.55215755516733
+  },
+  "range_weighted": {
+   "median": 57.113638029679876,
+   "min": 42.92204874627434,
+   "max": 98.23285393239493
+  },
+  "off_fractionation": {
+   "median": 57.43610691256333,
+   "min": 43.0810209418978,
+   "max": 99.65119961228334
+  },
+  "off_kinetics": {
+   "median": 57.39056864499182,
+   "min": 42.96523262460796,
+   "max": 98.53322690133614
+  },
+  "off_initial_state": {
+   "median": 58.347660182631415,
+   "min": 43.711837188434174,
+   "max": 100.53109799663007
+  },
+  "class": "nameable",
+  "class_range_weighted": "nameable",
+  "class_all_else_known": "nameable",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S3-02",
+  "cell": "B/A",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 51.594307882220086,
+   "min": 39.243954958741995,
+   "max": 91.49243924369712
+  },
+  "nuisance_aware": {
+   "median": 50.39624809340235,
+   "min": 34.58080364550359,
+   "max": 88.28452271395521
+  },
+  "range_weighted": {
+   "median": 50.74252985004303,
+   "min": 38.73651034041061,
+   "max": 90.06205258058974
+  },
+  "off_fractionation": {
+   "median": 50.704219845757166,
+   "min": 36.688196320548776,
+   "max": 89.56367940095802
+  },
+  "off_kinetics": {
+   "median": 51.17391693138613,
+   "min": 38.50137319179222,
+   "max": 90.09934955003459
+  },
+  "off_initial_state": {
+   "median": 51.593357978421665,
+   "min": 39.242981582731225,
+   "max": 91.48414961266843
+  },
+  "class": "nameable",
+  "class_range_weighted": "nameable",
+  "class_all_else_known": "nameable",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S3-03",
+  "cell": "B/B",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 44.86024833286518,
+   "min": 41.502275074645155,
+   "max": 48.22928473293141
+  },
+  "nuisance_aware": {
+   "median": 35.40974552936183,
+   "min": 33.763493578004635,
+   "max": 37.22749451953738
+  },
+  "range_weighted": {
+   "median": 37.03957874670597,
+   "min": 34.75329019094061,
+   "max": 39.48738042744126
+  },
+  "off_fractionation": {
+   "median": 36.64656229115346,
+   "min": 34.74700735437294,
+   "max": 39.407695204507114
+  },
+  "off_kinetics": {
+   "median": 38.4104082831465,
+   "min": 36.060341238238806,
+   "max": 41.04256262463571
+  },
+  "off_initial_state": {
+   "median": 44.85506116010329,
+   "min": 41.50213972099079,
+   "max": 48.22762651422438
+  },
+  "class": "nameable",
+  "class_range_weighted": "nameable",
+  "class_all_else_known": "nameable",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S3-03",
+  "cell": "C/B",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 108.35063004296012,
+   "min": 104.28523414503766,
+   "max": 110.51135301531038
+  },
+  "nuisance_aware": {
+   "median": 94.66082901972823,
+   "min": 92.89006662713183,
+   "max": 96.83199076328219
+  },
+  "range_weighted": {
+   "median": 98.09446033271126,
+   "min": 95.72245160853629,
+   "max": 100.57994902769026
+  },
+  "off_fractionation": {
+   "median": 96.71851097784551,
+   "min": 94.47499098041696,
+   "max": 99.36501852619007
+  },
+  "off_kinetics": {
+   "median": 103.11283356461053,
+   "min": 101.5003409819808,
+   "max": 104.93541910683848
+  },
+  "off_initial_state": {
+   "median": 108.32081497587414,
+   "min": 104.26186249450416,
+   "max": 110.50439285757925
+  },
+  "class": "nameable",
+  "class_range_weighted": "nameable",
+  "class_all_else_known": "nameable",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S3-03",
+  "cell": "B/C",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 45.26076931474219,
+   "min": 42.11731536942028,
+   "max": 48.47171286235115
+  },
+  "nuisance_aware": {
+   "median": 36.89206977631516,
+   "min": 34.63504531535882,
+   "max": 39.12757938268786
+  },
+  "range_weighted": {
+   "median": 37.851050287264464,
+   "min": 35.05334361302073,
+   "max": 39.95163514319051
+  },
+  "off_fractionation": {
+   "median": 37.78125060565006,
+   "min": 35.2661861688589,
+   "max": 39.93395344506155
+  },
+  "off_kinetics": {
+   "median": 39.61044003273738,
+   "min": 37.058321040775674,
+   "max": 42.29680242164052
+  },
+  "off_initial_state": {
+   "median": 45.25655988882167,
+   "min": 42.11727313801832,
+   "max": 48.47049667091809
+  },
+  "class": "nameable",
+  "class_range_weighted": "nameable",
+  "class_all_else_known": "nameable",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S3-03",
+  "cell": "B/A",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 43.51241211218523,
+   "min": 40.26763723079949,
+   "max": 47.07559114415085
+  },
+  "nuisance_aware": {
+   "median": 33.76266608482659,
+   "min": 32.200079570291244,
+   "max": 35.490555862930755
+  },
+  "range_weighted": {
+   "median": 34.98316946894058,
+   "min": 33.412975071414806,
+   "max": 37.563236546709085
+  },
+  "off_fractionation": {
+   "median": 34.68047034707329,
+   "min": 33.20384128115677,
+   "max": 37.33238521504046
+  },
+  "off_kinetics": {
+   "median": 36.285957227789524,
+   "min": 33.70232449530482,
+   "max": 38.9400297044408
+  },
+  "off_initial_state": {
+   "median": 43.50727437904625,
+   "min": 40.26711345545285,
+   "max": 47.07343548153744
+  },
+  "class": "nameable",
+  "class_range_weighted": "nameable",
+  "class_all_else_known": "nameable",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S4-01",
+  "cell": "B/B",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 23.230836187884073,
+   "min": 15.390448385009726,
+   "max": 65.0227788110258
+  },
+  "nuisance_aware": {
+   "median": 20.472144028927787,
+   "min": 12.2257712194779,
+   "max": 54.5835926281868
+  },
+  "range_weighted": {
+   "median": 22.663445592480187,
+   "min": 14.68243989651031,
+   "max": 64.44076227606833
+  },
+  "off_fractionation": {
+   "median": 22.92881230486668,
+   "min": 15.023022563853216,
+   "max": 64.78868160482503
+  },
+  "off_kinetics": {
+   "median": 22.659442431731016,
+   "min": 15.023824993181941,
+   "max": 63.75746299917116
+  },
+  "off_initial_state": {
+   "median": 21.19917630705746,
+   "min": 12.529162801753474,
+   "max": 55.942529705476446
+  },
+  "class": "nameable",
+  "class_range_weighted": "nameable",
+  "class_all_else_known": "nameable",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S4-01",
+  "cell": "C/B",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 27.72123415005659,
+   "min": 17.66627532540518,
+   "max": 55.71314203257966
+  },
+  "nuisance_aware": {
+   "median": 17.920629287135796,
+   "min": 13.168132563958117,
+   "max": 35.924985120387234
+  },
+  "range_weighted": {
+   "median": 24.035905017979804,
+   "min": 16.943809850290368,
+   "max": 46.1955543363755
+  },
+  "off_fractionation": {
+   "median": 27.248491136805548,
+   "min": 17.45457743853915,
+   "max": 52.131037520296346
+  },
+  "off_kinetics": {
+   "median": 24.0415276874368,
+   "min": 17.11095586730294,
+   "max": 49.10298677094725
+  },
+  "off_initial_state": {
+   "median": 18.49695507401183,
+   "min": 13.486916595846004,
+   "max": 38.4052841122837
+  },
+  "class": "nameable",
+  "class_range_weighted": "nameable",
+  "class_all_else_known": "nameable",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S4-01",
+  "cell": "B/C",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 53.28913962642246,
+   "min": 44.5065533795219,
+   "max": 341.77490328670143
+  },
+  "nuisance_aware": {
+   "median": 25.012717788682664,
+   "min": 16.799083717780324,
+   "max": 178.42569306725406
+  },
+  "range_weighted": {
+   "median": 37.12963075029654,
+   "min": 31.068710242816746,
+   "max": 278.63684922986164
+  },
+  "off_fractionation": {
+   "median": 52.57065231548995,
+   "min": 43.59270084114921,
+   "max": 329.69518768718467
+  },
+  "off_kinetics": {
+   "median": 49.387116678539286,
+   "min": 43.1265329797002,
+   "max": 309.24993481251795
+  },
+  "off_initial_state": {
+   "median": 26.12132801482162,
+   "min": 17.484387786731553,
+   "max": 190.52426264106947
+  },
+  "class": "nameable",
+  "class_range_weighted": "nameable",
+  "class_all_else_known": "nameable",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S4-01",
+  "cell": "B/A",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 21.6027474424114,
+   "min": 13.210431815576046,
+   "max": 63.148405157396645
+  },
+  "nuisance_aware": {
+   "median": 16.961156056626876,
+   "min": 10.968135702822758,
+   "max": 39.45263240773796
+  },
+  "range_weighted": {
+   "median": 21.134910534938122,
+   "min": 12.770058526352964,
+   "max": 62.43649856869072
+  },
+  "off_fractionation": {
+   "median": 21.163537972962345,
+   "min": 12.71111837003553,
+   "max": 62.73358745766789
+  },
+  "off_kinetics": {
+   "median": 20.717982249870637,
+   "min": 12.783504593945215,
+   "max": 61.67957771173025
+  },
+  "off_initial_state": {
+   "median": 18.619383652873513,
+   "min": 11.377901400182436,
+   "max": 43.51082938998776
+  },
+  "class": "nameable",
+  "class_range_weighted": "nameable",
+  "class_all_else_known": "nameable",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S4-02",
+  "cell": "B/B",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "nuisance_aware": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "range_weighted": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "off_fractionation": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "off_kinetics": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "off_initial_state": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "class": "erased",
+  "class_range_weighted": "erased",
+  "class_all_else_known": "erased",
+  "not_measured": "informative_missingness: removes samples; changes no value"
+ },
+ {
+  "scenario": "S4-02",
+  "cell": "C/B",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "nuisance_aware": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "range_weighted": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "off_fractionation": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "off_kinetics": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "off_initial_state": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "class": "erased",
+  "class_range_weighted": "erased",
+  "class_all_else_known": "erased",
+  "not_measured": "informative_missingness: removes samples; changes no value"
+ },
+ {
+  "scenario": "S4-02",
+  "cell": "B/C",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "nuisance_aware": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "range_weighted": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "off_fractionation": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "off_kinetics": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "off_initial_state": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "class": "erased",
+  "class_range_weighted": "erased",
+  "class_all_else_known": "erased",
+  "not_measured": "informative_missingness: removes samples; changes no value"
+ },
+ {
+  "scenario": "S4-02",
+  "cell": "B/A",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "nuisance_aware": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "range_weighted": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "off_fractionation": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "off_kinetics": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "off_initial_state": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "class": "erased",
+  "class_range_weighted": "erased",
+  "class_all_else_known": "erased",
+  "not_measured": "informative_missingness: removes samples; changes no value"
+ },
+ {
+  "scenario": "S5-02",
+  "cell": "B/B",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 2.3149467959751346,
+   "min": 1.9785945075199232,
+   "max": 3.653972816615657
+  },
+  "nuisance_aware": {
+   "median": 1.4986405362897557,
+   "min": 1.1524288664628228,
+   "max": 2.0318265739598136
+  },
+  "range_weighted": {
+   "median": 1.7354863897553905,
+   "min": 1.4402838235383495,
+   "max": 2.2496551575692108
+  },
+  "off_fractionation": {
+   "median": 1.8690491823186746,
+   "min": 1.5055134973881055,
+   "max": 2.7305681126874557
+  },
+  "off_kinetics": {
+   "median": 1.6768269197452343,
+   "min": 1.3624988461375733,
+   "max": 2.2260282248954697
+  },
+  "off_initial_state": {
+   "median": 2.314942338493644,
+   "min": 1.9785929454422138,
+   "max": 3.6539713322912726
+  },
+  "class": "erased",
+  "class_range_weighted": "erased",
+  "class_all_else_known": "borderline",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S5-02",
+  "cell": "C/B",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 2.859651435246656,
+   "min": 2.6628008103448626,
+   "max": 3.909074014097113
+  },
+  "nuisance_aware": {
+   "median": 1.8123246328386657,
+   "min": 1.6034314032854493,
+   "max": 2.057171270664681
+  },
+  "range_weighted": {
+   "median": 2.285772370506796,
+   "min": 1.9415106146375594,
+   "max": 2.63207563362987
+  },
+  "off_fractionation": {
+   "median": 2.5605738625998336,
+   "min": 2.3678206789929557,
+   "max": 3.167537331563335
+  },
+  "off_kinetics": {
+   "median": 2.1068656582677594,
+   "min": 1.8366015830343942,
+   "max": 2.5191978489356956
+  },
+  "off_initial_state": {
+   "median": 2.8594787044398027,
+   "min": 2.662699679924354,
+   "max": 3.9088913556373206
+  },
+  "class": "erased",
+  "class_range_weighted": "borderline",
+  "class_all_else_known": "borderline",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S5-02",
+  "cell": "B/C",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 2.4332440282707006,
+   "min": 2.1137947621131423,
+   "max": 3.7487349642536447
+  },
+  "nuisance_aware": {
+   "median": 1.7265244836150413,
+   "min": 1.3147159716706427,
+   "max": 2.2793652077539153
+  },
+  "range_weighted": {
+   "median": 1.843011883423718,
+   "min": 1.5418666719109295,
+   "max": 2.3881466097833832
+  },
+  "off_fractionation": {
+   "median": 2.0063924872002437,
+   "min": 1.631961219479802,
+   "max": 2.9288084573343585
+  },
+  "off_kinetics": {
+   "median": 1.815447178181163,
+   "min": 1.5172987155333375,
+   "max": 2.4374676072076085
+  },
+  "off_initial_state": {
+   "median": 2.4332438674367323,
+   "min": 2.113794686375486,
+   "max": 3.7487348933551963
+  },
+  "class": "erased",
+  "class_range_weighted": "erased",
+  "class_all_else_known": "borderline",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S5-02",
+  "cell": "B/A",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 2.2212826110428483,
+   "min": 1.8579828704377437,
+   "max": 3.5358962156954568
+  },
+  "nuisance_aware": {
+   "median": 1.3379051420454542,
+   "min": 0.9843846454954182,
+   "max": 1.8120813753785745
+  },
+  "range_weighted": {
+   "median": 1.656063407168888,
+   "min": 1.3126423453409801,
+   "max": 2.1418462266414187
+  },
+  "off_fractionation": {
+   "median": 1.6763543811509405,
+   "min": 1.2954958629378939,
+   "max": 2.088944696913003
+  },
+  "off_kinetics": {
+   "median": 1.5824825764839971,
+   "min": 1.251344282879444,
+   "max": 2.074779203366587
+  },
+  "off_initial_state": {
+   "median": 2.2212433047487616,
+   "min": 1.85791869816541,
+   "max": 3.5358961944423024
+  },
+  "class": "erased",
+  "class_range_weighted": "erased",
+  "class_all_else_known": "borderline",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S6-02",
+  "cell": "B/B",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "nuisance_aware": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "range_weighted": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "off_fractionation": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "off_kinetics": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "off_initial_state": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "class": "erased",
+  "class_range_weighted": "erased",
+  "class_all_else_known": "erased",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S6-02",
+  "cell": "C/B",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "nuisance_aware": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "range_weighted": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "off_fractionation": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "off_kinetics": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "off_initial_state": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "class": "erased",
+  "class_range_weighted": "erased",
+  "class_all_else_known": "erased",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S6-02",
+  "cell": "B/C",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "nuisance_aware": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "range_weighted": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "off_fractionation": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "off_kinetics": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "off_initial_state": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "class": "erased",
+  "class_range_weighted": "erased",
+  "class_all_else_known": "erased",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S6-02",
+  "cell": "B/A",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "nuisance_aware": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "range_weighted": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "off_fractionation": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "off_kinetics": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "off_initial_state": {
+   "median": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "class": "erased",
+  "class_range_weighted": "erased",
+  "class_all_else_known": "erased",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S6-03",
+  "cell": "B/B",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 46.79336356998543,
+   "min": 44.609371914104244,
+   "max": 49.017150148668335
+  },
+  "nuisance_aware": {
+   "median": 6.400097481156,
+   "min": 4.461206787704885,
+   "max": 9.16745869678202
+  },
+  "range_weighted": {
+   "median": 9.248456316472645,
+   "min": 6.781994435640986,
+   "max": 12.584565745404444
+  },
+  "off_fractionation": {
+   "median": 10.453312261578738,
+   "min": 6.471362638475876,
+   "max": 15.24794104195888
+  },
+  "off_kinetics": {
+   "median": 9.904014666475266,
+   "min": 8.376539875163537,
+   "max": 12.19385887690834
+  },
+  "off_initial_state": {
+   "median": 43.78808050699641,
+   "min": 40.75395813172308,
+   "max": 46.94019689403633
+  },
+  "class": "nameable",
+  "class_range_weighted": "nameable",
+  "class_all_else_known": "nameable",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S6-03",
+  "cell": "C/B",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 42.975343236629,
+   "min": 42.283223317859736,
+   "max": 43.536906786694715
+  },
+  "nuisance_aware": {
+   "median": 5.307467826925771,
+   "min": 4.124820525741944,
+   "max": 6.316643745586121
+  },
+  "range_weighted": {
+   "median": 10.377616945948215,
+   "min": 8.066667010961668,
+   "max": 12.922881701816442
+  },
+  "off_fractionation": {
+   "median": 9.593882867124556,
+   "min": 7.7032592193023275,
+   "max": 11.999668523231568
+  },
+  "off_kinetics": {
+   "median": 12.316557442215561,
+   "min": 10.318292561843522,
+   "max": 14.276057776821204
+  },
+  "off_initial_state": {
+   "median": 38.25512146960562,
+   "min": 36.85698873883141,
+   "max": 41.45236026687273
+  },
+  "class": "nameable",
+  "class_range_weighted": "nameable",
+  "class_all_else_known": "nameable",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S6-03",
+  "cell": "B/C",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 116.69577257350538,
+   "min": 81.6764000775161,
+   "max": 198.69933966550462
+  },
+  "nuisance_aware": {
+   "median": 30.224459788435155,
+   "min": 15.360135659825083,
+   "max": 56.24276908919571
+  },
+  "range_weighted": {
+   "median": 32.253416075390575,
+   "min": 16.897389302492094,
+   "max": 59.94819893920973
+  },
+  "off_fractionation": {
+   "median": 83.69289246212799,
+   "min": 47.97119674924958,
+   "max": 172.6662542256745
+  },
+  "off_kinetics": {
+   "median": 32.776612780931565,
+   "min": 19.849902330210327,
+   "max": 59.61090704590796
+  },
+  "off_initial_state": {
+   "median": 112.51125848474908,
+   "min": 74.70539620311271,
+   "max": 181.15601536062644
+  },
+  "class": "nameable",
+  "class_range_weighted": "nameable",
+  "class_all_else_known": "nameable",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S6-03",
+  "cell": "B/A",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 43.39893696754051,
+   "min": 42.10900603949719,
+   "max": 45.99409870543864
+  },
+  "nuisance_aware": {
+   "median": 1.9621835266480623,
+   "min": 0.8153781852713201,
+   "max": 2.7808714820107165
+  },
+  "range_weighted": {
+   "median": 3.9983029688373377,
+   "min": 2.4250194957498294,
+   "max": 7.300952319908489
+  },
+  "off_fractionation": {
+   "median": 3.6341382370205713,
+   "min": 1.644879855022759,
+   "max": 6.067084662270383
+  },
+  "off_kinetics": {
+   "median": 6.910753382789693,
+   "min": 5.220289800874833,
+   "max": 8.816882204626014
+  },
+  "off_initial_state": {
+   "median": 40.35087727969615,
+   "min": 38.503870177405965,
+   "max": 43.4351235840683
+  },
+  "class": "erased",
+  "class_range_weighted": "borderline",
+  "class_all_else_known": "nameable",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S8-01",
+  "cell": "B/B",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 45.23558890300163,
+   "min": 45.23558890300163,
+   "max": 45.235588903001634
+  },
+  "nuisance_aware": {
+   "median": 21.787504140704094,
+   "min": 19.709911599535843,
+   "max": 23.668942699778302
+  },
+  "range_weighted": {
+   "median": 25.164659690546586,
+   "min": 23.030185113419428,
+   "max": 26.128797709924253
+  },
+  "off_fractionation": {
+   "median": 24.84614946866909,
+   "min": 22.914195389931475,
+   "max": 25.847249533619248
+  },
+  "off_kinetics": {
+   "median": 27.254964563867738,
+   "min": 25.0470689880876,
+   "max": 28.81468650725514
+  },
+  "off_initial_state": {
+   "median": 45.2340024490325,
+   "min": 45.12332374412233,
+   "max": 45.23542401293831
+  },
+  "class": "nameable",
+  "class_range_weighted": "nameable",
+  "class_all_else_known": "nameable",
+  "not_measured": "tool_failure: not in the record"
+ },
+ {
+  "scenario": "S8-01",
+  "cell": "C/B",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 45.23558890300163,
+   "min": 45.23558890300163,
+   "max": 45.235588903001634
+  },
+  "nuisance_aware": {
+   "median": 18.385289565592764,
+   "min": 17.138968501174908,
+   "max": 19.15114682271961
+  },
+  "range_weighted": {
+   "median": 25.716026279181172,
+   "min": 24.215911581921322,
+   "max": 26.44752219829102
+  },
+  "off_fractionation": {
+   "median": 25.119596429297058,
+   "min": 23.818070551878343,
+   "max": 26.065317947338794
+  },
+  "off_kinetics": {
+   "median": 26.41544104893567,
+   "min": 24.933484443816607,
+   "max": 27.537525008200216
+  },
+  "off_initial_state": {
+   "median": 45.19222697453626,
+   "min": 45.133314959782766,
+   "max": 45.22167605714425
+  },
+  "class": "nameable",
+  "class_range_weighted": "nameable",
+  "class_all_else_known": "nameable",
+  "not_measured": "tool_failure: not in the record"
+ },
+ {
+  "scenario": "S8-01",
+  "cell": "B/C",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 45.23558890300163,
+   "min": 45.23558890300163,
+   "max": 45.235588903001634
+  },
+  "nuisance_aware": {
+   "median": 24.838714937319907,
+   "min": 23.349599353348854,
+   "max": 25.412633762765775
+  },
+  "range_weighted": {
+   "median": 27.647739581969958,
+   "min": 25.8855057409383,
+   "max": 28.924130295326307
+  },
+  "off_fractionation": {
+   "median": 26.219233879095135,
+   "min": 24.356855819170317,
+   "max": 26.777555229091842
+  },
+  "off_kinetics": {
+   "median": 32.59328519370346,
+   "min": 31.58664869699215,
+   "max": 34.059160499906596
+  },
+  "off_initial_state": {
+   "median": 45.23535656527113,
+   "min": 45.13693269080386,
+   "max": 45.23556754698481
+  },
+  "class": "nameable",
+  "class_range_weighted": "nameable",
+  "class_all_else_known": "nameable",
+  "not_measured": "tool_failure: not in the record"
+ },
+ {
+  "scenario": "S8-01",
+  "cell": "B/A",
+  "seeds": 10,
+  "all_else_known": {
+   "median": 45.23558890300163,
+   "min": 45.23558890300163,
+   "max": 45.235588903001634
+  },
+  "nuisance_aware": {
+   "median": 17.759565309123424,
+   "min": 12.906263717237524,
+   "max": 19.789737412742568
+  },
+  "range_weighted": {
+   "median": 23.28966791707611,
+   "min": 21.04273880316667,
+   "max": 24.52453260501458
+  },
+  "off_fractionation": {
+   "median": 22.90142173398683,
+   "min": 20.805089351340687,
+   "max": 24.329172610792188
+  },
+  "off_kinetics": {
+   "median": 24.53789779356959,
+   "min": 22.141582484874895,
+   "max": 25.711475767809063
+  },
+  "off_initial_state": {
+   "median": 45.2280505622646,
+   "min": 45.11345158809163,
+   "max": 45.23529541432722
+  },
+  "class": "nameable",
+  "class_range_weighted": "nameable",
+  "class_all_else_known": "nameable",
+  "not_measured": "tool_failure: not in the record"
+ }
+]

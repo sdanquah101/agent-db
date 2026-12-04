@@ -73,7 +73,7 @@ FRACTION_STEP, LOG_STEP = 0.02, 0.05
 FAMILIES = ("fractionation", "kinetics", "initial_state")
 NO_MEAN_SHIFT = {
     "informative_missingness": "removes samples; changes no value",
-    "sensor_flatline": "a stuck reading: betrayed by the noise it lacks, not by its mean",
+    "ch4_analyser_flatline": "a stuck reading: betrayed by the noise it lacks, not its mean",
     "tool_failure": "not in the record",
 }
 """Fault types whose evidence d' does not measure."""
@@ -499,6 +499,98 @@ def markdown(rows: list[dict[str, Any]]) -> str:
     return "\n".join(lines) + "\n"
 
 
+# ------------------------------------------------------------------ against the detectors
+
+REPORTS = REPO / "reports" / "p3_bakeoff"
+CAUGHT, MISSED = 0.25, 0.05
+"""A scenario is "caught" when a detector names it rightly in a quarter of its runs or
+more, "missed" under one in twenty, "partly" between."""
+
+
+def named(folders: tuple[str, ...]) -> dict[tuple[str, str], list[int]]:
+    """``(scenario, cell) -> [named rightly, runs]`` over the per-run files of final tests."""
+    import csv
+
+    out: dict[tuple[str, str], list[int]] = {}
+    for folder in folders:
+        with (REPORTS / folder / "runs.csv").open(encoding="utf-8", newline="") as fh:
+            for r in csv.DictReader(fh):
+                c = out.setdefault((r["scenario"], r["cell"]), [0, 0])
+                c[0] += int(r["answer"] in r["truth"].split("+"))
+                c[1] += 1
+    return out
+
+
+def verdict(cls: str, share: float) -> str:
+    """Whether a budget class and a detector's share of right namings agree."""
+    caught = "caught" if share >= CAUGHT else "missed" if share < MISSED else "partly"
+    if cls == "borderline" or caught == "partly":
+        return f"{caught}; consistent"
+    if (cls == "nameable") == (caught == "caught"):
+        return f"{caught}; agrees"
+    if cls == "nameable":
+        return "missed; DISAGREES: the budget says the information is there"
+    return "caught; DISAGREES: the detectors name what the budget calls erased"
+
+
+def against_detectors(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Each budget row beside the final tests' right namings and the coverage ceiling."""
+    free = named(("final_methods123", "final2_methods123"))
+    fair = named(("final2_fair67",))
+    ceiling = json.loads((REPORTS / "ceiling" / "table.json").read_text())["cells"]
+    out = []
+    for r in rows:
+        key = (r["scenario"], r["cell"])
+        best = max((v[0] / v[1] for v in (free.get(key), fair.get(key)) if v), default=0.0)
+        columns = ceiling.get(r["cell"], {}).get("columns", {})
+        seen = {name: col[r["scenario"]] for name, col in columns.items()
+                if r["scenario"] in col}  # fmt: skip
+        out.append({
+            "scenario": r["scenario"], "cell": r["cell"],
+            "all_else_known": r["all_else_known"]["median"],
+            "nuisance_aware": r["nuisance_aware"]["median"], "class": r["class"],
+            "range_weighted": r["range_weighted"]["median"],
+            "class_range_weighted": r["class_range_weighted"],
+            "model_free_named": free.get(key), "fair_named": fair.get(key),
+            "ceiling_visible": seen, "best_share": best,
+            "verdict": verdict(r["class"], best),
+            "verdict_range_weighted": verdict(r["class_range_weighted"], best),
+            "not_measured": r["not_measured"],
+        })  # fmt: skip
+    return out
+
+
+def comparison_markdown(rows: list[dict[str, Any]]) -> str:
+    def frac(v: list[int] | None) -> str:
+        return "-" if not v else f"{v[0]} / {v[1]}"
+
+    lines = [
+        "# Does the information budget agree with what the detectors caught?",
+        "",
+        "**EVALUATOR-SIDE.** The budget's class (nuisance-aware d' of 4 or more nameable, 2 to "
+        "4 borderline, under 2 erased) beside the right namings of the final tests "
+        "(model-free: replicates 300 to 379; with fair twins: 340 to 379, tier-B cells) and "
+        "the coverage ceiling on the development seeds (runs with an own-label statistic "
+        "beyond every clean run, model-free). A scenario is *caught* when a detector names "
+        "it rightly in a quarter of its runs or more, *missed* under one in twenty.",
+        "",
+        "| scenario | cell | all else known | nuisance-aware | class | range-weighted | "
+        "class | named right, model-free | named right, fair twins | ceiling: visible | "
+        "against the class | against the range-weighted class | d' does not measure |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
+    ]
+    for r in rows:
+        vis = r["ceiling_visible"].get("model-free")
+        lines.append(
+            f"| {r['scenario']} | {r['cell']} | {r['all_else_known']:.1f} | "
+            f"{r['nuisance_aware']:.1f} | **{r['class']}** | {r['range_weighted']:.1f} | "
+            f"{r['class_range_weighted']} | {frac(r['model_free_named'])} | "
+            f"{frac(r['fair_named'])} | {'-' if not vis else f'{vis[0]} / {vis[1]}'} | "
+            f"{r['verdict']} | {r['verdict_range_weighted']} | "
+            f"{r['not_measured'] or '-'} |")  # fmt: skip
+    return "\n".join(lines) + "\n"
+
+
 def main(argv: list[str] | None = None) -> int:
     """``run [--part i/n] [--scenarios ..] [--plants ..] [--replicates a-b]`` or ``table``."""
     ap = argparse.ArgumentParser(prog="p3_bakeoff.budget")
@@ -521,7 +613,11 @@ def main(argv: list[str] | None = None) -> int:
     out.mkdir(parents=True, exist_ok=True)
     (out / "table.json").write_text(json.dumps(rows, indent=1) + "\n")
     (out / "table.md").write_text(markdown(rows))
+    compared = against_detectors(rows)
+    (out / "against_detectors.json").write_text(json.dumps(compared, indent=1) + "\n")
+    (out / "against_detectors.md").write_text(comparison_markdown(compared))
     print(markdown(rows))
+    print(comparison_markdown(compared))
     return 0
 
 
