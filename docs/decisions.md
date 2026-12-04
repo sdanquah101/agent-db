@@ -9996,4 +9996,4 @@ reports afterwards (the lead's "do it" of 2026-12-01).
 **A review note on #61 (merged).** `test_the_jobs_are_fresh_single_fault_seeds_never_s7_or_h4`
 compares each replicate with `FIRST_REPLICATE` itself, so setting that constant to 0 still
 passes. The study's runs used replicates 10 and above and its results stand. The assertion is
-pinned to the committed replicates (0 and 1) in a follow-up change.
+pinned to the committed replicates (0 and 1) in this change, and the breakage now fails.
