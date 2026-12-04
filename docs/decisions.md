@@ -10311,6 +10311,21 @@ beside them. Five history windows per ILRI digester cannot carry a second-larges
 threshold. The simulated plant behind the ILRI arm (municipal, four feeds) is not a
 manure digester.
 
+**What simulation alone already says about arm S** (`exam_score.py simulated`; simulated
+development runs cut to each dataset's window and channels; no real value involved).
+- **Muscatine-like** (plant B, tier B, 120 days, five sensors): three statistics pass the
+  selection rule (`sensor.saw:ph`, `sensor.step:ph`, `sensor.missing_clustered`). On the
+  480 faulted development runs the cut-down detector names the pH drift in 22 of 40, the
+  informative missingness in 13 of 40 and the gas-meter step in 2 of 40 (S8-01: 2 of 40);
+  it names nothing of the unrecorded delivery or the mislabelled feed, and 4 of its 44
+  namings are wrong (in-sample precision 91 %). No clean run is named. So before any real
+  record is read, arm S can be expected to name a pH drift and little else, and its
+  precision in simulation is already under C-T1's 95 %.
+- **ILRI-like** (plant B, tier A, 60 readings, gas flow and temperature, one summed feed):
+  **no statistic passes the selection rule.** Arm S at ILRI is therefore empty: it abstains
+  on every window by construction, C-T2 is met trivially and C-T1 cannot be read. An empty
+  detector flags nothing (tested).
+
 **Disclosure.** While reading the ILRI workbook's structure the first three data rows of
 each digester sheet were printed (meter count and temperatures of early January 2024).
 They lie inside each digester's first 100 rows, which are history.
