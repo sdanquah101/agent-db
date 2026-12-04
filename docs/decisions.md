@@ -9997,3 +9997,28 @@ reports afterwards (the lead's "do it" of 2026-12-01).
 compares each replicate with `FIRST_REPLICATE` itself, so setting that constant to 0 still
 passes. The study's runs used replicates 10 and above and its results stand. The assertion is
 pinned to the committed replicates (0 and 1) in this change, and the breakage now fails.
+
+## 2026-12-04 — RULING (the lead): yes to step 5, the scripted pipeline on three more seeds
+
+**The lead's words:** "Yes, repeat the scripted pipeline on three more seeds".
+
+**What runs.** The same 78 Level 0 to 5 cells as the sweep of 2026-09-22 (`reports/p0_sweep*`),
+at the frozen P0, the frozen budgets and the frozen evaluator, on **replicates 300, 301 and
+302**. Nothing is tuned on the result and no cell is rerun for a better answer.
+- **Why those replicates.** They are fresh for P0 (the sweep used replicate 0). Where a cell
+  is one the bake-off scored (B/A, B/B, B/C, C/B), replicates 300 to 302 are the first three
+  of its first final test, so P0 and the fast detectors can be compared on the same runs. The
+  session checks that the observations are identical run for run and says so; if they are
+  not, the comparison is unpaired and reported as such.
+- **Not the final-exam replicates.** 500 to 539 stay ungenerated until every method is frozen
+  (entry above).
+- **Who.** The session that ran the first sweep, in its own container, three cells in
+  parallel. About 300 machine-hours, three to five days of wall time.
+- **Checkpoints.** Each finished cell is scored and its rows committed and pushed, because a
+  replaced container loses its store. A cell with a pushed row is never run again.
+- **Output.** `reports/p0_reseed*`: the per-run table, the scored table and the aggregate with
+  intervals over the four seeds per cell (replicate 0 and the three new ones).
+
+**Alternative rejected:** run it on rented machines to finish in hours. A Google Cloud
+project exists on the lead's side but is not connected to the sessions, and nothing else in
+steps 1 to 4 waits on this result.

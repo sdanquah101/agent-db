@@ -4836,7 +4836,7 @@ Offline throughout; no model call.
   decisions entry). The plan, the criteria C-T1 to C-T3, the held-out seeds and real-data
   periods are in `docs/decisions.md` (2026-12-04).
 - **In progress:** #60 (the bake-off) is being finished by its session for review.
-- **Blocked on the lead:** yes or no on step 5 (P0 on three more seeds, about 300
-  machine-hours); "launch: reader" for step 6, to be asked after step 2 has merged.
+- **Step 5:** the lead said yes (decisions, same date); P0 on replicates 300 to 302, about 300
+  machine-hours. **Blocked on the lead:** "launch: reader" for step 6, asked after step 2 merges.
 - **Next:** review and merge #60; relay steps 2 to 4 to the fast-diagnoser session, on a new
   branch from `main`, replicates 400 to 439 only.
