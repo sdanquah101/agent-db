@@ -90,7 +90,8 @@ def test_the_jobs_are_fresh_single_fault_seeds_never_s7_or_h4():
     for stage in (1, 2):
         for sid, _, _, rep in plt.jobs(stage):
             assert not sid.startswith("S7"), sid
-            assert rep >= plt.FIRST_REPLICATE  # the committed runs used replicates 0 and 1
+            # the committed runs used replicates 0 and 1; not FIRST_REPLICATE, which passes at 0
+            assert rep > 1
             assert sid in plt.CLEAN or sid in plt.FAULTED
     assert all(sid in plt.CLEAN for sid, *_ in plt.jobs(2))  # stage 2 is clean only
     assert len({plt.job_name(*j) for j in plt.jobs(1)}) == len(plt.jobs(1))
