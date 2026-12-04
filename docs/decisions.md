@@ -10368,3 +10368,60 @@ window have their own seeded onsets, as the approved layout drew them.
 and this ruling's reference; it is committed with this entry, before
 `exam_score.py final` is run. `final` refuses to run without it or if the layout has
 changed since.
+
+## 2026-12-04 — The real-data exam, scored once: both criteria fail at Muscatine on both arms; the detectors do not transfer as built
+
+`reports/p3_bakeoff/real_exam/` (`table.md`, `table.json`, `runs.csv`: 910 windows). Scored
+after the freeze (`1972be2`), once, under the five rulings above.
+
+**Result, Muscatine, arm H (history-calibrated; the primary reading).**
+- **C-T2 fails.** 6 of 26 untouched digester windows are flagged (23 %; Wilson 11 % to
+  42 %), 6 of 13 plant windows. All six are digester 2, consecutive windows from
+  2022-05-17 to 2022-08-25, all by `sensor.missing_clustered`, at 400,000 times the
+  threshold or more.
+- **C-T1 fails.** 17 right of 29 named at size 1 (59 %; 41 % to 75 %).
+- **The namings are not caused by the injected faults.** Every one of the 29 comes from
+  `sensor.missing_clustered` in the same six windows, whatever was injected: "sensor" is
+  then right for the pH drift, the stuck reading and the gas-meter scale and wrong for the
+  two log faults. In the windows that are silent when untouched, nothing is named at sizes
+  0.25, 0.5 and 1, and one pH drift at size 2. Detection of the injected faults at the
+  benchmark's magnitude is 0 of 61 units.
+
+**Result, Muscatine, arm S (simulation-calibrated; the zero-shot row).**
+- **C-T2 fails.** 26 of 26 untouched windows are flagged, 17 of them named "sensor", every
+  one by `sensor.saw:ph` (1.0 to 3.9 times the simulated threshold): the real pH record
+  jumps more than a simulated probe does.
+- **C-T1 fails.** 51 right of 77 named at size 1 (66 %; 55 % to 76 %); again the answer is
+  the window's untouched answer. Among the 9 digester windows not named when untouched,
+  the pH drift is named in 3 at size 1 and 6 at size 2, the stuck pH in 3 and 6, all
+  rightly: the only namings in the exam that the injected fault caused.
+
+**Result, ILRI.** As ruled: arm H not supportable (5 overlapping history windows per
+digester), arm S no namings, abstains by construction. For the record, neither arm flags
+any of the 28 untouched windows.
+
+**After the fact (labelled as such; it changes no count).** Digester 2's pH and
+temperature are both missing on 2022-08-30, and the provider's data dictionary says a
+temperature of that date was deleted as a typo. The six flagged arm-H windows are exactly
+the six that contain that day. In the history the two channels are almost never missing
+together, so the statistic's clean scale is its floor and one co-missing day is "400,000
+thresholds" out. It is one data-cleaning event, not a plant event, and C-T2 counts it six
+times because the windows overlap.
+
+**What this says, plainly.** As built, the model-free detectors fail both transfer
+criteria on the one real plant where they can be tried. Zero-shot, the simulated clean
+population does not describe a real pH record. Calibrated on the plant's own history,
+the detector is quiet on five of six untouched stretches but then sees none of the
+injected faults at the benchmark's magnitude: the statistics that survive the selection
+on Muscatine's channels (`sensor.saw:ph`, `sensor.step:ph`, `sensor.missing_clustered`)
+were chosen for power on simulated plants, and a real record's scatter swallows a
+0.01 pH/d sawtooth and an 8 % gas step. The log faults cannot be named at all: no
+statistic of the "influent" label passed the selection.
+
+**Limits.** One plant, one year, 6 non-overlapping windows; two records sharing a gas meter
+and a feed log. Faults were injected into the record, not into the plant. The virtual pH
+and the fair twins were not in the exam.
+
+**Not done.** No threshold, margin, window or statistic was changed after the score, and
+none will be: the "Go" entry forbids it. One table was added to the report after the score
+and says so in its title (namings the injected fault itself caused).

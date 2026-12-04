@@ -4978,8 +4978,17 @@ Offline throughout; no model call.
   counts only: 26 clean and 520 injected windows at Muscatine, 28 and 336 at ILRI. The
   ingestion into the detectors' contract and the five injection functions (`exam.py`),
   tested on a made-up record.
-- **Blocked, deliberately.** No detector statistic is computed on an exam value until the
-  coordinator answers "EXAM LAYOUT FOR REVIEW" on the PR. Then the layout is frozen by
-  commit and the exam is scored once.
-- **Next.** After the reply: the two arms (simulation-calibrated and history-calibrated),
-  the score, and the report against C-T1 and C-T2.
+- **Layout approved** by the coordinator on PR #65 (04:23 UTC) with five rulings; frozen
+  by commit `1972be2` before any exam value was scored.
+- **Scored once** (910 windows; `reports/p3_bakeoff/real_exam/`). **Both criteria fail at
+  Muscatine on both arms.**
+  - Arm H (history-calibrated, primary): C-T2 6 of 26 untouched windows flagged (23 %);
+    C-T1 17 right of 29 named at size 1 (59 %). Every naming repeats the untouched
+    window's answer; in windows silent when untouched nothing is named at size 1.
+  - Arm S (simulation-calibrated, zero-shot): C-T2 26 of 26 flagged; C-T1 51 of 77 (66 %).
+  - ILRI: arm H not supportable, arm S abstains by construction.
+  - After the fact: arm H's six flags are the six windows containing 2022-08-30, a day
+    whose temperature the provider deleted as a typo.
+- **Blocked.** Nothing.
+- **Next (the lead decides).** The hand-built detectors do not transfer as built; the gate
+  (step 7) will compare the reader against these numbers on the same frozen layout.

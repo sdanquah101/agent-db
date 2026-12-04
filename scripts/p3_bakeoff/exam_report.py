@@ -216,6 +216,39 @@ def flagged_untouched(rows: list[dict[str, Any]], spec: dict[str, Any], dataset:
     return [*lines, ""]
 
 
+def _was_quiet(row: dict[str, Any], quiet: set, both: set) -> bool:
+    start = str(row["window_start"])
+    return start in both if row["record"] == "plant" else (row["record"], start) in quiet
+
+
+def newly_named(rows: list[dict[str, Any]], dataset: str, arm: str) -> list[str]:
+    """Per fault and size: units named with the fault injected that were not named untouched.
+
+    **Added after the score**, when it turned out that nearly every naming of an injected
+    window repeats what the same window says untouched. It is the count of namings the
+    injected fault itself caused; it changes no criterion.
+    """
+    key = f"arm_{arm}"
+    clean = [r for r in rows if r["dataset"] == dataset and r["fault"] is None]
+    quiet = {(r["record"], str(r["window_start"])) for r in clean if r[key]["label"] == "none"}
+    starts = {w for _, w in quiet}
+    both = {w for w in starts if sum(1 for q in quiet if q[1] == w) == 2}
+    lines = ["| fault | " + " | ".join(str(z) for z in layout.SIZES) + " |",
+             "|---|" + "---|" * len(layout.SIZES)]  # fmt: skip
+    for fault in layout.FAULTS:
+        cells = []
+        for size in layout.SIZES:
+            mine = [r for r in plant_windows(rows) if r["dataset"] == dataset
+                    and r["fault"] == fault and r["size"] == size]  # fmt: skip
+            was_quiet = [r for r in mine if _was_quiet(r, quiet, both)]
+            named = [r for r in was_quiet if r[key]["label"] != "none"]
+            right = sum(r[key]["label"] == r["truth"] for r in named)
+            cells.append(f"{right} / {len(named)} / {len(was_quiet)}" if mine else "-")
+        if any(c != "-" for c in cells):
+            lines.append(f"| `{fault}` | " + " | ".join(cells) + " |")
+    return [*lines, ""]
+
+
 def markdown(rows: list[dict[str, Any]], spec: dict[str, Any]) -> str:
     units = plant_windows(rows)
     lines = [
@@ -250,11 +283,16 @@ def markdown(rows: list[dict[str, Any]], spec: dict[str, Any]) -> str:
             f"- **{v['C-T1']}** (named right of named, size 1, all exam windows, the units "
             "above).", "",
             "**Injected, all exam windows**", "", *_size_table(s, "all"),
-            "**Injected, windows silent when untouched**", "", *_size_table(s, "silent"),
+            "**Injected, windows silent when untouched** (not flagged in either digester for a "
+            "plant window; empty if every untouched window is flagged)", "",
+            *_size_table(s, "silent"),
             "**Per fault and size, all exam windows: named right / named / units**", "",
             *_fault_table(s),
             "**The same per record (digester windows; a shared-series fault appears twice)**",
             "", *_fault_table(raw),
+            "**Added after the score: namings the injected fault itself caused.** Units not "
+            "named when untouched: named right / named / such units, with the fault injected.",
+            "", *newly_named(rows, "muscatine", arm),
             "**Untouched exam windows that are flagged** (C-T2 counts every one; a real plant "
             "has real events, so a flag is not always a false alarm)", "",
             *flagged_untouched(rows, spec, "muscatine", arm),
