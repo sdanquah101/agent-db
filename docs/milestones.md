@@ -4826,3 +4826,14 @@ Offline throughout; no model call.
 - **Next:** the B/B table on #53 when its 70 runs are done, then C/B and A/A. The statistics
   are not to be tuned: stage 1 is the generic baseline the bake-off session
   (cut from this branch at `b8ff888`, replicates 200 to 339) is compared against.
+
+### Session 2026-12-04 — P0 on three more seeds (`claude/p0-reseed`, draft PR): in progress
+
+**Status.** Replicates 300, 301 and 302 of the 78 Level 0-5 cells, at the frozen P0,
+budgets and evaluator. The driver is `scripts/p0_reseed.py`; the committed tables
+`reports/p0_reseed*` are the checkpoint and grow as cells finish. The pairing check
+passed: the runs are the bake-off's, byte for byte in every observation file (decisions,
+2026-12-04).
+
+**Blocked:** nothing. **The next session starts on:** the aggregate over the four seeds
+once replicate 302 is complete, then "READY FOR REVIEW".
