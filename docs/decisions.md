@@ -9896,3 +9896,53 @@ first 30 days, the window the blend tank's hold-up is set from. It is determinis
   first window. Any plant B seed can hit this, clean ones included.
 
 **Paused:** §8 PRs 4, 6 and 7 of the agent rebuild, until the bake-off reports.
+
+## 2026-12-04 — Step 5, how the reseed runs (`scripts/p0_reseed.py`, branch `claude/p0-reseed`, draft PR)
+
+The lead's "Yes, repeat the scripted pipeline on three more seeds" (entry above), launched
+through the coordinator to the session that ran the first sweep. Choices fixed before any
+cell ran:
+- **Nothing frozen is touched.** The driver calls `sim.run.matrix.generate_matrix`,
+  `python -m tools.runner --workflow p0` and `python -m eval`, as the sweep of 2026-09-22
+  did; the budgets are the scenario files'. P0 makes no model call, and the driver strips
+  every model key and endpoint from the environment of each process it starts.
+- **The cells and their order.** The 78 Level 0-5 cells of `matrix_cells()` (32 truth
+  groups), on replicates 300, 301 and 302, in that order so a complete seed exists early.
+  Within a replicate the cells the bake-off scored come first (B/B, C/B, B/C, B/A, scenario
+  order within each), then the twelve 365-day Plant A cells, then C/A and C/C.
+- **Workers.** Three detached workers claim a cell by creating a directory under the
+  store, so they share one ordered queue and no list has to be dealt (the sweep's fourth
+  process of 2026-09-23 came from dealt lists). A worker takes no cell that is committed,
+  finished, failed or claimed, and waits when nothing is runnable.
+- **The checkpoint is the committed table.** A loop scores every finished cell with the
+  frozen evaluator, appends its rows to `reports/p0_reseed.{csv,json}` (the runner's row,
+  plus `replicate` and `seed`) and `reports/p0_reseed_scored.{csv,json}`, commits and
+  pushes. A cell whose scored row is committed is never run again, in any container: the
+  workers read that file, and a replaced container's fresh clone has it. The store itself
+  (`/home/user/reseed_store/{runs,truth_store}`) is not committed; a replaced container
+  regenerates the missing cells from the same seeds.
+- **A cell a dead worker left half-run** is restored from a copy of the run taken at
+  generation (the visible tree and the truth-side log), so its logs carry one run only;
+  regenerating its truth group would overwrite the sibling tiers' logs. Run only with no
+  worker alive (`reset`).
+- **A seed the simulator refuses** is left out and listed in the store's
+  `failed_generation.json` and the PR, never replaced (as the power study did with S3-03
+  at B/B, replicate 12). A cell whose P0 run fails is recorded and not retried.
+- **Tests before pushes.** The full suite runs on the branch head before the first push
+  and before the final push; the checkpoint loop's pushes are data-only (two report
+  tables) and run `ruff check` only, because a 25-minute suite before each of some fifty
+  data pushes would take the cores from the cells. Said in the PR body.
+- **Are these the bake-off's runs?** Checked before any run: S2-01 on Plant B, replicate
+  300, generated with `main`'s matrix path and with the bake-off branch's
+  `scripts/p3_bakeoff/generate.py one S2-01 B 300 final` into two scratch stores. Every
+  observation file of every tier (`sensors.json`, `feed_log.csv`, `feed_assays.csv`,
+  `operator_notes.json`) has the same sha256 both ways; only the run ids differ, from the
+  per-store salt. The bake-off branch changes nothing under `sim/`, `scenarios/`,
+  `configs/`, `tools/`, `workflows/` or `eval/` relative to `main` (`dfc7eb0`). So P0 and
+  the fast detectors are compared on the same runs at B/A, B/B, B/C and C/B, with the one
+  caveat that the bake-off's own store was generated in another container: this check
+  shows the two generators agree, byte for byte, in this one.
+- **Library versions, this container:** numpy 2.4.6, scipy 1.17.1, pydantic 2.14.4,
+  emcee 3.1.6, cma 4.6.0, Python 3.11.18 (the container was new and had no dependencies;
+  `pip install -e ".[dev,llm]"`). The September sweep's versions were not recorded; if a
+  replicate-0 cell were re-run here and differed, that would be the first place to look.
