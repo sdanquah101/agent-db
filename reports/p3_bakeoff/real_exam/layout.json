@@ -1,0 +1,8548 @@
+{
+ "built_from": "dates, row order, column names and row counts only",
+ "muscatine_exam_from": "2022-03-18",
+ "ilri_history_rows": 100,
+ "windows": {
+  "muscatine": {
+   "length_d": 120,
+   "step_d": 20
+  },
+  "ilri": {
+   "length_rows": 60,
+   "step_rows": 20,
+   "history_step_rows": 10
+  }
+ },
+ "sizes": [
+  0.25,
+  0.5,
+  1.0,
+  2.0
+ ],
+ "onset_span": [
+  0.25,
+  0.6
+ ],
+ "sensors": {
+  "muscatine": {
+   "ph": "Dig{k}-pH (pH units)",
+   "temperature": "Dig{k}-T_degF, to K",
+   "gas_flow": "Biogas (cfm, to m3/d; plant total of both digesters; reference conditions not stated by the provider)",
+   "alkalinity": "Dig{k}-alk_mgL (as CaCO3, to kg CaCO3/m3), one reading a week",
+   "vfa_total": "Dig{k}-VFA_mgL (to kg/m3, as reported), one reading a week"
+  },
+  "ilri": {
+   "gas_flow": "difference of the gas meter's cumulative reading between consecutive readings (count per reading; the count's unit is not stated)",
+   "temperature": "DigesterTemp (C, to K); digesters R1 and R2 only"
+  }
+ },
+ "absent": {
+  "muscatine": [
+   "ch4_fraction",
+   "tan",
+   "cod_total"
+  ],
+  "ilri": [
+   "ph",
+   "ch4_fraction",
+   "alkalinity",
+   "vfa_total",
+   "tan",
+   "cod_total"
+  ]
+ },
+ "feeds": {
+  "muscatine": {
+   "thickened_was": "V-TWAS_gal (to kg wet; plant total)",
+   "primary_sludge": "V-PS_gal",
+   "high_strength_waste": "V-HSW_gal",
+   "fog": "FOG_gal"
+  },
+  "ilri": {
+   "cattle_slurry": "Manure fed (kg wet); the water added with it is not feed mass"
+  }
+ },
+ "assays": {
+  "muscatine": {
+   "thickened_was": "TWAS-VS_percent",
+   "primary_sludge": "PS-VS_percent",
+   "high_strength_waste": "HSW-VS_percent, HSW-COD_mgL",
+   "fog": "none: the declared catalogue solids of the benchmark's `fog`, as a constant"
+  },
+  "ilri": {
+   "cattle_slurry": "none: the declared catalogue solids of the benchmark's `cattle_slurry`, as a constant"
+  }
+ },
+ "assay_rule": "The detectors compute a feed's load as logged mass times its assayed solids. Muscatine reports volatile solids per wet mass only, so a feed's total-solids assay is its VS per cent divided by the benchmark catalogue's declared VS/TS of that feed, and its VS/TS assay is that declared constant on the same days. A feed with no assay at all is given the catalogue's declared solids as a constant on a weekly schedule: it adds no information and only lets a load be computed.",
+ "lab_rule": "Alkalinity and VFA are laboratory channels that the benchmark's tier B reads once a week. Muscatine measured them on most days; the exam takes one reading a week (every 7th day of a window, or the nearest earlier result within 3 days), so that a statistic which counts samples is on the footing it was built on.",
+ "faults": {
+  "ph_drift": {
+   "label": "sensor",
+   "scenario": "S2-01",
+   "datasets": [
+    "muscatine"
+   ],
+   "what": "the digester's pH reading ramps at the benchmark's rate times the size (-0.01 pH/d at size 1) from the onset, and returns to zero every 30 days of the window (the benchmark's recalibration sawtooth)",
+   "magnitude": {
+    "rate_ph_per_d": -0.01
+   }
+  },
+  "stuck_reading": {
+   "label": "sensor",
+   "scenario": "S2-02",
+   "datasets": [
+    "muscatine",
+    "ilri"
+   ],
+   "what": "Muscatine: the pH reading repeats its last value for 6 days times the size (rounded up). ILRI: the gas meter's count stands still for that many readings and then resumes at the true count. The benchmark's stuck sensor is the methane analyser, which neither dataset has",
+   "magnitude": {
+    "duration_d": 6.0
+   }
+  },
+  "gas_meter_scale": {
+   "label": "sensor",
+   "scenario": "S2-03",
+   "datasets": [
+    "muscatine",
+    "ilri"
+   ],
+   "what": "the gas flow is multiplied by 1 + 0.08 times the size from the onset",
+   "magnitude": {
+    "excess": 0.08
+   }
+  },
+  "delivery_deleted": {
+   "label": "influent",
+   "scenario": "S3-02",
+   "datasets": [
+    "muscatine",
+    "ilri"
+   ],
+   "what": "logged deliveries of the target feed are removed from the log, day by day from the onset, until the removed mass reaches 3 times the size times the feed's median delivery in the window. Target: `fog` at Muscatine, the manure at ILRI. The digester did receive them",
+   "magnitude": {
+    "median_deliveries": 3.0
+   }
+  },
+  "feed_relabelled": {
+   "label": "influent",
+   "scenario": "S3-01",
+   "datasets": [
+    "muscatine"
+   ],
+   "what": "from the onset, for 60 days times the size (cut at the window's end), the `fog` deliveries are logged as `high_strength_waste`. The benchmark's magnitude (5) is a property of the simulated material and has no counterpart in a real record; the size scales the duration",
+   "magnitude": {
+    "duration_d": 60.0
+   }
+  }
+ },
+ "records": [
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "axis": "calendar days",
+   "rows": 1103,
+   "history": [
+    {
+     "start": "2020-01-01",
+     "end": "2020-04-29",
+     "length": 120
+    },
+    {
+     "start": "2020-01-21",
+     "end": "2020-05-19",
+     "length": 120
+    },
+    {
+     "start": "2020-02-10",
+     "end": "2020-06-08",
+     "length": 120
+    },
+    {
+     "start": "2020-03-01",
+     "end": "2020-06-28",
+     "length": 120
+    },
+    {
+     "start": "2020-03-21",
+     "end": "2020-07-18",
+     "length": 120
+    },
+    {
+     "start": "2020-04-10",
+     "end": "2020-08-07",
+     "length": 120
+    },
+    {
+     "start": "2020-04-30",
+     "end": "2020-08-27",
+     "length": 120
+    },
+    {
+     "start": "2020-05-20",
+     "end": "2020-09-16",
+     "length": 120
+    },
+    {
+     "start": "2020-06-09",
+     "end": "2020-10-06",
+     "length": 120
+    },
+    {
+     "start": "2020-06-29",
+     "end": "2020-10-26",
+     "length": 120
+    },
+    {
+     "start": "2020-07-19",
+     "end": "2020-11-15",
+     "length": 120
+    },
+    {
+     "start": "2020-08-08",
+     "end": "2020-12-05",
+     "length": 120
+    },
+    {
+     "start": "2020-08-28",
+     "end": "2020-12-25",
+     "length": 120
+    },
+    {
+     "start": "2020-09-17",
+     "end": "2021-01-14",
+     "length": 120
+    },
+    {
+     "start": "2020-10-07",
+     "end": "2021-02-03",
+     "length": 120
+    },
+    {
+     "start": "2020-10-27",
+     "end": "2021-02-23",
+     "length": 120
+    },
+    {
+     "start": "2020-11-16",
+     "end": "2021-03-15",
+     "length": 120
+    },
+    {
+     "start": "2020-12-06",
+     "end": "2021-04-04",
+     "length": 120
+    },
+    {
+     "start": "2021-06-28",
+     "end": "2021-10-25",
+     "length": 120
+    },
+    {
+     "start": "2021-07-18",
+     "end": "2021-11-14",
+     "length": 120
+    },
+    {
+     "start": "2021-08-07",
+     "end": "2021-12-04",
+     "length": 120
+    },
+    {
+     "start": "2021-08-27",
+     "end": "2021-12-24",
+     "length": 120
+    },
+    {
+     "start": "2021-09-16",
+     "end": "2022-01-13",
+     "length": 120
+    },
+    {
+     "start": "2021-10-06",
+     "end": "2022-02-02",
+     "length": 120
+    },
+    {
+     "start": "2021-10-26",
+     "end": "2022-02-22",
+     "length": 120
+    },
+    {
+     "start": "2021-11-15",
+     "end": "2022-03-14",
+     "length": 120
+    }
+   ],
+   "exam": [
+    {
+     "start": "2022-03-18",
+     "end": "2022-07-15",
+     "length": 120
+    },
+    {
+     "start": "2022-04-07",
+     "end": "2022-08-04",
+     "length": 120
+    },
+    {
+     "start": "2022-04-27",
+     "end": "2022-08-24",
+     "length": 120
+    },
+    {
+     "start": "2022-05-17",
+     "end": "2022-09-13",
+     "length": 120
+    },
+    {
+     "start": "2022-06-06",
+     "end": "2022-10-03",
+     "length": 120
+    },
+    {
+     "start": "2022-06-26",
+     "end": "2022-10-23",
+     "length": 120
+    },
+    {
+     "start": "2022-07-16",
+     "end": "2022-11-12",
+     "length": 120
+    },
+    {
+     "start": "2022-08-05",
+     "end": "2022-12-02",
+     "length": 120
+    },
+    {
+     "start": "2022-08-25",
+     "end": "2022-12-22",
+     "length": 120
+    },
+    {
+     "start": "2022-09-14",
+     "end": "2023-01-11",
+     "length": 120
+    },
+    {
+     "start": "2022-10-04",
+     "end": "2023-01-31",
+     "length": 120
+    },
+    {
+     "start": "2022-10-24",
+     "end": "2023-02-20",
+     "length": 120
+    },
+    {
+     "start": "2022-11-13",
+     "end": "2023-03-12",
+     "length": 120
+    }
+   ]
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "axis": "calendar days",
+   "rows": 1103,
+   "history": [
+    {
+     "start": "2020-01-01",
+     "end": "2020-04-29",
+     "length": 120
+    },
+    {
+     "start": "2020-01-21",
+     "end": "2020-05-19",
+     "length": 120
+    },
+    {
+     "start": "2020-02-10",
+     "end": "2020-06-08",
+     "length": 120
+    },
+    {
+     "start": "2020-03-01",
+     "end": "2020-06-28",
+     "length": 120
+    },
+    {
+     "start": "2020-03-21",
+     "end": "2020-07-18",
+     "length": 120
+    },
+    {
+     "start": "2020-04-10",
+     "end": "2020-08-07",
+     "length": 120
+    },
+    {
+     "start": "2020-04-30",
+     "end": "2020-08-27",
+     "length": 120
+    },
+    {
+     "start": "2020-05-20",
+     "end": "2020-09-16",
+     "length": 120
+    },
+    {
+     "start": "2020-06-09",
+     "end": "2020-10-06",
+     "length": 120
+    },
+    {
+     "start": "2020-06-29",
+     "end": "2020-10-26",
+     "length": 120
+    },
+    {
+     "start": "2020-07-19",
+     "end": "2020-11-15",
+     "length": 120
+    },
+    {
+     "start": "2020-08-08",
+     "end": "2020-12-05",
+     "length": 120
+    },
+    {
+     "start": "2020-08-28",
+     "end": "2020-12-25",
+     "length": 120
+    },
+    {
+     "start": "2020-09-17",
+     "end": "2021-01-14",
+     "length": 120
+    },
+    {
+     "start": "2020-10-07",
+     "end": "2021-02-03",
+     "length": 120
+    },
+    {
+     "start": "2020-10-27",
+     "end": "2021-02-23",
+     "length": 120
+    },
+    {
+     "start": "2020-11-16",
+     "end": "2021-03-15",
+     "length": 120
+    },
+    {
+     "start": "2020-12-06",
+     "end": "2021-04-04",
+     "length": 120
+    },
+    {
+     "start": "2021-06-28",
+     "end": "2021-10-25",
+     "length": 120
+    },
+    {
+     "start": "2021-07-18",
+     "end": "2021-11-14",
+     "length": 120
+    },
+    {
+     "start": "2021-08-07",
+     "end": "2021-12-04",
+     "length": 120
+    },
+    {
+     "start": "2021-08-27",
+     "end": "2021-12-24",
+     "length": 120
+    },
+    {
+     "start": "2021-09-16",
+     "end": "2022-01-13",
+     "length": 120
+    },
+    {
+     "start": "2021-10-06",
+     "end": "2022-02-02",
+     "length": 120
+    },
+    {
+     "start": "2021-10-26",
+     "end": "2022-02-22",
+     "length": 120
+    },
+    {
+     "start": "2021-11-15",
+     "end": "2022-03-14",
+     "length": 120
+    }
+   ],
+   "exam": [
+    {
+     "start": "2022-03-18",
+     "end": "2022-07-15",
+     "length": 120
+    },
+    {
+     "start": "2022-04-07",
+     "end": "2022-08-04",
+     "length": 120
+    },
+    {
+     "start": "2022-04-27",
+     "end": "2022-08-24",
+     "length": 120
+    },
+    {
+     "start": "2022-05-17",
+     "end": "2022-09-13",
+     "length": 120
+    },
+    {
+     "start": "2022-06-06",
+     "end": "2022-10-03",
+     "length": 120
+    },
+    {
+     "start": "2022-06-26",
+     "end": "2022-10-23",
+     "length": 120
+    },
+    {
+     "start": "2022-07-16",
+     "end": "2022-11-12",
+     "length": 120
+    },
+    {
+     "start": "2022-08-05",
+     "end": "2022-12-02",
+     "length": 120
+    },
+    {
+     "start": "2022-08-25",
+     "end": "2022-12-22",
+     "length": 120
+    },
+    {
+     "start": "2022-09-14",
+     "end": "2023-01-11",
+     "length": 120
+    },
+    {
+     "start": "2022-10-04",
+     "end": "2023-01-31",
+     "length": 120
+    },
+    {
+     "start": "2022-10-24",
+     "end": "2023-02-20",
+     "length": 120
+    },
+    {
+     "start": "2022-11-13",
+     "end": "2023-03-12",
+     "length": 120
+    }
+   ]
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "axis": "reading (row order)",
+   "rows": 306,
+   "history": [
+    {
+     "start": 0,
+     "end": 59,
+     "length": 60
+    },
+    {
+     "start": 10,
+     "end": 69,
+     "length": 60
+    },
+    {
+     "start": 20,
+     "end": 79,
+     "length": 60
+    },
+    {
+     "start": 30,
+     "end": 89,
+     "length": 60
+    },
+    {
+     "start": 40,
+     "end": 99,
+     "length": 60
+    }
+   ],
+   "exam": [
+    {
+     "start": 100,
+     "end": 159,
+     "length": 60
+    },
+    {
+     "start": 120,
+     "end": 179,
+     "length": 60
+    },
+    {
+     "start": 140,
+     "end": 199,
+     "length": 60
+    },
+    {
+     "start": 160,
+     "end": 219,
+     "length": 60
+    },
+    {
+     "start": 180,
+     "end": 239,
+     "length": 60
+    },
+    {
+     "start": 200,
+     "end": 259,
+     "length": 60
+    },
+    {
+     "start": 220,
+     "end": 279,
+     "length": 60
+    },
+    {
+     "start": 240,
+     "end": 299,
+     "length": 60
+    }
+   ]
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "axis": "reading (row order)",
+   "rows": 306,
+   "history": [
+    {
+     "start": 0,
+     "end": 59,
+     "length": 60
+    },
+    {
+     "start": 10,
+     "end": 69,
+     "length": 60
+    },
+    {
+     "start": 20,
+     "end": 79,
+     "length": 60
+    },
+    {
+     "start": 30,
+     "end": 89,
+     "length": 60
+    },
+    {
+     "start": 40,
+     "end": 99,
+     "length": 60
+    }
+   ],
+   "exam": [
+    {
+     "start": 100,
+     "end": 159,
+     "length": 60
+    },
+    {
+     "start": 120,
+     "end": 179,
+     "length": 60
+    },
+    {
+     "start": 140,
+     "end": 199,
+     "length": 60
+    },
+    {
+     "start": 160,
+     "end": 219,
+     "length": 60
+    },
+    {
+     "start": 180,
+     "end": 239,
+     "length": 60
+    },
+    {
+     "start": 200,
+     "end": 259,
+     "length": 60
+    },
+    {
+     "start": 220,
+     "end": 279,
+     "length": 60
+    },
+    {
+     "start": 240,
+     "end": 299,
+     "length": 60
+    }
+   ]
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "axis": "reading (row order)",
+   "rows": 277,
+   "history": [
+    {
+     "start": 0,
+     "end": 59,
+     "length": 60
+    },
+    {
+     "start": 10,
+     "end": 69,
+     "length": 60
+    },
+    {
+     "start": 20,
+     "end": 79,
+     "length": 60
+    },
+    {
+     "start": 30,
+     "end": 89,
+     "length": 60
+    },
+    {
+     "start": 40,
+     "end": 99,
+     "length": 60
+    }
+   ],
+   "exam": [
+    {
+     "start": 100,
+     "end": 159,
+     "length": 60
+    },
+    {
+     "start": 120,
+     "end": 179,
+     "length": 60
+    },
+    {
+     "start": 140,
+     "end": 199,
+     "length": 60
+    },
+    {
+     "start": 160,
+     "end": 219,
+     "length": 60
+    },
+    {
+     "start": 180,
+     "end": 239,
+     "length": 60
+    },
+    {
+     "start": 200,
+     "end": 259,
+     "length": 60
+    }
+   ]
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "axis": "reading (row order)",
+   "rows": 273,
+   "history": [
+    {
+     "start": 0,
+     "end": 59,
+     "length": 60
+    },
+    {
+     "start": 10,
+     "end": 69,
+     "length": 60
+    },
+    {
+     "start": 20,
+     "end": 79,
+     "length": 60
+    },
+    {
+     "start": 30,
+     "end": 89,
+     "length": 60
+    },
+    {
+     "start": 40,
+     "end": 99,
+     "length": 60
+    }
+   ],
+   "exam": [
+    {
+     "start": 100,
+     "end": 159,
+     "length": 60
+    },
+    {
+     "start": 120,
+     "end": 179,
+     "length": 60
+    },
+    {
+     "start": 140,
+     "end": 199,
+     "length": 60
+    },
+    {
+     "start": 160,
+     "end": 219,
+     "length": 60
+    },
+    {
+     "start": 180,
+     "end": 239,
+     "length": 60
+    },
+    {
+     "start": 200,
+     "end": 259,
+     "length": 60
+    }
+   ]
+  }
+ ],
+ "injections": [
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-03-18",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 30
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-03-18",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 30
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-03-18",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 30
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-03-18",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 30
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-03-18",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 34
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-03-18",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 34
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-03-18",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 34
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-03-18",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 34
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-03-18",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 72
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-03-18",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 72
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-03-18",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 72
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-03-18",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 72
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-03-18",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 31
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-03-18",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 31
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-03-18",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 31
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-03-18",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 31
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-03-18",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 71
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-03-18",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 71
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-03-18",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 71
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-03-18",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 71
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-07",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 38
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-07",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 38
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-07",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 38
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-07",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 38
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-07",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 42
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-07",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 42
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-07",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 42
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-07",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 42
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-07",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 57
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-07",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 57
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-07",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 57
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-07",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 57
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-07",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 42
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-07",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 42
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-07",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 42
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-07",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 42
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-07",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 40
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-07",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 40
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-07",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 40
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-07",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 40
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-27",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 40
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-27",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 40
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-27",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 40
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-27",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 40
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-27",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 58
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-27",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 58
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-27",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 58
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-27",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 58
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-27",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 67
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-27",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 67
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-27",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 67
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-27",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 67
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-27",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 48
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-27",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 48
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-27",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 48
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-27",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 48
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-27",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 33
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-27",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 33
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-27",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 33
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-04-27",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 33
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-05-17",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 60
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-05-17",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 60
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-05-17",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 60
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-05-17",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 60
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-05-17",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 36
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-05-17",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 36
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-05-17",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 36
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-05-17",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 36
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-05-17",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 66
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-05-17",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 66
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-05-17",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 66
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-05-17",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 66
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-05-17",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 69
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-05-17",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 69
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-05-17",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 69
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-05-17",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 69
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-05-17",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 33
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-05-17",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 33
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-05-17",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 33
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-05-17",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 33
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-06",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 66
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-06",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 66
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-06",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 66
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-06",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 66
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-06",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 38
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-06",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 38
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-06",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 38
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-06",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 38
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-06",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 33
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-06",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 33
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-06",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 33
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-06",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 33
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-06",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 58
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-06",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 58
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-06",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 58
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-06",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 58
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-06",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 69
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-06",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 69
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-06",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 69
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-06",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 69
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-26",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 41
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-26",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 41
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-26",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 41
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-26",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 41
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-26",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 70
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-26",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 70
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-26",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 70
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-26",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 70
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-26",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 47
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-26",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 47
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-26",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 47
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-26",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 47
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-26",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 64
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-26",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 64
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-26",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 64
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-26",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 64
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-26",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 62
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-26",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 62
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-26",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 62
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-06-26",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 62
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-07-16",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 44
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-07-16",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 44
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-07-16",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 44
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-07-16",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 44
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-07-16",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 47
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-07-16",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 47
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-07-16",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 47
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-07-16",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 47
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-07-16",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 57
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-07-16",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 57
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-07-16",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 57
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-07-16",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 57
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-07-16",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 69
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-07-16",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 69
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-07-16",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 69
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-07-16",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 69
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-07-16",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 33
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-07-16",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 33
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-07-16",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 33
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-07-16",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 33
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-05",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 72
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-05",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 72
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-05",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 72
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-05",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 72
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-05",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 55
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-05",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 55
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-05",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 55
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-05",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 55
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-05",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 59
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-05",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 59
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-05",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 59
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-05",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 59
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-05",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 39
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-05",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 39
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-05",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 39
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-05",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 39
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-05",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 34
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-05",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 34
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-05",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 34
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-05",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 34
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-25",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 59
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-25",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 59
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-25",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 59
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-25",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 59
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-25",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 40
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-25",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 40
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-25",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 40
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-25",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 40
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-25",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 59
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-25",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 59
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-25",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 59
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-25",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 59
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-25",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 45
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-25",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 45
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-25",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 45
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-25",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 45
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-25",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 52
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-25",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 52
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-25",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 52
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-08-25",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 52
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-09-14",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 39
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-09-14",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 39
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-09-14",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 39
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-09-14",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 39
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-09-14",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 60
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-09-14",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 60
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-09-14",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 60
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-09-14",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 60
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-09-14",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 72
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-09-14",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 72
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-09-14",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 72
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-09-14",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 72
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-09-14",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 49
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-09-14",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 49
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-09-14",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 49
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-09-14",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 49
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-09-14",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 41
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-09-14",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 41
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-09-14",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 41
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-09-14",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 41
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-04",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 55
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-04",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 55
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-04",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 55
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-04",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 55
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-04",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 39
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-04",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 39
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-04",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 39
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-04",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 39
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-04",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 30
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-04",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 30
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-04",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 30
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-04",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 30
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-04",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 42
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-04",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 42
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-04",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 42
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-04",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 42
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-04",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 42
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-04",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 42
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-04",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 42
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-04",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 42
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-24",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 50
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-24",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 50
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-24",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 50
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-24",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 50
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-24",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 59
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-24",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 59
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-24",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 59
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-24",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 59
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-24",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 58
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-24",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 58
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-24",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 58
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-24",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 58
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-24",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 43
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-24",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 43
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-24",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 43
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-24",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 43
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-24",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 69
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-24",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 69
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-24",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 69
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-10-24",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 69
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-11-13",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 63
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-11-13",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 63
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-11-13",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 63
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-11-13",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 63
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-11-13",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 53
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-11-13",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 53
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-11-13",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 53
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-11-13",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 53
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-11-13",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 56
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-11-13",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 56
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-11-13",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 56
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-11-13",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 56
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-11-13",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 36
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-11-13",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 36
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-11-13",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 36
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-11-13",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 36
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-11-13",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 39
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-11-13",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 39
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-11-13",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 39
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M1",
+   "window_start": "2022-11-13",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 39
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-03-18",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 37
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-03-18",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 37
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-03-18",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 37
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-03-18",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 37
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-03-18",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 52
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-03-18",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 52
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-03-18",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 52
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-03-18",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 52
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-03-18",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 39
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-03-18",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 39
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-03-18",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 39
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-03-18",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 39
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-03-18",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 67
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-03-18",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 67
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-03-18",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 67
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-03-18",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 67
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-03-18",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 43
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-03-18",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 43
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-03-18",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 43
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-03-18",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 43
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-07",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 69
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-07",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 69
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-07",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 69
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-07",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 69
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-07",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 63
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-07",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 63
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-07",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 63
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-07",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 63
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-07",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 70
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-07",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 70
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-07",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 70
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-07",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 70
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-07",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 53
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-07",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 53
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-07",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 53
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-07",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 53
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-07",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 36
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-07",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 36
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-07",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 36
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-07",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 36
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-27",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 68
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-27",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 68
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-27",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 68
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-27",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 68
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-27",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 67
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-27",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 67
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-27",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 67
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-27",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 67
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-27",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 42
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-27",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 42
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-27",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 42
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-27",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 42
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-27",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 43
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-27",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 43
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-27",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 43
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-27",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 43
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-27",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 52
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-27",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 52
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-27",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 52
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-04-27",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 52
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-05-17",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 32
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-05-17",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 32
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-05-17",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 32
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-05-17",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 32
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-05-17",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 63
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-05-17",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 63
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-05-17",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 63
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-05-17",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 63
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-05-17",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 49
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-05-17",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 49
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-05-17",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 49
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-05-17",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 49
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-05-17",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 49
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-05-17",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 49
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-05-17",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 49
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-05-17",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 49
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-05-17",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 37
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-05-17",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 37
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-05-17",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 37
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-05-17",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 37
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-06",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 48
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-06",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 48
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-06",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 48
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-06",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 48
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-06",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 48
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-06",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 48
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-06",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 48
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-06",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 48
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-06",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 50
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-06",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 50
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-06",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 50
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-06",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 50
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-06",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 62
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-06",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 62
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-06",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 62
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-06",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 62
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-06",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 36
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-06",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 36
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-06",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 36
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-06",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 36
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-26",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 66
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-26",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 66
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-26",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 66
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-26",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 66
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-26",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 62
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-26",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 62
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-26",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 62
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-26",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 62
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-26",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 48
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-26",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 48
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-26",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 48
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-26",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 48
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-26",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 35
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-26",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 35
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-26",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 35
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-26",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 35
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-26",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 35
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-26",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 35
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-26",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 35
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-06-26",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 35
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-07-16",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 51
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-07-16",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 51
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-07-16",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 51
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-07-16",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 51
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-07-16",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 51
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-07-16",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 51
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-07-16",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 51
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-07-16",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 51
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-07-16",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 39
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-07-16",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 39
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-07-16",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 39
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-07-16",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 39
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-07-16",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 47
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-07-16",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 47
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-07-16",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 47
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-07-16",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 47
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-07-16",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 38
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-07-16",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 38
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-07-16",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 38
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-07-16",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 38
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-05",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 63
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-05",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 63
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-05",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 63
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-05",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 63
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-05",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 53
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-05",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 53
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-05",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 53
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-05",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 53
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-05",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 33
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-05",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 33
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-05",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 33
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-05",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 33
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-05",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 48
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-05",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 48
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-05",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 48
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-05",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 48
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-05",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 52
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-05",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 52
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-05",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 52
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-05",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 52
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-25",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 38
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-25",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 38
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-25",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 38
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-25",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 38
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-25",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 72
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-25",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 72
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-25",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 72
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-25",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 72
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-25",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 65
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-25",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 65
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-25",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 65
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-25",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 65
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-25",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 61
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-25",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 61
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-25",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 61
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-25",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 61
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-25",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 43
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-25",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 43
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-25",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 43
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-08-25",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 43
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-09-14",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 62
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-09-14",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 62
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-09-14",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 62
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-09-14",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 62
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-09-14",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 32
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-09-14",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 32
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-09-14",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 32
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-09-14",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 32
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-09-14",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 70
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-09-14",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 70
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-09-14",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 70
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-09-14",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 70
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-09-14",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 37
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-09-14",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 37
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-09-14",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 37
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-09-14",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 37
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-09-14",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 52
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-09-14",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 52
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-09-14",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 52
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-09-14",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 52
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-04",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 53
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-04",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 53
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-04",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 53
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-04",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 53
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-04",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 51
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-04",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 51
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-04",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 51
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-04",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 51
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-04",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 38
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-04",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 38
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-04",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 38
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-04",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 38
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-04",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 71
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-04",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 71
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-04",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 71
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-04",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 71
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-04",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 53
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-04",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 53
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-04",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 53
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-04",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 53
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-24",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 45
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-24",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 45
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-24",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 45
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-24",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 45
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-24",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 39
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-24",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 39
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-24",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 39
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-24",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 39
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-24",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 62
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-24",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 62
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-24",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 62
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-24",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 62
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-24",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 33
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-24",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 33
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-24",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 33
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-24",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 33
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-24",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 64
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-24",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 64
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-24",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 64
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-10-24",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 64
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-11-13",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 38
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-11-13",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 38
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-11-13",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 38
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-11-13",
+   "fault": "ph_drift",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 38
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-11-13",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 31
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-11-13",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 31
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-11-13",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 31
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-11-13",
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 31
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-11-13",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 30
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-11-13",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 30
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-11-13",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 30
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-11-13",
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 30
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-11-13",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 49
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-11-13",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 49
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-11-13",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 49
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-11-13",
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 49
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-11-13",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 62
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-11-13",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 62
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-11-13",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 62
+  },
+  {
+   "dataset": "muscatine",
+   "record": "M2",
+   "window_start": "2022-11-13",
+   "fault": "feed_relabelled",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 62
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 100,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 19
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 100,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 19
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 100,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 19
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 100,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 19
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 100,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 33
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 100,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 33
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 100,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 33
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 100,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 33
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 100,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 33
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 100,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 33
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 100,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 33
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 100,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 33
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 120,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 32
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 120,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 32
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 120,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 32
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 120,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 32
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 120,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 29
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 120,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 29
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 120,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 29
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 120,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 29
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 120,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 29
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 120,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 29
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 120,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 29
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 120,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 29
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 140,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 31
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 140,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 31
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 140,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 31
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 140,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 31
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 140,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 17
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 140,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 17
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 140,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 17
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 140,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 17
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 140,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 36
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 140,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 36
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 140,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 36
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 140,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 36
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 160,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 27
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 160,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 27
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 160,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 27
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 160,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 27
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 160,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 33
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 160,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 33
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 160,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 33
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 160,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 33
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 160,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 17
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 160,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 17
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 160,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 17
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 160,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 17
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 180,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 16
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 180,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 16
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 180,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 16
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 180,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 16
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 180,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 34
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 180,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 34
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 180,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 34
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 180,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 34
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 180,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 31
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 180,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 31
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 180,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 31
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 180,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 31
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 200,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 26
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 200,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 26
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 200,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 26
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 200,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 26
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 200,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 34
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 200,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 34
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 200,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 34
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 200,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 34
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 200,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 27
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 200,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 27
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 200,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 27
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 200,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 27
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 220,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 28
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 220,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 28
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 220,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 28
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 220,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 28
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 220,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 27
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 220,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 27
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 220,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 27
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 220,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 27
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 220,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 16
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 220,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 16
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 220,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 16
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 220,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 16
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 240,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 20
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 240,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 20
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 240,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 20
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 240,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 20
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 240,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 35
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 240,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 35
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 240,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 35
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 240,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 35
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 240,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 25
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 240,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 25
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 240,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 25
+  },
+  {
+   "dataset": "ilri",
+   "record": "R1",
+   "window_start": 240,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 25
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 100,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 34
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 100,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 34
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 100,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 34
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 100,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 34
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 100,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 35
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 100,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 35
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 100,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 35
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 100,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 35
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 100,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 29
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 100,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 29
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 100,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 29
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 100,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 29
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 120,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 35
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 120,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 35
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 120,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 35
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 120,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 35
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 120,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 24
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 120,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 24
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 120,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 24
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 120,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 24
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 120,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 23
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 120,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 23
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 120,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 23
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 120,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 23
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 140,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 27
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 140,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 27
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 140,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 27
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 140,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 27
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 140,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 35
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 140,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 35
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 140,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 35
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 140,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 35
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 140,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 23
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 140,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 23
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 140,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 23
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 140,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 23
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 160,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 24
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 160,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 24
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 160,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 24
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 160,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 24
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 160,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 36
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 160,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 36
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 160,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 36
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 160,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 36
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 160,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 16
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 160,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 16
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 160,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 16
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 160,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 16
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 180,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 25
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 180,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 25
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 180,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 25
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 180,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 25
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 180,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 25
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 180,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 25
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 180,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 25
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 180,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 25
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 180,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 31
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 180,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 31
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 180,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 31
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 180,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 31
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 200,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 24
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 200,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 24
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 200,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 24
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 200,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 24
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 200,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 21
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 200,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 21
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 200,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 21
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 200,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 21
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 200,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 31
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 200,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 31
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 200,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 31
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 200,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 31
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 220,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 33
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 220,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 33
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 220,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 33
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 220,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 33
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 220,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 18
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 220,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 18
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 220,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 18
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 220,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 18
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 220,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 21
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 220,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 21
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 220,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 21
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 220,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 21
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 240,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 25
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 240,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 25
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 240,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 25
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 240,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 25
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 240,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 23
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 240,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 23
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 240,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 23
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 240,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 23
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 240,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 35
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 240,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 35
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 240,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 35
+  },
+  {
+   "dataset": "ilri",
+   "record": "R2",
+   "window_start": 240,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 35
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 100,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 24
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 100,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 24
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 100,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 24
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 100,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 24
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 100,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 24
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 100,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 24
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 100,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 24
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 100,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 24
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 100,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 34
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 100,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 34
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 100,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 34
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 100,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 34
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 120,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 26
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 120,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 26
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 120,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 26
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 120,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 26
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 120,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 30
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 120,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 30
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 120,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 30
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 120,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 30
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 120,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 16
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 120,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 16
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 120,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 16
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 120,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 16
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 140,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 21
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 140,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 21
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 140,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 21
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 140,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 21
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 140,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 27
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 140,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 27
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 140,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 27
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 140,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 27
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 140,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 15
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 140,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 15
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 140,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 15
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 140,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 15
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 160,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 27
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 160,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 27
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 160,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 27
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 160,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 27
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 160,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 30
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 160,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 30
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 160,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 30
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 160,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 30
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 160,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 24
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 160,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 24
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 160,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 24
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 160,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 24
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 180,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 19
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 180,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 19
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 180,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 19
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 180,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 19
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 180,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 21
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 180,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 21
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 180,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 21
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 180,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 21
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 180,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 35
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 180,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 35
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 180,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 35
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 180,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 35
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 200,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 15
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 200,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 15
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 200,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 15
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 200,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 15
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 200,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 27
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 200,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 27
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 200,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 27
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 200,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 27
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 200,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 21
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 200,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 21
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 200,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 21
+  },
+  {
+   "dataset": "ilri",
+   "record": "R3",
+   "window_start": 200,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 21
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 100,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 25
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 100,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 25
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 100,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 25
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 100,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 25
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 100,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 18
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 100,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 18
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 100,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 18
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 100,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 18
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 100,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 33
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 100,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 33
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 100,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 33
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 100,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 33
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 120,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 21
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 120,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 21
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 120,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 21
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 120,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 21
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 120,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 34
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 120,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 34
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 120,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 34
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 120,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 34
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 120,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 28
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 120,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 28
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 120,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 28
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 120,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 28
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 140,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 20
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 140,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 20
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 140,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 20
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 140,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 20
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 140,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 22
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 140,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 22
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 140,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 22
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 140,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 22
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 140,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 25
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 140,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 25
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 140,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 25
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 140,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 25
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 160,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 20
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 160,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 20
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 160,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 20
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 160,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 20
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 160,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 22
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 160,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 22
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 160,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 22
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 160,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 22
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 160,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 19
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 160,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 19
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 160,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 19
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 160,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 19
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 180,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 15
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 180,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 15
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 180,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 15
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 180,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 15
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 180,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 32
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 180,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 32
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 180,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 32
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 180,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 32
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 180,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 29
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 180,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 29
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 180,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 29
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 180,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 29
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 200,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 29
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 200,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 29
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 200,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 29
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 200,
+   "fault": "stuck_reading",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 29
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 200,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.25,
+   "onset": 36
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 200,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 0.5,
+   "onset": 36
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 200,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 1.0,
+   "onset": 36
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 200,
+   "fault": "gas_meter_scale",
+   "label": "sensor",
+   "size": 2.0,
+   "onset": 36
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 200,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.25,
+   "onset": 19
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 200,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 0.5,
+   "onset": 19
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 200,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 1.0,
+   "onset": 19
+  },
+  {
+   "dataset": "ilri",
+   "record": "R4",
+   "window_start": 200,
+   "fault": "delivery_deleted",
+   "label": "influent",
+   "size": 2.0,
+   "onset": 19
+  }
+ ],
+ "counts": {
+  "muscatine": {
+   "history_windows": 52,
+   "clean_exam_windows": 26,
+   "injected_windows": 520
+  },
+  "ilri": {
+   "history_windows": 20,
+   "clean_exam_windows": 28,
+   "injected_windows": 336
+  }
+ }
+}

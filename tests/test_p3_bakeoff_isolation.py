@@ -43,7 +43,7 @@ distributions, and the information budget, which simulates the truth with and wi
 fault. Neither reads a run's truth store, and no fair module may import either."""
 SCORING_SIDE = (
     "jobs", "generate", "run_features", "score", "report", "fastsim_report", "combiner",
-    "final", "ceiling", "timing", "unnamed", "pca_baseline",
+    "final", "ceiling", "timing", "unnamed", "pca_baseline", "exam_layout", "exam",
 )  # fmt: skip
 
 FORBIDDEN_IMPORTS = (

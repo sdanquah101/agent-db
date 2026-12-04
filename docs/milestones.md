@@ -4969,3 +4969,17 @@ Offline throughout; no model call.
   the faulted runs.
 - **Blocked.** Nothing.
 - **Next.** Step 4, the real-data exam, on `claude/p3-real-data-exam`.
+
+### Session 2026-12-04 — the transfer study, step 4: the real-data exam (`claude/p3-real-data-exam`, stacked on `claude/p3-pca-baseline`; draft PR; layout awaiting review)
+
+- **Done.** The data: `python -m anchor.fetch` verified all seven files; the ILRI readings
+  are a new derived table (`anchor/ingest_ilri.py`, `anchor/derived/`). The layout
+  (`exam_layout.py`, `reports/p3_bakeoff/real_exam/layout.json`), built from dates and row
+  counts only: 26 clean and 520 injected windows at Muscatine, 28 and 336 at ILRI. The
+  ingestion into the detectors' contract and the five injection functions (`exam.py`),
+  tested on a made-up record.
+- **Blocked, deliberately.** No detector statistic is computed on an exam value until the
+  coordinator answers "EXAM LAYOUT FOR REVIEW" on the PR. Then the layout is frozen by
+  commit and the exam is scored once.
+- **Next.** After the reply: the two arms (simulation-calibrated and history-calibrated),
+  the score, and the report against C-T1 and C-T2.

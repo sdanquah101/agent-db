@@ -10252,3 +10252,65 @@ independent samples, which a digester's days are not, and would not be "the same
 Centring each run on its own first weeks: a different method (it uses the run as its own
 reference), and it would hide a fault present from day 0. Dynamic PCA with lagged columns:
 more settings to choose on 80 clean runs; not tried.
+
+## 2026-12-04 — The real-data exam (transfer study, step 4): the layout proposed for review, before any exam value is scored
+
+Built by the fast-diagnoser session on `claude/p3-real-data-exam` (stacked on
+`claude/p3-pca-baseline`). **A proposal**: the coordinator reviews it on the PR; the
+commit that freezes it comes after that review and before any detector statistic is
+computed on an exam value.
+
+**Decision (proposed).**
+- **Built from dates, row order, column names and row counts only**
+  (`scripts/p3_bakeoff/exam_layout.py`; `reports/p3_bakeoff/real_exam/layout.json`).
+- **Records.** Muscatine digesters 1 and 2 from the daily file (pH, temperature,
+  alkalinity and VFA per digester; feed log and biogas are plant totals, the same series
+  in both); the four ILRI digesters from a new derived table
+  (`anchor/derived/ilri-digester-readings.csv`, written by the new
+  `anchor/ingest_ilri.py`; no existing `anchor/` file is changed).
+- **Held out**, as the "Go" entry fixes it: Muscatine from 2022-03-18 on is the exam
+  (379 days), the 724 days before are history; an ILRI digester's first 100 dated rows are
+  history and are not scored.
+- **ILRI's time axis is the reading number.** In the two fixed-dome sheets a spreadsheet
+  read day/month dates as month/day wherever the day was 12 or less and left 15 dates per
+  sheet as text; the row order is chronological in every sheet.
+- **Windows.** Muscatine: 120 days, a start every 20 days; 26 history windows and 13 exam
+  windows per digester; none crosses the 2021 gap in the file or the cut. ILRI: 60
+  readings, a start every 20 (every 10 in the history); 5 history windows per digester and
+  8, 8, 6 and 6 exam windows.
+- **Channel mapping.** Muscatine carries pH, temperature, gas flow, alkalinity and VFA,
+  and lacks the methane fraction, TAN and digestate COD; ILRI carries gas flow (the
+  difference of the meter's count, unit not stated) and, for two digesters, temperature.
+  Laboratory channels are taken once a week, the benchmark's tier-B cadence. A feed's
+  solids are its assay where it has one (Muscatine reports VS per wet mass; total solids
+  are that over the catalogue's declared VS/TS) and the declared catalogue value as a
+  constant where it has none.
+- **Which detectors apply.** The virtual pH does not (it needs the methane fraction). The
+  sawtooth, stuck, step and drift filters and the balances do, on the channels present.
+  The fair twins are not part of this exam.
+- **Injected faults**, each at 0.25, 0.5, 1 and 2 times the benchmark's magnitude, one
+  seeded onset per exam window and fault shared by the four sizes: the pH drift (the
+  benchmark's sawtooth; Muscatine), a stuck reading (the pH probe at Muscatine, the gas
+  count at ILRI: neither has the methane analyser the benchmark's fault acts on), the
+  gas-meter scale, a delivery deleted from the log (whole days from the onset until 3
+  median deliveries times the size are gone), a feed relabelled (fog logged as
+  high-strength waste for 60 days times the size; Muscatine). 520 injected windows at
+  Muscatine and 336 at ILRI, beside 26 and 28 untouched ones.
+- **Two arms, both to be reported against C-T1 and C-T2.** Simulation-calibrated: the
+  bake-off's frozen recipe fitted on simulated development runs cut to the window and the
+  dataset's channels, no real record in the thresholds. History-calibrated: the same
+  statistics against the record's own history windows.
+
+**Reason.** The layout has to exist before the exam is looked at, and every choice in it
+that could be made from the calendar and the column list has been.
+
+**Known weaknesses, stated in advance.** Overlapping windows and two records sharing a
+feed log are not independent, so the Wilson intervals will be too narrow; the count of
+non-overlapping windows (3 per Muscatine digester; 3, 3, 2, 2 at ILRI) will be given
+beside them. Five history windows per ILRI digester cannot carry a second-largest-of-n
+threshold. The simulated plant behind the ILRI arm (municipal, four feeds) is not a
+manure digester.
+
+**Disclosure.** While reading the ILRI workbook's structure the first three data rows of
+each digester sheet were printed (meter count and temperatures of early January 2024).
+They lie inside each digester's first 100 rows, which are history.
