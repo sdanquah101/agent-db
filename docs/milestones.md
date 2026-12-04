@@ -4791,3 +4791,38 @@ was cut).** This follows the lead's "merge 58".
   coordinator on #53 with three options; the PR opens once they rule.
 - **Next (the lead's "do it", 2026-12-01):** the coordinator's review. The power study of the
   per-label admission tests comes first, ahead of §8 PRs 4, 6 and 7.
+
+**2026-12-02/03 — the power study of the per-label admission tests
+(branch `claude/p2-label-power-study`, cut from `b5dca1c`; no open PR when it was cut).** This
+follows the lead's "do it" of 2026-12-01, point 1: the study comes ahead of §8 PRs 4, 6 and 7.
+Offline throughout; no model call.
+- **The code:** `scripts/p2_label_tests.py`. Nine statistics, one or two per label, each from
+  registry tool outputs only and each taking its extreme over every target (C2). One run per
+  process, one file per (cell, seed), a rerun skips what is finished, and each run's snapshot
+  is kept so a statistic is recomputed without a rerun.
+- **The calibration (the coordinator's fix of 2026-12-02, decisions entry of that date):** each
+  statistic is a robust z against the clean runs, a run's score is its largest z, and the
+  threshold is the second-largest leave-one-out clean score. A new clean run raises a label
+  with probability at most 2/(n+1). The replaced clean-rank rule fails the same test (57% at
+  n = 10) and is kept only as that test's control.
+- **Tests:** `tests/test_p2_label_tests.py`, 18 tests, each with its control.
+- **Stage 1, in progress:** B/B at 52 of 70 runs when this was written; C/B and A/A follow.
+  Stage 2 (40 clean seeds per cell) was stopped at 03:35 UTC on 3 Dec with 14 clean B/A runs
+  finished, after the lead's "launch" of the fast-diagnoser bake-off (decisions, 2026-12-03).
+- **The first B/B look (10 clean, 42 faulted; indicative only, bound 18.2%):** the true label
+  is raised on 0 of 42 faulted runs, a wrong label on 7 (6 of them `parameter`), and 1 of 10
+  clean runs is flagged in sample (3 of 10 cross-validated). **None of the four labels with
+  faulted seeds so far has power at B/B.** The statistics were not changed after seeing this.
+- **One seed cannot be generated:** S3-03 at B/B, replicate 12. The simulator refuses it
+  (`no flow passes through the declared buffer in its first window`): that seed's delivery
+  draw puts no high-strength waste at plant B in the first 30 days. The simulator was not
+  changed and no seed was substituted, so that cell has 4 faulted seeds.
+- **Interruptions:** push was refused (403) from 14:34 UTC on 2 Dec to 03:17 UTC on 3 Dec, so
+  the patch and the raw statistics went to #53 as a comment; the container restarted after
+  18:55 UTC on 2 Dec and the workers were restarted at 02:45 UTC, with no finished run lost.
+- **Blocked:** nothing. **Not done:** the committed `reports/p2_label_tests/` table (it is
+  written when a cell completes), C/B, A/A. §8 PRs 4, 6 and 7 are paused until the bake-off
+  reports.
+- **Next:** the B/B table on #53 when its 70 runs are done, then C/B and A/A. The statistics
+  are not to be tuned: stage 1 is the generic baseline the bake-off session
+  (cut from this branch at `b8ff888`, replicates 200 to 339) is compared against.

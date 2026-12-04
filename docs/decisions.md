@@ -9808,3 +9808,91 @@ every check of the approval logic running against a record that matches the curr
 - **(b) Renew the approval in this PR.** Not taken: that is the lead's word, kept for the end.
 - **(c) Leave `raw` and `reset` out.** Not taken: it would have deferred two of the four tests
   the coordinator asked for.
+
+## 2026-12-02 — The power study's calibration: a robust-z magnitude score, not the clean-rank minimum (the coordinator, relayed 14:30 UTC)
+
+**What changed.** This replaces the "min-over-labels clean-rank p-value" wording of the lead's
+"yes to all three" (30 Nov, point 1) with the coordinator's rule of 2 Dec. The coordinator has
+told the lead. **The lead's condition C1 is unchanged:** at most 5% of clean runs may raise any
+label. The new rule is what makes C1 true.
+
+**The flaw.** With n clean runs, a clean run's leave-one-out rank p-value cannot fall below 1/n.
+With nine statistics, several clean runs tie at that floor, so the threshold lands just under
+1/n, while a new run ranked against all n reaches 1/(n+1). In effect the rule was: "raise a label
+when one of its statistics beats every clean run".
+- In sample it always shows 0 clean false alarms.
+- Out of sample, a new clean run beats all n on at least one of nine statistics often. On pure
+  noise (`tests/test_p2_label_tests.py`, recomputed here) that was 57% at n = 10 and 25% at
+  n = 40.
+- Hit rates would have been inflated by the same amount. The coordinator found it before any
+  table was posted.
+
+**The rule** (`scripts/p2_label_tests.py`):
+1. Each statistic is standardised against the reference clean runs:
+   `z = (x - median) / max(1.4826 * MAD, MAD_FLOOR * max(1, |median|))`, with
+   `MAD_FLOOR = 1e-6`. All nine statistics are oriented so that larger is more anomalous, and
+   an undefined statistic is skipped.
+2. A run's score is its largest z.
+3. Each clean run is scored leave-one-out, against the other clean runs. The threshold is the
+   second-largest of the n clean scores, so at most 1 of n clean runs exceeds it.
+4. A new or faulted run is standardised against all n clean runs. A label is raised when one of
+   its statistics' z exceeds the threshold.
+
+**Its guarantee.** By exchangeability, a new clean run exceeds the threshold with probability at
+most 2/(n + 1). On pure noise, Gaussian and Student-t(3):
+- 13.7% and 13.9% at n = 10 (bound 18.2%);
+- 4.9% and 4.5% at n = 40 (bound 4.9%).
+
+**So stage 1's 10 clean seeds are indicative only.** The 5% claim needs stage 2's 40 per cell.
+Every table states the bound that goes with its n.
+
+**Also added:**
+- a cross-validated clean false-alarm count: calibrate on the even-indexed clean runs, count
+  flags on the odd-indexed ones, then the other way round;
+- every run's per-statistic z in `reports/p2_label_tests/table.json`.
+
+**Tests, each with its control:**
+- on pure noise the out-of-sample rate is at or below 2/(n + 1) within three Monte Carlo
+  standard errors, at n = 10 and 40, Gaussian and heavy-tailed. Control: the replaced rank rule
+  fails the same test at both n;
+- the cross-validated count flags a planted outlier;
+- a statistic constant across the clean runs is standardised by the floor.
+
+**Nothing was rerun.** The runs keep their statistics, and only the calibration and the table
+changed. No faulted outcome had been looked at.
+
+## 2026-12-03 — The power study: stage 2 stopped, one ungeneratable seed kept out, and the scope after the lead's "launch" (the coordinator, relayed 03:30 UTC)
+
+**The lead's word (3 Dec, as relayed):** "launch". A new component session builds purpose-built
+fast diagnosers, cut from this branch at `b8ff888`, on replicates 200 to 339. This session's
+replicates stay below 100, and this branch takes added commits only, never rewritten history.
+
+**Decision 1: stage 2 is stopped.** Stage 2 was the 40-clean-seed calibration of the nine
+generic statistics in six cells. It was stopped at 03:35 UTC with 14 clean B/A runs finished;
+they stay in the store and a rerun would skip them.
+- **Reason:** at B/B (10 clean, 42 faulted) the true label is raised on 0 of 42 faulted runs.
+  The coordinator computed that from the posted raw statistics and this session's own table
+  gives the same. A tighter false-alarm bound on tests with no hits is not worth the roughly
+  100 CPU-hours.
+- **Consequence:** every stage 1 table stays "indicative only". Its bound is 2/(n+1) at
+  n = 10 clean runs, 18.2%, and the 5% claim (C1) is not made for these nine statistics.
+- **Alternative rejected:** keep stage 2 running at low priority. It would have slowed stage 1
+  and the new session's runs for a number nobody will use.
+
+**Decision 2: the nine statistics are not tuned.** A test without power is the finding. Stage 1
+finishes as designed (B/B, then C/B, then A/A) as the generic-statistics baseline the new
+diagnosers are compared against.
+
+**Decision 3: a seed the simulator refuses is left out, not replaced.** S3-03 at B/B,
+replicate 12, fails in `sim/plants/equalisation.py` with `no flow passes through the declared
+buffer in its first window`: its delivery draw puts no high-strength waste at plant B in the
+first 30 days, the window the blend tank's hold-up is set from. It is deterministic.
+- The simulator is frozen and was not changed. No seed was substituted, because the job list
+  was fixed before any result was seen. That cell has 4 faulted seeds and the table says so.
+- **Alternative rejected:** replicate 15 in its place. The refusal does not depend on any test
+  outcome, so it would not bias the hit rate, but it would change a frozen list for one run of
+  an indicative table.
+- **Open, for the lead:** whether the generator should guarantee a buffered delivery in the
+  first window. Any plant B seed can hit this, clean ones included.
+
+**Paused:** §8 PRs 4, 6 and 7 of the agent rebuild, until the bake-off reports.
