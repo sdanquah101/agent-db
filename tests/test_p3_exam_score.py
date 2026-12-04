@@ -106,12 +106,14 @@ def _row(dataset, record, start, fault, size, s, h, truth="sensor"):
 def test_the_report_reads_the_criteria_off_made_up_results():
     from scripts.p3_bakeoff import exam_report
 
+    A, B = "2022-03-18", "2022-04-07"  # two real window starts of the layout
+
     rows = [
-        _row("muscatine", "M1", "a", None, None, ("none", 0.5), ("none", 0.4)),
-        _row("muscatine", "M1", "b", None, None, ("none", 1.2), ("none", 0.4)),  # flagged clean
-        _row("muscatine", "M1", "a", "gas_meter_scale", 1.0, ("sensor", 3.0), ("none", 0.9)),
-        _row("muscatine", "M1", "b", "gas_meter_scale", 1.0, ("influent", 2.5), ("none", 0.9)),
-        _row("muscatine", "M1", "a", "gas_meter_scale", 2.0, ("sensor", 6.0), ("sensor", 2.0)),
+        _row("muscatine", "M1", A, None, None, ("none", 0.5), ("none", 0.4)),
+        _row("muscatine", "M1", B, None, None, ("none", 1.2), ("none", 0.4)),  # flagged clean
+        _row("muscatine", "M1", A, "gas_meter_scale", 1.0, ("sensor", 3.0), ("none", 0.9)),
+        _row("muscatine", "M1", B, "gas_meter_scale", 1.0, ("influent", 2.5), ("none", 0.9)),
+        _row("muscatine", "M1", A, "gas_meter_scale", 2.0, ("sensor", 6.0), ("sensor", 2.0)),
     ]
     s = exam_report.summarise(rows, "muscatine", "S")
     assert (s["clean"], s["clean_flagged"], s["clean_named"]) == (2, 1, 0)
@@ -130,6 +132,24 @@ def test_the_report_reads_the_criteria_off_made_up_results():
     assert "C-T1 FAILED" in text
     assert "| `gas_meter_scale` | - | - | 1 / 2 / 2 | 1 / 1 / 1 |" in text
     assert exam_report.runs_csv(rows).count("\n") == 6
+    # ILRI gets words, not numbers (ruling 2); the flagged untouched window is listed
+    assert "no namings; abstains by construction" in text and "not supportable" in text
+    assert "| M1 | 2022-04-07 to 2022-08-04 | `x` | 1.20 |" in text
+    # a plant window is named once, and rightly only if every record that names it is right
+    both = [*rows, _row("muscatine", "M2", A, "gas_meter_scale", 1.0, ("influent", 2.0),
+                        ("sensor", 3.0))]  # fmt: skip
+    units = exam_report.plant_windows(both)
+    assert sum(r["fault"] == "gas_meter_scale" and r["size"] == 1.0 for r in units) == 2
+    s_plant = exam_report.summarise(units, "muscatine", "S")
+    assert s_plant["sizes"]["all"]["1.0"] == {"windows": 2, "flagged": 2, "named": 2, "right": 0}
+    h_plant = exam_report.summarise(units, "muscatine", "H")
+    assert h_plant["sizes"]["all"]["1.0"] == {"windows": 2, "flagged": 1, "named": 1, "right": 1}
+    # the control: per record, the same rows are three windows, not two
+    assert exam_report.summarise(both, "muscatine", "S")["sizes"]["all"]["1.0"]["windows"] == 3
+    # a pH fault stays per digester
+    ph = [_row("muscatine", m, A, "ph_drift", 1.0, ("sensor", 3.0), ("none", 0.5))
+          for m in ("M1", "M2")]  # fmt: skip
+    assert len(exam_report.plant_windows(ph)) == 2
 
 
 def test_a_detector_with_no_statistic_abstains_and_flags_nothing():

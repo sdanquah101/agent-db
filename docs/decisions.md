@@ -10329,3 +10329,42 @@ development runs cut to each dataset's window and channels; no real value involv
 **Disclosure.** While reading the ILRI workbook's structure the first three data rows of
 each digester sheet were printed (meter count and temperatures of early January 2024).
 They lie inside each digester's first 100 rows, which are history.
+
+## 2026-12-04 — RULING (the coordinator, on PR #65, 04:23 UTC): the exam layout is approved; five rulings fixed before any score; the layout frozen
+
+The coordinator checked the layout against the "Go" entry and approved it as posted
+(windows of 120 days and 60 readings, one onset per window shared by the four sizes,
+laboratory channels thinned to one reading a week, C-T1 read at size 1 on all injected
+windows with the version restricted to windows silent when untouched beside it). Five
+rulings, none of which uses an exam value:
+
+1. **Which arm the criteria are read on.** At Muscatine, **arm H (history-calibrated) is
+   the primary reading of C-T1 and C-T2**: a threshold set from the plant's own healthy
+   record is what the plan describes. Arm S (simulation-calibrated) is reported beside it
+   as the zero-shot row. Both are scored once; neither is retuned.
+2. **ILRI.** Arm H is reported as "not supportable (5 overlapping history windows)", with
+   no number. Arm S abstains by construction: "no namings; abstains by construction" is
+   written in both the C-T1 and the C-T2 cell, not 0 % and not a pass.
+3. **Shared series at Muscatine.** M1 and M2 carry the same biogas and the same feed log.
+   For the gas-meter scale, the deleted delivery and the relabelled feed the unit is the
+   **plant window** (13 clean, and 13 per fault and size): both records are scored and
+   reported, a plant window is named once, and that count is the primary one. The pH
+   faults stay per digester (26).
+4. **What C-T2 can show here.** Beside the result: 26 overlapping windows (6 that do not
+   overlap) can refute "at most 5 %" but can barely confirm it; 0 of 26 has a Wilson upper
+   bound near 13 %.
+5. **Flagged untouched windows.** Each is listed: record, dates, the statistic and its
+   ratio to the threshold. A real plant has real events, so a flag is not always a false
+   alarm; C-T2 still counts every one. Any reading of them against the record is labelled
+   as after the fact.
+
+**How ruling 3 is applied** (`exam_report.plant_windows`, fixed here before the score). A
+plant window is flagged if either record's window is; it is named if either record names
+it, and named *rightly* only if every record that names it names the fault's own label (one
+wrong naming makes the plant window wrong). The two records' injections of one plant
+window have their own seeded onsets, as the approved layout drew them.
+
+**The freeze.** `reports/p3_bakeoff/real_exam/FROZEN` holds the SHA-256 of `layout.json`
+and this ruling's reference; it is committed with this entry, before
+`exam_score.py final` is run. `final` refuses to run without it or if the layout has
+changed since.
