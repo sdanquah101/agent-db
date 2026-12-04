@@ -37,9 +37,10 @@ DIAGNOSER_SIDE = (
     "fastsim", "twin_stats", "signatures", "arbiter", "served",
 )  # fmt: skip
 """The FAIR diagnoser modules: what a workflow could run."""
-ORACLE_SIDE = ("oracle",)
-"""The upper bound: built with the truth model and the generator's distributions. It reads
-no run's truth either, but no fair module may import it."""
+ORACLE_SIDE = ("oracle", "budget")
+"""Evaluator-side: the upper bound, built with the truth model and the generator's
+distributions, and the information budget, which simulates the truth with and without a
+fault. Neither reads a run's truth store, and no fair module may import either."""
 SCORING_SIDE = (
     "jobs", "generate", "run_features", "score", "report", "fastsim_report", "combiner",
     "final", "ceiling", "timing", "unnamed",
@@ -47,8 +48,8 @@ SCORING_SIDE = (
 
 FORBIDDEN_IMPORTS = (
     "scenarios", "sim.run", "sim.faults", "sim.influent", "eval", "distinguish", "workflows",
-    "tools", "scripts.p2_label_tests", "scripts.p3_bakeoff.oracle",
-    *(f"scripts.p3_bakeoff.{m}" for m in SCORING_SIDE),
+    "tools", "scripts.p2_label_tests",
+    *(f"scripts.p3_bakeoff.{m}" for m in (*ORACLE_SIDE, *SCORING_SIDE)),
 )  # fmt: skip
 """What a fair diagnoser module may not import: anything that names a scenario, generates a
 run, holds a fault plan or a true influent, scores, or is the oracle."""

@@ -51,8 +51,10 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
-      - name: Install dev dependencies
-        run: python -m pip install --upgrade pip && pip install -e ".[dev]"
+      - name: Install dev dependencies and the fast extra
+        # `fast` is numba, for scripts/p3_bakeoff/fastsim.py: without it the stand-in's
+        # tests (fastsim, twins, signatures, served model, information budget) skip
+        run: python -m pip install --upgrade pip && pip install -e ".[dev,fast]"
       - name: Allow unprivileged user namespaces (the tool registry's sandbox jail)
         # tools/sandbox.py runs every workflow in a user+mount+pid namespace built with
         # unshare(1). Ubuntu 24.04 runners restrict unprivileged user namespaces through

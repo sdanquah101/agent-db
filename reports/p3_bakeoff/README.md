@@ -29,6 +29,19 @@ The point estimates meet the 98 % target; neither interval excludes 97 %.
 
 ## What no method here can name, and why
 
+**Corrected by the information budget (2026-12-04, `information_budget/`).** "Not visible"
+in this table means *not visible to these detectors' statistics*, and for most rows it
+does not mean the fault is absent from the record. Simulating each fault with and without
+itself from the same seeds, and projecting off feed fractionation, the calibratable
+kinetics and the initial state, leaves a d' of 22 to 57 for the unrecorded delivery
+(S3-02), 17 to 25 for the 8 % gas-meter step, 34 to 95 for the moisture drift and 10 to 42
+for the mislabelled feed: all "nameable" by the budget's fixed classes. Only the hydrolysis
+change (S5-02, d' 1.3 to 1.8) and the omitted precipitation (S6-02, exactly 0) are erased.
+The budget is an upper bound and leaves out nuisances the generator declares (feed solids
+between assays, mis-keyed log entries, the hidden active volume), so it does not prove
+that a better method exists; it does show that the reasons given below for S3-02, the
+gas-meter step and S3-03 are limits of these statistics, not of the data.
+
 Sizes are measured on the development seeds (`unnamed/table.md`): the best statistic of
 the fault's own label, chosen after the fact, with the faulted runs' median shift in units
 of the clean runs' scatter of that statistic ("sd"), beside the largest value any clean
@@ -44,9 +57,10 @@ run reaches. "Over the bare threshold" counts are from the two final tests (40 r
 | S3-03, tier B | feed moisture drifting to -30 % from day 30 | 2.5 sd at B/B (clean 2.6 sd; 19 of 40 beyond), 4.4 sd at C/B (clean 2.2 sd; 36 of 40 beyond) | **seen, not named.** Over the bare threshold in 7 to 8 of 40 at B/B and 24 to 30 of 40 at C/B, mostly with the right suspect (influent: 56 of 62 band cases), but at a median 0.7 to 1.2 times the threshold: under the 1.75 naming margin, so the answer is an abstention. Named 1 to 4 of 40 |
 | S4-02, tier B | informative missingness (x3) from day 0 | 4.0 sd at B/B (clean 3.0 sd; 32 of 40 beyond), 4.5 sd at C/B (clean 3.3 sd; 37 of 40 beyond) | **seen, not named.** Over the bare threshold in 35 to 39 of 40, with the right suspect (sensor) in 137 of 138 band cases, but at a median 1.3 to 1.45 times the threshold: under the margin. Named 0 to 5 of 40. At tier C it is named 35 of 40 on the second test |
 
-Two different failures, then. S5-02, S6-02, S3-02 and the plant-B gas-meter step are too
-small to see in a 180-day record at these sizes: no threshold on these statistics names
-them. S4-02 at tier B and S3-03 at C/B are detected with the right suspect and held back by the
+Two different failures, then. S5-02, S6-02, S3-02 and the plant-B gas-meter step are not
+separated from clean runs by any of these statistics, so no threshold on them names these
+faults (for S3-02 and the gas-meter step that is the statistics' limit, not the record's:
+see the correction above). S4-02 at tier B and S3-03 at C/B are detected with the right suspect and held back by the
 naming margin (S3-03 at B/B sits in between), which is what keeps wrong namings at 10 in 664; lowering it was tried on
 the development seeds (margin 1.0 with the twins: 8 to 18 wrong per tier-B cell) and is not done here.
 
@@ -62,6 +76,7 @@ the development seeds (margin 1.0 with the twins: 8 to 18 wrong per tier-B cell)
 | `final2_fair67/`, `final2_oracle67/` | **FAIR** twins and signatures (the fitted model as the registry serves it, declared ranges only, `served.py`) beside the **ORACLE** ones, both frozen on the development seeds and scored once on replicates 340–379, cells B/B and C/B | `final.py` |
 | `ceiling/` | coverage ceiling per scenario and cell: in how many development runs the fault is visible at all, model-free, fair and oracle, beside the evaluator's `reports/p0_distinguishability.csv` | `ceiling.py` |
 | `unnamed/` | what no method here can name, and why: per scenario and cell, the best own-label statistic's shift on the clean runs' scale, development seeds | `unnamed.py` |
+| `information_budget/` | **EVALUATOR-SIDE** (the transfer study's step 2): d' of each fault with all else known and after the declared nuisance is projected off, per scenario and cell, ten seeds (replicates 400–409), with the fixed classes; `against_detectors.md` sets it beside what the detectors caught | `budget.py` |
 | `timing.json` | measured wall time to diagnose every run of every cell with the model-free pipeline, one core and four | `timing.py` |
 
 The headline is the **model-free** row. Replicates 300–339 were scored once for the first

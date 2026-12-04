@@ -10126,6 +10126,89 @@ tests for them: rejected, those seeds were spent before the fair twins existed a
 ruling asks for no new experiments. Lowering the margin for S3-03 and S4-02: rejected, it
 is frozen and at margin 1.0 the wrong namings rise to 8 to 18 per tier-B cell.
 
+## 2026-12-04 — The information budget (transfer study, step 2): definitions as built, and what it found
+
+Built by the fast-diagnoser session on `claude/p3-information-budget` (cut from the
+bake-off's head after `main` was merged into it, `76f31c6`), under the lead's "Go" of
+2026-12-04. `scripts/p3_bakeoff/budget.py`; results in
+`reports/p3_bakeoff/information_budget/`. **Evaluator-side**: it calls the truth
+simulator and knows which run is faulted, like the bake-off's oracle rows.
+
+**Decision (what the two numbers are, concretely).**
+- **The fault's effect** is the difference between two calls of `sim/`'s own
+  `simulate_truth` from one set of seeds (the scenario's own base seed, replicates 400 to
+  409), with the scenario's faults and with none, read through a noise-free copy of the
+  tier's observation model: each sensor's truth channel at its own sample times with the
+  scenario's sensor faults applied (the simulator's own ramp, scale and stuck-reading
+  arithmetic, tested against `sim.observation.observe`), and the tier's feed assays (the
+  generator draws the same assay noise in both runs, so their difference is the fault's).
+  A fault that only touches the record is not simulated twice.
+- **All else known:** `sqrt(sum (delta_i / sigma_i)^2)` over those samples, `sigma_i` the
+  declared measurement noise at the clean value.
+- **Nuisance-aware:** the same after a least-squares projection off 47 directions on plant B and 36 on plant C:
+  every non-zero COD fraction of every feed (the others rescaled to sum to one; it also
+  moves that feed's COD, TKN and alkalinity assays), the 17 kinetic constants the fitted
+  model declares calibratable (as constants of the whole digester, burn-in included) and
+  each of the 8 biomass groups at day 0. **The sensitivities are finite differences of the
+  bake-off's numba stand-in configured as the truth model** (`oracle.simulate_given`), not
+  of `sim/`: a perturbed run is a fraction of a second there and about 15 s in `sim/`.
+- **The classes are on the hard projection**, as the "Go" entry words it.
+- **A second number is kept beside it, range-weighted:** each direction free only as far
+  as its declared range (the catalogue's Dirichlet concentration; the calibration bounds
+  of `configs/tools/model.yaml` as a log-uniform sd; for the initial state, which has no
+  declared range, the spread of the clean runs' burn-in states of the same plant). It
+  moves two of 48 classes (S5-02 at C/B and S6-03 at B/A, erased to borderline).
+- **What d' does not measure is said in the table, not hidden in a zero:** informative
+  missingness (S4-02) changes no value, a stuck reading (S2-02) is betrayed by the noise
+  it lacks, a tool failure (S8-01's second half) is not in the record.
+
+**Reason.** The entry fixes the definition and the classes; this fixes the parts it left
+open (which samples, which directions, which simulator, how the nuisance's range enters)
+in the way that keeps the hard projection the entry names as the classifying number.
+
+**What it found** (median over ten seeds; 48 scenario-cells).
+- **Erased:** S5-02 everywhere (1.3 to 1.8 nuisance-aware, and only 2.2 to 2.9 with all
+  else known), S6-02 everywhere (exactly 0: the record is a clean record), S6-03 at B/A
+  (2.0), S2-02 at B/A (no methane analyser at tier A).
+- **Nameable, by a wide margin:** the pH drift (58 to 120), the moisture drift (34 to 95),
+  the unrecorded delivery (22 to 57), the mislabelled feed (10 to 42), the 8 % gas-meter
+  step (17 to 25), the biomass fault (17 to 25), mixing at tier C (30).
+- **Against the detectors** (`against_detectors.md`): of the 31 cells the budget calls
+  nameable, the final tests' detectors catch 9, partly catch 3 and miss 19. Every cell it
+  calls erased by a mean shift is missed. The 19 are S3-02 in every cell, the gas-meter
+  step outside C/B, S3-03 outside C/B, S3-01 on plant B, S6-03 at tier B and S4-01 at B/A.
+- **This corrects the bake-off's README**, which called S3-02 and the plant-B gas-meter
+  step "too small to see". They are not seen by those statistics; the record carries
+  them. The README says so now.
+
+**What the budget is not.** It is an upper bound, and an optimistic one: the generator
+declares nuisances the entry's list leaves out (each feed's solids between assays, 2 % of
+log entries mis-keyed by about 30 %, the hidden active volume, the pH probe's own
+random-walk drift), and it treats the sensitivities as linear. So the 19 cells are either
+headroom for a better method or nuisance the budget does not charge for; this analysis
+cannot tell which. S3-02 is the strongest candidate for headroom: a one-day excess of up
+to 90 % in gas, d' of 22 or more after the projection.
+
+**Alternatives.** Sensitivities from `sim/` itself: many times the cost for the same
+derivative of the same equations. Classing on the range-weighted number: it is the more
+realistic one, but the entry names the projection. Adding the omitted nuisances as a
+fourth family: the right next step if the gap matters, and a change to a definition the
+lead fixed, so not done here.
+
+**Also in this change.** CI installs the `fast` extra in the pytest jobs, so the
+stand-in's tests (fastsim, twins, signatures, served model, budget) run there.
+
+**Added at the coordinator's request (2026-12-04, 04:30 UTC), from the stored arrays, with
+no new simulation** (`where_it_sits.md`). Where the nuisance-aware d' of the two most
+missed faults sits: the unrecorded delivery's is 80 to 99 % in the gas flow and half of it
+lies on one day, the day after the delivery; the gas-meter step's is 76 to 90 % in the gas
+flow, and because the projection takes up the level after the step, half of what is left
+shows as a deficit in the 32 to 56 days before day 60: the information is the contrast
+across the onset. The table's header now also says what the budget leaves out, in order:
+feed solids between assays, the hidden active volume, mis-keyed log entries, instrument
+drift, the Level-1 nuisances, and non-linearity. No detector is built for the 19 cells
+here (the coordinator's instruction).
+
 ## 2026-12-04 — RULING (the lead): "Go"; the transfer study, its plan and the criteria fixed before any final run
 
 **The lead's words (3 and 4 Dec):** no larger versions of the faults ("We shouldn't add any
