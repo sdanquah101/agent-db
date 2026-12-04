@@ -4826,3 +4826,17 @@ Offline throughout; no model call.
 - **Next:** the B/B table on #53 when its 70 runs are done, then C/B and A/A. The statistics
   are not to be tuned: stage 1 is the generic baseline the bake-off session
   (cut from this branch at `b8ff888`, replicates 200 to 339) is compared against.
+
+## Milestone 9 — the transfer study (the lead's "Go", 2026-12-04; decisions entry of that date)
+
+### Session 2026-12-04 — the coordinator: the plan on record, #61 merged
+
+- **Done:** #61 (the power study) reviewed and merged at `dfc7eb0`: 18 tests pass, nothing
+  frozen touched, two of three deliberate breakages caught (the third is the review note in the
+  decisions entry). The plan, the criteria C-T1 to C-T3, the held-out seeds and real-data
+  periods are in `docs/decisions.md` (2026-12-04).
+- **In progress:** #60 (the bake-off) is being finished by its session for review.
+- **Blocked on the lead:** yes or no on step 5 (P0 on three more seeds, about 300
+  machine-hours); "launch: reader" for step 6, to be asked after step 2 has merged.
+- **Next:** review and merge #60; relay steps 2 to 4 to the fast-diagnoser session, on a new
+  branch from `main`, replicates 400 to 439 only.
