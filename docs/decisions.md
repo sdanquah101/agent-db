@@ -5825,7 +5825,6 @@ reported beside the exact one. These are the choices made for it.
   `truth_class_limited` rather than excluded.
 
 
-
 ## 2026-09-24 — Review of PR #25: distinguishability method version 2 (before any result)
 
 The coordinator relayed an adversarial review (~17:40 UTC). Every change below was made
@@ -7052,7 +7051,6 @@ of them moved that failure.
 **Still not authorised** (the lead's word): generating the held-out variants of §7,
 scoring on the Level 0–5 sweep, any further P1 arm or a repeat run, the merge of either
 PR.
-
 
 
 ## 2026-09-30 — THE LEAD'S WORD: PR #27 merged, the P2 recommendations implemented, P2 launched
@@ -9896,6 +9894,237 @@ first 30 days, the window the blend tank's hold-up is set from. It is determinis
   first window. Any plant B seed can hit this, clean ones included.
 
 **Paused:** §8 PRs 4, 6 and 7 of the agent rebuild, until the bake-off reports.
+
+## 2026-12-03 — The P3 bake-off: fast, purpose-built diagnosers tested head to head (the lead's "launch")
+
+**What "P3" means here.** The fast diagnosers of `scripts/p3_bakeoff/`. It is **not** the
+proposal's deferred reinforcement-learning P3; nothing here learns a policy and no model is
+called.
+
+**Why.** P0 names the right fault in 8 of 66 faulted runs and says "none" in 44. The
+evaluator's best case (`docs/distinguishability.md`) finds the truth distinguishable in 48 of
+66. The power study's nine generic after-fit statistics raise the true label on 0 of 42
+faulted runs at B/B. The lead asked for fast specialists built for each fault's own
+signature, with a stated target: precision of at least 98% when a fault is named, abstention
+otherwise, at most 5% of clean runs raising any label, seconds per run or less.
+
+**Built on an unmerged branch.** `claude/p3-fast-diagnosers-bakeoff` is cut from
+`claude/p2-label-power-study` at `b8ff888`, by the launch brief. It reuses that branch's
+calibration rule and does not edit `scripts/p2_label_tests.py`.
+
+**Decisions.**
+
+1. **Two sides, kept apart (rule 1).** Diagnoser-side modules read a run through
+   `scripts/p3_bakeoff/visible.py` only: the four observation files and six fields of the
+   redacted manifest (plant, tier, horizon, day count, calendar phase). The scoring side
+   reads truth labels from `scenarios/*.yaml` through the generator's own job index. Nothing
+   reads `truth_store/`: each generation job deletes its truth store unread.
+   `tests/test_p3_bakeoff_isolation.py` checks the imports statically, the loader's refusals
+   at run time, and that the statistics are identical for a copy of the run with no truth
+   store beside it; each check has a negative control.
+2. **The recalibration cadence is searched, not read.** The redacted manifest does not
+   carry it, and neither does the contract the runner hands a workflow
+   (`tools.workflow_config.sandbox_config`: noise `cv`, `sd_abs`, drift bound and sd, plant
+   geometry). The sawtooth filter searches period (14 to 100 d) and phase.
+3. **The declared contract a diagnoser uses:** the declared sensor noise, the declared
+   plant geometry, and the fitted model's declared acid-base constants (for virtual pH).
+4. **Calibration: the power study's rule, with two changes that do not touch its bound.**
+   Robust z against the cell's clean runs; a run's score is its largest z; the threshold is
+   the second-largest leave-one-out clean score; bound 2/(n+1). The changes: a two-sided
+   statistic is folded about the clean median, and the scale of a statistic is its
+   third-largest clean excursion above the clean median (`upper`), with a count's own
+   resolution as a floor. The bound holds for any score that treats the clean runs
+   exchangeably, and `tests/test_p3_bakeoff_methods.py` measures it on Gaussian and
+   heavy-tailed noise.
+5. **A naming margin of 1.75, chosen on the development seeds and then frozen.** A fault is
+   named only when the score exceeds 1.75 times the threshold. Reason: at margin 1 the
+   clean rate is inside 5%, but about 2% of other-fault runs also cross the threshold, and
+   with coverage near 30% that alone holds precision near 93%. The first report used 1.5,
+   where the development precision over plant B's three cells was 98.0% (296 right, 6
+   wrong), on the line of the target; at 1.75 it is 99.6% (253 right, 1 wrong), for about
+   four points of coverage. The threshold still comes from clean runs only; the margin is
+   a design constant, and the final-test seeds are what tests it.
+6. **The answer of a run** is the label of its single most anomalous statistic, or an
+   abstention. That is the explain-away rule in its simplest form: one fault tripping
+   several specialists is named once. A named answer is right when it is in the scenario's
+   truth label set (S4-02 carries two).
+7. **Seeds.** Development replicates 200 to 239, final test 300 to 339 (scored once),
+   and nine held-out variants with other onsets and magnitudes, built in memory with
+   `model_copy` on the scenario objects; `scenarios/` is not edited.
+8. **The fast stand-in lives outside `sim/`** (`scripts/p3_bakeoff/fastsim.py`): a
+   numba-compiled port of the extended right-hand side, every number read off the model
+   `sim.adm1` compiles, with its own extrapolated implicit Euler integrator.
+   `tests/test_p3_fastsim.py` holds it to `sim/`. `numba` is an optional extra (`fast`);
+   nothing under `sim/`, `tools/` or `workflows/` imports it.
+9. **(Superseded by the ruling below: these twins are the ORACLE.)** A twin takes the run's own
+   feed log and solids assays and draws the rest from the feed catalogue's declared
+   spread, the generator's declared solids scatter, the plant's declared volume-error
+   range and the staging constants of `configs/runs/harness.yaml`. These are the same for
+   every run and carry no run's truth, but the generator's statistics are not on the
+   brief's list of what a diagnoser may read. Put to the coordinator on PR #60; twin
+   results are reported separately so they can be dropped.
+
+10. **Which statistics enter the combiner is a rule** (`combiner.select`): a statistic
+    enters a cell when, on some development scenario whose truth carries the statistic's
+    own label, it puts at least 25% of that scenario's runs beyond every clean run. The
+    rule reads faulted development outcomes to choose statistics and sets no threshold. A
+    statistic with no power would only raise the joint threshold for the others.
+11. **The final test is scored by a frozen detector** (`final.py`): the cell's statistic
+    list, the clean runs' location and scale, the threshold and the margin all come from
+    the cell's development rows. A test shows that the final-test seeds set nothing
+    (`tests/test_p3_final.py`).
+12. **The signature decomposition (method 7)** fits the nuisances first (the active volume
+    and each feed's strength and inert share), scans each family of causes over its
+    candidates, and judges each family against the same scan on the run's own twins. A
+    second cause is looked for after conditioning on the first. What no signature explains
+    is the structural remainder. The imperfect-mixing truth is not simulated: the
+    two-zone reactor is not ported to the stand-in.
+13. **The assay arbiter (method 8) sees assays through a metered desk.** The generator
+    records what `tools.assays.AssayServer` would answer for every (assay, day), from the
+    truth it has in memory, on the scoring side. The arbiter is served single answers
+    against the scenario's assay budget and never sees the book. It has a plan for a
+    suspected structural, initial-state or influent cause (one VFA speciation each) and
+    none for a suspected sensor or parameter.
+
+**Findings recorded here because they bound what any diagnoser can do.**
+
+- S6-02 (precipitation omitted from the *fitted* model) leaves the record unchanged: the
+  truth always precipitates (`sim/faults/plan.py`). A diagnoser reading observations alone
+  cannot see it. Put to the coordinator on PR #60.
+- Clean runs already carry unrecorded deliveries, mis-logged masses and per-delivery
+  solids scatter (30% on FOG, which is over half of Plant B's COD and is assayed weekly).
+  A feed-to-gas regression therefore has a day-to-day residual near 24%, and an 8%
+  gas-meter step is about two standard errors even when its day is known. Against a run's
+  own twins the residual is near 11%; the signature fit then finds day 60 and a size near
+  8% in about half of the S2-03 runs, but clean runs yield spurious best steps of 6 to 11%
+  as often, so the step cannot be named at the margin.
+- S5-02 (hydrolysis x0.6 from day 120) moves gas by 0.3 to 0.6% and digestate COD by 0.9%
+  on these feed logs, by the stand-in. Its whole signature is 0.7 of the twins' scatter,
+  against 7 to 11 for the other simulated causes. Hydrolysis is not rate-limiting at this
+  retention time, so no diagnoser can name S5-02 from this record.
+
+**Alternatives considered.**
+- One threshold per statistic at the clean maximum: its family-wise bound is k/(n+1) for k
+  statistics, above 5% for more than four statistics at n = 80. Rejected for the joint rule.
+- Tuning a threshold per statistic on the other-fault runs: rejected, thresholds come from
+  clean runs only.
+- Reading the tier's recalibration interval from `configs/observation/sensors.yaml`:
+  rejected, a workflow is not handed it.
+- Porting the stand-in by re-typing the model's constants: rejected, they are read off the
+  compiled model so the stand-in cannot drift from `sim/`.
+
+
+## 2026-12-03 — RULING (the coordinator, relayed 13:15 UTC): methods 6 and 7 as built are an oracle upper bound; fair versions on the registry's fitted model; a second final test
+
+**The ruling.** The coordinator recomputed both final-test tables from the committed
+`runs.csv` files (317 right / 5 wrong model-free; 243 / 1 with methods 6 and 7) and then
+ruled on the two open questions.
+
+1. **A diagnoser may know the fitted model it is served**: the registry's declared model
+   and which extensions it carries. It may not use the truth model. S6-02 stays in its own
+   row as "not visible in the observations" for the model-free methods.
+2. **Methods 6 and 7 as built are an ORACLE UPPER BOUND, not a workflow result.** They
+   compile the truth model, take the truth's inert nitrogen, draw fractionations and the
+   volume error with the generator's and the harness's own samplers, use the generator's
+   solids scatter and the simulator's observation model. No other workflow is given any of
+   that. Their numbers are kept and relabelled "oracle" everywhere. **The headline is the
+   model-free row.**
+
+**What was done about it.**
+
+- **One module holds the truth machinery**: `scripts/p3_bakeoff/oracle.py` (was
+  `twins.py`). The twin and signature statistics take a backend and import neither.
+  Feature tags and report folders are renamed (`*_oracle`, `final_oracle67`,
+  `variant_oracle67`); the tables are regenerated under the new names with identical
+  numbers and say "oracle upper bound" in their first line.
+- **The fair backend, `scripts/p3_bakeoff/served.py`** (methods 6f and 7f):
+  - the model is `tools.fitted.FittedADM1` as the registry builds it for the run (BSM2
+    parameters, the extensions declared as fitted, the declared geometry, the feed log
+    through the declared catalogue and blend tank, the registry's staging constants); the
+    stand-in is configured to exactly that model and reproduces the registry's `simulate`
+    to under 5e-4 relative on every channel (`tests/test_p3_served.py`);
+  - **drawn from declared ranges:** the active-volume error (the plant contract's
+    `hidden_active_volume`), each feed's fractionation (a Dirichlet about the catalogue
+    entry with the catalogue's own concentration), sensor noise and drift (the declared
+    `cv`, `sd_abs`, drift sd and bound);
+  - **taken from the run's own record:** solids on assayed days (its assays), and which
+    samples are missing (its mask);
+  - **estimated, not declared:** the solids scatter of unassayed deliveries, from the
+    scatter and lag-one correlation of that feed's own assays in the same run. Nothing is
+    taken from the cell's clean development runs beyond what every method already takes
+    (the calibration of each statistic);
+  - **not known, so not used:** the truth model and its inert nitrogen, the generator's
+    statistics, the assay noise, the recalibration cadence (a fair twin's drift is never
+    reset), fouling, flatlines, the missingness mechanism, unrecorded deliveries and
+    mis-logged masses.
+- **The served model's extensions** reach a diagnoser as `VisibleRun.served_extensions`.
+  The registry's privileged side reads that set from the truth store; the bake-off deletes
+  the truth store, so the scoring driver rebuilds the same set from the job's scenario
+  (the plant's declared extensions less what a Level-6 row removes).
+- **`tests/test_p3_bakeoff_isolation.py`** now bars the fair modules from `sim.influent`,
+  the hidden-geometry and true-fractionation samplers, the truth parameters, the
+  observation simulator, the model compiler and the `oracle` module, with negative
+  controls, and checks that `oracle.py` is exactly what they may not be.
+- **One exception, put to the coordinator.** `served.py` imports `tools.fitted` and
+  reaches the model compiler and the declared feed mapping *through* it, with the fitted
+  model's own arguments: a stand-in cannot be configured to the registry's model without
+  that model's compiled structure, and a twin cannot be fed another fractionation without
+  the mapping the fitted model itself uses. No other fair module may do either.
+- **The second label is switched off** (`combiner.SECOND_LABEL = False`): 7 of 7 were
+  wrong at C/B, because the conditioning reaches the signature families and not the plain
+  twin step statistics. The code path stays behind the switch.
+- **A second final test, replicates 340 to 379.** Everything tuned after the first final
+  test is scored there; 300 to 339 are not reused for anything tuned from now on.
+
+**A finding the fair backend gave at once.** Serving the fitted model without
+precipitation changes its alkalinity by 0.3 to 0.4% on a Plant B feed log, against a
+declared titration noise of 5%. So even a diagnoser that is told the served model lacks
+precipitation cannot see S6-02 in this record.
+
+## 2026-12-03 — RULING (the coordinator, relayed 23:45 UTC): the `served.py` exception is accepted; PR #60 closes with pooled numbers and no new experiments
+
+**Decision.**
+- **The exception stands, on terms.** `scripts/p3_bakeoff/served.py` alone may import
+  `tools.fitted` and reach `compile_extended` and the declared feed mapping through it,
+  with the fitted model's own arguments. The fitted model is what the registry serves
+  every workflow, so configuring a stand-in to it is fair. Every other fair module stays
+  barred (`tests/test_p3_bakeoff_isolation.py`).
+- **The rebuilt extension set is tested against the registry's.**
+  `tests/test_p3_served_extensions.py` generates runs with their truth stores, opens the
+  registry on the privileged side and checks that the set the scoring driver rebuilds
+  from the scenario is the set the registry serves, for a clean run, both `omitted_*`
+  rows and a Level-6 row that removes nothing. Control: without the job's faults the
+  rebuilt set is not the registry's. A second test fails if a new `omitted_*` fault type
+  is not in the driver's map. The test, not a diagnoser, is what touches the truth store,
+  and only through `tools.privileged.open_registry`.
+- **The headline is the two final tests pooled, with a 95% Wilson interval**
+  (`reports/p3_bakeoff/README.md`): model-free 654 right, 10 wrong, 98.5% (97.3% to
+  99.2%), 1 of 640 clean runs named; fair twins at the two tier-B cells 251 right, 3
+  wrong, 98.8% (96.6% to 99.6%), 0 of 160. The point estimates meet 98%; neither interval
+  excludes 97%. The fair twins have one final test only (replicates 340 to 379).
+- **A refused run abstains.** The fitted model raises on one feed log (S6-02, plant B,
+  replicate 353: an empty first window of the declared buffer). The twin methods record
+  the refusal and contribute nothing; the run keeps its model-free statistics. Made after
+  seeing the second final test, as a crash fix.
+- **Work stops here.** No new methods; the lead decides the fault sizes and whether P3
+  becomes a registered workflow.
+
+**Reason.** Two tests of about 330 namings each cannot separate 98% from 97%; pooling is
+the most the data supports, and the interval says how much that is.
+
+**What the unnamed scenarios divide into** (`reports/p3_bakeoff/unnamed/`, README table).
+Too small to see at the declared sizes: S5-02 (0.0 to 0.1 of the clean scatter), S6-02
+(the record is a clean record), S3-02 (0.1 to 0.5), the 8% gas-meter step at plant B
+(0.6 to 1.4, against a gas level that scatters 6.6% about its twins there and 4.5% at
+plant C). Seen but held back by the naming margin: S4-02 at tier B and S3-03 at C/B, over the bare
+threshold in 24 to 39 of 40 runs with the right suspect, at 1.1 to 1.45 times the
+threshold where naming needs 1.75. S3-03 at B/B is in between: over the bare threshold in
+7 to 8 of 40.
+
+**Alternatives.** Scoring the fair twins on replicates 300 to 339 as well, to pool two
+tests for them: rejected, those seeds were spent before the fair twins existed and the
+ruling asks for no new experiments. Lowering the margin for S3-03 and S4-02: rejected, it
+is frozen and at margin 1.0 the wrong namings rise to 8 to 18 per tier-B cell.
 
 ## 2026-12-04 — RULING (the lead): "Go"; the transfer study, its plan and the criteria fixed before any final run
 
