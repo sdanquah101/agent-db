@@ -5825,7 +5825,6 @@ reported beside the exact one. These are the choices made for it.
   `truth_class_limited` rather than excluded.
 
 
-
 ## 2026-09-24 — Review of PR #25: distinguishability method version 2 (before any result)
 
 The coordinator relayed an adversarial review (~17:40 UTC). Every change below was made
@@ -7052,7 +7051,6 @@ of them moved that failure.
 **Still not authorised** (the lead's word): generating the held-out variants of §7,
 scoring on the Level 0–5 sweep, any further P1 arm or a repeat run, the merge of either
 PR.
-
 
 
 ## 2026-09-30 — THE LEAD'S WORD: PR #27 merged, the P2 recommendations implemented, P2 launched
@@ -10210,3 +10208,129 @@ across the onset. The table's header now also says what the budget leaves out, i
 feed solids between assays, the hidden active volume, mis-keyed log entries, instrument
 drift, the Level-1 nuisances, and non-linearity. No detector is built for the 19 cells
 here (the coordinator's instruction).
+
+## 2026-12-04 — RULING (the lead): "Go"; the transfer study, its plan and the criteria fixed before any final run
+
+**The lead's words (3 and 4 Dec):** no larger versions of the faults ("We shouldn't add any
+larger versions"); the system must be "transferrable", working "on any new data - outside of
+this simulator"; then, on the plan below, "Go". "Go" covers steps 0 to 4. Step 5 waits for the
+lead's yes or no, and step 6 for the lead's "launch: reader" after step 2 has merged.
+
+**The claim the study tests.** A diagnoser trained only on simulated plants names faults
+correctly on real digesters it has never seen, and stays silent when the data cannot support an
+answer. It is presented as a first application with evidence, not as a new learning method: a
+literature search (12 queries, abstracts only, 4 Dec) found each building block published
+elsewhere (simulation-to-real transfer, amortised inference, PCA monitoring, minimum detectable
+fault theory, a feeding-response stability study, LLM agents for diagnosis) and no paper that
+combines them for digesters or tests them across plants. A full-text search precedes any draft.
+
+**The steps.**
+
+| # | step | who | output |
+|---|---|---|---|
+| 0 | merge the power study (#61, done at `dfc7eb0`) and the bake-off (#60) | coordinator | the base |
+| 1 | this entry | coordinator | criteria on record before any final run |
+| 2 | information budget | fast-diagnoser session | which faults any method could name |
+| 3 | standard baseline: PCA monitoring on the same runs | fast-diagnoser session | one more row |
+| 4 | real-data exam of the hand-built detectors | fast-diagnoser session | curves on real records |
+| 5 | P0 on three more seeds (about 300 machine-hours) | a session the coordinator assigns | per-fault rates |
+| 6 | the reader, small version (100,000 invented plants) | a new session | a trained model |
+| 7 | gate: the reader against the hand-built detectors on real data | coordinator | which paper |
+| 8 | final exam, scored once | coordinator | the paper's tables |
+| 9 | draft, with the full-text literature review | coordinator | a manuscript |
+
+Steps 2 to 5 serve either outcome of the gate.
+
+**Criteria, fixed now.**
+- **C-T1, precision:** on real records with injected faults at the benchmark's own magnitudes,
+  a named fault is right at least 95% of the time. The Wilson 95% interval is reported beside
+  it and the claim is the point estimate.
+- **C-T2, false alarms:** at most 5% of untouched held-out real windows are flagged.
+- **C-T3, the gate:** the reader names at least as many injected faults as the hand-built
+  detectors on the same real records, at a precision no lower.
+- A method that fails a criterion is reported as failing it. No threshold, margin or window is
+  changed after an exam has been scored.
+
+**What is held out.**
+- **Simulated seeds.** Used so far: replicates 0 and 1 (the committed runs), 10 to 29 (the
+  power study), 200 to 239 (bake-off development), 300 to 379 (the bake-off's two final tests
+  and its variants). Reserved from today: **400 to 439** for development in steps 2 to 6;
+  **500 to 539** for the final exam of step 8, generated only after the commit that freezes
+  every method, and scored once.
+- **Simulated plants.** The benchmark's three plants and its scenario files are never used to
+  train the reader. Its training plants are invented, from declared ranges.
+- **Muscatine.** Records before 2022-03-18 may be used for self-supervised learning and for
+  calibrating thresholds. Records from 2022-03-18 on (the year with SCADA) are the exam.
+- **ILRI.** All four digesters are exam data. A detector that needs a plant's own healthy
+  history takes it from the first 100 dated rows of each digester, which are then not scored.
+- **The exam layout is frozen by commit before it is scored.** The session proposes the window
+  length, the window starts and the injection draws from dates and row counts only, the
+  coordinator reviews them, and the commit that fixes them precedes any score on exam values.
+
+**The injected faults (real records).** Sensor and log faults only, because a kinetic or
+structural fault cannot be injected into a real record: a pH drift, a stuck reading, a gas-meter
+scale, a delivery deleted from the log, a feed relabelled. Each at 0.25, 0.5, 1 and 2 times the
+benchmark scenario's magnitude where it has one, with seeded onsets. The benchmark's scenarios
+are not changed (the lead's ruling above); the sizes exist only in the real-data exam, to draw
+detection against size.
+
+**The information budget (step 2).** For each fault and cell, one run is simulated twice from
+the same seed, with and without the fault, without sensor noise. Two numbers per fault:
+- **all else known:** `d' = sqrt(sum_i (delta_i / sigma_i)^2)` over every sample of every
+  channel the tier observes, with the declared sensor noise. An upper bound on any method;
+- **nuisance-aware:** the same after the difference is projected off the directions the
+  declared nuisance spans (feed fractionation, kinetics within their declared ranges, the
+  initial state), from finite-difference sensitivities.
+- **Classes, fixed now:** nameable at `d'` of 4 or more, borderline from 2 to 4, erased below 2,
+  on the nuisance-aware number. It is an evaluator-side analysis: it uses the truth model and
+  is labelled as such, like the bake-off's oracle rows.
+
+**The standard baseline (step 3).** PCA with Hotelling's T2 and the squared prediction error,
+fitted on clean development runs only, with the same clean-run threshold rule as every other
+detector (the second-largest leave-one-out clean score). It is scored as a detector (flagged or
+not); where its largest contribution names a channel, that is reported as a sensor answer.
+
+**Out of scope.** The LLM agents (P1, P2) stay as they are, paused; larger faults in the
+benchmark; any claim of "works on any plant" or of 98% on every fault.
+
+**Unchanged.** Every frozen path; no model call; hidden truth unreadable by any diagnoser;
+child sessions never merge and never call session tools; the coordinator reviews, merges and
+reports afterwards (the lead's "do it" of 2026-12-01).
+
+**Alternatives rejected.**
+- *Enlarge the invisible faults in the benchmark.* The lead ruled it out. The information
+  budget reports them as erased instead, with the measured size.
+- *Train the reader first.* The budget, the baseline and the real-data exam are needed by
+  either paper and cost days, so they come first; the reader is the uncertain week.
+- *Use all of Muscatine for learning and ILRI alone as the exam.* ILRI has three sensors and
+  no feed assays, so it cannot carry the feed and log faults by itself.
+
+**A review note on #61 (merged).** `test_the_jobs_are_fresh_single_fault_seeds_never_s7_or_h4`
+compares each replicate with `FIRST_REPLICATE` itself, so setting that constant to 0 still
+passes. The study's runs used replicates 10 and above and its results stand. The assertion is
+pinned to the committed replicates (0 and 1) in this change, and the breakage now fails.
+
+## 2026-12-04 — RULING (the lead): yes to step 5, the scripted pipeline on three more seeds
+
+**The lead's words:** "Yes, repeat the scripted pipeline on three more seeds".
+
+**What runs.** The same 78 Level 0 to 5 cells as the sweep of 2026-09-22 (`reports/p0_sweep*`),
+at the frozen P0, the frozen budgets and the frozen evaluator, on **replicates 300, 301 and
+302**. Nothing is tuned on the result and no cell is rerun for a better answer.
+- **Why those replicates.** They are fresh for P0 (the sweep used replicate 0). Where a cell
+  is one the bake-off scored (B/A, B/B, B/C, C/B), replicates 300 to 302 are the first three
+  of its first final test, so P0 and the fast detectors can be compared on the same runs. The
+  session checks that the observations are identical run for run and says so; if they are
+  not, the comparison is unpaired and reported as such.
+- **Not the final-exam replicates.** 500 to 539 stay ungenerated until every method is frozen
+  (entry above).
+- **Who.** The session that ran the first sweep, in its own container, three cells in
+  parallel. About 300 machine-hours, three to five days of wall time.
+- **Checkpoints.** Each finished cell is scored and its rows committed and pushed, because a
+  replaced container loses its store. A cell with a pushed row is never run again.
+- **Output.** `reports/p0_reseed*`: the per-run table, the scored table and the aggregate with
+  intervals over the four seeds per cell (replicate 0 and the three new ones).
+
+**Alternative rejected:** run it on rented machines to finish in hours. A Google Cloud
+project exists on the lead's side but is not connected to the sessions, and nothing else in
+steps 1 to 4 waits on this result.
