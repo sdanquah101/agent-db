@@ -10198,6 +10198,232 @@ lead fixed, so not done here.
 **Also in this change.** CI installs the `fast` extra in the pytest jobs, so the
 stand-in's tests (fastsim, twins, signatures, served model, budget) run there.
 
+## 2026-12-04 — The standard baseline (transfer study, step 3): PCA monitoring as built, frozen on development seeds, scored once
+
+Built by the fast-diagnoser session on `claude/p3-pca-baseline` (stacked on
+`claude/p3-information-budget`). `scripts/p3_bakeoff/pca.py` (diagnoser side) and
+`pca_baseline.py` (scoring side); results in `reports/p3_bakeoff/pca_baseline/`.
+
+**Decision.**
+- **One sample is one day; one model per (plant, tier) cell.** Columns: every sensor of
+  the tier, and each feed of the log. A daily sensor's gap holds the last reading (a
+  leading gap the first); a weekly laboratory channel holds each result until the next;
+  positive channels are in the log, pH, the methane fraction and temperature as they are;
+  a feed is the log of one plus its logged mass over the trailing 7 days. Columns are
+  standardised with the clean development days' mean and sd.
+- **Fitted on the clean development runs of the cell only** (S0-01 and S1-01, replicates
+  200 to 239: 80 runs).
+- **The same clean-run rule as every other detector.** Each clean run's two statistics
+  come from a model fitted without that run; both go on the clean runs' scale
+  (`score.Reference`, the `"upper"` scale the frozen detectors use); a run's score is the
+  larger; the threshold is the second-largest leave-one-out clean score.
+- **Settings, fixed on the development seeds and committed (`settings.json`, `f77a77b`)
+  before any final-test run was read by this code.** Eighteen were compared: 80, 90 or
+  95 % of the variance kept; a run summarised by its largest 1-day or 7-day mean of the
+  statistic, or by the share of its days beyond the clean days' 99th percentile (the
+  control-chart reading); feed log in or out. Kept: **80 %, the largest 7-day mean, feed
+  log in**, the setting that flags the most faulted development runs over the four cells
+  (86 of 1920). One setting for all cells.
+- **A sensor answer** is given where the flagging statistic's largest contribution is a
+  sensor channel carrying at least half of the positive contributions (0.5, not tuned).
+
+**Result (replicates 300 to 379, scored once).** The baseline is nearly silent.
+Faulted runs flagged: B/B 0 of 959, C/B 17 of 960, B/C 0 of 959, B/A 143 of 959. Clean
+runs flagged: 0, 3, 0 and 4 of 160. What it does catch is the pH drift at tier A, in 80 of
+80 runs, 76 of them with pH as the sensor answer, where the model-free detector names 72
+of 80. Elsewhere the model-free detector is over its bare threshold in 296, 366 and 421
+faulted runs where the baseline flags 0, 17 and 0.
+
+**Why it is silent, measured on the development seeds.** The run statistic is heavy-tailed
+on clean runs: at B/B the clean runs' largest 7-day mean of T2 has a median of 27 and its
+three largest values are 43, 266 and 335 (SPE: median 2.8; 8, 20, 85). The second-largest
+leave-one-out score is then set by two clean runs and sits above every faulted run. The
+control-chart reading does not rescue it (53 to 85 of 1920 flagged). A purpose-built
+statistic per fault does not have this problem because it is not moved by a clean run's
+start-up transient or a week without a delivery.
+
+**Reason.** The lead's "Go" asks for the textbook monitor under the same rule, as one more
+row. Giving it its own, kinder threshold rule would make the row incomparable.
+
+**Alternatives.** A limit from the F and chi-square approximations: assumes Gaussian,
+independent samples, which a digester's days are not, and would not be "the same rule".
+Centring each run on its own first weeks: a different method (it uses the run as its own
+reference), and it would hide a fault present from day 0. Dynamic PCA with lagged columns:
+more settings to choose on 80 clean runs; not tried.
+
+## 2026-12-04 — The real-data exam (transfer study, step 4): the layout proposed for review, before any exam value is scored
+
+Built by the fast-diagnoser session on `claude/p3-real-data-exam` (stacked on
+`claude/p3-pca-baseline`). **A proposal**: the coordinator reviews it on the PR; the
+commit that freezes it comes after that review and before any detector statistic is
+computed on an exam value.
+
+**Decision (proposed).**
+- **Built from dates, row order, column names and row counts only**
+  (`scripts/p3_bakeoff/exam_layout.py`; `reports/p3_bakeoff/real_exam/layout.json`).
+- **Records.** Muscatine digesters 1 and 2 from the daily file (pH, temperature,
+  alkalinity and VFA per digester; feed log and biogas are plant totals, the same series
+  in both); the four ILRI digesters from a new derived table
+  (`anchor/derived/ilri-digester-readings.csv`, written by the new
+  `anchor/ingest_ilri.py`; no existing `anchor/` file is changed).
+- **Held out**, as the "Go" entry fixes it: Muscatine from 2022-03-18 on is the exam
+  (379 days), the 724 days before are history; an ILRI digester's first 100 dated rows are
+  history and are not scored.
+- **ILRI's time axis is the reading number.** In the two fixed-dome sheets a spreadsheet
+  read day/month dates as month/day wherever the day was 12 or less and left 15 dates per
+  sheet as text; the row order is chronological in every sheet.
+- **Windows.** Muscatine: 120 days, a start every 20 days; 26 history windows and 13 exam
+  windows per digester; none crosses the 2021 gap in the file or the cut. ILRI: 60
+  readings, a start every 20 (every 10 in the history); 5 history windows per digester and
+  8, 8, 6 and 6 exam windows.
+- **Channel mapping.** Muscatine carries pH, temperature, gas flow, alkalinity and VFA,
+  and lacks the methane fraction, TAN and digestate COD; ILRI carries gas flow (the
+  difference of the meter's count, unit not stated) and, for two digesters, temperature.
+  Laboratory channels are taken once a week, the benchmark's tier-B cadence. A feed's
+  solids are its assay where it has one (Muscatine reports VS per wet mass; total solids
+  are that over the catalogue's declared VS/TS) and the declared catalogue value as a
+  constant where it has none.
+- **Which detectors apply.** The virtual pH does not (it needs the methane fraction). The
+  sawtooth, stuck, step and drift filters and the balances do, on the channels present.
+  The fair twins are not part of this exam.
+- **Injected faults**, each at 0.25, 0.5, 1 and 2 times the benchmark's magnitude, one
+  seeded onset per exam window and fault shared by the four sizes: the pH drift (the
+  benchmark's sawtooth; Muscatine), a stuck reading (the pH probe at Muscatine, the gas
+  count at ILRI: neither has the methane analyser the benchmark's fault acts on), the
+  gas-meter scale, a delivery deleted from the log (whole days from the onset until 3
+  median deliveries times the size are gone), a feed relabelled (fog logged as
+  high-strength waste for 60 days times the size; Muscatine). 520 injected windows at
+  Muscatine and 336 at ILRI, beside 26 and 28 untouched ones.
+- **Two arms, both to be reported against C-T1 and C-T2.** Simulation-calibrated: the
+  bake-off's frozen recipe fitted on simulated development runs cut to the window and the
+  dataset's channels, no real record in the thresholds. History-calibrated: the same
+  statistics against the record's own history windows.
+
+**Reason.** The layout has to exist before the exam is looked at, and every choice in it
+that could be made from the calendar and the column list has been.
+
+**Known weaknesses, stated in advance.** Overlapping windows and two records sharing a
+feed log are not independent, so the Wilson intervals will be too narrow; the count of
+non-overlapping windows (3 per Muscatine digester; 3, 3, 2, 2 at ILRI) will be given
+beside them. Five history windows per ILRI digester cannot carry a second-largest-of-n
+threshold. The simulated plant behind the ILRI arm (municipal, four feeds) is not a
+manure digester.
+
+**What simulation alone already says about arm S** (`exam_score.py simulated`; simulated
+development runs cut to each dataset's window and channels; no real value involved).
+- **Muscatine-like** (plant B, tier B, 120 days, five sensors): three statistics pass the
+  selection rule (`sensor.saw:ph`, `sensor.step:ph`, `sensor.missing_clustered`). On the
+  480 faulted development runs the cut-down detector names the pH drift in 22 of 40, the
+  informative missingness in 13 of 40 and the gas-meter step in 2 of 40 (S8-01: 2 of 40);
+  it names nothing of the unrecorded delivery or the mislabelled feed, and 4 of its 44
+  namings are wrong (in-sample precision 91 %). No clean run is named. So before any real
+  record is read, arm S can be expected to name a pH drift and little else, and its
+  precision in simulation is already under C-T1's 95 %.
+- **ILRI-like** (plant B, tier A, 60 readings, gas flow and temperature, one summed feed):
+  **no statistic passes the selection rule.** Arm S at ILRI is therefore empty: it abstains
+  on every window by construction, C-T2 is met trivially and C-T1 cannot be read. An empty
+  detector flags nothing (tested).
+
+**Disclosure.** While reading the ILRI workbook's structure the first three data rows of
+each digester sheet were printed (meter count and temperatures of early January 2024).
+They lie inside each digester's first 100 rows, which are history.
+
+## 2026-12-04 — RULING (the coordinator, on PR #65, 04:23 UTC): the exam layout is approved; five rulings fixed before any score; the layout frozen
+
+The coordinator checked the layout against the "Go" entry and approved it as posted
+(windows of 120 days and 60 readings, one onset per window shared by the four sizes,
+laboratory channels thinned to one reading a week, C-T1 read at size 1 on all injected
+windows with the version restricted to windows silent when untouched beside it). Five
+rulings, none of which uses an exam value:
+
+1. **Which arm the criteria are read on.** At Muscatine, **arm H (history-calibrated) is
+   the primary reading of C-T1 and C-T2**: a threshold set from the plant's own healthy
+   record is what the plan describes. Arm S (simulation-calibrated) is reported beside it
+   as the zero-shot row. Both are scored once; neither is retuned.
+2. **ILRI.** Arm H is reported as "not supportable (5 overlapping history windows)", with
+   no number. Arm S abstains by construction: "no namings; abstains by construction" is
+   written in both the C-T1 and the C-T2 cell, not 0 % and not a pass.
+3. **Shared series at Muscatine.** M1 and M2 carry the same biogas and the same feed log.
+   For the gas-meter scale, the deleted delivery and the relabelled feed the unit is the
+   **plant window** (13 clean, and 13 per fault and size): both records are scored and
+   reported, a plant window is named once, and that count is the primary one. The pH
+   faults stay per digester (26).
+4. **What C-T2 can show here.** Beside the result: 26 overlapping windows (6 that do not
+   overlap) can refute "at most 5 %" but can barely confirm it; 0 of 26 has a Wilson upper
+   bound near 13 %.
+5. **Flagged untouched windows.** Each is listed: record, dates, the statistic and its
+   ratio to the threshold. A real plant has real events, so a flag is not always a false
+   alarm; C-T2 still counts every one. Any reading of them against the record is labelled
+   as after the fact.
+
+**How ruling 3 is applied** (`exam_report.plant_windows`, fixed here before the score). A
+plant window is flagged if either record's window is; it is named if either record names
+it, and named *rightly* only if every record that names it names the fault's own label (one
+wrong naming makes the plant window wrong). The two records' injections of one plant
+window have their own seeded onsets, as the approved layout drew them.
+
+**The freeze.** `reports/p3_bakeoff/real_exam/FROZEN` holds the SHA-256 of `layout.json`
+and this ruling's reference; it is committed with this entry, before
+`exam_score.py final` is run. `final` refuses to run without it or if the layout has
+changed since.
+
+## 2026-12-04 — The real-data exam, scored once: both criteria fail at Muscatine on both arms; the detectors do not transfer as built
+
+`reports/p3_bakeoff/real_exam/` (`table.md`, `table.json`, `runs.csv`: 910 windows). Scored
+after the freeze (`1972be2`), once, under the five rulings above.
+
+**Result, Muscatine, arm H (history-calibrated; the primary reading).**
+- **C-T2 fails.** 6 of 26 untouched digester windows are flagged (23 %; Wilson 11 % to
+  42 %), 6 of 13 plant windows. All six are digester 2, consecutive windows from
+  2022-05-17 to 2022-08-25, all by `sensor.missing_clustered`, at 400,000 times the
+  threshold or more.
+- **C-T1 fails.** 17 right of 29 named at size 1 (59 %; 41 % to 75 %).
+- **The namings are not caused by the injected faults.** Every one of the 29 comes from
+  `sensor.missing_clustered` in the same six windows, whatever was injected: "sensor" is
+  then right for the pH drift, the stuck reading and the gas-meter scale and wrong for the
+  two log faults. In the windows that are silent when untouched, nothing is named at sizes
+  0.25, 0.5 and 1, and one pH drift at size 2. Detection of the injected faults at the
+  benchmark's magnitude is 0 of 61 units.
+
+**Result, Muscatine, arm S (simulation-calibrated; the zero-shot row).**
+- **C-T2 fails.** 26 of 26 untouched windows are flagged, 17 of them named "sensor", every
+  one by `sensor.saw:ph` (1.0 to 3.9 times the simulated threshold): the real pH record
+  jumps more than a simulated probe does.
+- **C-T1 fails.** 51 right of 77 named at size 1 (66 %; 55 % to 76 %); again the answer is
+  the window's untouched answer. Among the 9 digester windows not named when untouched,
+  the pH drift is named in 3 at size 1 and 6 at size 2, the stuck pH in 3 and 6, all
+  rightly: the only namings in the exam that the injected fault caused.
+
+**Result, ILRI.** As ruled: arm H not supportable (5 overlapping history windows per
+digester), arm S no namings, abstains by construction. For the record, neither arm flags
+any of the 28 untouched windows.
+
+**After the fact (labelled as such; it changes no count).** Digester 2's pH and
+temperature are both missing on 2022-08-30, and the provider's data dictionary says a
+temperature of that date was deleted as a typo. The six flagged arm-H windows are exactly
+the six that contain that day. In the history the two channels are almost never missing
+together, so the statistic's clean scale is its floor and one co-missing day is "400,000
+thresholds" out. It is one data-cleaning event, not a plant event, and C-T2 counts it six
+times because the windows overlap.
+
+**What this says, plainly.** As built, the model-free detectors fail both transfer
+criteria on the one real plant where they can be tried. Zero-shot, the simulated clean
+population does not describe a real pH record. Calibrated on the plant's own history,
+the detector is quiet on 20 of 26 untouched windows but then sees none of the
+injected faults at the benchmark's magnitude: the statistics that survive the selection
+on Muscatine's channels (`sensor.saw:ph`, `sensor.step:ph`, `sensor.missing_clustered`)
+were chosen for power on simulated plants, and a real record's scatter swallows a
+0.01 pH/d sawtooth and an 8 % gas step. The log faults cannot be named at all: no
+statistic of the "influent" label passed the selection.
+
+**Limits.** One plant, one year, 6 non-overlapping windows; two records sharing a gas meter
+and a feed log. Faults were injected into the record, not into the plant. The virtual pH
+and the fair twins were not in the exam.
+
+**Not done.** No threshold, margin, window or statistic was changed after the score, and
+none will be: the "Go" entry forbids it. One table was added to the report after the score
+and says so in its title (namings the injected fault itself caused).
+
 **Added at the coordinator's request (2026-12-04, 04:30 UTC), from the stored arrays, with
 no new simulation** (`where_it_sits.md`). Where the nuisance-aware d' of the two most
 missed faults sits: the unrecorded delivery's is 80 to 99 % in the gas flow and half of it

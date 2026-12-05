@@ -4956,6 +4956,43 @@ Offline throughout; no model call.
   and step 4 (the real-data exam; its layout goes to the coordinator before any exam value
   is scored), each on its own stacked branch.
 
+### Session 2026-12-04 — the transfer study, step 3: the PCA baseline (`claude/p3-pca-baseline`, stacked on `claude/p3-information-budget`; draft PR)
+
+- **Done.** `scripts/p3_bakeoff/pca.py` and `pca_baseline.py`, `tests/test_p3_pca.py`;
+  settings compared on the development seeds and committed (`f77a77b`) before the final
+  sets were read; scored once on replicates 300 to 379
+  (`reports/p3_bakeoff/pca_baseline/`).
+- **Result.** Faulted flagged: B/B 0 / 959, C/B 17 / 960, B/C 0 / 959, B/A 143 / 959; clean
+  flagged 0, 3, 0, 4 of 160. It catches the pH drift at tier A (80 of 80, 76 with the right
+  sensor answer; the model-free detector names 72) and almost nothing else: its run
+  statistic is heavy-tailed on clean runs, so the second-largest clean score sits above
+  the faulted runs.
+- **Blocked.** Nothing.
+- **Next.** Step 4, the real-data exam, on `claude/p3-real-data-exam`.
+
+### Session 2026-12-04 — the transfer study, step 4: the real-data exam (`claude/p3-real-data-exam`, stacked on `claude/p3-pca-baseline`; draft PR; layout awaiting review)
+
+- **Done.** The data: `python -m anchor.fetch` verified all seven files; the ILRI readings
+  are a new derived table (`anchor/ingest_ilri.py`, `anchor/derived/`). The layout
+  (`exam_layout.py`, `reports/p3_bakeoff/real_exam/layout.json`), built from dates and row
+  counts only: 26 clean and 520 injected windows at Muscatine, 28 and 336 at ILRI. The
+  ingestion into the detectors' contract and the five injection functions (`exam.py`),
+  tested on a made-up record.
+- **Layout approved** by the coordinator on PR #65 (04:23 UTC) with five rulings; frozen
+  by commit `1972be2` before any exam value was scored.
+- **Scored once** (910 windows; `reports/p3_bakeoff/real_exam/`). **Both criteria fail at
+  Muscatine on both arms.**
+  - Arm H (history-calibrated, primary): C-T2 6 of 26 untouched windows flagged (23 %);
+    C-T1 17 right of 29 named at size 1 (59 %). Every naming repeats the untouched
+    window's answer; in windows silent when untouched nothing is named at size 1.
+  - Arm S (simulation-calibrated, zero-shot): C-T2 26 of 26 flagged; C-T1 51 of 77 (66 %).
+  - ILRI: arm H not supportable, arm S abstains by construction.
+  - After the fact: arm H's six flags are the six windows containing 2022-08-30, a day
+    whose temperature the provider deleted as a typo.
+- **Blocked.** Nothing.
+- **Next (the lead decides).** The hand-built detectors do not transfer as built; the gate
+  (step 7) will compare the reader against these numbers on the same frozen layout.
+
 ## Milestone 9 — the transfer study (the lead's "Go", 2026-12-04; decisions entry of that date)
 
 ### Session 2026-12-04 — the coordinator: the plan on record, #61 merged
