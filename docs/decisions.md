@@ -9946,3 +9946,50 @@ cell ran:
   emcee 3.1.6, cma 4.6.0, Python 3.11.18 (the container was new and had no dependencies;
   `pip install -e ".[dev,llm]"`). The September sweep's versions were not recorded; if a
   replicate-0 cell were re-run here and differed, that would be the first place to look.
+
+## 2026-12-07 — Step 5 done: P0 on replicates 300, 301 and 302 (`claude/p0-reseed`, draft PR #63)
+
+The reseed launched on 2026-12-04 (entry above) is complete: 234 cells, 78 per replicate,
+0 refused seeds, 0 failed P0 runs, every cell scored by the frozen evaluator and committed
+to `reports/p0_reseed.{csv,json}` and `reports/p0_reseed_scored.{csv,json}`;
+`reports/p0_reseed_scored_aggregate.{csv,json}` holds the per-cell aggregate over the four
+seeds (replicate 0 from `reports/p0_sweep_scored.json`, plus 300, 301, 302), with the
+evaluator's bootstrap intervals (`configs/eval.yaml`, `aggregate`). Nothing frozen was
+touched; no cell was rerun for a better answer; P0 made no model call.
+
+- **What the four seeds show (stated, not interpreted).** Exact attribution per seed: 17
+  of 78 (replicate 0), 12 (300), 17 (301), 13 (302). The Level 0 and 1 cells are right on
+  4 to 6 of 6 on every seed; no Level 3 (influent) or Level 4 (state) cell is attributed
+  exactly on any seed; the Level 2 and 5 counts and the split between a wrong label and
+  `none` move with the seed. The 90 % coverage medians are 0.02 to 0.04 on every seed. On
+  replicate 302 the clean scenario S0-01 is right on 1 of 6 (five wrong labels on clean
+  runs), the one Level 0 or 1 row below 4 of 6 on any seed. The per-scenario tables are
+  the three PR comments on #63, one per completed replicate.
+- **Compute.** Wall time per cell 48 to 108 min (median 65) over the 234 cells: Plant B
+  and C cells 48 to 82, the twelve 365-day Plant A cells 72 to 108; 264 worker-hours of P0
+  runs. Three workers from 01:15 UTC 2026-12-04 to 20:48 UTC 2026-12-07, 91.5 h wall;
+  about 4.5 worker-hours were lost to the two idle reclaims of 2026-12-04 and the machine
+  replacement of 2026-12-07 (replicates took 32 h, 30 h 50 min and 30 h 39 min).
+- **Idle reclaim and the watch (the operational lesson, recorded for the next long run).**
+  The cloud container is reclaimed 15 to 20 minutes after its session goes idle, killing
+  every process but keeping `/home/user`. Two reclaims on 2026-12-04 each cost the three
+  cells then running (restored from their pristine copies, about one worker-hour each).
+  The fix that held for the rest of the run: the session keeps a 30-minute watch armed on
+  the worker logs and re-arms it at each expiry, which keeps the container up at the cost
+  of one small tool call per half hour. One further replacement (2026-12-07, about 09:05
+  UTC, kernel changed) happened with the watch armed, so it was the host, not idleness;
+  the same restore-and-relaunch recovered it in a minute with no row lost.
+- **Harness restarts change the git proxy port.** Five restarts (2026-12-04 17:30;
+  2026-12-05 06:31 and 19:27; 2026-12-06 08:20 and 21:15 UTC) left the machine and the
+  workers running but changed the local port the checkout pushes through. The checkpoint
+  loop inherits the port at start, so its next push fails (`Failed to connect to
+  127.0.0.1`); the first time, the commit was pushed by hand and the loop relaunched.
+  After that the loop was relaunched in the fresh environment right after every restart,
+  before its next pass, and no later push failed. The workers need no network and were
+  unaffected.
+- **Library versions, this container:** numpy 2.4.6, scipy 1.17.1, pydantic 2.14.4, emcee
+  3.1.6, cma 4.6.0, Python 3.11.18; unchanged across the replacement (the Python
+  environment under `/home/user` survived it).
+- **Tests.** `ruff check .` and `ruff format --check .` clean; the full suite ran clean on
+  the final tree before the final push (the result line is in the PR body). The checkpoint
+  loop's data-only pushes ran `ruff check` only, as said in the PR body.
