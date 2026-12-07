@@ -4827,6 +4827,186 @@ Offline throughout; no model call.
   are not to be tuned: stage 1 is the generic baseline the bake-off session
   (cut from this branch at `b8ff888`, replicates 200 to 339) is compared against.
 
+### Session 2026-12-03 — the P3 bake-off: fast, purpose-built diagnosers (`claude/p3-fast-diagnosers-bakeoff`, from the unmerged `claude/p2-label-power-study` at `b8ff888`; draft PR #60; work in progress)
+
+*"P3" here is the fast diagnosers, not the proposal's deferred reinforcement-learning P3
+(decisions, 2026-12-03). A component session; the coordinator is
+`session_01Cu6G2kQjP2QSzvtkyP8cPr`. No model call.*
+
+- **Done.**
+  - `scripts/p3_bakeoff/`: a restart-safe observation generator (development replicates
+    200–239, final test 300–339, nine held-out variants built in memory), the visible-run
+    loader, and the launch's methods 1 to 3: virtual pH by charge balance, the
+    cadence-searching recalibration sawtooth filter (plus flatline, step, drift), and
+    balance triangulation (a per-run feed-to-gas regression, feed-assay windows and trends,
+    missingness, levels).
+  - The scoring side: the power study's clean-only calibration with a naming margin, tables
+    per fault type beside P0, a compact per-run CSV.
+  - Method 5, the fast stand-in (`fastsim.py`): 67 times faster than `sim/` on a 200-day
+    Plant B truth at 2.4% of the declared noise (208 times at 10%); the right-hand side
+    agrees with `sim.adm1`'s to 1e-12.
+  - Method 6, personal clean twins (`twins.py`, `twin_stats.py`): about 0.15 s per twin.
+  - Tests: `tests/test_p3_bakeoff_isolation.py` (rule 1, with negative controls),
+    `tests/test_p3_fastsim.py`, `tests/test_p3_bakeoff_methods.py`.
+- **First result (development seeds, B/B, methods 1–3, naming margin 1.5; indicative).**
+  94 of 480 faulted runs named right, 1 wrong (precision 98.9%), 0 of 80 clean runs named.
+  P0 on the same cell: 1 of 9 scenarios. The nine generic statistics: 0 of 42 (the launch
+  brief's figure).
+- **Also built:** method 7, the sensitivity-signature decomposition (`signatures.py`);
+  method 8, the assay arbiter behind a metered desk (`arbiter.py`); method 9, the combiner
+  (`combiner.py`: a selection rule, one joint threshold, a naming margin frozen at 1.75);
+  and the frozen-detector final path (`final.py`).
+- **Final test (replicates 300–339, scored once, detectors frozen on development seeds).**
+  - Methods 1–3, four cells: 317 right, 5 wrong (98.4%); 0 of 320 clean runs named.
+    Per cell: B/B 74 right / 1 wrong, C/B 77 / 2 (97.5%, under the target), B/C 131 / 2,
+    B/A 35 / 0. Coverage 15%, 16%, 27% and 7%.
+  - With methods 6–7 at the two tier-B cells: B/B 90 / 1, C/B 153 / 0 (coverage 19% and
+    32%). They add the biomass fault at tier B, and on plant C the mislabelled feed and
+    the 8% gas-meter step.
+  - Held-out variants (replicates 300–319, not independent of the final test): 92 right,
+    2 wrong, model-free; the two wrong are the same two seeds that were wrong above.
+  - Without the margin the clean rate on fresh seeds is 4.2% (6.3% at B/C), above the
+    rule's 2.5%: the statistic list was chosen on the development seeds.
+  - The arbiter settles under 10% of band cases: most suspect a sensor or a parameter,
+    for which no single assay helps.
+  - One generator failure, listed and skipped: `S4-02` plant B replicate 326 (the known
+    buffer issue).
+- **What does not work on fresh seeds:** S5-02 (its signature is 0.7 of the twins'
+  scatter), S6-02 (the record is unchanged), S3-02, the gas-meter step on plant B, the
+  moisture drift, mixing and missingness at tier B, and everything but the pH drift at
+  tier A. A reported second label is wrong on 7 of 153 named C/B runs.
+- **Blocked / open (both put to the coordinator on PR #60).**
+  - Whether a diagnoser may know which extensions the fitted model carries (S6-02).
+  - Whether the twins may draw from the generator's declared statistics.
+- **Next.** The coordinator's review. If the work continues: the explain-away for the
+  twin step statistics; mis-logs and unrecorded deliveries in the twins (their null is
+  under-dispersed for time-structured statistics); the model-based methods on B/C and
+  B/A; fresh replicates for the variants.
+
+#### Follow-up, same session — the coordinator's ruling of 2026-12-03 13:15 UTC
+
+- **Ruling.** A diagnoser may know the fitted model it is served, not the truth model.
+  Methods 6–7 as first built drew their twins from the simulator's own model and hidden
+  sampling: they are an **oracle upper bound**, not a result. The headline is the
+  model-free row. The two questions above are answered; the numbers quoted above "with
+  methods 6–7" are oracle numbers.
+- **Done.**
+  - CI: `ruff format --check` failed on `db5ba4d`; fixed in `9c79e92`.
+  - Oracle relabelled in every table, folder name, the decisions log and the PR
+    description; its `sim/` imports sit behind `scripts/p3_bakeoff/oracle.py`, and
+    `tests/test_p3_bakeoff_isolation.py` forbids them elsewhere (with a negative control).
+  - Fair 6f–7f (`served.py`): twins from `tools.fitted.FittedADM1` and declared ranges;
+    feed-solids scatter estimated from the run's own assays, thresholds from the cell's
+    clean development runs. Equivalence with the registry's model is tested.
+  - Second label switched off (`combiner.SECOND_LABEL = False`).
+  - Coverage-ceiling table per scenario and cell (`reports/p3_bakeoff/ceiling/`).
+- **Second final test (replicates 340–379, scored once, frozen on development seeds).**
+  - Model-free, four cells: 337 right, 5 wrong (98.5%); 1 of 320 clean runs named.
+    B/B 78 / 1, C/B 83 / 2 (97.6%, under the target again), B/C 139 / 2, B/A 37 / 0.
+  - Fair 1–3 + 6f–7f: B/B 94 right / 0 wrong, C/B 157 / 3 (98.1%); no clean run named.
+  - Oracle 1–3 + 6–7: B/B 92 / 1, C/B 145 / 2; one clean run named at C/B.
+  - The fair twins lose nothing against the oracle. They cost 8–10 s per run; the
+    model-free pipeline 0.5–0.7 s.
+  - One run (S6-02, plant B, replicate 353) is refused by the fitted model's buffer; a
+    refused run now gets no twin statistics (`9e08589`), a crash fix made after seeing the
+    new seeds.
+- **Wall time, model-free, 2240 runs (all four cells):** 12 min 5 s on one core, 3 min 2 s
+  on four (`reports/p3_bakeoff/timing.json`).
+- **Closing ruling (the coordinator, 23:45 UTC).** The `served.py` exception is accepted;
+  `tests/test_p3_served_extensions.py` checks the rebuilt extension set against the
+  registry's. The README leads with the two final tests pooled: model-free 654 right, 10
+  wrong, 98.5% (95% Wilson 97.3% to 99.2%), 1 of 640 clean runs named; fair twins 251 / 3,
+  98.8% (96.6% to 99.6%), 0 of 160. A table says what is not named and why
+  (`reports/p3_bakeoff/unnamed/`).
+- **Blocked.** Nothing. PR #60 is a draft, marked READY FOR REVIEW by comment; the
+  coordinator marks it ready and merges.
+- **Next (the lead decides; this session starts none of it).** The fault sizes: S5-02,
+  S6-02, S3-02 and the plant-B gas-meter step are too small to see at their declared
+  sizes. Whether P3 becomes a registered workflow. If it continues: replicates 300–339
+  and 340–379 are both spent, so anything tuned needs new seeds; cheaper twins (the fair
+  methods cost 8–10 s per run); S4-02 at tier B and S3-03 at C/B, which are detected with
+  the right suspect and held back by the naming margin; C/B's model-free precision (160 of
+  164 pooled).
+
+### Session 2026-12-04 — the transfer study, step 2: the information budget (`claude/p3-information-budget`, from the bake-off's head `76f31c6`; draft PR)
+
+*Same session as the bake-off; steps 2 to 4 of the lead's "Go" (decisions, 2026-12-04).*
+
+- **Done.**
+  - `main` (the power study, #61) merged into the bake-off branch (`76f31c6`, a merge
+    commit; conflicts in the two logs only, both sides kept).
+  - `scripts/p3_bakeoff/budget.py`: each of the 12 faulted scenarios simulated with and
+    without its faults from the same seeds (`sim/`, called), on plants B and C, ten seeds
+    (replicates 400 to 409): 240 pairs, none refused. d' with all else known and after
+    projecting off fractionation, kinetics and the initial state, per cell, with the fixed
+    classes. `tests/test_p3_budget.py`: a zero-magnitude fault is exactly 0, a known step
+    gives the analytic value, the fault arithmetic is the simulator's.
+  - `reports/p3_bakeoff/information_budget/`: `table.md`/`.json` (one row per scenario
+    and cell) and `against_detectors.md` (the budget beside the final tests' namings and
+    the ceiling).
+  - CI installs the `fast` extra in the pytest jobs.
+- **Result.** Erased: S5-02 (d' 1.3 to 1.8), S6-02 (0), S6-03 at B/A. Nameable: everything
+  else that changes a value. Of 31 nameable cells the detectors catch 9, partly 3, miss 19
+  (S3-02 everywhere, the gas-meter step and S3-03 outside C/B, S3-01 on plant B, S6-03 at
+  tier B, S4-01 at B/A). The bake-off README's "too small to see" for S3-02 and the gas
+  step is corrected: not seen by those statistics.
+- **Not settled.** Whether the 19 are headroom or nuisance the budget does not charge for
+  (feed solids between assays, mis-keyed entries, the active volume, probe drift).
+- **Next.** Step 3 (the PCA baseline; settings already compared on the development seeds)
+  and step 4 (the real-data exam; its layout goes to the coordinator before any exam value
+  is scored), each on its own stacked branch.
+
+### Session 2026-12-04 — the transfer study, step 3: the PCA baseline (`claude/p3-pca-baseline`, stacked on `claude/p3-information-budget`; draft PR)
+
+- **Done.** `scripts/p3_bakeoff/pca.py` and `pca_baseline.py`, `tests/test_p3_pca.py`;
+  settings compared on the development seeds and committed (`f77a77b`) before the final
+  sets were read; scored once on replicates 300 to 379
+  (`reports/p3_bakeoff/pca_baseline/`).
+- **Result.** Faulted flagged: B/B 0 / 959, C/B 17 / 960, B/C 0 / 959, B/A 143 / 959; clean
+  flagged 0, 3, 0, 4 of 160. It catches the pH drift at tier A (80 of 80, 76 with the right
+  sensor answer; the model-free detector names 72) and almost nothing else: its run
+  statistic is heavy-tailed on clean runs, so the second-largest clean score sits above
+  the faulted runs.
+- **Blocked.** Nothing.
+- **Next.** Step 4, the real-data exam, on `claude/p3-real-data-exam`.
+
+### Session 2026-12-04 — the transfer study, step 4: the real-data exam (`claude/p3-real-data-exam`, stacked on `claude/p3-pca-baseline`; draft PR; layout awaiting review)
+
+- **Done.** The data: `python -m anchor.fetch` verified all seven files; the ILRI readings
+  are a new derived table (`anchor/ingest_ilri.py`, `anchor/derived/`). The layout
+  (`exam_layout.py`, `reports/p3_bakeoff/real_exam/layout.json`), built from dates and row
+  counts only: 26 clean and 520 injected windows at Muscatine, 28 and 336 at ILRI. The
+  ingestion into the detectors' contract and the five injection functions (`exam.py`),
+  tested on a made-up record.
+- **Layout approved** by the coordinator on PR #65 (04:23 UTC) with five rulings; frozen
+  by commit `1972be2` before any exam value was scored.
+- **Scored once** (910 windows; `reports/p3_bakeoff/real_exam/`). **Both criteria fail at
+  Muscatine on both arms.**
+  - Arm H (history-calibrated, primary): C-T2 6 of 26 untouched windows flagged (23 %);
+    C-T1 17 right of 29 named at size 1 (59 %). Every naming repeats the untouched
+    window's answer; in windows silent when untouched nothing is named at size 1.
+  - Arm S (simulation-calibrated, zero-shot): C-T2 26 of 26 flagged; C-T1 51 of 77 (66 %).
+  - ILRI: arm H not supportable, arm S abstains by construction.
+  - After the fact: arm H's six flags are the six windows containing 2022-08-30, a day
+    whose temperature the provider deleted as a typo.
+- **Blocked.** Nothing.
+- **Next (the lead decides).** The hand-built detectors do not transfer as built; the gate
+  (step 7) will compare the reader against these numbers on the same frozen layout.
+
+## Milestone 9 — the transfer study (the lead's "Go", 2026-12-04; decisions entry of that date)
+
+### Session 2026-12-04 — the coordinator: the plan on record, #61 merged
+
+- **Done:** #61 (the power study) reviewed and merged at `dfc7eb0`: 18 tests pass, nothing
+  frozen touched, two of three deliberate breakages caught (the third is the review note in the
+  decisions entry). The plan, the criteria C-T1 to C-T3, the held-out seeds and real-data
+  periods are in `docs/decisions.md` (2026-12-04).
+- **In progress:** #60 (the bake-off) is being finished by its session for review.
+- **Step 5:** the lead said yes (decisions, same date); P0 on replicates 300 to 302, about 300
+  machine-hours. **Blocked on the lead:** "launch: reader" for step 6, asked after step 2 merges.
+- **Next:** review and merge #60; relay steps 2 to 4 to the fast-diagnoser session, on a new
+  branch from `main`, replicates 400 to 439 only.
+
 ### Session 2026-12-04 to 2026-12-07 — P0 on three more seeds (`claude/p0-reseed`, draft PR #63): done
 
 **Done.** Replicates 300, 301 and 302 of the 78 Level 0-5 cells at the frozen P0, budgets

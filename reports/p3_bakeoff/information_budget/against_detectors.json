@@ -1,0 +1,1610 @@
+[
+ {
+  "scenario": "S2-01",
+  "cell": "B/B",
+  "all_else_known": 97.60251021362106,
+  "nuisance_aware": 58.01858635045072,
+  "class": "nameable",
+  "range_weighted": 76.12042556108909,
+  "class_range_weighted": "nameable",
+  "model_free_named": [
+   79,
+   80
+  ],
+  "fair_named": [
+   39,
+   40
+  ],
+  "ceiling_visible": {
+   "model-free": [
+    40,
+    40,
+    10,
+    40
+   ],
+   "with FAIR twins and signatures": [
+    40,
+    40,
+    20,
+    40
+   ],
+   "with ORACLE twins and signatures": [
+    40,
+    40,
+    18,
+    40
+   ]
+  },
+  "best_share": 0.9875,
+  "verdict": "caught; agrees",
+  "verdict_range_weighted": "caught; agrees",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S2-01",
+  "cell": "C/B",
+  "all_else_known": 97.60251021362106,
+  "nuisance_aware": 63.546598522886086,
+  "class": "nameable",
+  "range_weighted": 79.16637035198099,
+  "class_range_weighted": "nameable",
+  "model_free_named": [
+   78,
+   80
+  ],
+  "fair_named": [
+   39,
+   40
+  ],
+  "ceiling_visible": {
+   "model-free": [
+    40,
+    40,
+    17,
+    40
+   ],
+   "with FAIR twins and signatures": [
+    40,
+    40,
+    19,
+    40
+   ],
+   "with ORACLE twins and signatures": [
+    40,
+    40,
+    19,
+    40
+   ]
+  },
+  "best_share": 0.975,
+  "verdict": "caught; agrees",
+  "verdict_range_weighted": "caught; agrees",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S2-01",
+  "cell": "B/C",
+  "all_else_known": 97.60251021362106,
+  "nuisance_aware": 65.33042288315163,
+  "class": "nameable",
+  "range_weighted": 79.15733750709711,
+  "class_range_weighted": "nameable",
+  "model_free_named": [
+   79,
+   80
+  ],
+  "fair_named": null,
+  "ceiling_visible": {
+   "model-free": [
+    40,
+    40,
+    14,
+    40
+   ]
+  },
+  "best_share": 0.9875,
+  "verdict": "caught; agrees",
+  "verdict_range_weighted": "caught; agrees",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S2-01",
+  "cell": "B/A",
+  "all_else_known": 260.386731612807,
+  "nuisance_aware": 120.21535697684172,
+  "class": "nameable",
+  "range_weighted": 155.28599978494958,
+  "class_range_weighted": "nameable",
+  "model_free_named": [
+   72,
+   80
+  ],
+  "fair_named": null,
+  "ceiling_visible": {
+   "model-free": [
+    38,
+    40,
+    10,
+    40
+   ]
+  },
+  "best_share": 0.9,
+  "verdict": "caught; agrees",
+  "verdict_range_weighted": "caught; agrees",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S2-02",
+  "cell": "B/B",
+  "all_else_known": 2.3303415737040942,
+  "nuisance_aware": 2.299219075737582,
+  "class": "borderline",
+  "range_weighted": 2.318856604725815,
+  "class_range_weighted": "borderline",
+  "model_free_named": [
+   63,
+   80
+  ],
+  "fair_named": [
+   33,
+   40
+  ],
+  "ceiling_visible": {
+   "model-free": [
+    40,
+    40,
+    10,
+    40
+   ],
+   "with FAIR twins and signatures": [
+    40,
+    40,
+    20,
+    40
+   ],
+   "with ORACLE twins and signatures": [
+    40,
+    40,
+    18,
+    40
+   ]
+  },
+  "best_share": 0.825,
+  "verdict": "caught; consistent",
+  "verdict_range_weighted": "caught; consistent",
+  "not_measured": "ch4_analyser_flatline: a stuck reading: betrayed by the noise it lacks, not its mean"
+ },
+ {
+  "scenario": "S2-02",
+  "cell": "C/B",
+  "all_else_known": 3.19921612870898,
+  "nuisance_aware": 3.1309767402909126,
+  "class": "borderline",
+  "range_weighted": 3.1578021160850365,
+  "class_range_weighted": "borderline",
+  "model_free_named": [
+   64,
+   80
+  ],
+  "fair_named": [
+   33,
+   40
+  ],
+  "ceiling_visible": {
+   "model-free": [
+    40,
+    40,
+    17,
+    40
+   ],
+   "with FAIR twins and signatures": [
+    40,
+    40,
+    19,
+    40
+   ],
+   "with ORACLE twins and signatures": [
+    40,
+    40,
+    19,
+    40
+   ]
+  },
+  "best_share": 0.825,
+  "verdict": "caught; consistent",
+  "verdict_range_weighted": "caught; consistent",
+  "not_measured": "ch4_analyser_flatline: a stuck reading: betrayed by the noise it lacks, not its mean"
+ },
+ {
+  "scenario": "S2-02",
+  "cell": "B/C",
+  "all_else_known": 2.3303415737040942,
+  "nuisance_aware": 2.3083383011904193,
+  "class": "borderline",
+  "range_weighted": 2.32178935712327,
+  "class_range_weighted": "borderline",
+  "model_free_named": [
+   69,
+   80
+  ],
+  "fair_named": null,
+  "ceiling_visible": {
+   "model-free": [
+    40,
+    40,
+    14,
+    40
+   ]
+  },
+  "best_share": 0.8625,
+  "verdict": "caught; consistent",
+  "verdict_range_weighted": "caught; consistent",
+  "not_measured": "ch4_analyser_flatline: a stuck reading: betrayed by the noise it lacks, not its mean"
+ },
+ {
+  "scenario": "S2-02",
+  "cell": "B/A",
+  "all_else_known": 0.0,
+  "nuisance_aware": 0.0,
+  "class": "erased",
+  "range_weighted": 0.0,
+  "class_range_weighted": "erased",
+  "model_free_named": [
+   0,
+   80
+  ],
+  "fair_named": null,
+  "ceiling_visible": {
+   "model-free": [
+    8,
+    40,
+    10,
+    40
+   ]
+  },
+  "best_share": 0.0,
+  "verdict": "missed; agrees",
+  "verdict_range_weighted": "missed; agrees",
+  "not_measured": "ch4_analyser_flatline: a stuck reading: betrayed by the noise it lacks, not its mean"
+ },
+ {
+  "scenario": "S2-03",
+  "cell": "B/B",
+  "all_else_known": 45.23558890300163,
+  "nuisance_aware": 21.09609058575824,
+  "class": "nameable",
+  "range_weighted": 24.953815763881952,
+  "class_range_weighted": "nameable",
+  "model_free_named": [
+   1,
+   80
+  ],
+  "fair_named": [
+   0,
+   40
+  ],
+  "ceiling_visible": {
+   "model-free": [
+    20,
+    40,
+    10,
+    40
+   ],
+   "with FAIR twins and signatures": [
+    23,
+    40,
+    20,
+    40
+   ],
+   "with ORACLE twins and signatures": [
+    25,
+    40,
+    18,
+    40
+   ]
+  },
+  "best_share": 0.0125,
+  "verdict": "missed; DISAGREES: the budget says the information is there",
+  "verdict_range_weighted": "missed; DISAGREES: the budget says the information is there",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S2-03",
+  "cell": "C/B",
+  "all_else_known": 45.23558890300163,
+  "nuisance_aware": 17.359829439210763,
+  "class": "nameable",
+  "range_weighted": 25.440914816556038,
+  "class_range_weighted": "nameable",
+  "model_free_named": [
+   1,
+   80
+  ],
+  "fair_named": [
+   16,
+   40
+  ],
+  "ceiling_visible": {
+   "model-free": [
+    21,
+    40,
+    17,
+    40
+   ],
+   "with FAIR twins and signatures": [
+    39,
+    40,
+    19,
+    40
+   ],
+   "with ORACLE twins and signatures": [
+    35,
+    40,
+    19,
+    40
+   ]
+  },
+  "best_share": 0.4,
+  "verdict": "caught; agrees",
+  "verdict_range_weighted": "caught; agrees",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S2-03",
+  "cell": "B/C",
+  "all_else_known": 45.23558890300163,
+  "nuisance_aware": 24.277703085178874,
+  "class": "nameable",
+  "range_weighted": 27.387613651533236,
+  "class_range_weighted": "nameable",
+  "model_free_named": [
+   1,
+   80
+  ],
+  "fair_named": null,
+  "ceiling_visible": {
+   "model-free": [
+    27,
+    40,
+    14,
+    40
+   ]
+  },
+  "best_share": 0.0125,
+  "verdict": "missed; DISAGREES: the budget says the information is there",
+  "verdict_range_weighted": "missed; DISAGREES: the budget says the information is there",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S2-03",
+  "cell": "B/A",
+  "all_else_known": 45.23558890300163,
+  "nuisance_aware": 16.805536778358057,
+  "class": "nameable",
+  "range_weighted": 22.990006245614637,
+  "class_range_weighted": "nameable",
+  "model_free_named": [
+   0,
+   80
+  ],
+  "fair_named": null,
+  "ceiling_visible": {
+   "model-free": [
+    6,
+    40,
+    10,
+    40
+   ]
+  },
+  "best_share": 0.0,
+  "verdict": "missed; DISAGREES: the budget says the information is there",
+  "verdict_range_weighted": "missed; DISAGREES: the budget says the information is there",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S3-01",
+  "cell": "B/B",
+  "all_else_known": 14.622947038688054,
+  "nuisance_aware": 10.803312807724897,
+  "class": "nameable",
+  "range_weighted": 11.686470802894714,
+  "class_range_weighted": "nameable",
+  "model_free_named": [
+   0,
+   80
+  ],
+  "fair_named": [
+   0,
+   40
+  ],
+  "ceiling_visible": {
+   "model-free": [
+    6,
+    40,
+    6,
+    40
+   ],
+   "with FAIR twins and signatures": [
+    11,
+    40,
+    7,
+    40
+   ],
+   "with ORACLE twins and signatures": [
+    8,
+    40,
+    6,
+    40
+   ]
+  },
+  "best_share": 0.0,
+  "verdict": "missed; DISAGREES: the budget says the information is there",
+  "verdict_range_weighted": "missed; DISAGREES: the budget says the information is there",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S3-01",
+  "cell": "C/B",
+  "all_else_known": 62.25158979359436,
+  "nuisance_aware": 41.74823394119957,
+  "class": "nameable",
+  "range_weighted": 47.38982839595256,
+  "class_range_weighted": "nameable",
+  "model_free_named": [
+   11,
+   80
+  ],
+  "fair_named": [
+   27,
+   40
+  ],
+  "ceiling_visible": {
+   "model-free": [
+    19,
+    40,
+    1,
+    40
+   ],
+   "with FAIR twins and signatures": [
+    32,
+    40,
+    1,
+    40
+   ],
+   "with ORACLE twins and signatures": [
+    31,
+    40,
+    1,
+    40
+   ]
+  },
+  "best_share": 0.675,
+  "verdict": "caught; agrees",
+  "verdict_range_weighted": "caught; agrees",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S3-01",
+  "cell": "B/C",
+  "all_else_known": 16.33158620765694,
+  "nuisance_aware": 12.369019080174455,
+  "class": "nameable",
+  "range_weighted": 13.189711197078896,
+  "class_range_weighted": "nameable",
+  "model_free_named": [
+   0,
+   80
+  ],
+  "fair_named": null,
+  "ceiling_visible": {
+   "model-free": [
+    6,
+    40,
+    3,
+    40
+   ]
+  },
+  "best_share": 0.0,
+  "verdict": "missed; DISAGREES: the budget says the information is there",
+  "verdict_range_weighted": "missed; DISAGREES: the budget says the information is there",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S3-01",
+  "cell": "B/A",
+  "all_else_known": 13.645721913663266,
+  "nuisance_aware": 9.934148228569132,
+  "class": "nameable",
+  "range_weighted": 10.900446042630268,
+  "class_range_weighted": "nameable",
+  "model_free_named": [
+   0,
+   80
+  ],
+  "fair_named": null,
+  "ceiling_visible": {
+   "model-free": [
+    3,
+    40,
+    7,
+    40
+   ]
+  },
+  "best_share": 0.0,
+  "verdict": "missed; DISAGREES: the budget says the information is there",
+  "verdict_range_weighted": "missed; DISAGREES: the budget says the information is there",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S3-02",
+  "cell": "B/B",
+  "all_else_known": 51.81205505007451,
+  "nuisance_aware": 50.79105889651698,
+  "class": "nameable",
+  "range_weighted": 51.03013556938237,
+  "class_range_weighted": "nameable",
+  "model_free_named": [
+   0,
+   80
+  ],
+  "fair_named": [
+   0,
+   40
+  ],
+  "ceiling_visible": {
+   "model-free": [
+    7,
+    40,
+    6,
+    40
+   ],
+   "with FAIR twins and signatures": [
+    12,
+    40,
+    7,
+    40
+   ],
+   "with ORACLE twins and signatures": [
+    13,
+    40,
+    6,
+    40
+   ]
+  },
+  "best_share": 0.0,
+  "verdict": "missed; DISAGREES: the budget says the information is there",
+  "verdict_range_weighted": "missed; DISAGREES: the budget says the information is there",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S3-02",
+  "cell": "C/B",
+  "all_else_known": 22.85816563819432,
+  "nuisance_aware": 22.51614205705382,
+  "class": "nameable",
+  "range_weighted": 22.674497571325364,
+  "class_range_weighted": "nameable",
+  "model_free_named": [
+   0,
+   80
+  ],
+  "fair_named": [
+   0,
+   40
+  ],
+  "ceiling_visible": {
+   "model-free": [
+    0,
+    40,
+    1,
+    40
+   ],
+   "with FAIR twins and signatures": [
+    5,
+    40,
+    1,
+    40
+   ],
+   "with ORACLE twins and signatures": [
+    6,
+    40,
+    1,
+    40
+   ]
+  },
+  "best_share": 0.0,
+  "verdict": "missed; DISAGREES: the budget says the information is there",
+  "verdict_range_weighted": "missed; DISAGREES: the budget says the information is there",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S3-02",
+  "cell": "B/C",
+  "all_else_known": 58.348763652011414,
+  "nuisance_aware": 56.73169038381671,
+  "class": "nameable",
+  "range_weighted": 57.113638029679876,
+  "class_range_weighted": "nameable",
+  "model_free_named": [
+   0,
+   80
+  ],
+  "fair_named": null,
+  "ceiling_visible": {
+   "model-free": [
+    5,
+    40,
+    3,
+    40
+   ]
+  },
+  "best_share": 0.0,
+  "verdict": "missed; DISAGREES: the budget says the information is there",
+  "verdict_range_weighted": "missed; DISAGREES: the budget says the information is there",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S3-02",
+  "cell": "B/A",
+  "all_else_known": 51.594307882220086,
+  "nuisance_aware": 50.39624809340235,
+  "class": "nameable",
+  "range_weighted": 50.74252985004303,
+  "class_range_weighted": "nameable",
+  "model_free_named": [
+   0,
+   80
+  ],
+  "fair_named": null,
+  "ceiling_visible": {
+   "model-free": [
+    5,
+    40,
+    7,
+    40
+   ]
+  },
+  "best_share": 0.0,
+  "verdict": "missed; DISAGREES: the budget says the information is there",
+  "verdict_range_weighted": "missed; DISAGREES: the budget says the information is there",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S3-03",
+  "cell": "B/B",
+  "all_else_known": 44.86024833286518,
+  "nuisance_aware": 35.40974552936183,
+  "class": "nameable",
+  "range_weighted": 37.03957874670597,
+  "class_range_weighted": "nameable",
+  "model_free_named": [
+   2,
+   80
+  ],
+  "fair_named": [
+   0,
+   40
+  ],
+  "ceiling_visible": {
+   "model-free": [
+    21,
+    40,
+    6,
+    40
+   ],
+   "with FAIR twins and signatures": [
+    21,
+    40,
+    7,
+    40
+   ],
+   "with ORACLE twins and signatures": [
+    21,
+    40,
+    6,
+    40
+   ]
+  },
+  "best_share": 0.025,
+  "verdict": "missed; DISAGREES: the budget says the information is there",
+  "verdict_range_weighted": "missed; DISAGREES: the budget says the information is there",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S3-03",
+  "cell": "C/B",
+  "all_else_known": 108.35063004296012,
+  "nuisance_aware": 94.66082901972823,
+  "class": "nameable",
+  "range_weighted": 98.09446033271126,
+  "class_range_weighted": "nameable",
+  "model_free_named": [
+   4,
+   80
+  ],
+  "fair_named": [
+   2,
+   40
+  ],
+  "ceiling_visible": {
+   "model-free": [
+    37,
+    40,
+    1,
+    40
+   ],
+   "with FAIR twins and signatures": [
+    37,
+    40,
+    1,
+    40
+   ],
+   "with ORACLE twins and signatures": [
+    37,
+    40,
+    1,
+    40
+   ]
+  },
+  "best_share": 0.05,
+  "verdict": "partly; consistent",
+  "verdict_range_weighted": "partly; consistent",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S3-03",
+  "cell": "B/C",
+  "all_else_known": 45.26076931474219,
+  "nuisance_aware": 36.89206977631516,
+  "class": "nameable",
+  "range_weighted": 37.851050287264464,
+  "class_range_weighted": "nameable",
+  "model_free_named": [
+   0,
+   80
+  ],
+  "fair_named": null,
+  "ceiling_visible": {
+   "model-free": [
+    20,
+    40,
+    3,
+    40
+   ]
+  },
+  "best_share": 0.0,
+  "verdict": "missed; DISAGREES: the budget says the information is there",
+  "verdict_range_weighted": "missed; DISAGREES: the budget says the information is there",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S3-03",
+  "cell": "B/A",
+  "all_else_known": 43.51241211218523,
+  "nuisance_aware": 33.76266608482659,
+  "class": "nameable",
+  "range_weighted": 34.98316946894058,
+  "class_range_weighted": "nameable",
+  "model_free_named": [
+   0,
+   80
+  ],
+  "fair_named": null,
+  "ceiling_visible": {
+   "model-free": [
+    22,
+    40,
+    7,
+    40
+   ]
+  },
+  "best_share": 0.0,
+  "verdict": "missed; DISAGREES: the budget says the information is there",
+  "verdict_range_weighted": "missed; DISAGREES: the budget says the information is there",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S4-01",
+  "cell": "B/B",
+  "all_else_known": 23.230836187884073,
+  "nuisance_aware": 20.472144028927787,
+  "class": "nameable",
+  "range_weighted": 22.663445592480187,
+  "class_range_weighted": "nameable",
+  "model_free_named": [
+   0,
+   80
+  ],
+  "fair_named": [
+   22,
+   40
+  ],
+  "ceiling_visible": {
+   "model-free": [
+    7,
+    40,
+    3,
+    40
+   ],
+   "with FAIR twins and signatures": [
+    34,
+    40,
+    5,
+    40
+   ],
+   "with ORACLE twins and signatures": [
+    34,
+    40,
+    4,
+    40
+   ]
+  },
+  "best_share": 0.55,
+  "verdict": "caught; agrees",
+  "verdict_range_weighted": "caught; agrees",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S4-01",
+  "cell": "C/B",
+  "all_else_known": 27.72123415005659,
+  "nuisance_aware": 17.920629287135796,
+  "class": "nameable",
+  "range_weighted": 24.035905017979804,
+  "class_range_weighted": "nameable",
+  "model_free_named": [
+   0,
+   80
+  ],
+  "fair_named": [
+   32,
+   40
+  ],
+  "ceiling_visible": {
+   "model-free": [
+    9,
+    40,
+    2,
+    40
+   ],
+   "with FAIR twins and signatures": [
+    40,
+    40,
+    3,
+    40
+   ],
+   "with ORACLE twins and signatures": [
+    40,
+    40,
+    2,
+    40
+   ]
+  },
+  "best_share": 0.8,
+  "verdict": "caught; agrees",
+  "verdict_range_weighted": "caught; agrees",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S4-01",
+  "cell": "B/C",
+  "all_else_known": 53.28913962642246,
+  "nuisance_aware": 25.012717788682664,
+  "class": "nameable",
+  "range_weighted": 37.12963075029654,
+  "class_range_weighted": "nameable",
+  "model_free_named": [
+   6,
+   80
+  ],
+  "fair_named": null,
+  "ceiling_visible": {
+   "model-free": [
+    31,
+    40,
+    4,
+    40
+   ]
+  },
+  "best_share": 0.075,
+  "verdict": "partly; consistent",
+  "verdict_range_weighted": "partly; consistent",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S4-01",
+  "cell": "B/A",
+  "all_else_known": 21.6027474424114,
+  "nuisance_aware": 16.961156056626876,
+  "class": "nameable",
+  "range_weighted": 21.134910534938122,
+  "class_range_weighted": "nameable",
+  "model_free_named": [
+   0,
+   80
+  ],
+  "fair_named": null,
+  "ceiling_visible": {
+   "model-free": [
+    0,
+    40,
+    0,
+    40
+   ]
+  },
+  "best_share": 0.0,
+  "verdict": "missed; DISAGREES: the budget says the information is there",
+  "verdict_range_weighted": "missed; DISAGREES: the budget says the information is there",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S4-02",
+  "cell": "B/B",
+  "all_else_known": 0.0,
+  "nuisance_aware": 0.0,
+  "class": "erased",
+  "range_weighted": 0.0,
+  "class_range_weighted": "erased",
+  "model_free_named": [
+   7,
+   79
+  ],
+  "fair_named": [
+   0,
+   40
+  ],
+  "ceiling_visible": {
+   "model-free": [
+    37,
+    40,
+    12,
+    40
+   ],
+   "with FAIR twins and signatures": [
+    38,
+    40,
+    21,
+    40
+   ],
+   "with ORACLE twins and signatures": [
+    38,
+    40,
+    19,
+    40
+   ]
+  },
+  "best_share": 0.08860759493670886,
+  "verdict": "partly; consistent",
+  "verdict_range_weighted": "partly; consistent",
+  "not_measured": "informative_missingness: removes samples; changes no value"
+ },
+ {
+  "scenario": "S4-02",
+  "cell": "C/B",
+  "all_else_known": 0.0,
+  "nuisance_aware": 0.0,
+  "class": "erased",
+  "range_weighted": 0.0,
+  "class_range_weighted": "erased",
+  "model_free_named": [
+   2,
+   80
+  ],
+  "fair_named": [
+   0,
+   40
+  ],
+  "ceiling_visible": {
+   "model-free": [
+    38,
+    40,
+    18,
+    40
+   ],
+   "with FAIR twins and signatures": [
+    39,
+    40,
+    20,
+    40
+   ],
+   "with ORACLE twins and signatures": [
+    38,
+    40,
+    20,
+    40
+   ]
+  },
+  "best_share": 0.025,
+  "verdict": "missed; agrees",
+  "verdict_range_weighted": "missed; agrees",
+  "not_measured": "informative_missingness: removes samples; changes no value"
+ },
+ {
+  "scenario": "S4-02",
+  "cell": "B/C",
+  "all_else_known": 0.0,
+  "nuisance_aware": 0.0,
+  "class": "erased",
+  "range_weighted": 0.0,
+  "class_range_weighted": "erased",
+  "model_free_named": [
+   67,
+   79
+  ],
+  "fair_named": null,
+  "ceiling_visible": {
+   "model-free": [
+    40,
+    40,
+    16,
+    40
+   ]
+  },
+  "best_share": 0.8481012658227848,
+  "verdict": "caught; DISAGREES: the detectors name what the budget calls erased",
+  "verdict_range_weighted": "caught; DISAGREES: the detectors name what the budget calls erased",
+  "not_measured": "informative_missingness: removes samples; changes no value"
+ },
+ {
+  "scenario": "S4-02",
+  "cell": "B/A",
+  "all_else_known": 0.0,
+  "nuisance_aware": 0.0,
+  "class": "erased",
+  "range_weighted": 0.0,
+  "class_range_weighted": "erased",
+  "model_free_named": [
+   0,
+   79
+  ],
+  "fair_named": null,
+  "ceiling_visible": {
+   "model-free": [
+    13,
+    40,
+    10,
+    40
+   ]
+  },
+  "best_share": 0.0,
+  "verdict": "missed; agrees",
+  "verdict_range_weighted": "missed; agrees",
+  "not_measured": "informative_missingness: removes samples; changes no value"
+ },
+ {
+  "scenario": "S5-02",
+  "cell": "B/B",
+  "all_else_known": 2.3149467959751346,
+  "nuisance_aware": 1.4986405362897557,
+  "class": "erased",
+  "range_weighted": 1.7354863897553905,
+  "class_range_weighted": "erased",
+  "model_free_named": [
+   0,
+   80
+  ],
+  "fair_named": [
+   0,
+   40
+  ],
+  "ceiling_visible": {
+   "model-free": [
+    0,
+    40,
+    0,
+    40
+   ],
+   "with FAIR twins and signatures": [
+    0,
+    40,
+    0,
+    40
+   ],
+   "with ORACLE twins and signatures": [
+    0,
+    40,
+    0,
+    40
+   ]
+  },
+  "best_share": 0.0,
+  "verdict": "missed; agrees",
+  "verdict_range_weighted": "missed; agrees",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S5-02",
+  "cell": "C/B",
+  "all_else_known": 2.859651435246656,
+  "nuisance_aware": 1.8123246328386657,
+  "class": "erased",
+  "range_weighted": 2.285772370506796,
+  "class_range_weighted": "borderline",
+  "model_free_named": [
+   0,
+   80
+  ],
+  "fair_named": [
+   0,
+   40
+  ],
+  "ceiling_visible": {
+   "model-free": [
+    3,
+    40,
+    1,
+    40
+   ],
+   "with FAIR twins and signatures": [
+    6,
+    40,
+    1,
+    40
+   ],
+   "with ORACLE twins and signatures": [
+    7,
+    40,
+    2,
+    40
+   ]
+  },
+  "best_share": 0.0,
+  "verdict": "missed; agrees",
+  "verdict_range_weighted": "missed; consistent",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S5-02",
+  "cell": "B/C",
+  "all_else_known": 2.4332440282707006,
+  "nuisance_aware": 1.7265244836150413,
+  "class": "erased",
+  "range_weighted": 1.843011883423718,
+  "class_range_weighted": "erased",
+  "model_free_named": [
+   0,
+   80
+  ],
+  "fair_named": null,
+  "ceiling_visible": {
+   "model-free": [
+    0,
+    40,
+    2,
+    40
+   ]
+  },
+  "best_share": 0.0,
+  "verdict": "missed; agrees",
+  "verdict_range_weighted": "missed; agrees",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S5-02",
+  "cell": "B/A",
+  "all_else_known": 2.2212826110428483,
+  "nuisance_aware": 1.3379051420454542,
+  "class": "erased",
+  "range_weighted": 1.656063407168888,
+  "class_range_weighted": "erased",
+  "model_free_named": [
+   0,
+   80
+  ],
+  "fair_named": null,
+  "ceiling_visible": {
+   "model-free": [
+    0,
+    40,
+    0,
+    40
+   ]
+  },
+  "best_share": 0.0,
+  "verdict": "missed; agrees",
+  "verdict_range_weighted": "missed; agrees",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S6-02",
+  "cell": "B/B",
+  "all_else_known": 0.0,
+  "nuisance_aware": 0.0,
+  "class": "erased",
+  "range_weighted": 0.0,
+  "class_range_weighted": "erased",
+  "model_free_named": [
+   0,
+   80
+  ],
+  "fair_named": [
+   0,
+   40
+  ],
+  "ceiling_visible": {
+   "model-free": [
+    3,
+    40,
+    3,
+    40
+   ],
+   "with FAIR twins and signatures": [
+    5,
+    40,
+    5,
+    40
+   ],
+   "with ORACLE twins and signatures": [
+    4,
+    40,
+    4,
+    40
+   ]
+  },
+  "best_share": 0.0,
+  "verdict": "missed; agrees",
+  "verdict_range_weighted": "missed; agrees",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S6-02",
+  "cell": "C/B",
+  "all_else_known": 0.0,
+  "nuisance_aware": 0.0,
+  "class": "erased",
+  "range_weighted": 0.0,
+  "class_range_weighted": "erased",
+  "model_free_named": [
+   0,
+   80
+  ],
+  "fair_named": [
+   0,
+   40
+  ],
+  "ceiling_visible": {
+   "model-free": [
+    5,
+    40,
+    5,
+    40
+   ],
+   "with FAIR twins and signatures": [
+    7,
+    40,
+    7,
+    40
+   ],
+   "with ORACLE twins and signatures": [
+    9,
+    40,
+    9,
+    40
+   ]
+  },
+  "best_share": 0.0,
+  "verdict": "missed; agrees",
+  "verdict_range_weighted": "missed; agrees",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S6-02",
+  "cell": "B/C",
+  "all_else_known": 0.0,
+  "nuisance_aware": 0.0,
+  "class": "erased",
+  "range_weighted": 0.0,
+  "class_range_weighted": "erased",
+  "model_free_named": [
+   0,
+   80
+  ],
+  "fair_named": null,
+  "ceiling_visible": {
+   "model-free": [
+    4,
+    40,
+    4,
+    40
+   ]
+  },
+  "best_share": 0.0,
+  "verdict": "missed; agrees",
+  "verdict_range_weighted": "missed; agrees",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S6-02",
+  "cell": "B/A",
+  "all_else_known": 0.0,
+  "nuisance_aware": 0.0,
+  "class": "erased",
+  "range_weighted": 0.0,
+  "class_range_weighted": "erased",
+  "model_free_named": [
+   0,
+   80
+  ],
+  "fair_named": null,
+  "ceiling_visible": {
+   "model-free": [
+    4,
+    40,
+    4,
+    40
+   ]
+  },
+  "best_share": 0.0,
+  "verdict": "missed; agrees",
+  "verdict_range_weighted": "missed; agrees",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S6-03",
+  "cell": "B/B",
+  "all_else_known": 46.79336356998543,
+  "nuisance_aware": 6.400097481156,
+  "class": "nameable",
+  "range_weighted": 9.248456316472645,
+  "class_range_weighted": "nameable",
+  "model_free_named": [
+   0,
+   80
+  ],
+  "fair_named": [
+   0,
+   40
+  ],
+  "ceiling_visible": {
+   "model-free": [
+    14,
+    40,
+    3,
+    40
+   ],
+   "with FAIR twins and signatures": [
+    18,
+    40,
+    5,
+    40
+   ],
+   "with ORACLE twins and signatures": [
+    17,
+    40,
+    4,
+    40
+   ]
+  },
+  "best_share": 0.0,
+  "verdict": "missed; DISAGREES: the budget says the information is there",
+  "verdict_range_weighted": "missed; DISAGREES: the budget says the information is there",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S6-03",
+  "cell": "C/B",
+  "all_else_known": 42.975343236629,
+  "nuisance_aware": 5.307467826925771,
+  "class": "nameable",
+  "range_weighted": 10.377616945948215,
+  "class_range_weighted": "nameable",
+  "model_free_named": [
+   0,
+   80
+  ],
+  "fair_named": [
+   0,
+   40
+  ],
+  "ceiling_visible": {
+   "model-free": [
+    17,
+    40,
+    5,
+    40
+   ],
+   "with FAIR twins and signatures": [
+    21,
+    40,
+    7,
+    40
+   ],
+   "with ORACLE twins and signatures": [
+    20,
+    40,
+    9,
+    40
+   ]
+  },
+  "best_share": 0.0,
+  "verdict": "missed; DISAGREES: the budget says the information is there",
+  "verdict_range_weighted": "missed; DISAGREES: the budget says the information is there",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S6-03",
+  "cell": "B/C",
+  "all_else_known": 116.69577257350538,
+  "nuisance_aware": 30.224459788435155,
+  "class": "nameable",
+  "range_weighted": 32.253416075390575,
+  "class_range_weighted": "nameable",
+  "model_free_named": [
+   48,
+   80
+  ],
+  "fair_named": null,
+  "ceiling_visible": {
+   "model-free": [
+    40,
+    40,
+    4,
+    40
+   ]
+  },
+  "best_share": 0.6,
+  "verdict": "caught; agrees",
+  "verdict_range_weighted": "caught; agrees",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S6-03",
+  "cell": "B/A",
+  "all_else_known": 43.39893696754051,
+  "nuisance_aware": 1.9621835266480623,
+  "class": "erased",
+  "range_weighted": 3.9983029688373377,
+  "class_range_weighted": "borderline",
+  "model_free_named": [
+   0,
+   80
+  ],
+  "fair_named": null,
+  "ceiling_visible": {
+   "model-free": [
+    3,
+    40,
+    4,
+    40
+   ]
+  },
+  "best_share": 0.0,
+  "verdict": "missed; agrees",
+  "verdict_range_weighted": "missed; consistent",
+  "not_measured": ""
+ },
+ {
+  "scenario": "S8-01",
+  "cell": "B/B",
+  "all_else_known": 45.23558890300163,
+  "nuisance_aware": 21.787504140704094,
+  "class": "nameable",
+  "range_weighted": 25.164659690546586,
+  "class_range_weighted": "nameable",
+  "model_free_named": [
+   0,
+   80
+  ],
+  "fair_named": [
+   0,
+   40
+  ],
+  "ceiling_visible": {
+   "model-free": [
+    12,
+    40,
+    10,
+    40
+   ],
+   "with FAIR twins and signatures": [
+    18,
+    40,
+    20,
+    40
+   ],
+   "with ORACLE twins and signatures": [
+    22,
+    40,
+    18,
+    40
+   ]
+  },
+  "best_share": 0.0,
+  "verdict": "missed; DISAGREES: the budget says the information is there",
+  "verdict_range_weighted": "missed; DISAGREES: the budget says the information is there",
+  "not_measured": "tool_failure: not in the record"
+ },
+ {
+  "scenario": "S8-01",
+  "cell": "C/B",
+  "all_else_known": 45.23558890300163,
+  "nuisance_aware": 18.385289565592764,
+  "class": "nameable",
+  "range_weighted": 25.716026279181172,
+  "class_range_weighted": "nameable",
+  "model_free_named": [
+   0,
+   80
+  ],
+  "fair_named": [
+   8,
+   40
+  ],
+  "ceiling_visible": {
+   "model-free": [
+    21,
+    40,
+    17,
+    40
+   ],
+   "with FAIR twins and signatures": [
+    39,
+    40,
+    19,
+    40
+   ],
+   "with ORACLE twins and signatures": [
+    36,
+    40,
+    19,
+    40
+   ]
+  },
+  "best_share": 0.2,
+  "verdict": "partly; consistent",
+  "verdict_range_weighted": "partly; consistent",
+  "not_measured": "tool_failure: not in the record"
+ },
+ {
+  "scenario": "S8-01",
+  "cell": "B/C",
+  "all_else_known": 45.23558890300163,
+  "nuisance_aware": 24.838714937319907,
+  "class": "nameable",
+  "range_weighted": 27.647739581969958,
+  "class_range_weighted": "nameable",
+  "model_free_named": [
+   0,
+   80
+  ],
+  "fair_named": null,
+  "ceiling_visible": {
+   "model-free": [
+    19,
+    40,
+    14,
+    40
+   ]
+  },
+  "best_share": 0.0,
+  "verdict": "missed; DISAGREES: the budget says the information is there",
+  "verdict_range_weighted": "missed; DISAGREES: the budget says the information is there",
+  "not_measured": "tool_failure: not in the record"
+ },
+ {
+  "scenario": "S8-01",
+  "cell": "B/A",
+  "all_else_known": 45.23558890300163,
+  "nuisance_aware": 17.759565309123424,
+  "class": "nameable",
+  "range_weighted": 23.28966791707611,
+  "class_range_weighted": "nameable",
+  "model_free_named": [
+   0,
+   80
+  ],
+  "fair_named": null,
+  "ceiling_visible": {
+   "model-free": [
+    9,
+    40,
+    10,
+    40
+   ]
+  },
+  "best_share": 0.0,
+  "verdict": "missed; DISAGREES: the budget says the information is there",
+  "verdict_range_weighted": "missed; DISAGREES: the budget says the information is there",
+  "not_measured": "tool_failure: not in the record"
+ }
+]

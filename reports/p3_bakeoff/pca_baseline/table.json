@@ -1,0 +1,514 @@
+{
+ "settings": {
+  "variance": 0.8,
+  "smooth_d": 7,
+  "feeds": true,
+  "kind": "peak"
+ },
+ "sets": [
+  "final",
+  "final2"
+ ],
+ "cells": {
+  "B/B": {
+   "by_scenario": {
+    "S0-01": {
+     "runs": 80,
+     "flagged": 0,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S1-01": {
+     "runs": 80,
+     "flagged": 0,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S2-01": {
+     "runs": 80,
+     "flagged": 0,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S2-02": {
+     "runs": 80,
+     "flagged": 0,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S2-03": {
+     "runs": 80,
+     "flagged": 0,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S3-01": {
+     "runs": 80,
+     "flagged": 0,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S3-02": {
+     "runs": 80,
+     "flagged": 0,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S3-03": {
+     "runs": 80,
+     "flagged": 0,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S4-01": {
+     "runs": 80,
+     "flagged": 0,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S4-02": {
+     "runs": 79,
+     "flagged": 0,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S5-02": {
+     "runs": 80,
+     "flagged": 0,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S6-02": {
+     "runs": 80,
+     "flagged": 0,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S6-03": {
+     "runs": 80,
+     "flagged": 0,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S8-01": {
+     "runs": 80,
+     "flagged": 0,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    }
+   },
+   "clean_runs": 160,
+   "clean_flagged": 0,
+   "faulted_runs": 959,
+   "faulted_flagged": 0,
+   "sensor_answers": 0,
+   "sensor_right": 0,
+   "clean_sensor_answers": 0,
+   "threshold": 19.79243662166782,
+   "components": 8,
+   "variables": [
+    "sensor:alkalinity",
+    "sensor:ch4_fraction",
+    "sensor:cod_total",
+    "sensor:gas_flow",
+    "sensor:ph",
+    "sensor:tan",
+    "sensor:temperature",
+    "sensor:vfa_total",
+    "feed:fog",
+    "feed:high_strength_waste",
+    "feed:primary_sludge",
+    "feed:thickened_was"
+   ]
+  },
+  "C/B": {
+   "by_scenario": {
+    "S0-01": {
+     "runs": 80,
+     "flagged": 0,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S1-01": {
+     "runs": 80,
+     "flagged": 3,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S2-01": {
+     "runs": 80,
+     "flagged": 10,
+     "sensor_answers": 9,
+     "sensor_right": 9,
+     "channel_right": 9
+    },
+    "S2-02": {
+     "runs": 80,
+     "flagged": 0,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S2-03": {
+     "runs": 80,
+     "flagged": 0,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S3-01": {
+     "runs": 80,
+     "flagged": 6,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S3-02": {
+     "runs": 80,
+     "flagged": 0,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S3-03": {
+     "runs": 80,
+     "flagged": 0,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S4-01": {
+     "runs": 80,
+     "flagged": 1,
+     "sensor_answers": 1,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S4-02": {
+     "runs": 80,
+     "flagged": 0,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S5-02": {
+     "runs": 80,
+     "flagged": 0,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S6-02": {
+     "runs": 80,
+     "flagged": 0,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S6-03": {
+     "runs": 80,
+     "flagged": 0,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S8-01": {
+     "runs": 80,
+     "flagged": 0,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    }
+   },
+   "clean_runs": 160,
+   "clean_flagged": 3,
+   "faulted_runs": 960,
+   "faulted_flagged": 17,
+   "sensor_answers": 10,
+   "sensor_right": 9,
+   "clean_sensor_answers": 0,
+   "threshold": 1.263210766774489,
+   "components": 7,
+   "variables": [
+    "sensor:alkalinity",
+    "sensor:ch4_fraction",
+    "sensor:cod_total",
+    "sensor:gas_flow",
+    "sensor:ph",
+    "sensor:tan",
+    "sensor:temperature",
+    "sensor:vfa_total",
+    "feed:primary_sludge",
+    "feed:thickened_was"
+   ]
+  },
+  "B/C": {
+   "by_scenario": {
+    "S0-01": {
+     "runs": 80,
+     "flagged": 0,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S1-01": {
+     "runs": 80,
+     "flagged": 0,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S2-01": {
+     "runs": 80,
+     "flagged": 0,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S2-02": {
+     "runs": 80,
+     "flagged": 0,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S2-03": {
+     "runs": 80,
+     "flagged": 0,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S3-01": {
+     "runs": 80,
+     "flagged": 0,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S3-02": {
+     "runs": 80,
+     "flagged": 0,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S3-03": {
+     "runs": 80,
+     "flagged": 0,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S4-01": {
+     "runs": 80,
+     "flagged": 0,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S4-02": {
+     "runs": 79,
+     "flagged": 0,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S5-02": {
+     "runs": 80,
+     "flagged": 0,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S6-02": {
+     "runs": 80,
+     "flagged": 0,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S6-03": {
+     "runs": 80,
+     "flagged": 0,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S8-01": {
+     "runs": 80,
+     "flagged": 0,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    }
+   },
+   "clean_runs": 160,
+   "clean_flagged": 0,
+   "faulted_runs": 959,
+   "faulted_flagged": 0,
+   "sensor_answers": 0,
+   "sensor_right": 0,
+   "clean_sensor_answers": 0,
+   "threshold": 14.558766422629995,
+   "components": 10,
+   "variables": [
+    "sensor:alkalinity",
+    "sensor:ch4_fraction",
+    "sensor:cod_total",
+    "sensor:digestate_ts",
+    "sensor:digestate_vs",
+    "sensor:gas_flow",
+    "sensor:h2_offgas",
+    "sensor:ph",
+    "sensor:tan",
+    "sensor:temperature",
+    "sensor:vfa_ac",
+    "sensor:vfa_bu",
+    "sensor:vfa_pro",
+    "sensor:vfa_total",
+    "sensor:vfa_va",
+    "feed:fog",
+    "feed:high_strength_waste",
+    "feed:primary_sludge",
+    "feed:thickened_was"
+   ]
+  },
+  "B/A": {
+   "by_scenario": {
+    "S0-01": {
+     "runs": 80,
+     "flagged": 3,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S1-01": {
+     "runs": 80,
+     "flagged": 1,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S2-01": {
+     "runs": 80,
+     "flagged": 80,
+     "sensor_answers": 76,
+     "sensor_right": 76,
+     "channel_right": 76
+    },
+    "S2-02": {
+     "runs": 80,
+     "flagged": 3,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S2-03": {
+     "runs": 80,
+     "flagged": 7,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S3-01": {
+     "runs": 80,
+     "flagged": 3,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S3-02": {
+     "runs": 80,
+     "flagged": 5,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S3-03": {
+     "runs": 80,
+     "flagged": 9,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S4-01": {
+     "runs": 80,
+     "flagged": 8,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S4-02": {
+     "runs": 79,
+     "flagged": 8,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S5-02": {
+     "runs": 80,
+     "flagged": 3,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S6-02": {
+     "runs": 80,
+     "flagged": 4,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S6-03": {
+     "runs": 80,
+     "flagged": 6,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    },
+    "S8-01": {
+     "runs": 80,
+     "flagged": 7,
+     "sensor_answers": 0,
+     "sensor_right": 0,
+     "channel_right": 0
+    }
+   },
+   "clean_runs": 160,
+   "clean_flagged": 4,
+   "faulted_runs": 959,
+   "faulted_flagged": 143,
+   "sensor_answers": 76,
+   "sensor_right": 76,
+   "clean_sensor_answers": 0,
+   "threshold": 1.3888025909142654,
+   "components": 5,
+   "variables": [
+    "sensor:gas_flow",
+    "sensor:ph",
+    "sensor:temperature",
+    "feed:fog",
+    "feed:high_strength_waste",
+    "feed:primary_sludge",
+    "feed:thickened_was"
+   ]
+  }
+ }
+}

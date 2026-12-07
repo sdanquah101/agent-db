@@ -41,6 +41,18 @@ llm = [
     "anthropic>=1.0",
 ]
 
+# The P3 bake-off's fast stand-in (scripts/p3_bakeoff/fastsim.py): a compiled right-hand
+# side. Optional: its tests skip without it and nothing under sim/, tools/ or workflows/
+# imports it.
+fast = [
+    "numba>=0.61",
+]
+# Reading the ILRI workbook (anchor/ingest_ilri.py). Optional: the readings it holds are
+# committed as anchor/derived/ilri-digester-readings.csv, which needs no reader.
+anchor = [
+    "openpyxl>=3.1",
+]
+
 [tool.setuptools]
 packages = [
     "anchor",

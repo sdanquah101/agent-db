@@ -1,0 +1,1479 @@
+{
+ "dev_tag": "dev",
+ "test_tag": "variant",
+ "families": [
+  "methods 1-3"
+ ],
+ "margin": 1.75,
+ "cells": {
+  "B/B": {
+   "n_clean": 0,
+   "n_faulted": 180,
+   "threshold": 1.7674591191445965,
+   "margin": 1.75,
+   "bound": 0.024691358024691357,
+   "n_statistics": 9,
+   "statistics": [
+    "influent.ts_trend:fog",
+    "sensor.flat:ch4_fraction",
+    "sensor.missing_clustered",
+    "sensor.saw:ph",
+    "sensor.sawc:ph",
+    "sensor.vph_level",
+    "sensor.vph_spread",
+    "sensor.vph_step",
+    "structural.level:cod_total"
+   ],
+   "clean_named": 0,
+   "clean_above_threshold": 0,
+   "faulted_named": 27,
+   "faulted_right": 26,
+   "precision": 0.9629629629629629,
+   "coverage": 0.14444444444444443,
+   "by_scenario": {
+    "S2-01v": {
+     "truth": "sensor",
+     "runs": 20,
+     "right": 9,
+     "wrong": 0,
+     "abstain": 11,
+     "band": 6,
+     "second": 0,
+     "named": {
+      "sensor": 9
+     }
+    },
+    "S2-02v": {
+     "truth": "sensor",
+     "runs": 20,
+     "right": 16,
+     "wrong": 0,
+     "abstain": 4,
+     "band": 4,
+     "second": 0,
+     "named": {
+      "sensor": 16
+     }
+    },
+    "S2-03v": {
+     "truth": "sensor",
+     "runs": 20,
+     "right": 1,
+     "wrong": 0,
+     "abstain": 19,
+     "band": 2,
+     "second": 0,
+     "named": {
+      "sensor": 1
+     }
+    },
+    "S3-01v": {
+     "truth": "influent",
+     "runs": 20,
+     "right": 0,
+     "wrong": 0,
+     "abstain": 20,
+     "band": 1,
+     "second": 0,
+     "named": {}
+    },
+    "S3-02v": {
+     "truth": "influent",
+     "runs": 20,
+     "right": 0,
+     "wrong": 0,
+     "abstain": 20,
+     "band": 1,
+     "second": 0,
+     "named": {}
+    },
+    "S3-03v": {
+     "truth": "influent",
+     "runs": 20,
+     "right": 0,
+     "wrong": 0,
+     "abstain": 20,
+     "band": 4,
+     "second": 0,
+     "named": {}
+    },
+    "S4-01v": {
+     "truth": "initial_state",
+     "runs": 20,
+     "right": 0,
+     "wrong": 0,
+     "abstain": 20,
+     "band": 2,
+     "second": 0,
+     "named": {}
+    },
+    "S5-02v": {
+     "truth": "parameter",
+     "runs": 20,
+     "right": 0,
+     "wrong": 1,
+     "abstain": 19,
+     "band": 0,
+     "second": 0,
+     "named": {
+      "sensor": 1
+     }
+    },
+    "S6-03v": {
+     "truth": "structural",
+     "runs": 20,
+     "right": 0,
+     "wrong": 0,
+     "abstain": 20,
+     "band": 1,
+     "second": 0,
+     "named": {}
+    }
+   },
+   "arbiter": {
+    "band": 21,
+    "asked": 0,
+    "named_right": 0,
+    "named_wrong": 0,
+    "cleared_right": 0,
+    "cleared_missed": 0,
+    "no_plan": 21,
+    "no_budget": 0,
+    "no_book": 0,
+    "cases": [
+     {
+      "job": "S2-01v-B-r307",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-01v-B-r308",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-01v-B-r309",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-01v-B-r312",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-01v-B-r314",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-01v-B-r316",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-02v-B-r305",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-02v-B-r306",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-02v-B-r307",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-02v-B-r314",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-03v-B-r303",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-03v-B-r312",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S3-01v-B-r306",
+      "truth": [
+       "influent"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S3-02v-B-r309",
+      "truth": [
+       "influent"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S3-03v-B-r306",
+      "truth": [
+       "influent"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S3-03v-B-r311",
+      "truth": [
+       "influent"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S3-03v-B-r315",
+      "truth": [
+       "influent"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S3-03v-B-r319",
+      "truth": [
+       "influent"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S4-01v-B-r301",
+      "truth": [
+       "initial_state"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S4-01v-B-r306",
+      "truth": [
+       "initial_state"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S6-03v-B-r304",
+      "truth": [
+       "structural"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     }
+    ],
+    "clean_books": 80
+   },
+   "seconds_per_run": 0.5447255555555556
+  },
+  "C/B": {
+   "n_clean": 0,
+   "n_faulted": 180,
+   "threshold": 1.8063831538890764,
+   "margin": 1.75,
+   "bound": 0.024691358024691357,
+   "n_statistics": 11,
+   "statistics": [
+    "influent.assay_window:thickened_was",
+    "influent.ts_trend:thickened_was",
+    "sensor.flat:ch4_fraction",
+    "sensor.missing_by_load",
+    "sensor.missing_clustered",
+    "sensor.saw:ph",
+    "sensor.sawc:ph",
+    "sensor.step:ph",
+    "sensor.vph_level",
+    "sensor.vph_spread",
+    "structural.yield_level"
+   ],
+   "clean_named": 0,
+   "clean_above_threshold": 0,
+   "faulted_named": 26,
+   "faulted_right": 25,
+   "precision": 0.9615384615384616,
+   "coverage": 0.1388888888888889,
+   "by_scenario": {
+    "S2-01v": {
+     "truth": "sensor",
+     "runs": 20,
+     "right": 9,
+     "wrong": 0,
+     "abstain": 11,
+     "band": 7,
+     "second": 0,
+     "named": {
+      "sensor": 9
+     }
+    },
+    "S2-02v": {
+     "truth": "sensor",
+     "runs": 20,
+     "right": 14,
+     "wrong": 0,
+     "abstain": 6,
+     "band": 5,
+     "second": 0,
+     "named": {
+      "sensor": 14
+     }
+    },
+    "S2-03v": {
+     "truth": "sensor",
+     "runs": 20,
+     "right": 0,
+     "wrong": 0,
+     "abstain": 20,
+     "band": 0,
+     "second": 0,
+     "named": {}
+    },
+    "S3-01v": {
+     "truth": "influent",
+     "runs": 20,
+     "right": 2,
+     "wrong": 0,
+     "abstain": 18,
+     "band": 4,
+     "second": 0,
+     "named": {
+      "influent": 2
+     }
+    },
+    "S3-02v": {
+     "truth": "influent",
+     "runs": 20,
+     "right": 0,
+     "wrong": 0,
+     "abstain": 20,
+     "band": 0,
+     "second": 0,
+     "named": {}
+    },
+    "S3-03v": {
+     "truth": "influent",
+     "runs": 20,
+     "right": 0,
+     "wrong": 0,
+     "abstain": 20,
+     "band": 7,
+     "second": 0,
+     "named": {}
+    },
+    "S4-01v": {
+     "truth": "initial_state",
+     "runs": 20,
+     "right": 0,
+     "wrong": 1,
+     "abstain": 19,
+     "band": 0,
+     "second": 0,
+     "named": {
+      "sensor": 1
+     }
+    },
+    "S5-02v": {
+     "truth": "parameter",
+     "runs": 20,
+     "right": 0,
+     "wrong": 0,
+     "abstain": 20,
+     "band": 0,
+     "second": 0,
+     "named": {}
+    },
+    "S6-03v": {
+     "truth": "structural",
+     "runs": 20,
+     "right": 0,
+     "wrong": 0,
+     "abstain": 20,
+     "band": 1,
+     "second": 0,
+     "named": {}
+    }
+   },
+   "arbiter": {
+    "band": 24,
+    "asked": 1,
+    "named_right": 0,
+    "named_wrong": 0,
+    "cleared_right": 1,
+    "cleared_missed": 0,
+    "no_plan": 23,
+    "no_budget": 0,
+    "no_book": 0,
+    "cases": [
+     {
+      "job": "S2-01v-C-r306",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-01v-C-r307",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "structural",
+      "settled": "cleared",
+      "label": "none",
+      "z": -0.8730695274123041,
+      "units": 2,
+      "asked": [
+       "vfa_speciation",
+       150
+      ]
+     },
+     {
+      "job": "S2-01v-C-r309",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-01v-C-r312",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-01v-C-r315",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-01v-C-r316",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-01v-C-r319",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-02v-C-r304",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-02v-C-r309",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-02v-C-r310",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-02v-C-r313",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-02v-C-r314",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S3-01v-C-r302",
+      "truth": [
+       "influent"
+      ],
+      "suspect": "influent",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S3-01v-C-r306",
+      "truth": [
+       "influent"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S3-01v-C-r314",
+      "truth": [
+       "influent"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S3-01v-C-r319",
+      "truth": [
+       "influent"
+      ],
+      "suspect": "influent",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S3-03v-C-r300",
+      "truth": [
+       "influent"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S3-03v-C-r301",
+      "truth": [
+       "influent"
+      ],
+      "suspect": "influent",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S3-03v-C-r302",
+      "truth": [
+       "influent"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S3-03v-C-r303",
+      "truth": [
+       "influent"
+      ],
+      "suspect": "influent",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S3-03v-C-r306",
+      "truth": [
+       "influent"
+      ],
+      "suspect": "influent",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S3-03v-C-r315",
+      "truth": [
+       "influent"
+      ],
+      "suspect": "influent",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S3-03v-C-r317",
+      "truth": [
+       "influent"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S6-03v-C-r318",
+      "truth": [
+       "structural"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     }
+    ],
+    "clean_books": 80
+   },
+   "seconds_per_run": 0.5046716666666666
+  },
+  "B/C": {
+   "n_clean": 0,
+   "n_faulted": 180,
+   "threshold": 1.999945626395376,
+   "margin": 1.75,
+   "bound": 0.024691358024691357,
+   "n_statistics": 14,
+   "statistics": [
+    "influent.ts_trend:fog",
+    "initial_state.early:h2_offgas",
+    "initial_state.early:vfa_ac",
+    "sensor.flat:ch4_fraction",
+    "sensor.missing_by_load",
+    "sensor.missing_clustered",
+    "sensor.saw:ph",
+    "sensor.sawc:ph",
+    "sensor.vph_level",
+    "sensor.vph_spread",
+    "sensor.vph_step",
+    "structural.level:cod_total",
+    "structural.level:vfa_ac",
+    "structural.level:vfa_pro"
+   ],
+   "clean_named": 0,
+   "clean_above_threshold": 0,
+   "faulted_named": 36,
+   "faulted_right": 36,
+   "precision": 1.0,
+   "coverage": 0.2,
+   "by_scenario": {
+    "S2-01v": {
+     "truth": "sensor",
+     "runs": 20,
+     "right": 9,
+     "wrong": 0,
+     "abstain": 11,
+     "band": 6,
+     "second": 0,
+     "named": {
+      "sensor": 9
+     }
+    },
+    "S2-02v": {
+     "truth": "sensor",
+     "runs": 20,
+     "right": 17,
+     "wrong": 0,
+     "abstain": 3,
+     "band": 3,
+     "second": 2,
+     "named": {
+      "sensor": 17
+     }
+    },
+    "S2-03v": {
+     "truth": "sensor",
+     "runs": 20,
+     "right": 1,
+     "wrong": 0,
+     "abstain": 19,
+     "band": 1,
+     "second": 0,
+     "named": {
+      "sensor": 1
+     }
+    },
+    "S3-01v": {
+     "truth": "influent",
+     "runs": 20,
+     "right": 0,
+     "wrong": 0,
+     "abstain": 20,
+     "band": 2,
+     "second": 0,
+     "named": {}
+    },
+    "S3-02v": {
+     "truth": "influent",
+     "runs": 20,
+     "right": 0,
+     "wrong": 0,
+     "abstain": 20,
+     "band": 1,
+     "second": 0,
+     "named": {}
+    },
+    "S3-03v": {
+     "truth": "influent",
+     "runs": 20,
+     "right": 0,
+     "wrong": 0,
+     "abstain": 20,
+     "band": 2,
+     "second": 0,
+     "named": {}
+    },
+    "S4-01v": {
+     "truth": "initial_state",
+     "runs": 20,
+     "right": 0,
+     "wrong": 0,
+     "abstain": 20,
+     "band": 3,
+     "second": 0,
+     "named": {}
+    },
+    "S5-02v": {
+     "truth": "parameter",
+     "runs": 20,
+     "right": 0,
+     "wrong": 0,
+     "abstain": 20,
+     "band": 1,
+     "second": 0,
+     "named": {}
+    },
+    "S6-03v": {
+     "truth": "structural",
+     "runs": 20,
+     "right": 9,
+     "wrong": 0,
+     "abstain": 11,
+     "band": 8,
+     "second": 0,
+     "named": {
+      "structural": 9
+     }
+    }
+   },
+   "arbiter": {
+    "band": 27,
+    "asked": 12,
+    "named_right": 0,
+    "named_wrong": 0,
+    "cleared_right": 2,
+    "cleared_missed": 10,
+    "no_plan": 15,
+    "no_budget": 0,
+    "no_book": 0,
+    "cases": [
+     {
+      "job": "S2-01v-B-r304",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-01v-B-r307",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-01v-B-r308",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-01v-B-r309",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-01v-B-r312",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-01v-B-r316",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-02v-B-r305",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-02v-B-r306",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-02v-B-r307",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-03v-B-r303",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S3-01v-B-r306",
+      "truth": [
+       "influent"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S3-01v-B-r314",
+      "truth": [
+       "influent"
+      ],
+      "suspect": "structural",
+      "settled": "cleared",
+      "label": "none",
+      "z": 1.5955552970757323,
+      "units": 2,
+      "asked": [
+       "vfa_speciation",
+       150
+      ]
+     },
+     {
+      "job": "S3-02v-B-r309",
+      "truth": [
+       "influent"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S3-03v-B-r317",
+      "truth": [
+       "influent"
+      ],
+      "suspect": "structural",
+      "settled": "cleared",
+      "label": "none",
+      "z": 1.79810941605204,
+      "units": 2,
+      "asked": [
+       "vfa_speciation",
+       150
+      ]
+     },
+     {
+      "job": "S3-03v-B-r319",
+      "truth": [
+       "influent"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S4-01v-B-r304",
+      "truth": [
+       "initial_state"
+      ],
+      "suspect": "initial_state",
+      "settled": "cleared",
+      "label": "none",
+      "z": 1.5906898703921089,
+      "units": 2,
+      "asked": [
+       "vfa_speciation",
+       5
+      ]
+     },
+     {
+      "job": "S4-01v-B-r306",
+      "truth": [
+       "initial_state"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S4-01v-B-r316",
+      "truth": [
+       "initial_state"
+      ],
+      "suspect": "initial_state",
+      "settled": "cleared",
+      "label": "none",
+      "z": 3.196072494761603,
+      "units": 2,
+      "asked": [
+       "vfa_speciation",
+       5
+      ]
+     },
+     {
+      "job": "S5-02v-B-r317",
+      "truth": [
+       "parameter"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S6-03v-B-r300",
+      "truth": [
+       "structural"
+      ],
+      "suspect": "structural",
+      "settled": "cleared",
+      "label": "none",
+      "z": 0.3761139469619106,
+      "units": 2,
+      "asked": [
+       "vfa_speciation",
+       150
+      ]
+     },
+     {
+      "job": "S6-03v-B-r302",
+      "truth": [
+       "structural"
+      ],
+      "suspect": "structural",
+      "settled": "cleared",
+      "label": "none",
+      "z": 0.5876529360312006,
+      "units": 2,
+      "asked": [
+       "vfa_speciation",
+       150
+      ]
+     },
+     {
+      "job": "S6-03v-B-r303",
+      "truth": [
+       "structural"
+      ],
+      "suspect": "structural",
+      "settled": "cleared",
+      "label": "none",
+      "z": 1.377230929594783,
+      "units": 2,
+      "asked": [
+       "vfa_speciation",
+       150
+      ]
+     },
+     {
+      "job": "S6-03v-B-r310",
+      "truth": [
+       "structural"
+      ],
+      "suspect": "structural",
+      "settled": "cleared",
+      "label": "none",
+      "z": 1.8495383295562764,
+      "units": 2,
+      "asked": [
+       "vfa_speciation",
+       150
+      ]
+     },
+     {
+      "job": "S6-03v-B-r312",
+      "truth": [
+       "structural"
+      ],
+      "suspect": "structural",
+      "settled": "cleared",
+      "label": "none",
+      "z": 2.3674010140083697,
+      "units": 2,
+      "asked": [
+       "vfa_speciation",
+       150
+      ]
+     },
+     {
+      "job": "S6-03v-B-r315",
+      "truth": [
+       "structural"
+      ],
+      "suspect": "structural",
+      "settled": "cleared",
+      "label": "none",
+      "z": 1.3760171510285366,
+      "units": 2,
+      "asked": [
+       "vfa_speciation",
+       150
+      ]
+     },
+     {
+      "job": "S6-03v-B-r317",
+      "truth": [
+       "structural"
+      ],
+      "suspect": "structural",
+      "settled": "cleared",
+      "label": "none",
+      "z": 1.0968059645884536,
+      "units": 2,
+      "asked": [
+       "vfa_speciation",
+       150
+      ]
+     },
+     {
+      "job": "S6-03v-B-r318",
+      "truth": [
+       "structural"
+      ],
+      "suspect": "structural",
+      "settled": "cleared",
+      "label": "none",
+      "z": 0.4572657936256167,
+      "units": 2,
+      "asked": [
+       "vfa_speciation",
+       150
+      ]
+     }
+    ],
+    "clean_books": 80
+   },
+   "seconds_per_run": 0.6675822222222222
+  },
+  "B/A": {
+   "n_clean": 0,
+   "n_faulted": 180,
+   "threshold": 2.216864841967459,
+   "margin": 1.75,
+   "bound": 0.024691358024691357,
+   "n_statistics": 2,
+   "statistics": [
+    "influent.ts_trend:fog",
+    "sensor.saw:ph"
+   ],
+   "clean_named": 0,
+   "clean_above_threshold": 0,
+   "faulted_named": 5,
+   "faulted_right": 5,
+   "precision": 1.0,
+   "coverage": 0.027777777777777776,
+   "by_scenario": {
+    "S2-01v": {
+     "truth": "sensor",
+     "runs": 20,
+     "right": 5,
+     "wrong": 0,
+     "abstain": 15,
+     "band": 13,
+     "second": 0,
+     "named": {
+      "sensor": 5
+     }
+    },
+    "S2-02v": {
+     "truth": "sensor",
+     "runs": 20,
+     "right": 0,
+     "wrong": 0,
+     "abstain": 20,
+     "band": 0,
+     "second": 0,
+     "named": {}
+    },
+    "S2-03v": {
+     "truth": "sensor",
+     "runs": 20,
+     "right": 0,
+     "wrong": 0,
+     "abstain": 20,
+     "band": 0,
+     "second": 0,
+     "named": {}
+    },
+    "S3-01v": {
+     "truth": "influent",
+     "runs": 20,
+     "right": 0,
+     "wrong": 0,
+     "abstain": 20,
+     "band": 0,
+     "second": 0,
+     "named": {}
+    },
+    "S3-02v": {
+     "truth": "influent",
+     "runs": 20,
+     "right": 0,
+     "wrong": 0,
+     "abstain": 20,
+     "band": 0,
+     "second": 0,
+     "named": {}
+    },
+    "S3-03v": {
+     "truth": "influent",
+     "runs": 20,
+     "right": 0,
+     "wrong": 0,
+     "abstain": 20,
+     "band": 0,
+     "second": 0,
+     "named": {}
+    },
+    "S4-01v": {
+     "truth": "initial_state",
+     "runs": 20,
+     "right": 0,
+     "wrong": 0,
+     "abstain": 20,
+     "band": 0,
+     "second": 0,
+     "named": {}
+    },
+    "S5-02v": {
+     "truth": "parameter",
+     "runs": 20,
+     "right": 0,
+     "wrong": 0,
+     "abstain": 20,
+     "band": 0,
+     "second": 0,
+     "named": {}
+    },
+    "S6-03v": {
+     "truth": "structural",
+     "runs": 20,
+     "right": 0,
+     "wrong": 0,
+     "abstain": 20,
+     "band": 0,
+     "second": 0,
+     "named": {}
+    }
+   },
+   "arbiter": {
+    "band": 13,
+    "asked": 0,
+    "named_right": 0,
+    "named_wrong": 0,
+    "cleared_right": 0,
+    "cleared_missed": 0,
+    "no_plan": 13,
+    "no_budget": 0,
+    "no_book": 0,
+    "cases": [
+     {
+      "job": "S2-01v-B-r301",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-01v-B-r302",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-01v-B-r303",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-01v-B-r304",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-01v-B-r306",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-01v-B-r307",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-01v-B-r309",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-01v-B-r311",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-01v-B-r312",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-01v-B-r314",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-01v-B-r316",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-01v-B-r317",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     },
+     {
+      "job": "S2-01v-B-r319",
+      "truth": [
+       "sensor"
+      ],
+      "suspect": "sensor",
+      "settled": "no_plan",
+      "label": "none",
+      "asked": null
+     }
+    ],
+    "clean_books": 80
+   },
+   "seconds_per_run": 0.41022388888888894
+  }
+ }
+}

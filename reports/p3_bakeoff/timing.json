@@ -1,0 +1,9 @@
+{
+ "runs": 2240,
+ "sets": "final2",
+ "statistics": 120932,
+ "single_core_s": 725.4140290230025,
+ "workers": 4,
+ "pool_s": 182.49944330200015,
+ "s_per_run_single": 0.32384554867098325
+}

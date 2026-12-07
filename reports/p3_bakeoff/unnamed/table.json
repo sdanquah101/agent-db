@@ -1,0 +1,383 @@
+[
+ {
+  "scenario": "S5-02",
+  "cell": "B/B",
+  "methods": "model-free",
+  "statistic": "parameter.gas_solids_opposed",
+  "median_shift": 0.0,
+  "clean_max": 3.280304023002764,
+  "beyond": 0,
+  "runs": 40,
+  "truth": [
+   "parameter"
+  ]
+ },
+ {
+  "scenario": "S5-02",
+  "cell": "C/B",
+  "methods": "model-free",
+  "statistic": "parameter.gas_solids_opposed",
+  "median_shift": 0.06408826685550915,
+  "clean_max": 1.8288600881208816,
+  "beyond": 3,
+  "runs": 40,
+  "truth": [
+   "parameter"
+  ]
+ },
+ {
+  "scenario": "S5-02",
+  "cell": "B/C",
+  "methods": "model-free",
+  "statistic": "parameter.gas_solids_opposed",
+  "median_shift": 0.0,
+  "clean_max": 2.6845350701006354,
+  "beyond": 0,
+  "runs": 40,
+  "truth": [
+   "parameter"
+  ]
+ },
+ {
+  "scenario": "S6-02",
+  "cell": "B/B",
+  "methods": "model-free",
+  "statistic": "structural.yield_level",
+  "median_shift": 0.25897892006975154,
+  "clean_max": 1.797202961955088,
+  "beyond": 1,
+  "runs": 40,
+  "truth": [
+   "structural"
+  ]
+ },
+ {
+  "scenario": "S6-02",
+  "cell": "C/B",
+  "methods": "model-free",
+  "statistic": "structural.yield_level",
+  "median_shift": 0.2010227497125161,
+  "clean_max": 2.081520865700376,
+  "beyond": 0,
+  "runs": 40,
+  "truth": [
+   "structural"
+  ]
+ },
+ {
+  "scenario": "S6-02",
+  "cell": "B/C",
+  "methods": "model-free",
+  "statistic": "structural.yield_level",
+  "median_shift": 0.3464545551649107,
+  "clean_max": 2.3583561497932872,
+  "beyond": 1,
+  "runs": 40,
+  "truth": [
+   "structural"
+  ]
+ },
+ {
+  "scenario": "S3-02",
+  "cell": "B/B",
+  "methods": "model-free",
+  "statistic": "influent.ts_trend:fog",
+  "median_shift": 0.4844557294290806,
+  "clean_max": 2.6030931287524344,
+  "beyond": 1,
+  "runs": 40,
+  "truth": [
+   "influent"
+  ]
+ },
+ {
+  "scenario": "S3-02",
+  "cell": "C/B",
+  "methods": "model-free",
+  "statistic": "influent.feed_window:thickened_was",
+  "median_shift": 0.12567012521229345,
+  "clean_max": 2.908686228216225,
+  "beyond": 0,
+  "runs": 40,
+  "truth": [
+   "influent"
+  ]
+ },
+ {
+  "scenario": "S3-02",
+  "cell": "B/C",
+  "methods": "model-free",
+  "statistic": "influent.ts_trend:fog",
+  "median_shift": 0.4844557294290806,
+  "clean_max": 2.6030931287524344,
+  "beyond": 1,
+  "runs": 40,
+  "truth": [
+   "influent"
+  ]
+ },
+ {
+  "scenario": "S2-03",
+  "cell": "B/B",
+  "methods": "model-free",
+  "statistic": "sensor.missing_clustered",
+  "median_shift": 0.9342362593635264,
+  "clean_max": 3.003703266350298,
+  "beyond": 0,
+  "runs": 40,
+  "truth": [
+   "sensor"
+  ]
+ },
+ {
+  "scenario": "S8-01",
+  "cell": "B/B",
+  "methods": "model-free",
+  "statistic": "sensor.gas_step",
+  "median_shift": 0.6188095098492903,
+  "clean_max": 3.152685085744528,
+  "beyond": 0,
+  "runs": 40,
+  "truth": [
+   "sensor"
+  ]
+ },
+ {
+  "scenario": "S2-03",
+  "cell": "B/C",
+  "methods": "model-free",
+  "statistic": "sensor.saw:ph",
+  "median_shift": 0.8226501016880865,
+  "clean_max": 3.760853829592382,
+  "beyond": 3,
+  "runs": 40,
+  "truth": [
+   "sensor"
+  ]
+ },
+ {
+  "scenario": "S8-01",
+  "cell": "B/C",
+  "methods": "model-free",
+  "statistic": "sensor.gas_step_alone",
+  "median_shift": 0.659136725104674,
+  "clean_max": 1.8532399112175328,
+  "beyond": 5,
+  "runs": 40,
+  "truth": [
+   "sensor"
+  ]
+ },
+ {
+  "scenario": "S3-03",
+  "cell": "B/B",
+  "methods": "model-free",
+  "statistic": "influent.ts_trend:fog",
+  "median_shift": 2.5342425300471123,
+  "clean_max": 2.6030931287524344,
+  "beyond": 19,
+  "runs": 40,
+  "truth": [
+   "influent"
+  ]
+ },
+ {
+  "scenario": "S3-03",
+  "cell": "C/B",
+  "methods": "model-free",
+  "statistic": "influent.ts_trend:thickened_was",
+  "median_shift": 4.357228911758125,
+  "clean_max": 2.229474069760804,
+  "beyond": 36,
+  "runs": 40,
+  "truth": [
+   "influent"
+  ]
+ },
+ {
+  "scenario": "S4-02",
+  "cell": "B/B",
+  "methods": "model-free",
+  "statistic": "sensor.missing_clustered",
+  "median_shift": 4.048799775723083,
+  "clean_max": 3.003703266350298,
+  "beyond": 32,
+  "runs": 40,
+  "truth": [
+   "initial_state",
+   "sensor"
+  ]
+ },
+ {
+  "scenario": "S4-02",
+  "cell": "C/B",
+  "methods": "model-free",
+  "statistic": "sensor.missing_clustered",
+  "median_shift": 4.4615518259969456,
+  "clean_max": 3.287895152925658,
+  "beyond": 37,
+  "runs": 40,
+  "truth": [
+   "initial_state",
+   "sensor"
+  ]
+ },
+ {
+  "scenario": "S5-02",
+  "cell": "B/B",
+  "methods": "with fair twins",
+  "statistic": "parameter.gas_solids_opposed",
+  "median_shift": 0.0,
+  "clean_max": 3.280304023002764,
+  "beyond": 0,
+  "runs": 40,
+  "truth": [
+   "parameter"
+  ]
+ },
+ {
+  "scenario": "S5-02",
+  "cell": "C/B",
+  "methods": "with fair twins",
+  "statistic": "parameter.sig_hydrolysis",
+  "median_shift": 0.13136983282092388,
+  "clean_max": 4.379253483078353,
+  "beyond": 2,
+  "runs": 40,
+  "truth": [
+   "parameter"
+  ]
+ },
+ {
+  "scenario": "S6-02",
+  "cell": "B/B",
+  "methods": "with fair twins",
+  "statistic": "structural.twin_flow_slope",
+  "median_shift": 0.472425821935324,
+  "clean_max": 3.1778364125983574,
+  "beyond": 1,
+  "runs": 40,
+  "truth": [
+   "structural"
+  ]
+ },
+ {
+  "scenario": "S6-02",
+  "cell": "C/B",
+  "methods": "with fair twins",
+  "statistic": "structural.twin_flow_slope",
+  "median_shift": 0.48102791974926085,
+  "clean_max": 4.238480078554365,
+  "beyond": 0,
+  "runs": 40,
+  "truth": [
+   "structural"
+  ]
+ },
+ {
+  "scenario": "S3-02",
+  "cell": "B/B",
+  "methods": "with fair twins",
+  "statistic": "influent.ts_trend:fog",
+  "median_shift": 0.4844557294290806,
+  "clean_max": 2.6030931287524344,
+  "beyond": 1,
+  "runs": 40,
+  "truth": [
+   "influent"
+  ]
+ },
+ {
+  "scenario": "S3-02",
+  "cell": "C/B",
+  "methods": "with fair twins",
+  "statistic": "influent.sig_unrecorded",
+  "median_shift": 0.28178221802444514,
+  "clean_max": 2.8532130674379825,
+  "beyond": 2,
+  "runs": 40,
+  "truth": [
+   "influent"
+  ]
+ },
+ {
+  "scenario": "S2-03",
+  "cell": "B/B",
+  "methods": "with fair twins",
+  "statistic": "sensor.sig_step:gas_flow",
+  "median_shift": 1.4114971774934744,
+  "clean_max": 3.9666834181135244,
+  "beyond": 3,
+  "runs": 40,
+  "truth": [
+   "sensor"
+  ]
+ },
+ {
+  "scenario": "S8-01",
+  "cell": "B/B",
+  "methods": "with fair twins",
+  "statistic": "sensor.twin_gas_step_alone",
+  "median_shift": 1.1172145253322228,
+  "clean_max": 2.9934475117306656,
+  "beyond": 2,
+  "runs": 40,
+  "truth": [
+   "sensor"
+  ]
+ },
+ {
+  "scenario": "S3-03",
+  "cell": "B/B",
+  "methods": "with fair twins",
+  "statistic": "influent.ts_trend:fog",
+  "median_shift": 2.5342425300471123,
+  "clean_max": 2.6030931287524344,
+  "beyond": 19,
+  "runs": 40,
+  "truth": [
+   "influent"
+  ]
+ },
+ {
+  "scenario": "S3-03",
+  "cell": "C/B",
+  "methods": "with fair twins",
+  "statistic": "influent.ts_trend:thickened_was",
+  "median_shift": 4.357228911758125,
+  "clean_max": 2.229474069760804,
+  "beyond": 36,
+  "runs": 40,
+  "truth": [
+   "influent"
+  ]
+ },
+ {
+  "scenario": "S4-02",
+  "cell": "B/B",
+  "methods": "with fair twins",
+  "statistic": "sensor.missing_clustered",
+  "median_shift": 4.048799775723083,
+  "clean_max": 3.003703266350298,
+  "beyond": 32,
+  "runs": 40,
+  "truth": [
+   "initial_state",
+   "sensor"
+  ]
+ },
+ {
+  "scenario": "S4-02",
+  "cell": "C/B",
+  "methods": "with fair twins",
+  "statistic": "sensor.missing_clustered",
+  "median_shift": 4.4615518259969456,
+  "clean_max": 3.287895152925658,
+  "beyond": 37,
+  "runs": 40,
+  "truth": [
+   "initial_state",
+   "sensor"
+  ]
+ }
+]
