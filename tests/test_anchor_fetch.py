@@ -10,6 +10,8 @@ import datetime as dt
 import hashlib
 import http.server
 import json
+import shutil
+import subprocess
 import threading
 from pathlib import Path
 
@@ -56,13 +58,25 @@ DERIVED_PARENTS = {
 }
 
 
+def _tracked() -> list[str] | None:
+    """Paths under ``anchor/`` in the git index, or ``None`` outside a git checkout."""
+    if shutil.which("git") is None or not (REPO_ROOT / ".git").exists():
+        return None
+    out = subprocess.run(["git", "ls-files", "--", "anchor"], cwd=REPO_ROOT, check=True,
+                         capture_output=True, text=True)  # fmt: skip
+    return out.stdout.splitlines()
+
+
 def _no_derivatives_violations(
-    manifest: Manifest, derived: dict[str, str], gitignore: str
+    manifest: Manifest, derived: dict[str, str], gitignore: str, tracked: list[str] = ()
 ) -> list[str]:
     """Committed material of a dataset whose licence forbids sharing adapted material.
 
-    ``anchor/raw/**`` is git-ignored, so a raw file is committed only through a ``!``
-    exception line in ``.gitignore``; a derived file is committed by existing.
+    Three ways in are checked: a derived table (a file under ``anchor/derived/`` whose
+    declared parent is such a dataset), a ``!`` exception line in ``.gitignore`` that
+    un-ignores its raw folder, and a path in the git index under its raw folder (which
+    is how a file added with ``git add -f`` or through a wildcard exception shows up).
+    Text copied into a document or a test is outside what a check like this can see.
     """
     closed = {d.id for d in manifest.datasets if d.licence.no_derivatives}
     known = {d.id for d in manifest.datasets}
@@ -73,6 +87,8 @@ def _no_derivatives_violations(
     for line in gitignore.splitlines():
         if line.startswith("!anchor/raw/"):
             found += [f".gitignore commits {line[1:]}" for i in closed if f"/{i}/" in line + "/"]
+    found += [f"git tracks {path}" for path in tracked
+              if any(path.startswith(f"anchor/raw/{i}/") for i in closed)]  # fmt: skip
     return found
 
 
@@ -82,7 +98,10 @@ def test_nothing_is_committed_from_a_no_derivatives_dataset():
     on_disk = {p.name for p in (REPO_ROOT / "anchor" / "derived").iterdir()}
     assert on_disk == set(DERIVED_PARENTS), "declare every derived file's parent dataset"
     gitignore = (REPO_ROOT / ".gitignore").read_text(encoding="utf-8")
-    assert _no_derivatives_violations(manifest, DERIVED_PARENTS, gitignore) == []
+    tracked = _tracked()
+    if tracked is not None:  # a git checkout, as in CI: the index is the authority
+        assert {Path(p).name for p in tracked if p.startswith("anchor/derived/")} == on_disk
+    assert _no_derivatives_violations(manifest, DERIVED_PARENTS, gitignore, tracked or []) == []
 
 
 def test_the_no_derivatives_check_can_fail():
@@ -97,6 +116,10 @@ def test_the_no_derivatives_check_can_fail():
     line = f"!anchor/raw/{closed}/sensor_ad_pilot_merged.csv"
     found = _no_derivatives_violations(manifest, {}, gitignore + "\n" + line + "\n")
     assert found == [f".gitignore commits {line[1:]}"]
+    # a raw file of it in the git index, however it got there
+    path = f"anchor/raw/{closed}/sensor_ad_pilot_merged.csv"
+    found = _no_derivatives_violations(manifest, {}, gitignore, [path, "anchor/fetch.py"])
+    assert found == [f"git tracks {path}"]
     # a derived file nobody declared a parent for
     found = _no_derivatives_violations(manifest, {"orphan.csv": "no-such-dataset"}, gitignore)
     assert found == ["derived file orphan.csv has no known parent"]
@@ -108,9 +131,11 @@ def test_the_no_derivatives_check_can_fail():
     closed_manifest = manifest.model_copy(
         update={"datasets": [relicensed if d is muscatine else d for d in manifest.datasets]}
     )
-    found = _no_derivatives_violations(closed_manifest, DERIVED_PARENTS, gitignore)
+    tracked = ["anchor/raw/iowa-muscatine-wrrf/LABS-raw.csv", "anchor/derived/ATTRIBUTION.md"]
+    found = _no_derivatives_violations(closed_manifest, DERIVED_PARENTS, gitignore, tracked)
     assert len([f for f in found if f.startswith("derived file")]) == 3
     assert len([f for f in found if f.startswith(".gitignore commits")]) == 5
+    assert [f for f in found if f.startswith("git tracks")] == [f"git tracks {tracked[0]}"]
 
 
 def test_no_simulated_data_is_anchored():

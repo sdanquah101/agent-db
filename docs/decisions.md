@@ -10589,7 +10589,7 @@ committed. The manifest lists the files with their checksums, `python -m anchor.
 downloads them from Harvard, and the reader converts units in memory and writes nothing.
 The manifest's licence record gains two fields, `non_commercial` and `no_derivatives`;
 `tests/test_anchor_fetch.py` refuses any committed raw or derived file of a
-`no_derivatives` dataset, and requires every file under `anchor/derived/` to declare the
+`no_derivatives` dataset (by the `.gitignore` exceptions and by the git index), and requires every file under `anchor/derived/` to declare the
 dataset it was made from. The test has a negative control. Consequence for the thesis:
 numbers and figures computed from the Harvard record can be published; the converted
 record cannot be redistributed, and a reader of the paper re-creates it with one command.
@@ -10605,11 +10605,26 @@ record cannot be redistributed, and a reader of the paper re-creates it with one
 - The lab reactor is not counted as a plant.
 
 **Stated rather than repaired** (the readers' docstrings carry the detail): gas reference
-conditions are not given in either record; in the Harvard full-scale file the column
-labelled methane exceeds the biogas column from July 2021 and is not read as methane, and
-pH exists on 67 of 326 days; parts of the Harvard pilot file hold values impossible under
-their labels and are not ingested; the lab reactor's series are preprocessed by the
-providers and its gas flow is missing on a third of the minutes.
+conditions are not given in either record; the Harvard full-scale record changes its
+operation and reporting on 2021-07-01, after which its two gas columns contradict each
+other, so neither is read as methane and the gas record is not one comparable series; pH
+exists there on 67 of 326 days; parts of the Harvard pilot file, its alkalinity included,
+hold values impossible under their labels and are not ingested; the lab reactor's series
+are preprocessed by the providers, its gas flow is missing on a third of the minutes, and
+its influent concentrations are the providers' model inputs (10 distinct compositions),
+not a measurement of each feeding.
+
+**Review.** The coordinator wrote this change, so an independent reader was asked to check
+it against the raw files before it was pushed. It found: a mislabelled pilot column
+(digester 1 alkalinity in 2019) that the first version ingested; the claim that "the
+methane column changes meaning" overstated, since the biogas column steps at the same
+date; operator comments quoted verbatim in a document and a test, against the intent of
+the licence handling; conversion tests that left nine mappings unchecked; and committed
+tables guarded in CI only by a round trip. All five are corrected in the version pushed:
+the column is dropped, the claim is restated with the evidence for both columns, the
+quotations are removed, every field mapping is asserted on a made-up file, and the
+tables' text is pinned by checksum. One limit stands: the tests of the real Harvard
+record run only where the files have been fetched, which CI does not do.
 
 **Alternatives rejected.**
 

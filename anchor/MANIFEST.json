@@ -141,7 +141,7 @@
         "no_derivatives": true
       },
       "scale": "full",
-      "plant": "A municipal wastewater treatment facility that provided the data anonymously. Full-scale study: one digester at 38.5 to 38.9 C, fed continuously with primary sludge, thickened waste activated sludge and a FOG / food-waste slurry; the working volume is not stated (detention time times total feed flow is 0.976 to 1.127 million gallons, median 0.978, about 3,700 m3). Pilot study: two digesters (PD1, PD2) fed once a day with primary sludge, TWAS, FOG and food waste; volumes not stated.",
+      "plant": "A municipal wastewater treatment facility that provided the data anonymously. Full-scale study: one digester at 38.5 to 38.9 C, fed continuously with primary sludge, thickened waste activated sludge and a FOG / food-waste slurry; the working volume is not stated (detention time times total feed flow is about 1.125 million gallons, 4,260 m3, in June 2021 and about 0.977 million gallons, 3,700 m3, from July 2021, when the feed and the reporting also change). Pilot study: two digesters (PD1, PD2) fed once a day with primary sludge, TWAS, FOG and food waste; volumes not stated.",
       "period": "Full-scale: 2021-03-12 to 2022-01-31, 326 consecutive days. Pilot: 2019-10-17 to 2020-08-31, 309 rows (four gaps of 2 to 6 days).",
       "resolution": "Daily. US customary units (cubic feet, million gallons, gallons; deg F in the pilot file, deg C in the full-scale file); the reference conditions of the gas volumes are not stated. Many laboratory columns are sparse: in the full-scale file pH is present on 67 of 326 days, volatile acids on 213, alkalinity on 129, biogas on 318. Each file also carries the daily mean of a bioelectric 'carbon consumption rate' sensor whose unit is not stated.",
       "citation": "Mastin, N., Cath, T. Y. and Hering, A. S. Anaerobic Digester Data. Harvard Dataverse, V2 (2023). https://doi.org/10.7910/DVN/VNZLYP",
@@ -153,7 +153,7 @@
           "size_bytes": 81648,
           "download_date": "2026-12-07",
           "kind": "measured",
-          "description": "Full-scale study, 326 daily rows and 47 data columns: feed flows and solids of primary sludge, TWAS and FOG slurry, biogas, digester temperature, detention time, pH, alkalinity, volatile acids, digester solids, and two daily sensor means."
+          "description": "Full-scale study, 326 daily rows and 47 data columns: feed flows and solids of primary sludge, TWAS, FOG slurry and waste-provider deliveries, biogas, digester temperature, detention time, pH, alkalinity, volatile acids, digester solids, and two daily sensor means."
         },
         {
           "filename": "sensor_ad_full_scale_wwc_ccr.csv",
@@ -180,7 +180,7 @@
           "size_bytes": 15981,
           "download_date": "2026-12-07",
           "kind": "measured",
-          "description": "The provider's R documentation: one line per column with its unit, for all three tables."
+          "description": "The provider's R documentation: one line per column, most with a unit, for the three tables (a few columns of the files have no entry)."
         },
         {
           "filename": "full_scale_diagram.pdf",
@@ -217,7 +217,7 @@
       "scale": "lab",
       "plant": "A 15 L lab-scale reactor (12 L liquid, 3 L gas volume) fed once a day with maize silage and cattle manure (80/20 by contribution to the organic loading rate) at 3 kg VS/(m3 d). The file does not state the temperature; the associated preprint (arXiv:2610.19098) describes mesophilic operation at 40 C.",
       "period": "65 days. The file gives its reference time as 2022-06-01T00:01 (Central European Summer Time) and three phases: initialisation 2022-06-01 to 2022-06-20, auto-validation to 2022-07-15, cross-validation to 2022-08-05.",
-      "resolution": "Online on a 1-minute grid (93,600 rows): dry biogas production in m3/d 'at norm conditions' (temperature and pressure not stated), partial pressures of methane and carbon dioxide in bar, and pH; a value is missing where no sensor data were recorded (gas flow 34% of rows, gas composition 8%, pH 7%). Offline: 104 acetic-acid-equivalent and 10 ammonium-nitrogen samples in kg/m3. Feed: 63 feedings (mass in kg, basis not stated) each with the 14 influent concentrations of the ADM1-R3 states in kg/m3. The provider preprocessed the series (outlier removal and missing-data handling).",
+      "resolution": "Online on a 1-minute grid (93,600 rows): dry biogas production in m3/d 'at norm conditions' (temperature and pressure not stated), partial pressures of methane and carbon dioxide in bar, and pH; a value is missing where no sensor data were recorded (gas flow 34% of rows, gas composition 8%, pH 7%). Offline: 104 acetic-acid-equivalent and 10 ammonium-nitrogen samples in kg/m3. Feed: 63 feedings (mass in kg, basis not stated) each with the 14 influent concentrations of the ADM1-R3 states in kg/m3 as the providers derived them from their substrate characterisation (10 distinct compositions; five states vary). The provider preprocessed the series (outlier removal and missing-data handling).",
       "citation": "Hellmann, S., Delory, F. S., Lerch, L., Benndorf, A. and Weinrich, S. (2026). Dynamic operation dataset of anaerobic digestion reactor with intensive offline sampling (v2). Zenodo. https://doi.org/10.5281/zenodo.23730272. Described in Hellmann et al. (2026), arXiv:2610.19098.",
       "files": [
         {

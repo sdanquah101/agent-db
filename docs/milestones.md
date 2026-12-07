@@ -5018,9 +5018,14 @@ Offline throughout; no model call.
 - **Licence.** Harvard is CC BY-NC-ND 4.0: nothing of it is committed, it is read in place,
   and a test with a negative control keeps it so (decisions entry of this date). The lab
   reactor is CC BY 4.0: three derived tables under `anchor/derived/`.
-- **Found while reading.** In the Harvard full-scale file the column labelled methane is
-  0.65 to 0.9 of biogas until June 2021 and 1.1 to 1.5 times biogas from July 2021: a
-  dated step in a real gas record. Parts of the pilot file are mislabelled and not ingested.
+- **Found while reading.** The Harvard full-scale record changes on 2021-07-01: feed,
+  implied volume and reporting all step, and from then on the column labelled methane is
+  above the biogas column on 204 of 207 days. Which gas column changed meaning cannot be
+  told from the file; neither is read as methane. Parts of the pilot file are mislabelled
+  and not ingested. The lab reactor's influent concentrations are the providers' model
+  inputs (10 distinct compositions), not a measurement of each feeding.
+- **Reviewed** by an independent reader before the push; its five findings are corrected
+  (decisions entry of this date).
 - **Not done, on purpose.** Nothing was scored on either record. Their split into history,
   development and exam days must be fixed before anything is.
 - **Blocked.** Nothing.

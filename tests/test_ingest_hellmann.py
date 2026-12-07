@@ -6,7 +6,8 @@ file laid out differently from what it expects.
 
 from __future__ import annotations
 
-import datetime as dt
+import gzip
+import hashlib
 import itertools
 import math
 from pathlib import Path
@@ -65,11 +66,46 @@ def test_tables_read_back_to_the_same_numbers(tmp_path: Path):
     assert not _same(filled, record)
 
 
+def _content(path: Path) -> bytes:
+    """A table's text; the gzip container is opened, since its bytes depend on the zlib build."""
+    data = path.read_bytes()
+    return gzip.decompress(data) if path.suffix == ".gz" else data
+
+
+CONTENT_SHA256 = {
+    "hellmann-lab-reactor-online.csv.gz": (
+        "bbd4dbda81e39f4b6fcb97cc453bf6af5611a5bed9782d61cdc7b7c968982035"
+    ),
+    "hellmann-lab-reactor-feed.csv": (
+        "bf20408bd1aad860dcad10fde8b6e28bc983006cafa0d966f01f62551146caa0"
+    ),
+    "hellmann-lab-reactor-offline.csv": (
+        "60741d8c0b73b8a32d7b02735a2d042833301d51f76f6e856851f20ec610e16f"
+    ),
+}
+"""SHA-256 of each committed table's text, as written from the provider's file on
+2026-12-07 (the file's own SHA-256 is in the manifest). CI does not have the provider's
+file, so this is what stands between a committed table and an edit made by hand."""
+
+
+def test_committed_tables_have_not_been_edited():
+    for path in (ih.ONLINE_FILE, ih.FEED_FILE, ih.OFFLINE_FILE):
+        assert hashlib.sha256(_content(path)).hexdigest() == CONTENT_SHA256[path.name], path.name
+
+
 def test_committed_tables_are_what_the_writer_produces(tmp_path: Path):
-    """Byte for byte: nobody edited a committed table by hand, and the gzip is reproducible."""
+    """Reading the committed tables and writing them again gives the same text."""
     committed = (ih.ONLINE_FILE, ih.FEED_FILE, ih.OFFLINE_FILE)
     for written, original in zip(_write(ih.load(), tmp_path), committed, strict=True):
-        assert written.read_bytes() == original.read_bytes(), original.name
+        assert _content(written) == _content(original), original.name
+
+
+def test_the_gzip_container_carries_no_timestamp_or_name(tmp_path: Path):
+    """What makes the committed archive reproducible on one zlib build: a fixed header."""
+    online, _, _ = _write(_record(), tmp_path)
+    header = online.read_bytes()[:10]
+    assert header[:4] == b"\x1f\x8b\x08\x00", "no optional fields (no stored file name)"
+    assert header[4:8] == b"\x00\x00\x00\x00", "modification time is zero"
 
 
 def test_committed_record_is_what_the_notes_say():
@@ -93,6 +129,11 @@ def test_committed_record_is_what_the_notes_say():
     assert times == sorted(times) and times[0] > 0 and times[-1] < 65
     assert all(0.1 < f.mass_kg < 0.7 for f in record.feedings)
     assert all(tuple(f.influent_kg_per_m3) == ih.INFLUENT_STATES for f in record.feedings)
+    # model inputs per substrate batch, not a measurement of each feeding
+    assert len({tuple(f.influent_kg_per_m3.values()) for f in record.feedings}) == 10
+    varying = [s for s in ih.INFLUENT_STATES
+               if len({f.influent_kg_per_m3[s] for f in record.feedings}) > 1]  # fmt: skip
+    assert varying == ["S_ac", "S_IN", "X_ch", "X_pr", "X_li"]
 
     count = {a: sum(s.analyte == a for s in record.offline) for a in ih.ANALYTES}
     assert count == {"acetic_acid_equivalent": 104, "ammonium_nitrogen": 10}
@@ -112,6 +153,21 @@ def test_phases_cover_the_record_without_gaps():
 # --------------------------------------------------------------------------- #
 
 
+UNITS = {
+    "online/time": "d", "online/gasflow": "m^3/d", "online/methane": "bar",
+    "online/co2": "bar", "online/ph": "-", "feed/time": "d", "feed/mass": "kg",
+    "feed/influent_concentrations": "kg/m^3 (same as corresponding states)",
+    "offline/AC/time": "d", "offline/AC/data": "kg/m^3",
+    "offline/NH4_N/time": "d", "offline/NH4_N/data": "kg/m^3",
+}  # fmt: skip
+"""The provider's ``unit`` attributes, written out here and not taken from the module."""
+PHASE_DATES = {
+    "T_init_start": "2022-06-01T00:00:00", "T_init_end": "2022-06-20T00:00:00",
+    "T_auto_start": "2022-06-20T00:00:00", "T_auto_end": "2022-07-15T00:00:00",
+    "T_cross_start": "2022-07-15T00:00:00", "T_cross_end": "2022-08-05T00:00:00",
+}  # fmt: skip
+
+
 def _h5(
     path: Path,
     *,
@@ -119,24 +175,40 @@ def _h5(
     step: float = 1 / 1440,
     states: tuple[str, ...] = ih.INFLUENT_STATES,
     short: str | None = None,
+    unit: tuple[str, str] | None = None,
+    phase: tuple[str, str] | None = None,
 ) -> Path:
-    """A tiny file in the provider's layout, with made-up numbers and switchable defects."""
+    """A tiny file in the provider's layout, with made-up numbers and switchable defects.
+
+    ``short`` names a dataset written one value short; ``unit`` and ``phase`` replace one
+    unit attribute or one phase date.
+    """
     h5py = pytest.importorskip("h5py")
     n = 4
+
+    def length(name: str, full: int) -> int:
+        return full - 1 if name == short else full
+
     with h5py.File(path, "w") as h:
-        h.create_group("metadata").attrs["T_ref"] = np.array([t_ref], dtype=object)
+        meta = h.create_group("metadata")
+        meta.attrs["T_ref"] = np.array([t_ref], dtype=object)
+        for name, value in (PHASE_DATES | dict([phase] if phase else [])).items():
+            meta.attrs[name] = np.array([value], dtype=object)
         h["online/time"] = (np.arange(n) * step).reshape(1, n)
         for k, name in enumerate(ih.ONLINE_CHANNELS.values()):
-            values = np.full(n - 1 if name == short else n, 0.5 + k)
+            values = np.full(length(f"online/{name}", n), 0.5 + k)
             values[0] = math.nan
             h[f"online/{name}"] = values.reshape(1, -1)
         h["feed/time"] = np.array([[0.25, 1.25]])
-        h["feed/mass"] = np.array([[0.2, 0.3]])
+        h["feed/mass"] = np.array([[0.2, 0.3][: length("feed/mass", 2)]])
         h["feed/influent_concentrations"] = np.arange(2.0 * len(states)).reshape(len(states), 2)
         h["feed/influent_concentrations"].attrs["columns"] = np.array(states, dtype=object)
         for group, values in (("AC", [0.2, 0.4]), ("NH4_N", [1.6])):
             h[f"offline/{group}/time"] = np.arange(1.0, 1.0 + len(values)).reshape(1, -1)
-            h[f"offline/{group}/data"] = np.array([values])
+            data = values[: length(f"offline/{group}/data", len(values))]
+            h[f"offline/{group}/data"] = np.array([data])
+        for name, value in (UNITS | dict([unit] if unit else [])).items():
+            h[name].attrs["unit"] = value
     return path
 
 
@@ -161,7 +233,15 @@ def test_reader_parses_the_provider_layout(tmp_path: Path):
         ({"t_ref": "2022-06-02T00:01:00"}, "reference time"),
         ({"step": 1 / 144}, "1-minute grid"),
         ({"states": (*ih.INFLUENT_STATES[1:], ih.INFLUENT_STATES[0])}, "influent states"),
-        ({"short": "ph"}, "one value per grid row"),
+        ({"short": "online/ph"}, "one value per grid row"),
+        ({"short": "feed/mass"}, "one value per feeding"),
+        ({"short": "offline/AC/data"}, "one time per value"),
+        ({"unit": ("online/gasflow", "l/d")}, "unit of online/gasflow"),
+        ({"unit": ("online/methane", "%")}, "unit of online/methane"),
+        ({"unit": ("feed/mass", "g")}, "unit of feed/mass"),
+        ({"unit": ("offline/NH4_N/data", "g/l")}, "unit of offline/NH4_N/data"),
+        ({"phase": ("T_auto_end", "2022-07-16T00:00:00")}, "phase auto_validation"),
+        ({"phase": ("T_cross_start", "2022-07-16T00:00:00")}, "phase cross_validation"),
     ],
 )
 def test_reader_refuses_a_different_layout(tmp_path: Path, defect: dict, message: str):
@@ -172,6 +252,4 @@ def test_reader_refuses_a_different_layout(tmp_path: Path, defect: dict, message
 @pytest.mark.skipif(not ih.RAW_FILE.exists(), reason="HDF5 file not present (anchor.fetch)")
 def test_committed_tables_equal_the_provider_file():
     pytest.importorskip("h5py")
-    raw = ih.read_raw()
-    assert _same(ih.load(), raw)
-    assert dt.datetime.fromisoformat("2022-06-01T00:01:00") == ih.T_REF
+    assert _same(ih.load(), ih.read_raw())

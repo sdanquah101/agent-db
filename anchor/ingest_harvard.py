@@ -19,30 +19,42 @@ cent. Every conversion happens here with the unit in the field name (CLAUDE.md r
 
 Stated rather than repaired:
 
-* **Gas reference conditions are not given.** Both gas fields carry
-  ``gas_reference_conditions_known = False``.
-* **The full-scale column labelled "methane" changes meaning part-way and is not read as
-  methane.** From March to June 2021 "average methane produced" is 0.65 to 0.9 of
-  "average biogas produced" on all but four days; from July 2021 to the end it is 1.1 to
-  1.5 times the biogas on all but three, which methane in biogas cannot be. Over the
-  record it exceeds biogas on 208 of the 318 days that have both. The column is kept under
-  a name that says what the provider calls it,
-  :attr:`FullScaleDay.gas_labelled_methane_m3_d`, and nothing here derives a methane
-  fraction from it. (The companion column "total methane produced" starts on 2021-06-30
-  and agrees with it to within 3 per cent, so it adds nothing and is not read.)
+* **Gas reference conditions are not given** (cubic feet, with no temperature or
+  pressure). Both gas fields carry ``gas_reference_conditions_known = False``.
+* **The full-scale record changes on 2021-06-30 / 07-01, and from then on its two gas
+  columns contradict each other.** Before July 2021 the column labelled "average methane
+  produced" is 0.65 to 1.19 of "average biogas produced" and above it on 4 of 111 days.
+  From July on it is above it on 204 of 207 days (0.52 to 1.54), which methane in biogas
+  cannot be. At the same date the *biogas* column's monthly median falls by 61 per cent
+  while the methane-labelled column falls by 44 per cent, the FOG slurry flow falls to
+  under a third, detention time times feed flow switches from 1.124-1.127 to 0.976-0.979
+  million gallons, and three columns begin (total methane, slurry volatile solids, the
+  volatile-solids loading rate). The plant's operation and its reporting both changed;
+  **which gas column changed meaning cannot be told from the file.** Both are kept under
+  names that say what the provider calls them, nothing here derives a methane fraction,
+  and the gas values before and after the change are not one comparable series.
+  (The companion column "total methane produced" starts on 2021-06-30 and agrees with
+  the average column to within 3 per cent, so it is not read.)
 * **Solids percentages.** "Total solids" is read as a wet-basis mass fraction. "Volatile
-  solids" is read as a fraction *of total solids*, because every value (63 to 96 per cent)
-  exceeds the total solids of the same stream; the provider does not state the basis.
+  solids" is read as a fraction *of total solids*, because every value exceeds the total
+  solids of the same stream; the provider does not state the basis. ``slurry_VS_pct`` has
+  no entry in the provider's documentation and is read by its name.
+* **The waste-provider deliveries are not consistently part of the total.** On four days
+  the reported total feed flow exceeds the three streams by the waste-provider column's
+  0.0045 million gallons; on the other days with a delivery it does not. The two
+  waste-provider flows are kept as their own fields and the total is kept as reported.
 * **Alkalinity and volatile acids** are mg/L with no stated basis (as CaCO3, as acetic
   acid); the numbers are converted to kg/m3 and the basis is left unstated.
 * **The carbon-consumption-rate sensor columns have no stated unit**; they are kept as
   reported.
-* **Pilot feed characterisation and digester solids are not ingested.** Several of those
-  columns hold values that are impossible under their label (percentages far above 100:
-  ``food_total_solids_pct`` up to 8,720, ``PD1_VS_pct`` up to 130,900, ``PD1_TS_pct`` up
-  to 34,700), so the labels of that block cannot be trusted. The pilot record keeps what
-  agrees with its label: pH, temperature, gas, volatile acids, alkalinity, gas composition,
-  feed volumes and the operators' comments.
+* **Pilot file: feed characterisation, digester solids and alkalinity are not ingested.**
+  Several of those columns hold values that are impossible under their label: percentages
+  far above 100 in the solids columns, and a digester-1 "alkalinity" of 80 to 87 mg/L on
+  every sampled day of 2019 while digester 2 reads above 1,000 and both hold pH 7.4 to
+  7.7. The labels of that block cannot be trusted. The pilot record keeps pH,
+  temperature, gas, volatile acids, gas composition, feed volumes and the operators'
+  comments, whose values are possible under their labels throughout; that is a weaker
+  statement than "verified", and it is the only one the file supports.
 * **Whether the pilot feed volumes are per digester or for both** is not stated.
 
 Pure functions; the only I/O is :func:`load_full_scale` and :func:`load_pilot`.
@@ -96,11 +108,22 @@ class FullScaleDay(BaseModel):
     slurry_vs_kg_per_kg_ts: float | None = Field(description="Slurry volatile solids, kg/kg TS")
     temperature_K: float | None = Field(description="Digester temperature, K")
     detention_time_d: float | None = Field(description="Detention time as reported, d")
-    biogas_m3_d: float | None = Field(description="Biogas, m3/d at the meter's conditions")
+    waste_provider_1_m3_d: float | None = Field(
+        description="Waste provider 1 food waste, m3/d; not always inside the total"
+    )
+    waste_provider_2_m3_d: float | None = Field(
+        description="Waste provider 2 food waste, m3/d; not always inside the total"
+    )
+    biogas_m3_d: float | None = Field(
+        description=(
+            "The provider's 'average biogas produced' column, m3/d; reference conditions "
+            "not stated. Not one comparable series across 2021-07-01 (module docstring)."
+        )
+    )
     gas_labelled_methane_m3_d: float | None = Field(
         description=(
-            "The provider's 'average methane produced' column, m3/d at the meter's "
-            "conditions. Larger than biogas_m3_d from July 2021 on: not read as methane."
+            "The provider's 'average methane produced' column, m3/d; reference conditions "
+            "not stated. Larger than biogas_m3_d from July 2021 on: not read as methane."
         )
     )
     gas_reference_conditions_known: bool = Field(
@@ -131,23 +154,23 @@ class PilotDay(BaseModel):
     pd2_pH: float | None = Field(description="Pilot digester 2 pH, pH units")
     pd1_T_K: float | None = Field(description="Pilot digester 1 temperature, K")
     pd2_T_K: float | None = Field(description="Pilot digester 2 temperature, K")
-    pd1_gas_m3_d: float | None = Field(description="Digester 1 gas, m3/d at meter conditions")
-    pd2_gas_m3_d: float | None = Field(description="Digester 2 gas, m3/d at meter conditions")
+    pd1_gas_m3_d: float | None = Field(description="Digester 1 gas generation, m3/d")
+    pd2_gas_m3_d: float | None = Field(description="Digester 2 gas generation, m3/d")
     gas_reference_conditions_known: bool = Field(
         default=False, description="False: the provider states no T or P for the cubic feet"
     )
     pd1_volatile_acids_kg_m3: float | None = Field(description="kg/m3; basis not stated")
     pd2_volatile_acids_kg_m3: float | None = Field(description="kg/m3; basis not stated")
-    pd1_alkalinity_kg_m3: float | None = Field(description="kg/m3; basis not stated")
-    pd2_alkalinity_kg_m3: float | None = Field(description="kg/m3; basis not stated")
     pd1_ch4_fraction: float | None = Field(description="Methane in the gas, as a fraction")
     pd2_ch4_fraction: float | None = Field(description="Methane in the gas, as a fraction")
     pd1_co2_fraction: float | None = Field(description="Carbon dioxide in the gas, fraction")
     pd2_co2_fraction: float | None = Field(description="Carbon dioxide in the gas, fraction")
-    fog_fed_m3: float | None = Field(description="FOG fed, m3/d; per digester or both unknown")
-    food_waste_fed_m3: float | None = Field(description="Food waste fed, m3/d; as above")
-    primary_sludge_fed_m3: float | None = Field(description="Primary sludge fed, m3/d")
-    twas_fed_m3: float | None = Field(description="TWAS fed, m3/d")
+    fog_fed_m3: float | None = Field(
+        description="FOG feed volume recorded for the day, m3; per digester or both unknown"
+    )
+    food_waste_fed_m3: float | None = Field(description="Food waste feed volume, m3; as above")
+    primary_sludge_fed_m3: float | None = Field(description="Primary sludge feed volume, m3")
+    twas_fed_m3: float | None = Field(description="TWAS feed volume, m3")
     pd1_comment: str | None = Field(description="Operator comment on digester 1, verbatim")
     pd2_comment: str | None = Field(description="Operator comment on digester 2, verbatim")
 
@@ -195,6 +218,12 @@ def load_full_scale(path: Path = FULL_SCALE_FILE) -> list[FullScaleDay]:
             twas_m3_d=_scaled(r["twas_flow_total_mg"], MILLION_GAL_TO_M3),
             fog_slurry_m3_d=_scaled(r["fog_slurry_flow_total_mg"], MILLION_GAL_TO_M3),
             total_feed_m3_d=_scaled(r["total_feed_flow_mgd"], MILLION_GAL_TO_M3),
+            waste_provider_1_m3_d=_scaled(
+                r["waste_provider_daily_fw_total_1_mgd"], MILLION_GAL_TO_M3
+            ),
+            waste_provider_2_m3_d=_scaled(
+                r["waste_provider_daily_fw_total_2_mgd"], MILLION_GAL_TO_M3
+            ),
             primary_ts_kg_kg=_scaled(r["primary_TS_pct"], _PCT),
             twas_ts_kg_kg=_scaled(r["twas_TS_pct"], _PCT),
             slurry_ts_kg_kg=_scaled(r["slurry_TS_pct"], _PCT),
@@ -234,8 +263,6 @@ def load_pilot(path: Path = PILOT_FILE) -> list[PilotDay]:
             pd2_gas_m3_d=_scaled(r["PD2_gas_generation_cfday"], CF_TO_M3),
             pd1_volatile_acids_kg_m3=_scaled(r["PD1_volatile_acids_mgl"], MG_PER_L_TO_KG_PER_M3),
             pd2_volatile_acids_kg_m3=_scaled(r["PD2_volatile_acids_mgl"], MG_PER_L_TO_KG_PER_M3),
-            pd1_alkalinity_kg_m3=_scaled(r["PD1_alkalinity_mgl"], MG_PER_L_TO_KG_PER_M3),
-            pd2_alkalinity_kg_m3=_scaled(r["PD2_alkalinity_mgl"], MG_PER_L_TO_KG_PER_M3),
             pd1_ch4_fraction=_scaled(r["PD1_methane_pct"], _PCT),
             pd2_ch4_fraction=_scaled(r["PD2_methane_pct"], _PCT),
             pd1_co2_fraction=_scaled(r["PD1_co2_pct"], _PCT),
