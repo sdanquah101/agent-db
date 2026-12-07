@@ -61,6 +61,8 @@ Scale: *full* = plant; *small* = household/farm digester; *lab* = bench reactors
 | 15 | Mendeley 8795jgp8cv, mm2bpsgpsc, r35tshpftb, zmryw9dfpw | CC BY 4.0 (all) | Lab / ≤ 3 m³ / weekly | | | | | | Yes | No |
 | 16 | Wechselberger et al. Zenodo 7474131 / 14197882 (methane-loss emission factors) | CC BY 4.0 | Full-plant *emission* measurements, not process time series | | | | | | Yes | No |
 | 17 | EPA AgSTAR livestock digester database; Kaggle "US Biogas Projects" | — | Plant inventories, not time series | | | | | | | No |
+| 18 | **Harvard Dataverse "Anaerobic Digester Data"** (Mastin, Cath & Hering 2023) — added 2026-12-07 | [10.7910/DVN/VNZLYP](https://doi.org/10.7910/DVN/VNZLYP) | **CC BY-NC-ND 4.0** (terms of use of the record) | Full + pilot. One anonymous municipal plant: a full-scale digester at 38.5–38.9 °C (volume not stated; about 3,700 m³ implied by detention time × feed flow) fed primary sludge, TWAS and FOG / food-waste slurry; two pilot digesters | Feed flows and solids per stream, biogas, temperature, detention time, pH, alkalinity, volatile acids, digester solids; pilot: pH, temperature, gas, VA, alkalinity, CH₄ and CO₂ %, feed volumes, operator comments | Daily | Full-scale 326 d (2021-03-12 to 2022-01-31); pilot 309 rows (2019-10-17 to 2020-08-31) | Laboratory columns sparse (full-scale pH 67 of 326 days, VA 213, alkalinity 129); gas reference conditions not stated; the column labelled methane exceeds biogas from July 2021 | Yes (fetched; **not committed**, read in place) | Second full-scale record with a feed log. Plant B/C type (municipal co-digestion) |
+| 19 | **Hellmann et al. lab reactor, dynamic operation** (2026) — added 2026-12-07 | [10.5281/zenodo.23730272](https://doi.org/10.5281/zenodo.23730272) | **CC BY 4.0** | Lab. 15 L reactor (12 L liquid), maize silage + cattle manure 80/20, 3 kg VS m⁻³ d⁻¹, fed once a day; 40 °C per the preprint | Online: dry biogas (m³/d), CH₄ and CO₂ partial pressures (bar), pH. Offline: acetic-acid equivalent (104), NH₄-N (10). Feed log: 63 feedings with mass and 14 ADM1-R3 influent concentrations | 1 minute online | 65 d | Gas flow missing on 34 % of minutes, composition 8 %, pH 7 %; "norm conditions" without T or p; provider-preprocessed | Yes (fetched; three derived tables committed) | Not a plant. The only open record found with a feed log, online gas and pH, and laboratory acids on the same reactor: the measurement set the simulator produces |
 
 Not readable from this environment (recorded, not characterised): *Energies* 2026,
 19(5), 1377 (year-round sewage-sludge digester monitoring; MDPI returned 403);
@@ -141,6 +143,70 @@ Rows 6–17 of the table: either not deposited (Hohenheim, DBFZ, Innsbruck, EBMU
 licensed (Chiguer), simulated (BSM2), not time series (emission factors, inventories),
 sub-daily-resolution but weekly (Holliger), or lab/household scale.
 
+### 3.6 Harvard Dataverse "Anaerobic Digester Data" — *fetched, not committed* (added 2026-12-07)
+
+Found by the dataset search of 2026-12-07 (decisions entry of that date). Two studies from
+one municipal plant that gave its data anonymously: a **full-scale** digester followed for
+326 consecutive days (2021-03-12 to 2022-01-31) and two **pilot** digesters followed for 309
+rows (2019-10-17 to 2020-08-31). Every file also carries the daily mean of a bioelectric
+"carbon consumption rate" sensor, which is what the providers were studying.
+
+**Licence: CC BY-NC-ND 4.0.** Use for non-commercial research is allowed; sharing an adapted
+copy is not. So the files are listed in the manifest, `python -m anchor.fetch` downloads
+them from Harvard, `anchor/ingest_harvard.py` reads them in place, and **nothing of the
+dataset is committed** — no raw file and no derived table. Numbers and figures computed
+from it can be published; a converted table cannot. A test with a negative control keeps
+it that way (`tests/test_anchor_fetch.py`).
+
+What the full-scale file gives, per day: the three feed streams (primary sludge, thickened
+waste activated sludge, FOG / food-waste slurry) as flows with their total and volatile
+solids; biogas; digester temperature (38.5 to 38.9 °C throughout); detention time; pH,
+alkalinity, volatile acids and digester solids. The digester volume is not stated;
+detention time times total feed flow is 3,693 to 4,265 m³ (median 3,702 m³).
+
+What is weak, stated rather than repaired:
+
+- **Sparse chemistry.** Biogas is present on 318 of 326 days, volatile acids on 213,
+  alkalinity on 129, pH on only 67. Muscatine has daily pH; this record does not.
+- **Gas reference conditions are not given** (cubic feet per day, no temperature or
+  pressure).
+- **The column labelled methane changes meaning.** From March to June 2021 it is 0.65 to
+  0.9 of the biogas column; from July 2021 on it is 1.1 to 1.5 times the biogas, which
+  methane cannot be. It is kept under the name `gas_labelled_methane_m3_d` and never read
+  as a methane fraction. As a dated step change in a real gas record it may be worth more
+  as a test case than as a measurement.
+- **Solids and chemistry bases** (volatile solids of what, alkalinity as what) are not
+  stated; the reader's docstring says how each is read and why.
+- **Pilot file: part of it cannot be trusted.** Several feed-characterisation and
+  digester-solids columns hold percentages far above 100. Those blocks are not ingested.
+  What is kept agrees with its label: pH and temperature (daily, both digesters), gas
+  (296 days), volatile acids, alkalinity, CH₄ and CO₂ per cent (89 days), feed volumes,
+  and six operator comments ("gas meter was broken and was fixed by maintenance").
+- `sensor_ad_full_scale_wwc_ccr.csv` repeats the feed flows with solids loads in pounds;
+  it is in the manifest for completeness and is not ingested.
+
+### 3.7 Hellmann et al. lab reactor, dynamic operation — *fetched* (added 2026-12-07)
+
+CC BY 4.0. One 15 L reactor (12 L liquid, 3 L gas) fed maize silage and cattle manure once
+a day at 3 kg VS m⁻³ d⁻¹ for 65 days, with the phases the providers used for their own model
+identification (initialisation, auto-validation, cross-validation). **It is a lab reactor,
+not a plant**, and it does not change the count of full-scale anchors.
+
+It is here because it is the only open record found that has, on the same reactor, what
+the simulator's observation model produces: a **feed log with the measured composition of
+every feeding** (63 feedings, 14 ADM1-R3 influent concentrations each), **online gas flow,
+gas composition and pH** on a 1-minute grid (93,600 rows), and **laboratory acids and
+ammonium** (104 and 10 samples). The three derived tables under `anchor/derived/` hold
+every value untouched; `anchor/ingest_hellmann.py` reads them.
+
+Stated rather than repaired: the gas flow and partial pressures are "at norm conditions"
+with no temperature or pressure given (in the file or, as far as it was read, in the
+preprint); the basis of the feed mass is not stated; the series were preprocessed by the
+providers (outlier removal, missing-data handling; the preprint mentions clipping the gas
+flow to 0.001–0.14 m³/d); the gas flow is missing on 34 % of the minutes; the file does not
+state the temperature (the preprint says 40 °C); the acid value is a mole-based sum of four
+acids expressed as acetic acid.
+
 ---
 
 ## 4. Recommendation (accepted with amendments, 2026-09-02; see `docs/decisions.md`)
@@ -187,6 +253,9 @@ date) and every candidate not fetched with the reason. `python -m anchor.fetch`
 re-downloads and verifies; `python -m anchor.fetch --verify` checks without network.
 Small files (< 1 MB, ODC-By) are committed under `anchor/raw/iowa-muscatine-wrrf/` with
 an `ATTRIBUTION.md`; large files are git-ignored.
+The two datasets added on 2026-12-07 follow the same rule with one difference each: the
+Hellmann HDF5 file is git-ignored and its content is committed as three derived tables;
+nothing of the Harvard dataset is committed at all (section 3.6).
 
 ## 6. Sources read this session
 

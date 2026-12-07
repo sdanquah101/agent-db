@@ -5006,3 +5006,24 @@ Offline throughout; no model call.
   machine-hours. **Blocked on the lead:** "launch: reader" for step 6, asked after step 2 merges.
 - **Next:** review and merge #60; relay steps 2 to 4 to the fast-diagnoser session, on a new
   branch from `main`, replicates 400 to 439 only.
+
+### Session 2026-12-07 — the coordinator: two more real records in the anchor layer
+
+- **Done (the lead's "Yes, bring the Harvard and dynamic-operation datasets in").**
+  `anchor/MANIFEST.json` gains the Harvard Dataverse digester data (full-scale, 326 days
+  with a feed log; two pilot digesters) and the Hellmann et al. lab reactor (65 days at one
+  minute: feed log, online gas and pH, laboratory acids). Readers:
+  `anchor/ingest_harvard.py`, `anchor/ingest_hellmann.py`. Both download and verify through
+  `python -m anchor.fetch`.
+- **Licence.** Harvard is CC BY-NC-ND 4.0: nothing of it is committed, it is read in place,
+  and a test with a negative control keeps it so (decisions entry of this date). The lab
+  reactor is CC BY 4.0: three derived tables under `anchor/derived/`.
+- **Found while reading.** In the Harvard full-scale file the column labelled methane is
+  0.65 to 0.9 of biogas until June 2021 and 1.1 to 1.5 times biogas from July 2021: a
+  dated step in a real gas record. Parts of the pilot file are mislabelled and not ingested.
+- **Not done, on purpose.** Nothing was scored on either record. Their split into history,
+  development and exam days must be fixed before anything is.
+- **Blocked.** Nothing.
+- **Next (the lead decides).** Whether and how to use the two records: the split, and
+  which method is tested on them. The search catalogue (79 shortlisted, 40 downloaded) is
+  outside the repository for now.

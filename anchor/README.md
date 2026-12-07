@@ -15,6 +15,12 @@ anchor/
                   step-2 delivery / assay statistics the influent generator declares, and
                   the 1-minute SCADA statistics the observation model declares (sensor
                   noise, flatline runs, row dropouts)
+  ingest_ilri.py  the four farm digesters' manual readings as one table
+  ingest_hellmann.py  the lab reactor's 1-minute online series, feed log and offline
+                  samples as three tables, values untouched
+  ingest_harvard.py  the Harvard Dataverse full-scale and pilot digesters as unit-explicit
+                  records, read in place: the licence (CC BY-NC-ND) forbids committing any
+                  of it, so this module writes nothing
   raw/<id>/       the bytes; large files are git-ignored, small ones committed
   derived/        small derived artefacts of a git-ignored raw file, committed with their
                   attribution and the parent's SHA-256, so an anchored value can be
@@ -35,6 +41,10 @@ Rules:
 - Nothing in `anchor/` may read `truth_store/<id>/` (CLAUDE.md rule 1).
 - Only files whose licence permits redistribution go in the manifest's
   `datasets`; everything else is recorded under `not_fetched` with a reason.
+- A dataset whose licence forbids sharing adapted material (`no_derivatives` in its
+  manifest entry) is fetched and read in place. Nothing of it is committed: no raw file,
+  no derived table (`tests/test_anchor_fetch.py`, with a negative control). Every file
+  under `derived/` is declared there with the dataset it was made from.
 - Simulated inputs (for example the BSM2 influent) are never listed as
   anchors, even when their licence is open.
 - Raw files are never edited in place. Unit conversion (the Muscatine files use

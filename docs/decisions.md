@@ -10560,3 +10560,67 @@ at the frozen P0, the frozen budgets and the frozen evaluator, on **replicates 3
 **Alternative rejected:** run it on rented machines to finish in hours. A Google Cloud
 project exists on the lead's side but is not connected to the sessions, and nothing else in
 steps 1 to 4 waits on this result.
+
+## 2026-12-07 — RULING (the lead): "Yes, bring the Harvard and dynamic-operation datasets in"; how a no-derivatives licence is handled
+
+**Decision.** Two real records join the anchor layer (`anchor/MANIFEST.json`,
+`docs/anchor_datasets.md` sections 3.6 and 3.7):
+
+1. **Harvard Dataverse "Anaerobic Digester Data"** (10.7910/DVN/VNZLYP): a full-scale
+   municipal digester, 326 consecutive days with a feed log, and two pilot digesters.
+   Read by `anchor/ingest_harvard.py`.
+2. **Hellmann et al., lab reactor in dynamic operation** (10.5281/zenodo.23730272): 65 days
+   at one minute with a feed log, online gas, gas composition and pH, and laboratory acids.
+   Read by `anchor/ingest_hellmann.py`; three derived tables committed.
+
+**Reason.** After the real-data exam (entry of 2026-12-04) the project had one municipal
+plant and four farm digesters to test on. The lead asked for a search of open plant data
+(2026-12-07). The search read 992 dataset records and shortlisted 79; about five hold
+digester operating records with enough to test a diagnoser on, and these two are the
+strongest: the only other full-scale record with a feed log, and the only record with the
+simulator's whole measurement set on one reactor. Open digester data with a feed log is
+rare; that scarcity is a finding in its own right.
+
+**Interpretation recorded (CLAUDE.md, "When unsure"): the Harvard licence.** The record is
+CC BY-NC-ND 4.0. Read as: non-commercial research use is allowed; unmodified copies may be
+redistributed non-commercially; **sharing adapted material is not allowed**. This
+repository is Apache-2.0, so neither a raw file nor a converted table of the dataset is
+committed. The manifest lists the files with their checksums, `python -m anchor.fetch`
+downloads them from Harvard, and the reader converts units in memory and writes nothing.
+The manifest's licence record gains two fields, `non_commercial` and `no_derivatives`;
+`tests/test_anchor_fetch.py` refuses any committed raw or derived file of a
+`no_derivatives` dataset, and requires every file under `anchor/derived/` to declare the
+dataset it was made from. The test has a negative control. Consequence for the thesis:
+numbers and figures computed from the Harvard record can be published; the converted
+record cannot be redistributed, and a reader of the paper re-creates it with one command.
+
+**What this does not do.**
+
+- It does not run any detector, reader or model on either record. Which of their days are
+  history, development or exam is not decided here and must be fixed before anything is
+  scored on them (the rule of the 2026-12-04 plan).
+- It does not change a frozen component: nothing under `sim/`, `scenarios/`, `tools/`,
+  `eval/`, `configs/` or `workflows/` is touched, and neither record feeds the influent
+  generator or the observation model.
+- The lab reactor is not counted as a plant.
+
+**Stated rather than repaired** (the readers' docstrings carry the detail): gas reference
+conditions are not given in either record; in the Harvard full-scale file the column
+labelled methane exceeds the biogas column from July 2021 and is not read as methane, and
+pH exists on 67 of 326 days; parts of the Harvard pilot file hold values impossible under
+their labels and are not ingested; the lab reactor's series are preprocessed by the
+providers and its gas flow is missing on a third of the minutes.
+
+**Alternatives rejected.**
+
+- *Commit a converted Harvard table, as for ILRI.* That is sharing adapted material.
+- *Record Harvard under `not_fetched`.* The licence does allow the use made of it here, and
+  a second full-scale record with a feed log is too valuable to leave out.
+- *Commit the lab reactor's HDF5 file as it is.* The same size as the derived table, but
+  every user and CI would then need an HDF5 reader; the ILRI precedent (a plain table,
+  reader optional) is kept.
+- *Bring in all 40 downloaded datasets.* Most are one-off surveys across plants or
+  water-line records; they stay in the search catalogue until a use is decided.
+
+**CI.** The pytest job now installs the `anchor` extra (`openpyxl`, `h5py`) so the tests of
+the HDF5 reader, which build a small file in the provider's layout, run instead of skipping.

@@ -40,6 +40,79 @@ def test_downloaded_files_are_redistributable():
             assert str(file.url).startswith("https://"), file.url
 
 
+# What each committed file under anchor/derived/ was made from. A new derived file must be
+# added here, which is what lets the test below see a table made from a dataset whose
+# licence forbids sharing adapted material.
+DERIVED_PARENTS = {
+    "ATTRIBUTION.md": "iowa-muscatine-wrrf",
+    "muscatine-scada-window.csv.gz": "iowa-muscatine-wrrf",
+    "muscatine-scada-sensor-statistics.json": "iowa-muscatine-wrrf",
+    "ilri-digester-readings.csv": "mendeley-gk3f363sfg-ilri-farm-scale",
+    "ilri-digester-readings.ATTRIBUTION.md": "mendeley-gk3f363sfg-ilri-farm-scale",
+    "hellmann-lab-reactor-online.csv.gz": "zenodo-23730272-hellmann-lab-reactor",
+    "hellmann-lab-reactor-feed.csv": "zenodo-23730272-hellmann-lab-reactor",
+    "hellmann-lab-reactor-offline.csv": "zenodo-23730272-hellmann-lab-reactor",
+    "hellmann-lab-reactor.ATTRIBUTION.md": "zenodo-23730272-hellmann-lab-reactor",
+}
+
+
+def _no_derivatives_violations(
+    manifest: Manifest, derived: dict[str, str], gitignore: str
+) -> list[str]:
+    """Committed material of a dataset whose licence forbids sharing adapted material.
+
+    ``anchor/raw/**`` is git-ignored, so a raw file is committed only through a ``!``
+    exception line in ``.gitignore``; a derived file is committed by existing.
+    """
+    closed = {d.id for d in manifest.datasets if d.licence.no_derivatives}
+    known = {d.id for d in manifest.datasets}
+    found = [f"derived file {name} has no known parent" for name, parent in derived.items()
+             if parent not in known]  # fmt: skip
+    found += [f"derived file {name} comes from {parent}" for name, parent in derived.items()
+              if parent in closed]  # fmt: skip
+    for line in gitignore.splitlines():
+        if line.startswith("!anchor/raw/"):
+            found += [f".gitignore commits {line[1:]}" for i in closed if f"/{i}/" in line + "/"]
+    return found
+
+
+def test_nothing_is_committed_from_a_no_derivatives_dataset():
+    manifest = fetch.load_manifest()
+    assert any(d.licence.no_derivatives for d in manifest.datasets), "the rule has no subject"
+    on_disk = {p.name for p in (REPO_ROOT / "anchor" / "derived").iterdir()}
+    assert on_disk == set(DERIVED_PARENTS), "declare every derived file's parent dataset"
+    gitignore = (REPO_ROOT / ".gitignore").read_text(encoding="utf-8")
+    assert _no_derivatives_violations(manifest, DERIVED_PARENTS, gitignore) == []
+
+
+def test_the_no_derivatives_check_can_fail():
+    """Negative control: the check above is not passing by seeing nothing."""
+    manifest = fetch.load_manifest()
+    gitignore = (REPO_ROOT / ".gitignore").read_text(encoding="utf-8")
+    closed = next(d.id for d in manifest.datasets if d.licence.no_derivatives)
+    # a derived table of the closed dataset
+    found = _no_derivatives_violations(manifest, {"table.csv": closed}, gitignore)
+    assert found == [f"derived file table.csv comes from {closed}"]
+    # a raw file of it committed through a .gitignore exception
+    line = f"!anchor/raw/{closed}/sensor_ad_pilot_merged.csv"
+    found = _no_derivatives_violations(manifest, {}, gitignore + "\n" + line + "\n")
+    assert found == [f".gitignore commits {line[1:]}"]
+    # a derived file nobody declared a parent for
+    found = _no_derivatives_violations(manifest, {"orphan.csv": "no-such-dataset"}, gitignore)
+    assert found == ["derived file orphan.csv has no known parent"]
+    # and the datasets that are committed today would be caught if their licence said so
+    muscatine = next(d for d in manifest.datasets if d.id == "iowa-muscatine-wrrf")
+    relicensed = muscatine.model_copy(
+        update={"licence": muscatine.licence.model_copy(update={"no_derivatives": True})}
+    )
+    closed_manifest = manifest.model_copy(
+        update={"datasets": [relicensed if d is muscatine else d for d in manifest.datasets]}
+    )
+    found = _no_derivatives_violations(closed_manifest, DERIVED_PARENTS, gitignore)
+    assert len([f for f in found if f.startswith("derived file")]) == 3
+    assert len([f for f in found if f.startswith(".gitignore commits")]) == 5
+
+
 def test_no_simulated_data_is_anchored():
     manifest = fetch.load_manifest()
     for dataset in manifest.datasets:
