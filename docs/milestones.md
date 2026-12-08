@@ -5038,9 +5038,11 @@ Offline throughout; no model call.
   OpenAlex 6,431 records, Scopus 5,523, PubMed 1,211, arXiv 59; 13,224 in all. Two
   searches failed on dropped connections and were repeated; both attempts are in the log.
 - **Merged** (`docs/review/merge_records.py`, tested): **7,242 unique records**, 6,110
-  found by the core search and 1,132 by the arm only; 84 set aside as not a research
+  found by the core search and 1,132 by the arm only; 85 set aside as not a research
   report (amendment A4); 116 near-duplicate pairs left apart for a decision by hand.
-  4,727 have an abstract in hand; 2,515 do not.
+  4,727 had an abstract from the search sources; 568 more were fetched from Semantic
+  Scholar and Crossref (`docs/review/fetch_abstracts.py`), leaving 1,947 without, of which
+  1,933 are records to be screened (1,126 of them Elsevier DOIs).
 - **Waiting on the lead.** The Web of Science export; a Scopus export **with abstracts**
   if possible (the API gives none); the OSF or Zenodo identifier of the protocol; PDFs
   later.
