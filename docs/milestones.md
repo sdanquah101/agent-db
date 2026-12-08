@@ -5108,4 +5108,9 @@ whatever the lead decides from the four-seed tables; the coordinator reviews and
   articles forward.
 - **Held back:** 1,890 records with no abstract, waiting on a Scopus export from the lead.
 - **Next:** the records without abstracts; full texts; the 5 % audit of exclusions.
+- **Title-only screening** of the 1,890 records with no abstract (the lead: "go ahead"):
+  agreement 95.6 %, kappa 0.91; 723 forward, 1,167 excluded. **Stage 1 complete: 2,209 of
+  7,157 records go forward to full text** (core 1,660, arm 549). Amendment A6: the audit is
+  drawn separately for title-only exclusions (59) and abstract exclusions (190).
+- **Full texts:** open-access retrieval running (`docs/review/fulltext/fetch_fulltexts.py`).
 

@@ -94,3 +94,47 @@ unclear) and the 5 known reviews are set aside under E7.
 2. Full texts for the 1,486 records going forward, open copies first (protocol 9).
 3. The audit: a random 5 % of the 3,781 excluded records re-read against full text where
    an open copy exists (protocol 8.1).
+
+## Addendum, 2026-12-08: the 1,890 records with no abstract
+
+No Scopus export with abstracts was available, and the lead said to go ahead. The 1,890
+records were screened on title and bibliographic details alone (protocol 7.3), in 13
+batches of up to 150, by two independent passes under the same instructions, each told
+that the batch has no abstracts. All 26 runs finished; every file was checked. Decisions
+are in `stage1b/` (both passes, `adjudicated.csv` with 83 rows, `decisions.csv`).
+
+| pass 1 \ pass 2 | include | unclear | exclude |
+|---|---|---|---|
+| **include** | 118 | 15 | 0 |
+| **unclear** | 8 | 522 | 35 |
+| **exclude** | 0 | 25 | 1,167 |
+
+Agreement 95.6 %, kappa 0.91; forward against exclude 96.8 %, kappa 0.93. No record was
+included by one pass and excluded by the other.
+
+| | Core | Scoping arm | Total |
+|---|---|---|---|
+| Records screened | 1,565 | 325 | 1,890 |
+| Include | 129 | 12 | 141 |
+| Unclear | 324 | 258 | 582 |
+| **Forward to full text** | **453** | **270** | **723** |
+| Excluded | 1,112 | 55 | 1,167 |
+
+Exclusions: E2 601, E1 235, E3 112, E7 107, E5 41, E4 14, E6 2; arm X5 20, X4 17, X2 9,
+X1 7, X3 2.
+
+**Weaker than screening with an abstract, by design.** A record can be excluded on its
+title only when the title alone clearly meets a criterion, so most uncertain records go
+forward and the cost falls on full-text screening, where it belongs. The exclusions made
+on title alone carry more risk of error than those made with an abstract; the audit
+(protocol 8.1) is extended to them (amendment A6).
+
+## Stage 1 in total
+
+| | Core | Scoping arm | Total |
+|---|---|---|---|
+| Records screened | 6,034 | 1,123 | 7,157 |
+| **Forward to full text** | **1,660** | **549** | **2,209** |
+| Excluded | 4,374 | 574 | 4,948 |
+| Set aside before screening as not a research report | | | 85 |
+

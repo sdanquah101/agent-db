@@ -1,0 +1,150 @@
+{"record_id": "R2e97c0a7f3", "decision": "exclude", "criterion": "E5", "reason": "Title describes a framework for NH3/H2S gas sensing in biogas: instrument work, no process diagnosis or model calibration indicated.", "arm_candidate": false}
+{"record_id": "Rb72d1442e8", "decision": "exclude", "criterion": "E7", "reason": "Book chapter on emerging food waste treatment technologies; no original results indicated.", "arm_candidate": false}
+{"record_id": "R935808ad2d", "decision": "exclude", "criterion": "E1", "reason": "Clostridium difficile broth culture methodology; not anaerobic digestion.", "arm_candidate": false}
+{"record_id": "R123416ed35", "decision": "exclude", "criterion": "E2", "reason": "Biogas production with support carriers treating leachate and food waste: process performance study, no diagnosis or calibration task.", "arm_candidate": false}
+{"record_id": "R2b1de2562e", "decision": "exclude", "criterion": "E2", "reason": "Co-digestion substrate study to maximise biogas yield; no diagnosis or calibration task.", "arm_candidate": false}
+{"record_id": "R24ee64613e", "decision": "exclude", "criterion": "E7", "reason": "Record type is conference abstract (abstract-only record) on lipids and process imbalance.", "arm_candidate": false}
+{"record_id": "Rfa657c9bf3", "decision": "exclude", "criterion": "E2", "reason": "Treatment performance of slaughterhouse wastewater in anaerobic filters; no diagnosis or calibration task in title.", "arm_candidate": false}
+{"record_id": "Rc3859b6832", "decision": "exclude", "criterion": "E1", "reason": "Biorefinery converting lignocellulose to ethanol; not anaerobic digestion.", "arm_candidate": false}
+{"record_id": "Rac89d2fd8e", "decision": "exclude", "criterion": "E3", "reason": "Neural network model of biogas production from anaerobic WWTPs: prediction only per title.", "arm_candidate": false}
+{"record_id": "Rebfd69de43", "decision": "exclude", "criterion": "E2", "reason": "Ion exchangers to improve anaerobic reactor stability: process improvement, not diagnosis or calibration.", "arm_candidate": false}
+{"record_id": "R9596b2353d", "decision": "exclude", "criterion": "E7", "reason": "Book chapter on microbial sensors for bioreactor monitoring; no original results indicated.", "arm_candidate": false}
+{"record_id": "Ra73ed63f7b", "decision": "exclude", "criterion": "X4", "reason": "Symposium proceedings front matter (conference review), not primary research.", "arm_candidate": false}
+{"record_id": "R8206ffaaab", "decision": "exclude", "criterion": "E7", "reason": "Title states a comprehensive review.", "arm_candidate": false}
+{"record_id": "R183ac32e0a", "decision": "unclear", "criterion": "-", "reason": "Neural network based on bicarbonate monitoring for AD control; may include monitoring/estimation, cannot tell from title.", "arm_candidate": false}
+{"record_id": "R6b458d4a32", "decision": "exclude", "criterion": "E7", "reason": "Record is a review of anaerobic straw digestion.", "arm_candidate": false}
+{"record_id": "Rb56d8e8814", "decision": "exclude", "criterion": "E1", "reason": "Fuzzy modelling of Fenton oxidation, a chemical post-treatment, not anaerobic digestion.", "arm_candidate": false}
+{"record_id": "Rf8fbde4d02", "decision": "include", "criterion": "I", "reason": "Fuzzy observer (state estimator) for the anaerobic digestion process, plausibly for monitoring.", "arm_candidate": false}
+{"record_id": "R6d626f60ac", "decision": "exclude", "criterion": "E2", "reason": "Microbial community and stability study of hydrogen-producing microflora; microbiology, no diagnosis or calibration task.", "arm_candidate": false}
+{"record_id": "R67689522fb", "decision": "exclude", "criterion": "E3", "reason": "Explainable ML prediction of methane production; prediction only.", "arm_candidate": false}
+{"record_id": "R428fd129bc", "decision": "exclude", "criterion": "E2", "reason": "Odours of biosolids and their stability; not process diagnosis or model calibration.", "arm_candidate": false}
+{"record_id": "R1ec29ff427", "decision": "unclear", "criterion": "-", "reason": "Control strategy title names no process; cannot tell relevance.", "arm_candidate": false}
+{"record_id": "Re3bfed6d18", "decision": "exclude", "criterion": "E2", "reason": "Dry fermentation of agricultural waste in modified leach-bed reactor: process/reactor study.", "arm_candidate": false}
+{"record_id": "R29dcfc2e43", "decision": "exclude", "criterion": "E2", "reason": "Enhancing propionate degradation via syntrophic interactions: microbiology/process enhancement.", "arm_candidate": false}
+{"record_id": "R8e25c17908", "decision": "exclude", "criterion": "E2", "reason": "Two-stage co-digestion with pretreatment to enhance biomethane: yield study.", "arm_candidate": false}
+{"record_id": "R638600d213", "decision": "unclear", "criterion": "-", "reason": "Nature-inspired optimisation for engineering problems; title names no process.", "arm_candidate": false}
+{"record_id": "R8727cba8b2", "decision": "exclude", "criterion": "E1", "reason": "Life-cycle analysis of biodiesel production from trap grease; not anaerobic digestion.", "arm_candidate": false}
+{"record_id": "R0cc8dbe860", "decision": "exclude", "criterion": "E7", "reason": "Title states a literature review.", "arm_candidate": false}
+{"record_id": "R801311f9f0", "decision": "unclear", "criterion": "-", "reason": "Fault diagnosis in industrial chemical processes; data and cross-plant/simulation-to-real evaluation not stated.", "arm_candidate": false}
+{"record_id": "Rd132835b49", "decision": "exclude", "criterion": "E2", "reason": "Waste-to-energy assessment for municipal solid waste; techno-economic, no diagnosis or calibration.", "arm_candidate": false}
+{"record_id": "R76161b30c4", "decision": "unclear", "criterion": "-", "reason": "Transfer learning for data-driven wet gas flow metering; soft-sensing and generalisation possible, insufficient detail.", "arm_candidate": false}
+{"record_id": "R1a1490457c", "decision": "unclear", "criterion": "-", "reason": "Dynamic UASB model development; may include calibration against data, cannot tell.", "arm_candidate": false}
+{"record_id": "R857531b2a9", "decision": "exclude", "criterion": "E1", "reason": "Greenhouse gas balance of molasses ethanol; not anaerobic digestion.", "arm_candidate": false}
+{"record_id": "R1cfed99b13", "decision": "exclude", "criterion": "E2", "reason": "Hydrochar additive for AD stability: process improvement, not diagnosis.", "arm_candidate": false}
+{"record_id": "R1c1a9fda8e", "decision": "unclear", "criterion": "-", "reason": "ML anomaly detection for process monitoring; process and data not specified.", "arm_candidate": false}
+{"record_id": "R14a5a1bb99", "decision": "unclear", "criterion": "-", "reason": "ANN modelling of anaerobic digestion; purpose (prediction vs estimation/monitoring) unclear.", "arm_candidate": false}
+{"record_id": "Ra50809edfb", "decision": "exclude", "criterion": "E1", "reason": "Mathematical model for dark fermentation (hydrogen), another fermentation rather than anaerobic digestion.", "arm_candidate": true}
+{"record_id": "R5eb62eeac9", "decision": "include", "criterion": "I", "reason": "Early warning on performance of a high-rate anaerobic bioreactor: early-warning indicator task.", "arm_candidate": false}
+{"record_id": "Rac8a9d8274", "decision": "exclude", "criterion": "E7", "reason": "Title states a review.", "arm_candidate": false}
+{"record_id": "Rfecf1ae1f5", "decision": "exclude", "criterion": "E2", "reason": "Life cycle assessment and costing of hydrogen production; no diagnosis or calibration.", "arm_candidate": false}
+{"record_id": "R1fb9bece71", "decision": "unclear", "criterion": "-", "reason": "Data-driven modelling of an industrial AD reactor; purpose unclear.", "arm_candidate": false}
+{"record_id": "R4f5ad6b16e", "decision": "unclear", "criterion": "-", "reason": "Domain adaptation fault diagnosis for batch process; cross-plant evaluation possible but unclear.", "arm_candidate": false}
+{"record_id": "R2e4877fed0", "decision": "exclude", "criterion": "E2", "reason": "Biomethane and hydrogen potential of residual biomass: yield study.", "arm_candidate": false}
+{"record_id": "R74a6e1c5d4", "decision": "unclear", "criterion": "-", "reason": "Foam formation in biogas plants (process disturbance); may diagnose causes, cannot tell.", "arm_candidate": false}
+{"record_id": "Ra993d0a5d5", "decision": "unclear", "criterion": "-", "reason": "Fault detection in wastewater treatment; S3 criteria cannot be judged from title.", "arm_candidate": false}
+{"record_id": "R4ba9462015", "decision": "exclude", "criterion": "E2", "reason": "GHG emissions of MSW management scenarios; assessment, no diagnosis or calibration.", "arm_candidate": false}
+{"record_id": "R6b1165c5fe", "decision": "exclude", "criterion": "E2", "reason": "Effect of grinding pretreatment on AD of wheat straw: substrate study.", "arm_candidate": false}
+{"record_id": "R7464ca7781", "decision": "exclude", "criterion": "E2", "reason": "Integration of microbial hydrolysis with AD: process study.", "arm_candidate": false}
+{"record_id": "R55f7e12259", "decision": "exclude", "criterion": "E2", "reason": "Simulation of biogas process thermodynamic properties and phase equilibrium; no diagnosis or dynamic calibration.", "arm_candidate": false}
+{"record_id": "R9602128e0f", "decision": "include", "criterion": "I", "reason": "Extended Kalman filter designed for monitoring of agricultural AD plants: state estimation for monitoring.", "arm_candidate": false}
+{"record_id": "R860b996f5b", "decision": "exclude", "criterion": "E2", "reason": "Propionic acid degradation and recovery strategies: operational process study.", "arm_candidate": false}
+{"record_id": "R667f0b5314", "decision": "unclear", "criterion": "-", "reason": "Fault detection in industrial process with kernel T-PLS; data and S3 not stated.", "arm_candidate": false}
+{"record_id": "R52bd15d3eb", "decision": "exclude", "criterion": "E2", "reason": "Antioxidant extraction and biogas yield from pomegranate marc: substrate study.", "arm_candidate": false}
+{"record_id": "R32a2d0d4a1", "decision": "exclude", "criterion": "E3", "reason": "RSM and ANN to predict biogas yield: prediction only.", "arm_candidate": false}
+{"record_id": "R8a0bc9c8f7", "decision": "exclude", "criterion": "E1", "reason": "Geothermal heat extraction from oil and gas wells; not anaerobic digestion.", "arm_candidate": false}
+{"record_id": "Rc741878d77", "decision": "exclude", "criterion": "E7", "reason": "Record is a review of bioelectrochemical systems.", "arm_candidate": false}
+{"record_id": "R5c6af490a8", "decision": "unclear", "criterion": "-", "reason": "Kinetic models of AD of penicillin wastewater; could be dynamic calibration or batch fits.", "arm_candidate": false}
+{"record_id": "R1c19c0685e", "decision": "unclear", "criterion": "-", "reason": "Few-shot fault diagnosis under cross-condition; process not named, S1-S3 unclear.", "arm_candidate": false}
+{"record_id": "Rf1d70255a5", "decision": "exclude", "criterion": "E7", "reason": "Book chapter on waste management pathways and policies; no original results indicated.", "arm_candidate": false}
+{"record_id": "Reb7bf277dd", "decision": "exclude", "criterion": "E2", "reason": "Optimising biogas production with calculator and ML: process optimisation.", "arm_candidate": false}
+{"record_id": "Rd3ee7a4a14", "decision": "include", "criterion": "I", "reason": "Optimal experimental design to set up a monitoring system at an anaerobic digester: model identification/monitoring task.", "arm_candidate": false}
+{"record_id": "Rdbf59b65cf", "decision": "exclude", "criterion": "E2", "reason": "Ozonation pretreatment to improve anaerobic biodegradation: process improvement.", "arm_candidate": false}
+{"record_id": "R6ea3ceba5e", "decision": "exclude", "criterion": "E2", "reason": "Fuzzy control of AD: control design, no estimation or diagnosis indicated.", "arm_candidate": false}
+{"record_id": "R6c5db0758b", "decision": "exclude", "criterion": "E2", "reason": "Bayesian modelling and central composite design for biogas yield optimisation.", "arm_candidate": false}
+{"record_id": "R36bfd8abfd", "decision": "exclude", "criterion": "E2", "reason": "Thermal analysis and optimisation of anaerobic whey treatment system.", "arm_candidate": false}
+{"record_id": "R32a9c967b0", "decision": "exclude", "criterion": "E2", "reason": "Pathogen inactivation kinetics with thermal treatments: hygiene/process study.", "arm_candidate": false}
+{"record_id": "Ree667762b7", "decision": "unclear", "criterion": "-", "reason": "Nonlinear system identification of an anaerobic digester with Volterra series; black-box vs mechanistic unclear.", "arm_candidate": false}
+{"record_id": "R973d0a461b", "decision": "include", "criterion": "I", "reason": "Automated fault detection in a UASB reactor.", "arm_candidate": false}
+{"record_id": "Rc18749c351", "decision": "exclude", "criterion": "E1", "reason": "Model of absorption and hybrid heat pump; not anaerobic digestion.", "arm_candidate": false}
+{"record_id": "R054baa5830", "decision": "unclear", "criterion": "-", "reason": "AI control of biomethanation; possible monitoring component unclear.", "arm_candidate": false}
+{"record_id": "Rbef94570e1", "decision": "unclear", "criterion": "-", "reason": "Model to predict UASB behaviour; may involve calibration, cannot tell.", "arm_candidate": false}
+{"record_id": "R2de391137b", "decision": "unclear", "criterion": "-", "reason": "Kinetic parameters in batch-fed digester; batch curve fit or dynamic model estimation unclear.", "arm_candidate": false}
+{"record_id": "Rcd776d67f0", "decision": "exclude", "criterion": "E2", "reason": "PSO optimisation of operating parameters for biogas production: process optimisation.", "arm_candidate": false}
+{"record_id": "R58ae2dfa1a", "decision": "exclude", "criterion": "E1", "reason": "Heavy metal biosorption with sorbent made from anaerobic sludge; not anaerobic digestion.", "arm_candidate": false}
+{"record_id": "Rfba7b27daf", "decision": "exclude", "criterion": "E7", "reason": "Book chapter overview of AD for waste valorisation.", "arm_candidate": false}
+{"record_id": "R2bcfc527f3", "decision": "exclude", "criterion": "E3", "reason": "Hybrid ML model forecasting biogas system performance: prediction only.", "arm_candidate": false}
+{"record_id": "Rcacb7ddabe", "decision": "exclude", "criterion": "X3", "reason": "Fault detection on the simulated Tennessee Eastman benchmark with PCA and neural classifier; no real-plant, pretrained or cross-plant evaluation.", "arm_candidate": false}
+{"record_id": "R7841c36958", "decision": "exclude", "criterion": "E2", "reason": "Sludge additive for high-solids AD performance: process study.", "arm_candidate": false}
+{"record_id": "R1910efcc7c", "decision": "exclude", "criterion": "E1", "reason": "Fermentative hydrogen production, another fermentation, not anaerobic digestion.", "arm_candidate": false}
+{"record_id": "Rfb7e9a2c57", "decision": "unclear", "criterion": "-", "reason": "Indirect control of AD with recurrent neural identifier; identification component, purpose unclear.", "arm_candidate": false}
+{"record_id": "R18bcb00bf4", "decision": "exclude", "criterion": "E1", "reason": "Gas generation from radioactive waste in repositories; not anaerobic digestion.", "arm_candidate": false}
+{"record_id": "R59b31ae114", "decision": "exclude", "criterion": "X4", "reason": "Conference proceedings front matter, not primary research.", "arm_candidate": false}
+{"record_id": "R04abbe5077", "decision": "include", "criterion": "I", "reason": "Extracellular polymeric substances as early warning of acidification in AD.", "arm_candidate": false}
+{"record_id": "R31aa6a88a9", "decision": "unclear", "criterion": "-", "reason": "Nonlinear process monitoring by kernel dissimilarity; data and S3 not stated.", "arm_candidate": false}
+{"record_id": "R4869876c43", "decision": "unclear", "criterion": "-", "reason": "Fault classification in process industries; S3 cannot be judged.", "arm_candidate": false}
+{"record_id": "R1d8ae6db49", "decision": "include", "criterion": "I", "reason": "Digital twin of anaerobic digesters combining ADM1 with neural network: hybrid model calibration likely.", "arm_candidate": false}
+{"record_id": "Rc436ade56d", "decision": "exclude", "criterion": "E1", "reason": "Calibration of WWTP models focused on secondary settling sub-models, not anaerobic digestion.", "arm_candidate": true}
+{"record_id": "R48c4781ad2", "decision": "include", "criterion": "I", "reason": "State estimation for fault diagnosis in a full-scale anaerobic digester.", "arm_candidate": false}
+{"record_id": "R24c7a46e17", "decision": "unclear", "criterion": "-", "reason": "Dynamic neural network model of full-scale biogas plant; prediction vs monitoring unclear.", "arm_candidate": false}
+{"record_id": "R97d95da724", "decision": "exclude", "criterion": "E3", "reason": "ANN to predict electricity production from biogas system: prediction only.", "arm_candidate": false}
+{"record_id": "Rbc9264d145", "decision": "exclude", "criterion": "E2", "reason": "Inoculum-to-substrate ratio and co-digestion effects on methane: yield study.", "arm_candidate": false}
+{"record_id": "R5dd197ed65", "decision": "exclude", "criterion": "E1", "reason": "Remediation of plutonium mixed waste; not anaerobic digestion.", "arm_candidate": false}
+{"record_id": "R8761ca54b1", "decision": "exclude", "criterion": "E2", "reason": "C/N ratio and OLR optimisation with economic analysis: process optimisation.", "arm_candidate": false}
+{"record_id": "Rc484f28248", "decision": "unclear", "criterion": "-", "reason": "Domain adaptation fault diagnosis for chemical processes; S3 unclear.", "arm_candidate": false}
+{"record_id": "Re602845e36", "decision": "exclude", "criterion": "E2", "reason": "Financial feasibility of waste-to-energy technologies: economic assessment.", "arm_candidate": false}
+{"record_id": "R3f4ff7a4f5", "decision": "exclude", "criterion": "E2", "reason": "Design of a biohythane process: process design.", "arm_candidate": false}
+{"record_id": "R0d20088f5a", "decision": "unclear", "criterion": "-", "reason": "Bond graph modelling of biological WWT system; possible FDI use unclear.", "arm_candidate": false}
+{"record_id": "Rd81b18410b", "decision": "exclude", "criterion": "E3", "reason": "Forecasting accuracy for wind and biogas energy pricing: prediction only.", "arm_candidate": false}
+{"record_id": "Rb2264615fe", "decision": "exclude", "criterion": "E1", "reason": "Hydrothermal carbonisation of olive pomace; not anaerobic digestion.", "arm_candidate": false}
+{"record_id": "Ra7038895f5", "decision": "exclude", "criterion": "E7", "reason": "Title states a review.", "arm_candidate": false}
+{"record_id": "R9f2b426765", "decision": "exclude", "criterion": "E2", "reason": "Life-cycle assessment of a food waste biogas plant.", "arm_candidate": false}
+{"record_id": "R8595274ae4", "decision": "exclude", "criterion": "E7", "reason": "Title states a review.", "arm_candidate": false}
+{"record_id": "R9e77eff560", "decision": "exclude", "criterion": "E1", "reason": "Life cycle assessment of algae cultivation methods; not anaerobic digestion.", "arm_candidate": false}
+{"record_id": "R97569658a2", "decision": "unclear", "criterion": "-", "reason": "Transfer learning for soft sensor modelling; process and evaluation data unclear.", "arm_candidate": false}
+{"record_id": "Re3a7f284fa", "decision": "include", "criterion": "I", "reason": "Estimation of kinetic parameters of an AD model using PSO: model calibration.", "arm_candidate": false}
+{"record_id": "R4beabcc35a", "decision": "exclude", "criterion": "E7", "reason": "Book chapter on food waste reduction approaches.", "arm_candidate": false}
+{"record_id": "R3d17ce094e", "decision": "exclude", "criterion": "E2", "reason": "Critical OLR and stabilisation strategies in dry AD: process operation study.", "arm_candidate": false}
+{"record_id": "R5c557771ba", "decision": "include", "criterion": "I", "reason": "Interval-based diagnosis of an anaerobic digester pilot plant.", "arm_candidate": false}
+{"record_id": "Rd4a1e676ee", "decision": "unclear", "criterion": "-", "reason": "Global sensitivity and uncertainty analysis in biogas process optimisation; calibration component unclear.", "arm_candidate": false}
+{"record_id": "R1e3ee2466f", "decision": "unclear", "criterion": "-", "reason": "Plant-wide WWTP model tracking inorganic solids; AD calibration content unclear.", "arm_candidate": false}
+{"record_id": "R22d38e6735", "decision": "exclude", "criterion": "E2", "reason": "EROI and LCA evaluation of AD hydrogen and methane: sustainability assessment.", "arm_candidate": false}
+{"record_id": "R1ea79ec243", "decision": "unclear", "criterion": "-", "reason": "Cross-domain fault diagnosis; process and evaluation plants unclear.", "arm_candidate": false}
+{"record_id": "R260ea96470", "decision": "exclude", "criterion": "X4", "reason": "Symposium proceedings front matter, not primary research.", "arm_candidate": false}
+{"record_id": "Rdb2531e295", "decision": "unclear", "criterion": "-", "reason": "Neural network MPC of a wastewater bioprocess; process type and estimation component unclear.", "arm_candidate": false}
+{"record_id": "R2eb999461a", "decision": "unclear", "criterion": "-", "reason": "Process models of WWTP sludge line; calibration against data possible.", "arm_candidate": false}
+{"record_id": "Ra13fb32645", "decision": "exclude", "criterion": "E7", "reason": "Book chapter on designing biogas plants for monitoring and control; no original results indicated.", "arm_candidate": false}
+{"record_id": "Re44b89a699", "decision": "exclude", "criterion": "E2", "reason": "Effect of influent strength changes on anaerobic reactor performance: process study.", "arm_candidate": false}
+{"record_id": "R32d2b522a6", "decision": "exclude", "criterion": "E1", "reason": "Membrane ammonia recovery from digestate, downstream of digester.", "arm_candidate": false}
+{"record_id": "Rcf5c7efb42", "decision": "exclude", "criterion": "E1", "reason": "Soil and GHG in crop-livestock systems; not anaerobic digestion.", "arm_candidate": false}
+{"record_id": "R9090e6aabc", "decision": "exclude", "criterion": "E2", "reason": "AD simulation with economic valuation of feedstock strategies.", "arm_candidate": false}
+{"record_id": "Rd868bc4ee4", "decision": "exclude", "criterion": "E2", "reason": "Microbial community effects in UASB reactors: microbiology.", "arm_candidate": false}
+{"record_id": "Raed1c12f3f", "decision": "unclear", "criterion": "-", "reason": "Neural network system identification of adsorption process; S2/S3 unclear.", "arm_candidate": false}
+{"record_id": "Rb5d4d1d4fb", "decision": "exclude", "criterion": "E2", "reason": "Aspen Plus modelling and optimisation of AD: process simulation/optimisation.", "arm_candidate": false}
+{"record_id": "R517bf83b63", "decision": "unclear", "criterion": "-", "reason": "Fault detection for T-S fuzzy systems; process and data unclear.", "arm_candidate": false}
+{"record_id": "R317801285b", "decision": "exclude", "criterion": "E2", "reason": "Business case for waste-to-energy system: economic assessment.", "arm_candidate": false}
+{"record_id": "R97fa3ca0c4", "decision": "include", "criterion": "I", "reason": "Model development and validation for two-phase anaerobic membrane bioreactor: calibration against data.", "arm_candidate": false}
+{"record_id": "R7f45f6bbe1", "decision": "unclear", "criterion": "-", "reason": "RBF neural network modelling of AD in fluidized bed; prediction vs estimation unclear.", "arm_candidate": false}
+{"record_id": "Rf0a95d4680", "decision": "exclude", "criterion": "E1", "reason": "Microwave ammonia removal from digested manure, downstream treatment.", "arm_candidate": false}
+{"record_id": "R1d3e5e4ebd", "decision": "unclear", "criterion": "-", "reason": "Statistical process monitoring with improved ICA; S3 cannot be judged.", "arm_candidate": false}
+{"record_id": "R24a37b3059", "decision": "exclude", "criterion": "E2", "reason": "Robust SISO regulation of an anaerobic digester: control design.", "arm_candidate": false}
+{"record_id": "R1b2c697054", "decision": "unclear", "criterion": "-", "reason": "Graph transfer network for industrial fault diagnosis; S3 unclear.", "arm_candidate": false}
+{"record_id": "Rd86e1852a9", "decision": "exclude", "criterion": "E3", "reason": "ML prediction of methane yield: prediction only.", "arm_candidate": false}
+{"record_id": "R41d04b8e2b", "decision": "unclear", "criterion": "-", "reason": "Knowledge-based systems for WWT operation; may include diagnosis, AD relevance unclear.", "arm_candidate": false}
+{"record_id": "R6248a0d753", "decision": "exclude", "criterion": "E2", "reason": "Feasibility analysis of biogas plant: economic/design assessment.", "arm_candidate": false}
+{"record_id": "Raafb1c213a", "decision": "unclear", "criterion": "-", "reason": "Fuzzy model trees for multioutput system identification; process and data unclear.", "arm_candidate": false}
+{"record_id": "R4ff0970ca0", "decision": "exclude", "criterion": "E2", "reason": "Feasibility of small-scale biogas plants: assessment study.", "arm_candidate": false}
+{"record_id": "R08a2c5788e", "decision": "exclude", "criterion": "E2", "reason": "Life cycle optimisation of waste valorisation systems.", "arm_candidate": false}
+{"record_id": "Re8ff7b925b", "decision": "unclear", "criterion": "-", "reason": "Moving horizon estimator for bioprocesses; process (AD?) and monitoring use unclear.", "arm_candidate": false}
+{"record_id": "Rfbaab8024e", "decision": "exclude", "criterion": "E2", "reason": "Lignite enhancement of methane production: process/microbial study.", "arm_candidate": false}
+{"record_id": "Re39398b659", "decision": "unclear", "criterion": "-", "reason": "Biogas plant process and parameter monitoring; diagnosis vs instrumentation unclear.", "arm_candidate": false}
+{"record_id": "R9989669d4b", "decision": "exclude", "criterion": "E7", "reason": "Record is a review of commercial biogas plant operation.", "arm_candidate": false}
+{"record_id": "Rb5baa2fe6e", "decision": "exclude", "criterion": "E2", "reason": "Genetic algorithm optimisation of biogas yield.", "arm_candidate": false}
+{"record_id": "Rb70946ac0d", "decision": "exclude", "criterion": "E2", "reason": "Bacteria enrichment to improve biogas from manure.", "arm_candidate": false}
+{"record_id": "R0d8fc51240", "decision": "exclude", "criterion": "E7", "reason": "Book chapter on recent advancements and prospects: review.", "arm_candidate": false}
+{"record_id": "Rf57970ca17", "decision": "exclude", "criterion": "E1", "reason": "Biomass hybrid power system evaluation, energy use downstream; not digester process.", "arm_candidate": false}
+{"record_id": "Raca7749acd", "decision": "unclear", "criterion": "-", "reason": "Residual-triggered fault decision in wastewater treatment; S3 cannot be judged.", "arm_candidate": false}
+{"record_id": "R2844d8086f", "decision": "unclear", "criterion": "-", "reason": "Tracking control of two-stage AD with CKF observer; estimation used for control, monitoring use unclear.", "arm_candidate": false}
+{"record_id": "Rde22cdc456", "decision": "unclear", "criterion": "-", "reason": "Troubleshooting of inhibitory chemical wastewater treatment; anaerobic process and diagnosis unclear.", "arm_candidate": false}
+{"record_id": "R9f8c539424", "decision": "unclear", "criterion": "-", "reason": "Modelling AD of sewage sludge across reactor configurations; calibration content unclear.", "arm_candidate": false}
+{"record_id": "Re43acb7c30", "decision": "exclude", "criterion": "X2", "reason": "Data and metadata schema for water system models; not fault diagnosis, soft sensing or calibration.", "arm_candidate": false}
+{"record_id": "R2d531aeed1", "decision": "unclear", "criterion": "-", "reason": "Wavelet neural operator for fault detection in multivariate time series; process and S3 unclear.", "arm_candidate": false}
