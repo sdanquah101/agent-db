@@ -162,3 +162,11 @@ state indicators, the learned-model block). The version above finds 20 of 21 (tw
 23 were queries, not papers). **This is not an independent estimate of recall**, because
 the same papers guided the changes. The independent check is in the protocol (section
 8.4): the reference lists of the reviews retrieved.
+
+## Amendment A2 (2026-12-08): Scopus through its Search API
+
+Scopus is searched by `run_scopus.py`, which reads the strings above from this file.
+Search C is sent as three searches (A AND B1, A AND B2, A AND B3; their union is search
+C) because the whole string is longer than the service accepts. The API returns its
+standard view (no abstract, no keywords), 25 records a request and at most 5,000 a
+search. See the protocol, section 15.
