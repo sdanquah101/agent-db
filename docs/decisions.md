@@ -10561,6 +10561,182 @@ at the frozen P0, the frozen budgets and the frozen evaluator, on **replicates 3
 project exists on the lead's side but is not connected to the sessions, and nothing else in
 steps 1 to 4 waits on this result.
 
+## 2026-12-04 — Step 5, how the reseed runs (`scripts/p0_reseed.py`, branch `claude/p0-reseed`, draft PR)
+
+The lead's "Yes, repeat the scripted pipeline on three more seeds" (entry above), launched
+through the coordinator to the session that ran the first sweep. Choices fixed before any
+cell ran:
+- **Nothing frozen is touched.** The driver calls `sim.run.matrix.generate_matrix`,
+  `python -m tools.runner --workflow p0` and `python -m eval`, as the sweep of 2026-09-22
+  did; the budgets are the scenario files'. P0 makes no model call, and the driver strips
+  every model key and endpoint from the environment of each process it starts.
+- **The cells and their order.** The 78 Level 0-5 cells of `matrix_cells()` (32 truth
+  groups), on replicates 300, 301 and 302, in that order so a complete seed exists early.
+  Within a replicate the cells the bake-off scored come first (B/B, C/B, B/C, B/A, scenario
+  order within each), then the twelve 365-day Plant A cells, then C/A and C/C.
+- **Workers.** Three detached workers claim a cell by creating a directory under the
+  store, so they share one ordered queue and no list has to be dealt (the sweep's fourth
+  process of 2026-09-23 came from dealt lists). A worker takes no cell that is committed,
+  finished, failed or claimed, and waits when nothing is runnable.
+- **The checkpoint is the committed table.** A loop scores every finished cell with the
+  frozen evaluator, appends its rows to `reports/p0_reseed.{csv,json}` (the runner's row,
+  plus `replicate` and `seed`) and `reports/p0_reseed_scored.{csv,json}`, commits and
+  pushes. A cell whose scored row is committed is never run again, in any container: the
+  workers read that file, and a replaced container's fresh clone has it. The store itself
+  (`/home/user/reseed_store/{runs,truth_store}`) is not committed; a replaced container
+  regenerates the missing cells from the same seeds.
+- **A cell a dead worker left half-run** is restored from a copy of the run taken at
+  generation (the visible tree and the truth-side log), so its logs carry one run only;
+  regenerating its truth group would overwrite the sibling tiers' logs. Run only with no
+  worker alive (`reset`).
+- **A seed the simulator refuses** is left out and listed in the store's
+  `failed_generation.json` and the PR, never replaced (as the power study did with S3-03
+  at B/B, replicate 12). A cell whose P0 run fails is recorded and not retried.
+- **Tests before pushes.** The full suite runs on the branch head before the first push
+  and before the final push; the checkpoint loop's pushes are data-only (two report
+  tables) and run `ruff check` only, because a 25-minute suite before each of some fifty
+  data pushes would take the cores from the cells. Said in the PR body.
+- **Are these the bake-off's runs?** Checked before any run: S2-01 on Plant B, replicate
+  300, generated with `main`'s matrix path and with the bake-off branch's
+  `scripts/p3_bakeoff/generate.py one S2-01 B 300 final` into two scratch stores. Every
+  observation file of every tier (`sensors.json`, `feed_log.csv`, `feed_assays.csv`,
+  `operator_notes.json`) has the same sha256 both ways; only the run ids differ, from the
+  per-store salt. The bake-off branch changes nothing under `sim/`, `scenarios/`,
+  `configs/`, `tools/`, `workflows/` or `eval/` relative to `main` (`dfc7eb0`). So P0 and
+  the fast detectors are compared on the same runs at B/A, B/B, B/C and C/B, with the one
+  caveat that the bake-off's own store was generated in another container: this check
+  shows the two generators agree, byte for byte, in this one.
+- **Library versions, this container:** numpy 2.4.6, scipy 1.17.1, pydantic 2.14.4,
+  emcee 3.1.6, cma 4.6.0, Python 3.11.18 (the container was new and had no dependencies;
+  `pip install -e ".[dev,llm]"`). The September sweep's versions were not recorded; if a
+  replicate-0 cell were re-run here and differed, that would be the first place to look.
+
+## 2026-12-07 — Step 5 done: P0 on replicates 300, 301 and 302 (`claude/p0-reseed`, draft PR #63)
+
+The reseed launched on 2026-12-04 (entry above) is complete: 234 cells, 78 per replicate,
+0 refused seeds, 0 failed P0 runs, every cell scored by the frozen evaluator and committed
+to `reports/p0_reseed.{csv,json}` and `reports/p0_reseed_scored.{csv,json}`;
+`reports/p0_reseed_scored_aggregate.{csv,json}` holds the per-cell aggregate over the four
+seeds (replicate 0 from `reports/p0_sweep_scored.json`, plus 300, 301, 302), with the
+evaluator's bootstrap intervals (`configs/eval.yaml`, `aggregate`). Nothing frozen was
+touched; no cell was rerun for a better answer; P0 made no model call.
+
+- **What the four seeds show (stated, not interpreted).** Exact attribution per seed: 17
+  of 78 (replicate 0), 12 (300), 17 (301), 13 (302). The Level 0 and 1 cells are right on
+  4 to 6 of 6 on every seed; no Level 3 (influent) or Level 4 (state) cell is attributed
+  exactly on any seed; the Level 2 and 5 counts and the split between a wrong label and
+  `none` move with the seed. The 90 % coverage medians are 0.02 to 0.04 on every seed. On
+  replicate 302 the clean scenario S0-01 is right on 1 of 6 (five wrong labels on clean
+  runs), the one Level 0 or 1 row below 4 of 6 on any seed. The per-scenario tables are
+  the three PR comments on #63, one per completed replicate.
+- **Compute.** Wall time per cell 48 to 108 min (median 65) over the 234 cells: Plant B
+  and C cells 48 to 82, the twelve 365-day Plant A cells 72 to 108; 264 worker-hours of P0
+  runs. Three workers from 01:15 UTC 2026-12-04 to 20:48 UTC 2026-12-07, 91.5 h wall;
+  about 4.5 worker-hours were lost to the two idle reclaims of 2026-12-04 and the machine
+  replacement of 2026-12-07 (replicates took 32 h, 30 h 50 min and 30 h 39 min).
+- **Idle reclaim and the watch (the operational lesson, recorded for the next long run).**
+  The cloud container is reclaimed 15 to 20 minutes after its session goes idle, killing
+  every process but keeping `/home/user`. Two reclaims on 2026-12-04 each cost the three
+  cells then running (restored from their pristine copies, about one worker-hour each).
+  The fix that held for the rest of the run: the session keeps a 30-minute watch armed on
+  the worker logs and re-arms it at each expiry, which keeps the container up at the cost
+  of one small tool call per half hour. One further replacement (2026-12-07, about 09:05
+  UTC, kernel changed) happened with the watch armed, so it was the host, not idleness;
+  the same restore-and-relaunch recovered it in a minute with no row lost.
+- **Harness restarts change the git proxy port.** Five restarts (2026-12-04 17:30;
+  2026-12-05 06:31 and 19:27; 2026-12-06 08:20 and 21:15 UTC) left the machine and the
+  workers running but changed the local port the checkout pushes through. The checkpoint
+  loop inherits the port at start, so its next push fails (`Failed to connect to
+  127.0.0.1`); the first time, the commit was pushed by hand and the loop relaunched.
+  After that the loop was relaunched in the fresh environment right after every restart,
+  before its next pass, and no later push failed. The workers need no network and were
+  unaffected.
+- **Library versions, this container:** numpy 2.4.6, scipy 1.17.1, pydantic 2.14.4, emcee
+  3.1.6, cma 4.6.0, Python 3.11.18; unchanged across the replacement (the Python
+  environment under `/home/user` survived it).
+- **Tests.** `ruff check .` and `ruff format --check .` clean; the full suite ran clean on
+  the final tree before the final push (the result line is in the PR body). The checkpoint
+  loop's data-only pushes ran `ruff check` only, as said in the PR body.
+
+## 2026-12-07 — RULING (the lead): "Yes, bring the Harvard and dynamic-operation datasets in"; how a no-derivatives licence is handled
+
+**Decision.** Two real records join the anchor layer (`anchor/MANIFEST.json`,
+`docs/anchor_datasets.md` sections 3.6 and 3.7):
+
+1. **Harvard Dataverse "Anaerobic Digester Data"** (10.7910/DVN/VNZLYP): a full-scale
+   municipal digester, 326 consecutive days with a feed log, and two pilot digesters.
+   Read by `anchor/ingest_harvard.py`.
+2. **Hellmann et al., lab reactor in dynamic operation** (10.5281/zenodo.23730272): 65 days
+   at one minute with a feed log, online gas, gas composition and pH, and laboratory acids.
+   Read by `anchor/ingest_hellmann.py`; three derived tables committed.
+
+**Reason.** After the real-data exam (entry of 2026-12-04) the project had one municipal
+plant and four farm digesters to test on. The lead asked for a search of open plant data
+(2026-12-07). The search read 992 dataset records and shortlisted 79; about five hold
+digester operating records with enough to test a diagnoser on, and these two are the
+strongest: the only other full-scale record with a feed log, and the only record with the
+simulator's whole measurement set on one reactor. Open digester data with a feed log is
+rare; that scarcity is a finding in its own right.
+
+**Interpretation recorded (CLAUDE.md, "When unsure"): the Harvard licence.** The record is
+CC BY-NC-ND 4.0. Read as: non-commercial research use is allowed; unmodified copies may be
+redistributed non-commercially; **sharing adapted material is not allowed**. This
+repository is Apache-2.0, so neither a raw file nor a converted table of the dataset is
+committed. The manifest lists the files with their checksums, `python -m anchor.fetch`
+downloads them from Harvard, and the reader converts units in memory and writes nothing.
+The manifest's licence record gains two fields, `non_commercial` and `no_derivatives`;
+`tests/test_anchor_fetch.py` refuses any committed raw or derived file of a
+`no_derivatives` dataset (by the `.gitignore` exceptions and by the git index), and requires every file under `anchor/derived/` to declare the
+dataset it was made from. The test has a negative control. Consequence for the thesis:
+numbers and figures computed from the Harvard record can be published; the converted
+record cannot be redistributed, and a reader of the paper re-creates it with one command.
+
+**What this does not do.**
+
+- It does not run any detector, reader or model on either record. Which of their days are
+  history, development or exam is not decided here and must be fixed before anything is
+  scored on them (the rule of the 2026-12-04 plan).
+- It does not change a frozen component: nothing under `sim/`, `scenarios/`, `tools/`,
+  `eval/`, `configs/` or `workflows/` is touched, and neither record feeds the influent
+  generator or the observation model.
+- The lab reactor is not counted as a plant.
+
+**Stated rather than repaired** (the readers' docstrings carry the detail): gas reference
+conditions are not given in either record; the Harvard full-scale record changes its
+operation and reporting on 2021-07-01, after which its two gas columns contradict each
+other, so neither is read as methane and the gas record is not one comparable series; pH
+exists there on 67 of 326 days; parts of the Harvard pilot file, its alkalinity included,
+hold values impossible under their labels and are not ingested; the lab reactor's series
+are preprocessed by the providers, its gas flow is missing on a third of the minutes, and
+its influent concentrations are the providers' model inputs (10 distinct compositions),
+not a measurement of each feeding.
+
+**Review.** The coordinator wrote this change, so an independent reader was asked to check
+it against the raw files before it was pushed. It found: a mislabelled pilot column
+(digester 1 alkalinity in 2019) that the first version ingested; the claim that "the
+methane column changes meaning" overstated, since the biogas column steps at the same
+date; operator comments quoted verbatim in a document and a test, against the intent of
+the licence handling; conversion tests that left nine mappings unchecked; and committed
+tables guarded in CI only by a round trip. All five are corrected in the version pushed:
+the column is dropped, the claim is restated with the evidence for both columns, the
+quotations are removed, every field mapping is asserted on a made-up file, and the
+tables' text is pinned by checksum. One limit stands: the tests of the real Harvard
+record run only where the files have been fetched, which CI does not do.
+
+**Alternatives rejected.**
+
+- *Commit a converted Harvard table, as for ILRI.* That is sharing adapted material.
+- *Record Harvard under `not_fetched`.* The licence does allow the use made of it here, and
+  a second full-scale record with a feed log is too valuable to leave out.
+- *Commit the lab reactor's HDF5 file as it is.* The same size as the derived table, but
+  every user and CI would then need an HDF5 reader; the ILRI precedent (a plain table,
+  reader optional) is kept.
+- *Bring in all 40 downloaded datasets.* Most are one-off surveys across plants or
+  water-line records; they stay in the search catalogue until a use is decided.
+
+**CI.** The pytest job now installs the `anchor` extra (`openpyxl`, `h5py`) so the tests of
+the HDF5 reader, which build a small file in the provider's layout, run instead of skipping.
+
 ## 2026-12-07 — RULING (the lead): a systematic review comes before the build; its protocol and the four choices that shape it
 
 **Decision.** Before any new component is built, the project carries out a systematic

@@ -5007,6 +5007,51 @@ Offline throughout; no model call.
 - **Next:** review and merge #60; relay steps 2 to 4 to the fast-diagnoser session, on a new
   branch from `main`, replicates 400 to 439 only.
 
+### Session 2026-12-04 to 2026-12-07 — P0 on three more seeds (`claude/p0-reseed`, draft PR #63): done
+
+**Done.** Replicates 300, 301 and 302 of the 78 Level 0-5 cells at the frozen P0, budgets
+and evaluator: 234 cells, 0 refused seeds, 0 failed runs, all scored and committed to
+`reports/p0_reseed*`, with `reports/p0_reseed_scored_aggregate.*` over the four seeds per
+cell. Exact attribution 17 / 12 / 17 / 13 of 78 on replicates 0 / 300 / 301 / 302;
+no Level 3 or 4 cell attributed exactly on any seed; 90 % coverage medians 0.02 to 0.04
+(decisions, 2026-12-07). The pairing check passed: the runs are the bake-off's, byte for
+byte in every observation file (decisions, 2026-12-04). Per-replicate tables are the three
+comments on #63.
+
+**Interruptions:** two idle reclaims (2026-12-04), one machine replacement (2026-12-07) and
+five harness restarts, none costing a row; the watch-and-re-arm practice and the
+loop-relaunch-after-restart practice that handled them are in decisions, 2026-12-07.
+
+**Blocked:** nothing. **Not done:** nothing of the launch. **The next session starts on:**
+whatever the lead decides from the four-seed tables; the coordinator reviews and merges
+#63.
+
+### Session 2026-12-07 — the coordinator: two more real records in the anchor layer
+
+- **Done (the lead's "Yes, bring the Harvard and dynamic-operation datasets in").**
+  `anchor/MANIFEST.json` gains the Harvard Dataverse digester data (full-scale, 326 days
+  with a feed log; two pilot digesters) and the Hellmann et al. lab reactor (65 days at one
+  minute: feed log, online gas and pH, laboratory acids). Readers:
+  `anchor/ingest_harvard.py`, `anchor/ingest_hellmann.py`. Both download and verify through
+  `python -m anchor.fetch`.
+- **Licence.** Harvard is CC BY-NC-ND 4.0: nothing of it is committed, it is read in place,
+  and a test with a negative control keeps it so (decisions entry of this date). The lab
+  reactor is CC BY 4.0: three derived tables under `anchor/derived/`.
+- **Found while reading.** The Harvard full-scale record changes on 2021-07-01: feed,
+  implied volume and reporting all step, and from then on the column labelled methane is
+  above the biogas column on 204 of 207 days. Which gas column changed meaning cannot be
+  told from the file; neither is read as methane. Parts of the pilot file are mislabelled
+  and not ingested. The lab reactor's influent concentrations are the providers' model
+  inputs (10 distinct compositions), not a measurement of each feeding.
+- **Reviewed** by an independent reader before the push; its five findings are corrected
+  (decisions entry of this date).
+- **Not done, on purpose.** Nothing was scored on either record. Their split into history,
+  development and exam days must be fixed before anything is.
+- **Blocked.** Nothing.
+- **Next (the lead decides).** Whether and how to use the two records: the split, and
+  which method is tested on them. The search catalogue (79 shortlisted, 40 downloaded) is
+  outside the repository for now.
+
 ## Milestone 10 — the systematic review (the lead's ruling, 2026-12-07)
 
 ### Session 2026-12-07 — the coordinator: the protocol

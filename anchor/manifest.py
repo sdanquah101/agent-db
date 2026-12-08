@@ -65,6 +65,19 @@ class Licence(BaseModel):
     redistributable: bool = Field(
         description="Whether the licence permits us to redistribute the bytes."
     )
+    non_commercial: bool = Field(
+        default=False,
+        description="True when the licence restricts use to non-commercial purposes (NC).",
+    )
+    no_derivatives: bool = Field(
+        default=False,
+        description=(
+            "True when the licence forbids sharing adapted material (ND). Nothing derived "
+            "from such a dataset may be committed: no file of it under anchor/raw/ and no "
+            "table of it under anchor/derived/. It is fetched from its provider and read "
+            "in place (tests/test_anchor_fetch.py enforces this)."
+        ),
+    )
 
 
 class ManifestFile(BaseModel):

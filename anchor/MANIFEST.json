@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-09-02",
+  "generated": "2026-12-07",
   "raw_root": "anchor/raw",
   "datasets": [
     {
@@ -123,6 +123,111 @@
           "download_date": "2026-09-02",
           "kind": "measured",
           "description": "Zip with two workbooks: 'Farm-scale Biodigester 2024_Performance.xlsx' (10 sheets: R1-R4 process logs, manure and bio-slurry characterisation, gas composition) and 'Mazingira main(z6-02152)-1729245757_weather_data.xlsx' (5-minute weather). SHA-256 matches the value published in the Mendeley Data file record."
+        }
+      ]
+    },
+    {
+      "id": "harvard-vnzlyp-sensor-ad",
+      "title": "Anaerobic Digester Data",
+      "landing_url": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/VNZLYP",
+      "doi": "10.7910/DVN/VNZLYP",
+      "creators": ["Mastin, Natalie", "Cath, Tzahi Y.", "Hering, Amanda S."],
+      "publisher": "Harvard Dataverse, version 2.0 (released 2023-06-16)",
+      "licence": {
+        "name": "CC BY-NC-ND 4.0 (stated in the record's terms of use)",
+        "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "redistributable": true,
+        "non_commercial": true,
+        "no_derivatives": true
+      },
+      "scale": "full",
+      "plant": "A municipal wastewater treatment facility that provided the data anonymously. Full-scale study: one digester at 38.5 to 38.9 C, fed continuously with primary sludge, thickened waste activated sludge and a FOG / food-waste slurry; the working volume is not stated (detention time times total feed flow is about 1.125 million gallons, 4,260 m3, in June 2021 and about 0.977 million gallons, 3,700 m3, from July 2021, when the feed and the reporting also change). Pilot study: two digesters (PD1, PD2) fed once a day with primary sludge, TWAS, FOG and food waste; volumes not stated.",
+      "period": "Full-scale: 2021-03-12 to 2022-01-31, 326 consecutive days. Pilot: 2019-10-17 to 2020-08-31, 309 rows (four gaps of 2 to 6 days).",
+      "resolution": "Daily. US customary units (cubic feet, million gallons, gallons; deg F in the pilot file, deg C in the full-scale file); the reference conditions of the gas volumes are not stated. Many laboratory columns are sparse: in the full-scale file pH is present on 67 of 326 days, volatile acids on 213, alkalinity on 129, biogas on 318. Each file also carries the daily mean of a bioelectric 'carbon consumption rate' sensor whose unit is not stated.",
+      "citation": "Mastin, N., Cath, T. Y. and Hering, A. S. Anaerobic Digester Data. Harvard Dataverse, V2 (2023). https://doi.org/10.7910/DVN/VNZLYP",
+      "files": [
+        {
+          "filename": "sensor_ad_full_scale_digester_ccr.csv",
+          "url": "https://dataverse.harvard.edu/api/access/datafile/7195015?format=original",
+          "sha256": "e72cc5068bc52b879468d9e51f5955c14eab668baad9699fa31a226eeb0a46ff",
+          "size_bytes": 81648,
+          "download_date": "2026-12-07",
+          "kind": "measured",
+          "description": "Full-scale study, 326 daily rows and 47 data columns: feed flows and solids of primary sludge, TWAS, FOG slurry and waste-provider deliveries, biogas, digester temperature, detention time, pH, alkalinity, volatile acids, digester solids, and two daily sensor means."
+        },
+        {
+          "filename": "sensor_ad_full_scale_wwc_ccr.csv",
+          "url": "https://dataverse.harvard.edu/api/access/datafile/7195013?format=original",
+          "sha256": "f68f15194d45a252eabbf927ad675e09a9e6e8e3f424197bef2ca14e00ea3a1e",
+          "size_bytes": 60369,
+          "download_date": "2026-12-07",
+          "kind": "measured",
+          "description": "Full-scale study, 319 daily rows and 33 data columns: the same feed flows with solids loads in pounds (daily, weekly and monthly). Recorded for completeness; not ingested."
+        },
+        {
+          "filename": "sensor_ad_pilot_merged.csv",
+          "url": "https://dataverse.harvard.edu/api/access/datafile/7195014?format=original",
+          "sha256": "4765f1d88e07b7e48a654f6f41fc6741148d08060c0b243af11af25b0fb57611",
+          "size_bytes": 139579,
+          "download_date": "2026-12-07",
+          "kind": "measured",
+          "description": "Pilot study, 309 daily rows and 73 data columns for two digesters: pH, temperature, gas generation, volatile acids, alkalinity, gas composition, feed volumes, feed characterisation and operator comments."
+        },
+        {
+          "filename": "sensor_ad.Rd",
+          "url": "https://dataverse.harvard.edu/api/access/datafile/6981006?format=original",
+          "sha256": "0224b3b2f4a595926f893e8f6cd69072fbf2b4bb9fd122dea8714fab9b5c4035",
+          "size_bytes": 15981,
+          "download_date": "2026-12-07",
+          "kind": "measured",
+          "description": "The provider's R documentation: one line per column, most with a unit, for the three tables (a few columns of the files have no entry)."
+        },
+        {
+          "filename": "full_scale_diagram.pdf",
+          "url": "https://dataverse.harvard.edu/api/access/datafile/6981007?format=original",
+          "sha256": "8f098b6571dc79a8a647e86e3b747349aef0c97b9ed015464814b73187d76b31",
+          "size_bytes": 28859,
+          "download_date": "2026-12-07",
+          "kind": "measured",
+          "description": "Process diagram of the full-scale study."
+        },
+        {
+          "filename": "pilot_scale_diagram.pdf",
+          "url": "https://dataverse.harvard.edu/api/access/datafile/6981008?format=original",
+          "sha256": "837658296e2f3f538b044184b9a0d3b99a4de9a5f07c499351105b8e936df2ca",
+          "size_bytes": 32367,
+          "download_date": "2026-12-07",
+          "kind": "measured",
+          "description": "Process diagram of the pilot study."
+        }
+      ]
+    },
+    {
+      "id": "zenodo-23730272-hellmann-lab-reactor",
+      "title": "Dynamic operation dataset of anaerobic digestion reactor with intensive offline sampling",
+      "landing_url": "https://zenodo.org/records/23730272",
+      "doi": "10.5281/zenodo.23730272",
+      "creators": ["Hellmann, Simon", "Delory, Félix Sylvestre", "Lerch, Leander", "Benndorf, André", "Weinrich, Sören"],
+      "publisher": "Zenodo, 2026-10-28 (v2)",
+      "licence": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "redistributable": true
+      },
+      "scale": "lab",
+      "plant": "A 15 L lab-scale reactor (12 L liquid, 3 L gas volume) fed once a day with maize silage and cattle manure (80/20 by contribution to the organic loading rate) at 3 kg VS/(m3 d). The file does not state the temperature; the associated preprint (arXiv:2610.19098) describes mesophilic operation at 40 C.",
+      "period": "65 days. The file gives its reference time as 2022-06-01T00:01 (Central European Summer Time) and three phases: initialisation 2022-06-01 to 2022-06-20, auto-validation to 2022-07-15, cross-validation to 2022-08-05.",
+      "resolution": "Online on a 1-minute grid (93,600 rows): dry biogas production in m3/d 'at norm conditions' (temperature and pressure not stated), partial pressures of methane and carbon dioxide in bar, and pH; a value is missing where no sensor data were recorded (gas flow 34% of rows, gas composition 8%, pH 7%). Offline: 104 acetic-acid-equivalent and 10 ammonium-nitrogen samples in kg/m3. Feed: 63 feedings (mass in kg, basis not stated) each with the 14 influent concentrations of the ADM1-R3 states in kg/m3 as the providers derived them from their substrate characterisation (10 distinct compositions; five states vary). The provider preprocessed the series (outlier removal and missing-data handling).",
+      "citation": "Hellmann, S., Delory, F. S., Lerch, L., Benndorf, A. and Weinrich, S. (2026). Dynamic operation dataset of anaerobic digestion reactor with intensive offline sampling (v2). Zenodo. https://doi.org/10.5281/zenodo.23730272. Described in Hellmann et al. (2026), arXiv:2610.19098.",
+      "files": [
+        {
+          "filename": "data_repo.h5",
+          "url": "https://zenodo.org/api/records/23730272/files/data_repo.h5/content",
+          "sha256": "aa902de4262f99afff5ccb1280f7f75fdcb5b72ef2aa470be24f2dad498b1994",
+          "size_bytes": 2281760,
+          "download_date": "2026-12-07",
+          "kind": "measured",
+          "description": "HDF5 file with four groups: online (time, gas flow, methane, carbon dioxide, pH), offline (acetic acid, ammonium nitrogen), feed (time, mass, influent concentrations) and metadata (reference time, phases, licence)."
         }
       ]
     }

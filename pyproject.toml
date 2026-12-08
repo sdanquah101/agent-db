@@ -47,10 +47,12 @@ llm = [
 fast = [
     "numba>=0.61",
 ]
-# Reading the ILRI workbook (anchor/ingest_ilri.py). Optional: the readings it holds are
-# committed as anchor/derived/ilri-digester-readings.csv, which needs no reader.
+# Reading the providers' own files: the ILRI workbook (anchor/ingest_ilri.py) and the
+# Hellmann HDF5 file (anchor/ingest_hellmann.py). Optional: what they hold is committed as
+# tables under anchor/derived/, which need no reader.
 anchor = [
     "openpyxl>=3.1",
+    "h5py>=3.10",
 ]
 
 [tool.setuptools]
