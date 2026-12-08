@@ -10560,3 +10560,100 @@ at the frozen P0, the frozen budgets and the frozen evaluator, on **replicates 3
 **Alternative rejected:** run it on rented machines to finish in hours. A Google Cloud
 project exists on the lead's side but is not connected to the sessions, and nothing else in
 steps 1 to 4 waits on this result.
+
+## 2026-12-04 — Step 5, how the reseed runs (`scripts/p0_reseed.py`, branch `claude/p0-reseed`, draft PR)
+
+The lead's "Yes, repeat the scripted pipeline on three more seeds" (entry above), launched
+through the coordinator to the session that ran the first sweep. Choices fixed before any
+cell ran:
+- **Nothing frozen is touched.** The driver calls `sim.run.matrix.generate_matrix`,
+  `python -m tools.runner --workflow p0` and `python -m eval`, as the sweep of 2026-09-22
+  did; the budgets are the scenario files'. P0 makes no model call, and the driver strips
+  every model key and endpoint from the environment of each process it starts.
+- **The cells and their order.** The 78 Level 0-5 cells of `matrix_cells()` (32 truth
+  groups), on replicates 300, 301 and 302, in that order so a complete seed exists early.
+  Within a replicate the cells the bake-off scored come first (B/B, C/B, B/C, B/A, scenario
+  order within each), then the twelve 365-day Plant A cells, then C/A and C/C.
+- **Workers.** Three detached workers claim a cell by creating a directory under the
+  store, so they share one ordered queue and no list has to be dealt (the sweep's fourth
+  process of 2026-09-23 came from dealt lists). A worker takes no cell that is committed,
+  finished, failed or claimed, and waits when nothing is runnable.
+- **The checkpoint is the committed table.** A loop scores every finished cell with the
+  frozen evaluator, appends its rows to `reports/p0_reseed.{csv,json}` (the runner's row,
+  plus `replicate` and `seed`) and `reports/p0_reseed_scored.{csv,json}`, commits and
+  pushes. A cell whose scored row is committed is never run again, in any container: the
+  workers read that file, and a replaced container's fresh clone has it. The store itself
+  (`/home/user/reseed_store/{runs,truth_store}`) is not committed; a replaced container
+  regenerates the missing cells from the same seeds.
+- **A cell a dead worker left half-run** is restored from a copy of the run taken at
+  generation (the visible tree and the truth-side log), so its logs carry one run only;
+  regenerating its truth group would overwrite the sibling tiers' logs. Run only with no
+  worker alive (`reset`).
+- **A seed the simulator refuses** is left out and listed in the store's
+  `failed_generation.json` and the PR, never replaced (as the power study did with S3-03
+  at B/B, replicate 12). A cell whose P0 run fails is recorded and not retried.
+- **Tests before pushes.** The full suite runs on the branch head before the first push
+  and before the final push; the checkpoint loop's pushes are data-only (two report
+  tables) and run `ruff check` only, because a 25-minute suite before each of some fifty
+  data pushes would take the cores from the cells. Said in the PR body.
+- **Are these the bake-off's runs?** Checked before any run: S2-01 on Plant B, replicate
+  300, generated with `main`'s matrix path and with the bake-off branch's
+  `scripts/p3_bakeoff/generate.py one S2-01 B 300 final` into two scratch stores. Every
+  observation file of every tier (`sensors.json`, `feed_log.csv`, `feed_assays.csv`,
+  `operator_notes.json`) has the same sha256 both ways; only the run ids differ, from the
+  per-store salt. The bake-off branch changes nothing under `sim/`, `scenarios/`,
+  `configs/`, `tools/`, `workflows/` or `eval/` relative to `main` (`dfc7eb0`). So P0 and
+  the fast detectors are compared on the same runs at B/A, B/B, B/C and C/B, with the one
+  caveat that the bake-off's own store was generated in another container: this check
+  shows the two generators agree, byte for byte, in this one.
+- **Library versions, this container:** numpy 2.4.6, scipy 1.17.1, pydantic 2.14.4,
+  emcee 3.1.6, cma 4.6.0, Python 3.11.18 (the container was new and had no dependencies;
+  `pip install -e ".[dev,llm]"`). The September sweep's versions were not recorded; if a
+  replicate-0 cell were re-run here and differed, that would be the first place to look.
+
+## 2026-12-07 — Step 5 done: P0 on replicates 300, 301 and 302 (`claude/p0-reseed`, draft PR #63)
+
+The reseed launched on 2026-12-04 (entry above) is complete: 234 cells, 78 per replicate,
+0 refused seeds, 0 failed P0 runs, every cell scored by the frozen evaluator and committed
+to `reports/p0_reseed.{csv,json}` and `reports/p0_reseed_scored.{csv,json}`;
+`reports/p0_reseed_scored_aggregate.{csv,json}` holds the per-cell aggregate over the four
+seeds (replicate 0 from `reports/p0_sweep_scored.json`, plus 300, 301, 302), with the
+evaluator's bootstrap intervals (`configs/eval.yaml`, `aggregate`). Nothing frozen was
+touched; no cell was rerun for a better answer; P0 made no model call.
+
+- **What the four seeds show (stated, not interpreted).** Exact attribution per seed: 17
+  of 78 (replicate 0), 12 (300), 17 (301), 13 (302). The Level 0 and 1 cells are right on
+  4 to 6 of 6 on every seed; no Level 3 (influent) or Level 4 (state) cell is attributed
+  exactly on any seed; the Level 2 and 5 counts and the split between a wrong label and
+  `none` move with the seed. The 90 % coverage medians are 0.02 to 0.04 on every seed. On
+  replicate 302 the clean scenario S0-01 is right on 1 of 6 (five wrong labels on clean
+  runs), the one Level 0 or 1 row below 4 of 6 on any seed. The per-scenario tables are
+  the three PR comments on #63, one per completed replicate.
+- **Compute.** Wall time per cell 48 to 108 min (median 65) over the 234 cells: Plant B
+  and C cells 48 to 82, the twelve 365-day Plant A cells 72 to 108; 264 worker-hours of P0
+  runs. Three workers from 01:15 UTC 2026-12-04 to 20:48 UTC 2026-12-07, 91.5 h wall;
+  about 4.5 worker-hours were lost to the two idle reclaims of 2026-12-04 and the machine
+  replacement of 2026-12-07 (replicates took 32 h, 30 h 50 min and 30 h 39 min).
+- **Idle reclaim and the watch (the operational lesson, recorded for the next long run).**
+  The cloud container is reclaimed 15 to 20 minutes after its session goes idle, killing
+  every process but keeping `/home/user`. Two reclaims on 2026-12-04 each cost the three
+  cells then running (restored from their pristine copies, about one worker-hour each).
+  The fix that held for the rest of the run: the session keeps a 30-minute watch armed on
+  the worker logs and re-arms it at each expiry, which keeps the container up at the cost
+  of one small tool call per half hour. One further replacement (2026-12-07, about 09:05
+  UTC, kernel changed) happened with the watch armed, so it was the host, not idleness;
+  the same restore-and-relaunch recovered it in a minute with no row lost.
+- **Harness restarts change the git proxy port.** Five restarts (2026-12-04 17:30;
+  2026-12-05 06:31 and 19:27; 2026-12-06 08:20 and 21:15 UTC) left the machine and the
+  workers running but changed the local port the checkout pushes through. The checkpoint
+  loop inherits the port at start, so its next push fails (`Failed to connect to
+  127.0.0.1`); the first time, the commit was pushed by hand and the loop relaunched.
+  After that the loop was relaunched in the fresh environment right after every restart,
+  before its next pass, and no later push failed. The workers need no network and were
+  unaffected.
+- **Library versions, this container:** numpy 2.4.6, scipy 1.17.1, pydantic 2.14.4, emcee
+  3.1.6, cma 4.6.0, Python 3.11.18; unchanged across the replacement (the Python
+  environment under `/home/user` survived it).
+- **Tests.** `ruff check .` and `ruff format --check .` clean; the full suite ran clean on
+  the final tree before the final push (the result line is in the PR body). The checkpoint
+  loop's data-only pushes ran `ruff check` only, as said in the PR body.
