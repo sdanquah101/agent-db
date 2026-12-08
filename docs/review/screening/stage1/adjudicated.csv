@@ -1,0 +1,9 @@
+record_id,pass1,criterion1,pass2,criterion2,adjudicated,reason
+R0b17c05073,exclude,E2,unclear,-,unclear,"The passes differ; one of them cannot exclude from the title and abstract, so the record goes forward to full text (protocol 8.1: remaining doubt means include)."
+R548e2d65ac,exclude,E1,unclear,-,unclear,"The passes differ; one of them cannot exclude from the title and abstract, so the record goes forward to full text (protocol 8.1: remaining doubt means include)."
+R9c07605b1e,unclear,-,include,I,unclear,"The passes differ; one of them cannot exclude from the title and abstract, so the record goes forward to full text (protocol 8.1: remaining doubt means include)."
+Rabd8c6e2b6,include,I,unclear,-,unclear,"The passes differ; one of them cannot exclude from the title and abstract, so the record goes forward to full text (protocol 8.1: remaining doubt means include)."
+Rae6fa83138,include,I,unclear,-,unclear,"The passes differ; one of them cannot exclude from the title and abstract, so the record goes forward to full text (protocol 8.1: remaining doubt means include)."
+Rc33d4a87af,include,I,unclear,-,unclear,"The passes differ; one of them cannot exclude from the title and abstract, so the record goes forward to full text (protocol 8.1: remaining doubt means include)."
+Re9169b9b9f,exclude,E5,unclear,-,unclear,"The passes differ; one of them cannot exclude from the title and abstract, so the record goes forward to full text (protocol 8.1: remaining doubt means include)."
+Rf528a309b8,include,I,unclear,-,unclear,"The passes differ; one of them cannot exclude from the title and abstract, so the record goes forward to full text (protocol 8.1: remaining doubt means include)."

@@ -68,6 +68,19 @@ For S3: exclude with X3 only when the abstract says what data and what kind of m
 were used and nothing in it indicates (a), (b) or (c). If the abstract does not say
 enough to tell, the decision is `unclear`.
 
+## Three clarifications (protocol amendment A5)
+
+1. A fault, anomaly or instability under I2(a) is one of the digestion process (its
+   performance, stability or state) or of its measurements. Hygiene and sanitation
+   checks, occupational safety, and surveys of gas leaks or emissions are not; they fall
+   under E2.
+2. A study that shows an instrument or a calibration model can measure a concentration
+   is E5, however often it says "monitoring". It meets I2(a) only if the measurement is
+   used, in the study, to detect or diagnose a disturbance of the process, or to calibrate
+   a process model.
+3. On a title with no abstract, E1 may be applied only when the title names a process
+   that is not anaerobic digestion. A title that names no process is `unclear`.
+
 ## Decisions
 
 - `include`: the record appears to meet the inclusion criteria and no exclusion applies.
