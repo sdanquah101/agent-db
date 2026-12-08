@@ -34,11 +34,12 @@ against full text, which comes after stage 1.
 
 ## The known papers
 
-All 21 were handled as the protocol requires. The 15 research articles go forward in both
+All 21 were handled as the protocol requires. The 16 research articles go forward in both
 passes (13 included by both, 1 included by one and unclear to the other, 2 unclear to
-both, of which both lack an abstract or do not say how the estimator is used). The 6
-reviews were excluded under E7 by both passes, which is correct: reviews are kept for
-citation searching and are not themselves included.
+both, whose abstracts do not say how the estimator or twin is used). The 5 reviews were
+excluded under E7 by both passes, which is correct: reviews are kept for citation
+searching and are not themselves included. (The first version of this report said 15 and
+6; the counts were corrected on 2026-12-08 when the whole of stage 1 was checked.)
 
 ## The three disagreements that would change a record's fate
 

@@ -5049,3 +5049,18 @@ Offline throughout; no model call.
 - **Next.** Fill missing abstracts from Crossref and Semantic Scholar; the calibration
   round of 150 records; report the agreement before screening the rest.
 
+### Session 2026-12-08 (continued) — the coordinator: stage 1 screening of the records with an abstract
+
+- **Calibration round** (150 records + the 21 known papers): agreement 95.3 %, kappa 0.91;
+  forward against exclude 98.0 %, kappa 0.96. Amendment A5 (three clarifications).
+- **Main round, on the lead's "go"**: 5,096 more records, 68 batches, two independent
+  passes each, all 136 runs complete and checked. Agreement 96.7 %, kappa 0.92; forward
+  against exclude 97.8 %, kappa 0.94; no record included by one pass and excluded by
+  the other.
+- **Result** (`docs/review/screening/stage1_report.md`): of 5,267 records screened,
+  **1,486 go forward to full text** (core 1,207, arm 279) and 3,781 are excluded; 277
+  prediction-only studies (E3); 261 reviews kept for citation searching; all 16 known
+  articles forward.
+- **Held back:** 1,890 records with no abstract, waiting on a Scopus export from the lead.
+- **Next:** the records without abstracts; full texts; the 5 % audit of exclusions.
+
