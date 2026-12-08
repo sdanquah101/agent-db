@@ -27,8 +27,11 @@ def main() -> None:
     with (HERE / "stage1" / "decisions.csv").open(encoding="utf-8", newline="") as fh:
         excluded = [r for r in csv.DictReader(fh) if r["decision"] == "exclude"]
     k = math.ceil(SHARE * len(excluded))
-    ranked = sorted(excluded,
-                    key=lambda r: hashlib.sha1(f"{SEED}|{r['record_id']}".encode()).hexdigest())  # fmt: skip
+
+    def rank(row: dict[str, str]) -> str:
+        return hashlib.sha1(f"{SEED}|{row['record_id']}".encode()).hexdigest()
+
+    ranked = sorted(excluded, key=rank)
     with (HERE / "stage1" / "audit_sample.csv").open("w", encoding="utf-8", newline="") as fh:
         writer = csv.writer(fh, lineterminator="\n")
         writer.writerow(["record_id", "arm", "criterion"])
