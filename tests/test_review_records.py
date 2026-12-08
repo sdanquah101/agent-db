@@ -101,3 +101,50 @@ def test_things_that_are_not_reports_are_marked(tmp_path, monkeypatch):
     assert rows["10.1/d"]["not_a_report"] == "yes" and rows["10.1/s"]["not_a_report"] == "no"
     assert rows["10.1/s"]["has_abstract"] == "yes" and rows["10.1/d"]["has_abstract"] == "no"
     assert (tmp_path / "abstracts.jsonl").read_text().count("record_id") == 1
+
+
+# --------------------------------------------------------------------------- #
+# Agreement between the two screening passes (docs/review/screening/agreement.py)
+# --------------------------------------------------------------------------- #
+
+spec_a = importlib.util.spec_from_file_location(
+    "agreement", REPO / "docs" / "review" / "screening" / "agreement.py"
+)
+ag = importlib.util.module_from_spec(spec_a)
+spec_a.loader.exec_module(ag)
+
+
+def test_kappa_on_cases_with_known_answers():
+    same = [("include", "include")] * 5 + [("exclude", "exclude")] * 5
+    assert ag.kappa(same) == 1.0
+    # 2x2 table 20, 5 / 10, 15: observed 0.70, expected 0.50, kappa 0.40
+    table = ([("include", "include")] * 20 + [("include", "exclude")] * 5
+             + [("exclude", "include")] * 10 + [("exclude", "exclude")] * 15)  # fmt: skip
+    assert abs(ag.kappa(table) - 0.40) < 1e-12
+    # agreement no better than chance
+    chance = ([("include", "include")] * 25 + [("include", "exclude")] * 25
+              + [("exclude", "include")] * 25 + [("exclude", "exclude")] * 25)  # fmt: skip
+    assert abs(ag.kappa(chance)) < 1e-12
+    assert ag.kappa([("exclude", "exclude")] * 4) == 1.0
+
+
+def test_unclear_goes_forward_with_include():
+    assert [ag.forward(d) for d in ag.DECISIONS] == ["forward", "forward", "exclude"]
+
+
+def test_a_bad_decision_file_is_refused(tmp_path):
+    import json
+
+    import pytest
+
+    def write(name, rows):
+        (tmp_path / name).write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+
+    write("a.jsonl", [{"record_id": "R1", "decision": "include"}])
+    assert set(ag.load(tmp_path)) == {"R1"}
+    write("b.jsonl", [{"record_id": "R1", "decision": "exclude"}])
+    with pytest.raises(ValueError, match="decided twice"):
+        ag.load(tmp_path)
+    write("b.jsonl", [{"record_id": "R2", "decision": "maybe"}])
+    with pytest.raises(ValueError, match="decision 'maybe'"):
+        ag.load(tmp_path)
