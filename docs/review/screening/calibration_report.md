@@ -44,7 +44,8 @@ citation searching and are not themselves included.
 
 In all three, pass 1 excluded and pass 2 was unclear. Under the protocol a remaining
 doubt at this stage means the record goes forward, so all three go to full text
-(`stage1/adjudicated.csv`, with the four include-against-unclear pairs).
+(`stage1/adjudicated.csv`: eight rows, these three, the four include-against-unclear
+pairs of the 150, and one include-against-unclear pair among the known papers).
 
 | Record | Pass 1 | Pass 2 | What it shows |
 |---|---|---|---|
