@@ -5007,6 +5007,25 @@ Offline throughout; no model call.
 - **Next:** review and merge #60; relay steps 2 to 4 to the fast-diagnoser session, on a new
   branch from `main`, replicates 400 to 439 only.
 
+### Session 2026-12-04 to 2026-12-07 — P0 on three more seeds (`claude/p0-reseed`, draft PR #63): done
+
+**Done.** Replicates 300, 301 and 302 of the 78 Level 0-5 cells at the frozen P0, budgets
+and evaluator: 234 cells, 0 refused seeds, 0 failed runs, all scored and committed to
+`reports/p0_reseed*`, with `reports/p0_reseed_scored_aggregate.*` over the four seeds per
+cell. Exact attribution 17 / 12 / 17 / 13 of 78 on replicates 0 / 300 / 301 / 302;
+no Level 3 or 4 cell attributed exactly on any seed; 90 % coverage medians 0.02 to 0.04
+(decisions, 2026-12-07). The pairing check passed: the runs are the bake-off's, byte for
+byte in every observation file (decisions, 2026-12-04). Per-replicate tables are the three
+comments on #63.
+
+**Interruptions:** two idle reclaims (2026-12-04), one machine replacement (2026-12-07) and
+five harness restarts, none costing a row; the watch-and-re-arm practice and the
+loop-relaunch-after-restart practice that handled them are in decisions, 2026-12-07.
+
+**Blocked:** nothing. **Not done:** nothing of the launch. **The next session starts on:**
+whatever the lead decides from the four-seed tables; the coordinator reviews and merges
+#63.
+
 ### Session 2026-12-07 — the coordinator: two more real records in the anchor layer
 
 - **Done (the lead's "Yes, bring the Harvard and dynamic-operation datasets in").**
