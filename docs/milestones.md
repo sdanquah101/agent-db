@@ -5025,3 +5025,25 @@ Offline throughout; no model call.
   merge and de-duplicate, screen the calibration round of 150 records, report the
   agreement and any clarification of the criteria, then screen the rest.
 - **Blocked.** The formal search, on the registration.
+
+### Session 2026-12-08 — the coordinator: the formal search and the merged records
+
+- **Registration.** Not completed before the search: the lead's OSF registration went in
+  without the document and could not be redone in time; the lead said to go ahead. The
+  protocol was pushed to the public repository first (00:32 UTC), and the search began at
+  00:33 UTC. Protocol amendment A1 says so and commits the paper to saying so.
+- **Scopus by API** with the lead's key (amendment A2): standard view, no abstracts, no
+  full text; search C sent as three parts.
+- **Formal search, 2026-12-08** (`docs/review/search/search_log.csv`, failures included):
+  OpenAlex 6,431 records, Scopus 5,523, PubMed 1,211, arXiv 59; 13,224 in all. Two
+  searches failed on dropped connections and were repeated; both attempts are in the log.
+- **Merged** (`docs/review/merge_records.py`, tested): **7,242 unique records**, 6,110
+  found by the core search and 1,132 by the arm only; 84 set aside as not a research
+  report (amendment A4); 116 near-duplicate pairs left apart for a decision by hand.
+  4,727 have an abstract in hand; 2,515 do not.
+- **Waiting on the lead.** The Web of Science export; a Scopus export **with abstracts**
+  if possible (the API gives none); the OSF or Zenodo identifier of the protocol; PDFs
+  later.
+- **Next.** Fill missing abstracts from Crossref and Semantic Scholar; the calibration
+  round of 150 records; report the agreement before screening the rest.
+

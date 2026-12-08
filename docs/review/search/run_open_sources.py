@@ -2,7 +2,7 @@
 
 Usage::
 
-    python docs/review/search/run_open_sources.py <output-directory>
+    python docs/review/search/run_open_sources.py <output-directory> [source:search ...]
 
 Writes one JSON-lines file per source and search (``openalex_C.jsonl`` ...), each record
 with the source's identifier, DOI, title, year, type, venue, abstract and an open-access
@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import csv
 import datetime as dt
+import http.client
 import json
 import re
 import sys
@@ -44,7 +45,7 @@ def fetch(url: str, tries: int = 6) -> bytes:
                 urllib.request.Request(url, headers=AGENT), timeout=120
             ) as r:
                 return r.read()
-        except (urllib.error.URLError, TimeoutError) as error:
+        except (urllib.error.URLError, TimeoutError, http.client.HTTPException) as error:
             last = error
             time.sleep(5 * (attempt + 1))
     raise RuntimeError(f"{url[:120]}: {last}")
@@ -223,11 +224,17 @@ def arxiv(name: str, query: str, out: Path) -> int:
     return n
 
 
-def main(out: Path) -> None:
-    """Run every search on every source, logging each, a failure included."""
+def main(out: Path, only: tuple[str, ...] = ()) -> None:
+    """Run every search on every source, logging each, a failure included.
+
+    ``only`` restricts the run to named pairs such as ``pubmed:C``, to repeat a search
+    that failed; the failed attempt stays in the log.
+    """
     out.mkdir(parents=True, exist_ok=True)
     for name, query in blocks.queries().items():
         for run in (openalex, pubmed, arxiv):
+            if only and f"{run.__name__}:{name}" not in only:
+                continue
             try:
                 print(run.__name__, name, run(name, query, out), flush=True)
             except Exception as error:  # a failed source is reported, never silently skipped
@@ -236,4 +243,4 @@ def main(out: Path) -> None:
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    main(Path(sys.argv[1]), tuple(sys.argv[2:]))

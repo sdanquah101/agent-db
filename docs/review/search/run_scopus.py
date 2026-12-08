@@ -2,7 +2,7 @@
 
 Usage::
 
-    python docs/review/search/run_scopus.py <output-directory>
+    python docs/review/search/run_scopus.py <output-directory> [search ...]
 
 The strings are read from ``README.md`` in this directory, which is the protocol's
 appendix, so what is sent is what the protocol states. Search C is longer than the
@@ -23,6 +23,7 @@ variable ``ELSEVIER_API_KEY``.
 
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import re
@@ -85,7 +86,7 @@ def get(params: dict) -> dict:
             if error.code not in (429, 500, 502, 503, 504):
                 raise RuntimeError(f"HTTP {error.code}: {error.read().decode()[:200]}") from error
             last: Exception = error
-        except (urllib.error.URLError, TimeoutError) as error:
+        except (urllib.error.URLError, TimeoutError, http.client.HTTPException) as error:
             last = error
         time.sleep(5 * (attempt + 1))
     raise RuntimeError(f"no answer from the service: {last}")
@@ -127,10 +128,16 @@ def search(name: str, query: str, out: Path) -> int:
     return n
 
 
-def main(out: Path) -> None:
-    """Run every Scopus search, logging each, a failure included."""
+def main(out: Path, only: tuple[str, ...] = ()) -> None:
+    """Run every Scopus search, logging each, a failure included.
+
+    ``only`` names the searches to run (for example ``C-B2``), to repeat one that
+    failed; the failed attempt stays in the log.
+    """
     out.mkdir(parents=True, exist_ok=True)
     for name, query in strings(README.read_text(encoding="utf-8")).items():
+        if only and name not in only:
+            continue
         try:
             print("scopus", name, search(name, query, out), flush=True)
         except Exception as error:  # a failed search is reported, never silently skipped
@@ -139,4 +146,4 @@ def main(out: Path) -> None:
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    main(Path(sys.argv[1]), tuple(sys.argv[2:]))
