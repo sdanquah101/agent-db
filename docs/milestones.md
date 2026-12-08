@@ -5051,3 +5051,66 @@ whatever the lead decides from the four-seed tables; the coordinator reviews and
 - **Next (the lead decides).** Whether and how to use the two records: the split, and
   which method is tested on them. The search catalogue (79 shortlisted, 40 downloaded) is
   outside the repository for now.
+
+## Milestone 10 — the systematic review (the lead's ruling, 2026-12-07)
+
+### Session 2026-12-07 — the coordinator: the protocol
+
+- **Done.** `docs/review/protocol.md` version 1.0 (PRISMA-P): five questions, inclusion
+  and exclusion criteria for the core and for the scoping arm, sources, the two-pass
+  screening procedure and its safeguards, the extraction form, the appraisal checklist,
+  the synthesis plan. `docs/review/search/README.md`: the strings for Scopus, Web of
+  Science, OpenAlex, PubMed and arXiv. Decisions entry of this date.
+- **Piloted, not searched.** OpenAlex: 5,427 core records, about 1,000 for the arm; 20 of
+  21 known papers found.
+- **Waiting on the lead.** (1) Register the protocol on OSF and send the DOI. (2) Run
+  searches C, M1, M2 and M3 in Scopus and Web of Science and send the exports with the
+  record counts and the date.
+- **Next (the coordinator), once the registration exists.** Run the open-source searches,
+  merge and de-duplicate, screen the calibration round of 150 records, report the
+  agreement and any clarification of the criteria, then screen the rest.
+- **Blocked.** The formal search, on the registration.
+
+### Session 2026-12-08 — the coordinator: the formal search and the merged records
+
+- **Registration.** Not completed before the search: the lead's OSF registration went in
+  without the document and could not be redone in time; the lead said to go ahead. The
+  protocol was pushed to the public repository first (00:32 UTC), and the search began at
+  00:33 UTC. Protocol amendment A1 says so and commits the paper to saying so.
+- **Scopus by API** with the lead's key (amendment A2): standard view, no abstracts, no
+  full text; search C sent as three parts.
+- **Formal search, 2026-12-08** (`docs/review/search/search_log.csv`, failures included):
+  OpenAlex 6,431 records, Scopus 5,523, PubMed 1,211, arXiv 59; 13,224 in all. Two
+  searches failed on dropped connections and were repeated; both attempts are in the log.
+- **Merged** (`docs/review/merge_records.py`, tested): **7,242 unique records**, 6,110
+  found by the core search and 1,132 by the arm only; 85 set aside as not a research
+  report (amendment A4); 116 near-duplicate pairs left apart for a decision by hand.
+  4,727 had an abstract from the search sources; 568 more were fetched from Semantic
+  Scholar and Crossref (`docs/review/fetch_abstracts.py`), leaving 1,947 without, of which
+  1,933 are records to be screened (1,126 of them Elsevier DOIs).
+- **Waiting on the lead.** The Web of Science export; a Scopus export **with abstracts**
+  if possible (the API gives none); the OSF or Zenodo identifier of the protocol; PDFs
+  later.
+- **Next.** Fill missing abstracts from Crossref and Semantic Scholar; the calibration
+  round of 150 records; report the agreement before screening the rest.
+
+### Session 2026-12-08 (continued) — the coordinator: stage 1 screening of the records with an abstract
+
+- **Calibration round** (150 records + the 21 known papers): agreement 95.3 %, kappa 0.91;
+  forward against exclude 98.0 %, kappa 0.96. Amendment A5 (three clarifications).
+- **Main round, on the lead's "go"**: 5,096 more records, 68 batches, two independent
+  passes each, all 136 runs complete and checked. Agreement 96.7 %, kappa 0.92; forward
+  against exclude 97.8 %, kappa 0.94; no record included by one pass and excluded by
+  the other.
+- **Result** (`docs/review/screening/stage1_report.md`): of 5,267 records screened,
+  **1,486 go forward to full text** (core 1,207, arm 279) and 3,781 are excluded; 277
+  prediction-only studies (E3); 261 reviews kept for citation searching; all 16 known
+  articles forward.
+- **Held back:** 1,890 records with no abstract, waiting on a Scopus export from the lead.
+- **Next:** the records without abstracts; full texts; the 5 % audit of exclusions.
+- **Title-only screening** of the 1,890 records with no abstract (the lead: "go ahead"):
+  agreement 95.6 %, kappa 0.91; 723 forward, 1,167 excluded. **Stage 1 complete: 2,209 of
+  7,157 records go forward to full text** (core 1,660, arm 549). Amendment A6: the audit is
+  drawn separately for title-only exclusions (59) and abstract exclusions (190).
+- **Full texts:** open-access retrieval running (`docs/review/fulltext/fetch_fulltexts.py`).
+

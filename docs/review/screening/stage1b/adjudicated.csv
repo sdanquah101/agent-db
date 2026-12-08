@@ -1,0 +1,84 @@
+record_id,pass1,criterion1,pass2,criterion2,adjudicated,reason
+R064b845d89,include,I,unclear,-,include,Include against unclear: both passes send the record forward; recorded as include.
+R0c77ebc9bd,exclude,E7,unclear,-,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+R112846e0f2,unclear,-,exclude,E2,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+R12493f552c,unclear,-,exclude,E2,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+R126e28e1bb,exclude,E3,unclear,-,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+R130e4315b3,unclear,-,exclude,E2,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+R17411c9c76,unclear,-,include,I,include,Include against unclear: both passes send the record forward; recorded as include.
+R18e92a12b7,exclude,E7,unclear,-,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+R19876c4c1a,unclear,-,exclude,E2,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+R1aba71d491,exclude,E2,unclear,-,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+R1d902456e7,exclude,E2,unclear,-,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+R2778f16b1f,include,I,unclear,-,include,Include against unclear: both passes send the record forward; recorded as include.
+R29130f2c38,unclear,-,exclude,E7,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+R2cfac0ad53,include,I,unclear,-,include,Include against unclear: both passes send the record forward; recorded as include.
+R2d7c1a279e,unclear,-,include,I,include,Include against unclear: both passes send the record forward; recorded as include.
+R37ced24dc2,unclear,-,exclude,E2,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+R419995c055,include,I,unclear,-,include,Include against unclear: both passes send the record forward; recorded as include.
+R4216c298de,exclude,X2,unclear,-,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+R43cd2e1500,unclear,-,exclude,E3,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+R4ae9309d60,unclear,-,exclude,E2,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+R4b642646cb,include,I,unclear,-,include,Include against unclear: both passes send the record forward; recorded as include.
+R4cb3ae8db5,unclear,-,exclude,E2,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+R4f5ad6b16e,unclear,-,include,I,include,Include against unclear: both passes send the record forward; recorded as include.
+R4f9c9a4ef2,unclear,-,exclude,E2,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+R5369fe5615,unclear,-,exclude,E2,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+R55482724a9,exclude,E3,unclear,-,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+R55f7e12259,exclude,E2,unclear,-,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+R576b669672,exclude,X2,unclear,-,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+R58e3168f81,include,I,unclear,-,include,Include against unclear: both passes send the record forward; recorded as include.
+R5b6822bdd2,exclude,E2,unclear,-,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+R5cc6f323ab,unclear,-,exclude,E2,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+R5d8698a640,exclude,E5,unclear,-,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+R63283736c6,include,I,unclear,-,include,Include against unclear: both passes send the record forward; recorded as include.
+R674e690485,unclear,-,exclude,E1,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+R67d1e020eb,exclude,E1,unclear,-,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+R6870bc0866,unclear,-,exclude,E2,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+R6922aaacec,include,I,unclear,-,include,Include against unclear: both passes send the record forward; recorded as include.
+R6d0a2bf863,unclear,-,include,I,include,Include against unclear: both passes send the record forward; recorded as include.
+R740fb5b1bb,unclear,-,exclude,E2,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+R752f269a3c,exclude,E5,unclear,-,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+R770c18d6cd,exclude,E2,unclear,-,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+R8948a88c3e,include,I,unclear,-,include,Include against unclear: both passes send the record forward; recorded as include.
+R89eb4abeed,unclear,-,exclude,E1,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+R8ef6be6d9b,include,I,unclear,-,include,Include against unclear: both passes send the record forward; recorded as include.
+R8f2ddb507c,exclude,X1,unclear,-,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+R90fc93cfd4,exclude,E2,unclear,-,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+R92236e23bd,unclear,-,exclude,E5,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+R94a69687f9,unclear,-,exclude,E3,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+R98d71cb755,unclear,-,exclude,E2,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+R9adf95d68e,unclear,-,include,I,include,Include against unclear: both passes send the record forward; recorded as include.
+R9f8c539424,unclear,-,exclude,E2,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+Ra1bfa5ec5c,exclude,E2,unclear,-,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+Ra28e2b29c9,unclear,-,exclude,E2,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+Ra64e15afad,exclude,X2,unclear,-,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+Rad261585d6,unclear,-,exclude,E5,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+Rb577c05c6b,include,I,unclear,-,include,Include against unclear: both passes send the record forward; recorded as include.
+Rb5f08400c0,unclear,-,exclude,E2,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+Rb79e760af2,exclude,E2,unclear,-,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+Rbb2e5512ea,unclear,-,exclude,E2,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+Rbc95963f03,unclear,-,exclude,E2,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+Rbcaeb0ab31,unclear,-,exclude,E2,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+Rbe1195c6e6,exclude,E2,unclear,-,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+Rc0d62bd35e,exclude,E2,unclear,-,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+Rc910a5bd8b,unclear,-,exclude,E7,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+Rd36f988159,unclear,-,exclude,E7,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+Rd5998681af,unclear,-,exclude,E2,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+Rd713b0f984,exclude,E2,unclear,-,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+Rd75defd739,unclear,-,exclude,E2,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+Rd7dcc33095,unclear,-,exclude,E2,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+Rd98ff345d6,exclude,E5,unclear,-,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+Rdb2531e295,unclear,-,exclude,E2,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+Re2c60f3339,include,I,unclear,-,include,Include against unclear: both passes send the record forward; recorded as include.
+Re740bb06c5,unclear,-,include,I,include,Include against unclear: both passes send the record forward; recorded as include.
+Rea7906b066,exclude,E2,unclear,-,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+Reb58e7a420,include,I,unclear,-,include,Include against unclear: both passes send the record forward; recorded as include.
+Rec1d98f818,exclude,E7,unclear,-,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+Rf0b0201466,unclear,-,include,I,include,Include against unclear: both passes send the record forward; recorded as include.
+Rf4e41b7958,unclear,-,exclude,E3,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+Rf562aba619,unclear,-,include,I,include,Include against unclear: both passes send the record forward; recorded as include.
+Rf88bf6d74e,include,I,unclear,-,include,Include against unclear: both passes send the record forward; recorded as include.
+Rf8fbde4d02,include,I,unclear,-,include,Include against unclear: both passes send the record forward; recorded as include.
+Rfb15a147e7,unclear,-,exclude,E2,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
+Rfffc2ef381,unclear,-,exclude,E1,unclear,"One pass excluded, the other did not; the protocol sends a remaining doubt forward to full text."
