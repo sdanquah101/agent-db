@@ -179,12 +179,19 @@ def main(folder: Path, extra: list[Path]) -> None:
     print(f"{len(rows)} records need a full text", flush=True)
     oa, s2 = openalex_links(rows), semantic_scholar_links(rows)
     print(f"links: OpenAlex {len(oa)}, Semantic Scholar {len(s2)}", flush=True)
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        epmc = dict(
+            zip(
+                sorted(rows), pool.map(europepmc_link, [rows[r] for r in sorted(rows)]), strict=True
+            )
+        )
+    print(f"links: Europe PMC {sum(bool(v) for v in epmc.values())}", flush=True)
     items = []
     for rid, row in sorted(rows.items()):
         links = [("openalex", u) for u in oa.get(rid, [])]
         seen = {u for _, u in links}
         links += [("semantic_scholar", u) for u in s2.get(rid, []) if u not in seen]
-        links += [("europepmc", u) for u in europepmc_link(row)]
+        links += [("europepmc", u) for u in epmc[rid]]
         arxiv = source_id(row, "arxiv")
         if arxiv:
             links.append(("arxiv", f"https://arxiv.org/pdf/{arxiv}"))
