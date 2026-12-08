@@ -5114,3 +5114,16 @@ whatever the lead decides from the four-seed tables; the coordinator reviews and
   drawn separately for title-only exclusions (59) and abstract exclusions (190).
 - **Full texts:** open-access retrieval running (`docs/review/fulltext/fetch_fulltexts.py`).
 
+### Session 2026-12-08 (evening) — the coordinator: open full texts
+
+- **#68 merged** (protocol, search, stage 1 screening) at `f642405`.
+- **Open-access retrieval** (`docs/review/fulltext/retrieval.csv`): 384 of 2,458 records
+  in hand (2,209 going forward and 249 in the audit samples). Of those going forward: 333
+  (15 %); 312 of the 1,486 that had an abstract, 21 of the 723 screened on title alone.
+  Of the audit sample, 51 of 249. Of the 1,876 not obtained, 1,391 have no open copy that
+  any source knows, 700 are Elsevier DOIs and 282 have no DOI.
+- **Waiting on the lead:** PDFs of the paywalled papers, starting with the 519 core
+  records included on abstract; the library's Elsevier institutional token would cover
+  about 700 at once.
+- **Next:** stage 2 (full-text screening) needs the lead's go-ahead with a cost estimate.
+

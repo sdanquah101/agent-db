@@ -1,0 +1,2459 @@
+record_id,status,source,url,detail
+R00043ea32f,on disk,,,pdf
+R0027b88379,not retrieved,,,openalex: not an article an HTML page or other content; openalex: refused HTTP 418; openalex: failed URLError
+R002aacad96,not retrieved,,,openalex: refused HTTP 504; openalex: failed URLError
+R0036da5271,not retrieved,,,no open link known
+R0037ed56d2,not retrieved,,,no open link known
+R007cf154ba,not retrieved,,,no open link known
+R009f0b1156,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R00b5b31edd,not retrieved,,,no open link known
+R00c79b44e8,not retrieved,,,no open link known
+R00e0c69df3,retrieved,europepmc,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9712131/fullTextXML,xml
+R00ed76a3a5,not retrieved,,,no open link known
+R00fd08e8a6,not retrieved,,,no open link known
+R01118a959a,not retrieved,,,no open link known
+R013e322360,not retrieved,,,no open link known
+R014e72920d,retrieved,openalex,https://arxiv.org/pdf/2608.10941,pdf
+R0151ced466,not retrieved,,,no open link known
+R017bb16c28,not retrieved,,,no open link known
+R019e9d8af8,not retrieved,,,openalex: not an article an HTML page or other content
+R01ad3ca6e2,not retrieved,,,no open link known
+R01b7ff7978,not retrieved,,,no open link known
+R01dc1b9eb2,not retrieved,,,no open link known
+R020b06468c,retrieved,openalex,https://www.mdpi.com/2073-4441/15/22/3939/pdf?version=1699790455,pdf
+R0219911dec,not retrieved,,,no open link known
+R0223041b47,not retrieved,,,openalex: not an article an HTML page or other content
+R02360b8d63,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403
+R025fa3bad1,not retrieved,,,openalex: refused HTTP 403
+R027d2e2cce,not retrieved,,,no open link known
+R02908e7483,not retrieved,,,no open link known
+R02b0e4e694,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403
+R02fc3251e2,not retrieved,,,no open link known
+R031220d709,retrieved,openalex,https://spectrum.library.concordia.ca/980825/1/ABEDI_PhD_S2016.pdf,pdf
+R032f3e1f44,not retrieved,,,no open link known
+R0355e5b320,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403; openalex: not an article an HTML page or other content; europepmc: refused HTTP 500
+R035d35c6bd,retrieved,openalex,https://www.frontiersin.org/journals/bioengineering-and-biotechnology/articles/10.3389/fbioe.2026.1880446/pdf,pdf
+R037b2c0452,not retrieved,,,no open link known
+R037cbbad23,not retrieved,,,no open link known
+R038bbc75ff,not retrieved,,,no open link known
+R03c668327d,not retrieved,,,no open link known
+R03e379d696,not retrieved,,,no open link known
+R03e6a31d2b,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R03f27853b7,not retrieved,,,no open link known
+R04168ea5d3,not retrieved,,,no open link known
+R042f7613da,not retrieved,,,no open link known
+R045f959afd,not retrieved,,,no open link known
+R04703ae089,not retrieved,,,no open link known
+R0477edb195,not retrieved,,,openalex: failed URLError
+R0485f8d652,not retrieved,,,no open link known
+R04917def79,not retrieved,,,no open link known
+R04920e95c6,retrieved,openalex,https://sciendo.com/pdf/10.1515/pjct-2015-0034,pdf
+R04a316cfd6,not retrieved,,,no open link known
+R04abbe5077,not retrieved,,,no open link known
+R04b5ab7b14,not retrieved,,,no open link known
+R04b8959b3a,not retrieved,,,no open link known
+R04cda43446,not retrieved,,,openalex: not an article an HTML page or other content
+R04e84ea9c3,not retrieved,,,no open link known
+R04f92f9d3d,not retrieved,,,no open link known
+R0510e81efe,not retrieved,,,no open link known
+R052843a783,not retrieved,,,no open link known
+R053749ca90,not retrieved,,,no open link known
+R054baa5830,not retrieved,,,no open link known
+R055c091598,retrieved,openalex,https://www.cetjournal.it/cet/25/119/070.pdf,pdf
+R0567c878a6,retrieved,openalex,https://itc.ktu.lt/index.php/ITC/article/download/12370/18328,pdf
+R056af38680,retrieved,openalex,https://www.collectionscanada.ca/obj/s4/f2/dsk3/ftp04/nq26137.pdf,pdf
+R0575779d1c,not retrieved,,,no open link known
+R0577a01ccd,not retrieved,,,no open link known
+R058235f25c,not retrieved,,,no open link known
+R059dbfb366,not retrieved,,,openalex: not an article an HTML page or other content
+R05ae2b21be,not retrieved,,,openalex: refused HTTP 403
+R05b51417d2,retrieved,openalex,https://ddd.uab.cat/pub/artpub/2009/163067/biotec_a2009m5v101n9p2972.pdf,pdf
+R05eb69a9dd,not retrieved,,,no open link known
+R0610d048b0,not retrieved,,,no open link known
+R064b845d89,retrieved,openalex,https://openresearch.surrey.ac.uk/view/delivery/44SUR_INST/12138825030002346/13140590110002346,pdf
+R0658226a69,retrieved,openalex,https://arxiv.org/pdf/2512.20354,pdf
+R065ca1c2ae,retrieved,semantic_scholar,https://www.mdpi.com/2311-5637/11/1/43/pdf?version=1737195680,pdf
+R067cd8c896,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403
+R06d07aba54,not retrieved,,,openalex: failed URLError; openalex: failed URLError; openalex: failed URLError
+R0709611d70,not retrieved,,,no open link known
+R0729657ab6,not retrieved,,,no open link known
+R07315227d0,retrieved,openalex,https://orbi.uliege.be/bitstream/2268/171182/1/Poster%20RRB-10%20Seb.pdf,pdf
+R07530eb904,not retrieved,,,no open link known
+R0755515c18,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403
+R07558b77fb,not retrieved,,,no open link known
+R075eba7bf8,not retrieved,,,openalex: failed URLError
+R07cf7b7920,not retrieved,,,no open link known
+R07def2591b,not retrieved,,,openalex: failed URLError
+R07f1727c8a,not retrieved,,,no open link known
+R0802a585eb,retrieved,openalex,https://zenodo.org/records/23367077/files/307-313.pdf,pdf
+R0811fd89dd,not retrieved,,,openalex: refused HTTP 403
+R082c4a9951,not retrieved,,,openalex: not an article an HTML page or other content
+R084c32bfa2,not retrieved,,,no open link known
+R085f977ae1,retrieved,openalex,https://www.mdpi.com/1996-1073/16/24/7972/pdf?version=1702046060,pdf
+R086d308ff6,not retrieved,,,no open link known
+R08a47f115c,not retrieved,,,no open link known
+R0917f16839,not retrieved,,,no open link known
+R093149e769,retrieved,openalex,https://flore.unifi.it/bitstream/2158/1419733/1/1-s2.0-S0043135425000727-main.pdf,pdf
+R0951c52b03,not retrieved,,,no open link known
+R0960a70799,not retrieved,,,no open link known
+R09834422a5,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R099c31b960,not retrieved,,,no open link known
+R09e674cee9,not retrieved,,,no open link known
+R09e84bd907,not retrieved,,,no open link known
+R09e89dfd53,retrieved,openalex,https://edepot.wur.nl/164482,pdf
+R09e96e52b9,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R0a020b2d35,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R0a02e2529e,retrieved,openalex,https://www.mdpi.com/1660-4601/19/11/6903/pdf?version=1654660403,pdf
+R0a1655a490,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R0a61f6ff04,not retrieved,,,no open link known
+R0a7a543dcb,not retrieved,,,no open link known
+R0a98d80c77,not retrieved,,,no open link known
+R0ae7f46808,not retrieved,,,no open link known
+R0afaec8fd4,retrieved,openalex,http://www.ep.liu.se/ecp/170/ecp19170.pdf,pdf
+R0b17c05073,not retrieved,,,no open link known
+R0b3beff20c,not retrieved,,,no open link known
+R0b3c23b075,not retrieved,,,no open link known
+R0b40acbeda,retrieved,europepmc,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11609673/fullTextXML,xml
+R0b536a43f0,not retrieved,,,no open link known
+R0b680c0614,not retrieved,,,openalex: not an article an HTML page or other content
+R0b6b866c83,not retrieved,,,openalex: refused HTTP 500
+R0bd564b373,not retrieved,,,no open link known
+R0bebc97c2b,retrieved,openalex,https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0160968&type=printable,pdf
+R0c210d2585,retrieved,openalex,https://ousar.lib.okayama-u.ac.jp/files/public/5/55542/20171206180458888676/K0005617_fulltext.pdf,pdf
+R0c26a50151,retrieved,openalex,http://aloki.hu/pdf/1801_331343.pdf,pdf
+R0c2a369eb0,retrieved,openalex,https://orbi.umons.ac.be/bitstream/20.500.12907/32970/1/Giovannini_IWA_Winery2017_3791493.pdf,pdf
+R0c40a8dc8a,not retrieved,,,no open link known
+R0c5450790c,not retrieved,,,no open link known
+R0c60168368,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403; openalex: refused HTTP 403; openalex: refused HTTP 503; openalex: refused HTTP 503
+R0c6cca2a7a,not retrieved,,,no open link known
+R0c77ebc9bd,not retrieved,,,no open link known
+R0c942518b1,retrieved,openalex,https://jisem-journal.com/index.php/journal/article/download/926/359,pdf
+R0cadf109f1,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R0ce97cc489,not retrieved,,,no open link known
+R0d05888306,not retrieved,,,no open link known
+R0d0ea18ec4,not retrieved,,,semantic_scholar: not an article an HTML page or other content
+R0d20088f5a,not retrieved,,,no open link known
+R0d2a9236e9,not retrieved,,,no open link known
+R0d2c9ca141,retrieved,openalex,https://zenodo.org/records/19130988/files/WASE_Using%20data%20and%20AI%20to%20make%20biological%20waste-to-energy%20systems%20more%20resilient%20and%20efficient_A%20Turing%20Way%20Practitioner's%20Hub%20Case%20Study_V1.pdf,pdf
+R0d3bc21509,on disk,,,pdf
+R0d3f5f2386,not retrieved,,,no open link known
+R0d46df8ac6,not retrieved,,,openalex: refused HTTP 403
+R0d59f6a53d,not retrieved,,,no open link known
+R0d5d7e8466,not retrieved,,,no open link known
+R0d6417f160,not retrieved,,,no open link known
+R0d78cf14ad,not retrieved,,,no open link known
+R0d7b945915,not retrieved,,,no open link known
+R0da9212ebb,not retrieved,,,no open link known
+R0db7cbb121,not retrieved,,,openalex: failed URLError; openalex: failed URLError
+R0dd9ab080a,retrieved,openalex,https://digital.library.adelaide.edu.au/server/api/core/bitstreams/0cf02fc0-8ce1-4002-b279-4e76ce18fadd/content,pdf
+R0de33d909b,not retrieved,,,no open link known
+R0de9d16c66,not retrieved,,,no open link known
+R0df6b3e3fb,not retrieved,,,no open link known
+R0e167f702d,not retrieved,,,no open link known
+R0e261ac262,not retrieved,,,no open link known
+R0e3fba173f,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R0e58277803,retrieved,semantic_scholar,https://www.mdpi.com/2673-4591/117/1/31/pdf?version=1769162611,pdf
+R0e88af7ebd,not retrieved,,,no open link known
+R0eed8e7145,not retrieved,,,no open link known
+R0eedebd51b,not retrieved,,,no open link known
+R0f0fcabebb,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403
+R0f4497c355,not retrieved,,,no open link known
+R0f7ebc49f0,not retrieved,,,openalex: refused HTTP 403
+R0f8281157f,not retrieved,,,no open link known
+R0f8d16a145,not retrieved,,,no open link known
+R0f979f7163,not retrieved,,,openalex: refused HTTP 403
+R0fb63cd81f,not retrieved,,,openalex: refused HTTP 403
+R101330c667,not retrieved,,,no open link known
+R1013506566,on disk,,,pdf
+R105cc73e11,not retrieved,,,no open link known
+R1063a1828d,not retrieved,,,no open link known
+R10655e4603,not retrieved,,,no open link known
+R1074ffc706,not retrieved,,,no open link known
+R10803eecb9,retrieved,openalex,https://rpsonline.com.sg/proceedings/esrel-sra-e2025/pdf/ESREL-SRA-E2025-P9431.pdf,pdf
+R109bfaed79,not retrieved,,,no open link known
+R10e502afab,not retrieved,,,no open link known
+R111edff90b,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R112846e0f2,not retrieved,,,no open link known
+R113a6be1a6,retrieved,openalex,https://vtechworks.lib.vt.edu/bitstreams/9b8fac43-2f38-406f-b514-324acc14207f/download,pdf
+R115b29c89f,retrieved,openalex,https://doi.org/10.30638/eemj.2010.044,pdf
+R1174afd503,not retrieved,,,no open link known
+R119277b982,not retrieved,,,no open link known
+R1198214175,retrieved,openalex,https://doi.org/10.24275/rmiq/bio24313,pdf
+R11aad95620,not retrieved,,,no open link known
+R11ae0665a9,not retrieved,,,no open link known
+R11b08b14b0,not retrieved,,,no open link known
+R121bbaad96,not retrieved,,,no open link known
+R12493f552c,not retrieved,,,no open link known
+R12527c7058,not retrieved,,,no open link known
+R126e28e1bb,not retrieved,,,no open link known
+R128d065431,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content
+R12f55e656f,not retrieved,,,no open link known
+R13087e10ed,not retrieved,,,no open link known
+R130e4315b3,not retrieved,,,no open link known
+R130f246f79,not retrieved,,,no open link known
+R131bb856a6,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R1333303341,not retrieved,,,no open link known
+R137451520f,not retrieved,,,no open link known
+R1385466e20,not retrieved,,,no open link known
+R1392497487,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R13a81bf21f,not retrieved,,,no open link known
+R13be613040,not retrieved,,,openalex: not an article an HTML page or other content
+R13c819b393,on disk,,,pdf
+R13d30c5c3b,retrieved,openalex,https://backend.orbit.dtu.dk/ws/files/235761247/10.1016j.wasman.2020.06.007.pdf,pdf
+R13e426aaf0,not retrieved,,,no open link known
+R1405523e4f,not retrieved,,,no open link known
+R142622bd32,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R143fc5ca02,not retrieved,,,no open link known
+R144ed2050c,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R146473614e,retrieved,europepmc,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10992403/fullTextXML,xml
+R149a462df8,not retrieved,,,semantic_scholar: refused HTTP 403
+R14a5a1bb99,not retrieved,,,no open link known
+R14ad7baa7e,not retrieved,,,no open link known
+R14afa28749,not retrieved,,,no open link known
+R14b7df50a5,not retrieved,,,no open link known
+R14ca574cd6,retrieved,openalex,https://www.mdpi.com/2073-4441/14/6/926/pdf?version=1647416925,pdf
+R14d8f99423,retrieved,openalex,https://www.mdpi.com/2076-3417/10/15/5126/pdf,pdf
+R14d9eb1724,retrieved,europepmc,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13611669/fullTextXML,xml
+R14e868c8a5,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R14f1714fa4,not retrieved,,,semantic_scholar: refused HTTP 403
+R14ff1f838f,not retrieved,,,no open link known
+R1501544f2e,not retrieved,,,no open link known
+R150288a7a1,not retrieved,,,no open link known
+R151456119d,retrieved,openalex,https://www.mdpi.com/2311-5637/11/9/510/pdf?version=1756627338,pdf
+R151755c412,not retrieved,,,openalex: not an article an HTML page or other content
+R1526f9bf18,not retrieved,,,no open link known
+R154f72d942,not retrieved,,,no open link known
+R155be738d9,not retrieved,,,no open link known
+R155e3b963f,retrieved,openalex,https://studia.reviste.ubbcluj.ro/index.php/chemia/article/download/8502/8253,pdf
+R15c24c9965,not retrieved,,,no open link known
+R15c8828c4b,not retrieved,,,openalex: not an article an HTML page or other content
+R15da2c049e,not retrieved,,,no open link known
+R15f1706830,not retrieved,,,no open link known
+R160a10dce3,retrieved,openalex,https://www.mdpi.com/1420-3049/24/24/4544/pdf?version=1576142736,pdf
+R161dab42cd,not retrieved,,,no open link known
+R161e161448,not retrieved,,,no open link known
+R162a6ac5c7,not retrieved,,,semantic_scholar: refused HTTP 502
+R1649b3d7d0,not retrieved,,,no open link known
+R16568b3065,not retrieved,,,no open link known
+R16770f8f20,retrieved,openalex,https://www.mdpi.com/1996-1073/17/23/5922/pdf?version=1732611780,pdf
+R167dad1de8,not retrieved,,,no open link known
+R16a9686a61,not retrieved,,,no open link known
+R16bfc2d456,not retrieved,,,no open link known
+R16cbe3a81a,retrieved,openalex,https://www.mdpi.com/2227-7080/12/12/237/pdf,pdf
+R16d045af53,not retrieved,,,no open link known
+R16e4813578,not retrieved,,,openalex: not an article an HTML page or other content
+R172dbcb1a8,not retrieved,,,openalex: refused HTTP 429; openalex: not an article an HTML page or other content
+R17379c1d97,not retrieved,,,no open link known
+R17411c9c76,not retrieved,,,no open link known
+R17614b7744,not retrieved,,,no open link known
+R177dd6d42d,not retrieved,,,no open link known
+R17a74d98e5,not retrieved,,,openalex: refused HTTP 500
+R17ccda82b8,not retrieved,,,no open link known
+R17d3a95555,not retrieved,,,semantic_scholar: not an article an HTML page or other content
+R183ac32e0a,not retrieved,,,no open link known
+R1856494e48,not retrieved,,,no open link known
+R18ab1440f7,not retrieved,,,no open link known
+R18b5c55bb6,not retrieved,,,no open link known
+R18e92a12b7,not retrieved,,,no open link known
+R18f79ac877,not retrieved,,,no open link known
+R1910efcc7c,not retrieved,,,no open link known
+R193fe59bdb,retrieved,semantic_scholar,https://ieeexplore.ieee.org/ielx7/6287639/8600701/08678631.pdf,pdf
+R19876c4c1a,not retrieved,,,no open link known
+R19d219b968,retrieved,openalex,https://www.mdpi.com/2227-9717/12/12/2875/pdf?version=1734346515,pdf
+R19d4bd2b48,not retrieved,,,no open link known
+R19dfbcf6da,not retrieved,,,no open link known
+R19ebc7c8ce,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R19f192ca19,not retrieved,,,no open link known
+R1a1490457c,not retrieved,,,no open link known
+R1a1ab25a0b,not retrieved,,,no open link known
+R1a4ecd1b44,not retrieved,,,no open link known
+R1a724bb0b6,on disk,,,pdf
+R1a7d241ba6,not retrieved,,,no open link known
+R1a8087e36e,not retrieved,,,openalex: not an article an HTML page or other content
+R1a8b672625,not retrieved,,,no open link known
+R1a98398ed4,not retrieved,,,no open link known
+R1a9ce0fff4,retrieved,openalex,https://re.public.polimi.it/bitstream/11311/970795/2/11311-970795_Leva.pdf,pdf
+R1aba71d491,retrieved,openalex,https://flore.unifi.it/bitstream/2158/1256993/1/A-new-plant-wide-modelling-approach-for-the-reduction-of-greenhouse-Gas-emission-from-wastewater-treatment-plantsLecture-Notes-in-Civil-Engineering.pdf,pdf
+R1ac563d357,not retrieved,,,no open link known
+R1b00e65b03,not retrieved,,,no open link known
+R1b2c697054,not retrieved,,,no open link known
+R1b2dfb9a78,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R1b71512537,not retrieved,,,openalex: refused HTTP 418
+R1b792faf97,not retrieved,,,no open link known
+R1bb0c2f922,not retrieved,,,openalex: refused HTTP 403
+R1bb8679cd5,not retrieved,,,no open link known
+R1bc63ebe49,retrieved,openalex,https://www.mdpi.com/2071-1050/14/20/13293/pdf?version=1666678061,pdf
+R1be21338fa,not retrieved,,,no open link known
+R1bfee1b407,not retrieved,,,no open link known
+R1c089e04bd,not retrieved,,,no open link known
+R1c0e799fce,not retrieved,,,openalex: failed URLError
+R1c13a9b785,not retrieved,,,no open link known
+R1c13eab64a,not retrieved,,,no open link known
+R1c19c0685e,not retrieved,,,no open link known
+R1c1a9fda8e,not retrieved,,,no open link known
+R1c21c4139d,not retrieved,,,no open link known
+R1c44779836,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content
+R1c4c9a1bee,retrieved,openalex,https://orbi.umons.ac.be/bitstream/20.500.12907/35122/1/Sbarciog_WST_2018_PostPrint.pdf,pdf
+R1c5edf8e3a,not retrieved,,,semantic_scholar: refused HTTP 403
+R1c779870b9,not retrieved,,,no open link known
+R1cce6a2c68,not retrieved,,,semantic_scholar: not an article an HTML page or other content
+R1cd829d653,not retrieved,,,no open link known
+R1cf600e082,retrieved,openalex,https://zenodo.org/records/24852743/files/Interpretable%20Deep%20Learning%20for%20Early%20Detection%20of%20Acidogenic%20Overload%20in%20Industrial%20Anaerobic%20Digesters%20Moving%20CNN%20Models%20from%20Prediction.pdf,pdf
+R1cf9505523,not retrieved,,,no open link known
+R1d0dd0dac6,not retrieved,,,openalex: failed URLError; openalex: failed URLError; openalex: failed URLError
+R1d3037a6e9,not retrieved,,,openalex: failed URLError; openalex: not an article an HTML page or other content
+R1d360702b3,retrieved,semantic_scholar,https://www.mdpi.com/1424-8220/11/1/612/pdf?version=1403314054,pdf
+R1d384aac97,not retrieved,,,no open link known
+R1d3e5e4ebd,not retrieved,,,no open link known
+R1d88ac597a,retrieved,openalex,https://ojs.cvut.cz/ojs/index.php/ap/article/download/4131/4655,pdf
+R1d8ae6db49,not retrieved,,,no open link known
+R1d902456e7,not retrieved,,,no open link known
+R1da7835074,not retrieved,,,no open link known
+R1db0713b9d,not retrieved,,,no open link known
+R1dc8c3892b,not retrieved,,,no open link known
+R1df94fae14,retrieved,openalex,https://www.mdpi.com/2227-9717/14/9/1452/pdf?version=1777542646,pdf
+R1dfd16bd5d,not retrieved,,,no open link known
+R1e06569fed,retrieved,openalex,https://etheses.whiterose.ac.uk/id/eprint/13299/1/Poggio%20D%20-%202015%20-%20Modification%20and%20experimental%20calibration%20of%20ADM1%20for%20modelling%20the%20anaerobic%20digestion%20of%20solid%20wastes%20in%20demand%20driven%20applications.pdf,pdf
+R1e0f5ab2f9,retrieved,openalex,https://publikasi.mercubuana.ac.id/index.php/sinergi/article/download/29617/9647,pdf
+R1e11eeee4f,not retrieved,,,no open link known
+R1e335c1e2d,retrieved,arxiv,https://arxiv.org/pdf/2302.05929v1,pdf
+R1e3ee2466f,not retrieved,,,no open link known
+R1ea79ec243,not retrieved,,,no open link known
+R1eac0c6a1f,not retrieved,,,no open link known
+R1ec29ff427,not retrieved,,,no open link known
+R1f799181e8,not retrieved,,,no open link known
+R1f96bc3506,not retrieved,,,no open link known
+R1f9fc60e62,not retrieved,,,no open link known
+R1fb9bece71,not retrieved,,,openalex: not an article an HTML page or other content
+R1ff9ba4926,retrieved,openalex,https://www.tdx.cat/bitstream/10803/673627/1/2022_Tesis_Tena%20Tena_David.pdf,pdf
+R2001861df6,not retrieved,,,no open link known
+R200a2b4876,not retrieved,,,no open link known
+R2019211f5c,retrieved,openalex,https://gsconlinepress.com/journals/gscarr/sites/default/files/GSCARR-2024-0407.pdf,pdf
+R20271c527f,not retrieved,,,no open link known
+R2075308dac,not retrieved,,,no open link known
+R2088a3c8d1,not retrieved,,,openalex: not an article an HTML page or other content
+R208b45a607,not retrieved,,,no open link known
+R209160911a,not retrieved,,,openalex: failed URLError
+R20da0c0cf5,not retrieved,,,no open link known
+R20f137ce4e,not retrieved,,,no open link known
+R20fa41ef76,not retrieved,,,no open link known
+R210c724345,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R218143e2dc,not retrieved,,,openalex: not an article an HTML page or other content
+R219c67db63,not retrieved,,,no open link known
+R21ce0c96f9,not retrieved,,,no open link known
+R21de7d31dd,not retrieved,,,openalex: refused HTTP 403
+R21eaf3c0b3,not retrieved,,,no open link known
+R2216a080c5,not retrieved,,,no open link known
+R222d5c4d7f,retrieved,openalex,https://open.lnu.se/index.php/eco-tech/article/download/664/592,pdf
+R223069a2d5,not retrieved,,,no open link known
+R223d288cd1,not retrieved,,,no open link known
+R224c5d68cb,not retrieved,,,no open link known
+R22560864a2,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R226676d9fd,not retrieved,,,no open link known
+R226dd191b9,not retrieved,,,no open link known
+R227fcc88f7,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content
+R229ba55978,not retrieved,,,no open link known
+R22a906d60c,retrieved,openalex,https://zenodo.org/records/23370196/files/267-270.pdf,pdf
+R22e0ad38e4,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403
+R22f97bca3b,not retrieved,,,no open link known
+R230eb80565,not retrieved,,,no open link known
+R230fb8af6c,retrieved,openalex,https://opus.lib.uts.edu.au/bitstream/10453/149610/2/A%20Novel%20Ensemble%20Adaptive%20Sparse%20Bayesian%20Transfer%20Learning%20Machine%20for%20Nonlinear%20Large-Scale%20Process%20Monitoring.pdf,pdf
+R232a11b75f,retrieved,openalex,https://arxiv.org/pdf/2112.04193,pdf
+R232f8e194c,not retrieved,,,no open link known
+R2330103fd7,not retrieved,,,no open link known
+R235d658486,not retrieved,,,no open link known
+R238a8a733f,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content
+R23d7e88610,not retrieved,,,no open link known
+R23df71ecab,not retrieved,,,no open link known
+R23e72acb74,not retrieved,,,openalex: not an article an HTML page or other content
+R23f0aeb87d,not retrieved,,,no open link known
+R242a556e61,not retrieved,,,no open link known
+R242e10b562,not retrieved,,,no open link known
+R2434aa5bdd,not retrieved,,,no open link known
+R24352747fc,retrieved,openalex,http://www.ijcee.org/papers/827-S2010.pdf,pdf
+R246ddc2bb1,not retrieved,,,no open link known
+R248ea2d665,not retrieved,,,openalex: refused HTTP 403
+R24946164f4,not retrieved,,,no open link known
+R249b6a1787,not retrieved,,,openalex: not an article an HTML page or other content
+R24c7a46e17,not retrieved,,,no open link known
+R24c87ef122,not retrieved,,,no open link known
+R24e3d34c3a,retrieved,openalex,https://www.mdpi.com/2076-3417/13/1/199/pdf?version=1672219393,pdf
+R24faea14fe,retrieved,openalex,https://www.mdpi.com/2073-4441/13/21/3100/pdf?version=1636010874,pdf
+R251cbb5676,retrieved,openalex,https://dergipark.org.tr/en/download/article-file/4456070,pdf
+R2552c0fae4,not retrieved,,,no open link known
+R255355516a,not retrieved,,,semantic_scholar: not an article an HTML page or other content
+R2573df5a66,not retrieved,,,no open link known
+R2586f8ae76,not retrieved,,,no open link known
+R25925acb4d,not retrieved,,,no open link known
+R25a9d63b80,not retrieved,,,no open link known
+R25e044b3f0,not retrieved,,,no open link known
+R25e3299273,not retrieved,,,openalex: not an article an HTML page or other content
+R25f44cb24b,not retrieved,,,no open link known
+R2629f7aaa3,not retrieved,,,openalex: not an article an HTML page or other content
+R2644d1f6f9,not retrieved,,,no open link known
+R264cb616a7,retrieved,europepmc,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10249142/fullTextXML,xml
+R2663d90ad0,not retrieved,,,no open link known
+R2673613f79,not retrieved,,,no open link known
+R26bdb74873,not retrieved,,,no open link known
+R26e9acbc7d,not retrieved,,,no open link known
+R26febee3b3,not retrieved,,,no open link known
+R2704b120ab,retrieved,openalex,https://www.theijire.com/archiver/archives/ai_driven_automation_for_safety_monitoring_in_the_chemical_industry_a_review_of_hazard_detection_anomaly_detection_and_predictive_risk_assessment.pdf,pdf
+R2707c63d22,not retrieved,,,no open link known
+R271b532058,not retrieved,,,no open link known
+R272fd18ff8,not retrieved,,,openalex: refused HTTP 403
+R274baa7cf2,retrieved,openalex,https://www.mdpi.com/2227-9717/9/3/539/pdf?version=1616149549,pdf
+R2778f16b1f,not retrieved,,,no open link known
+R278e1f24c4,not retrieved,,,no open link known
+R2791a7f9c2,not retrieved,,,openalex: not an article an HTML page or other content
+R27c3a7a3ec,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R27ce22d4ef,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content; openalex: refused HTTP 403
+R27dd70fccf,not retrieved,,,no open link known
+R27f5913c1a,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R282aaee17d,not retrieved,,,no open link known
+R2839d98f75,not retrieved,,,no open link known
+R28412eb7f2,retrieved,europepmc,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4539856/fullTextXML,xml
+R2844d8086f,not retrieved,,,no open link known
+R284d631364,not retrieved,,,openalex: refused HTTP 403
+R284e834f0d,not retrieved,,,no open link known
+R288520180f,not retrieved,,,no open link known
+R28b48e74ab,not retrieved,,,no open link known
+R28c1fb671e,not retrieved,,,no open link known
+R29130f2c38,not retrieved,,,no open link known
+R295a3feca3,not retrieved,,,no open link known
+R296d1ab90e,not retrieved,,,openalex: refused HTTP 503; openalex: refused HTTP 404
+R29e1e506b2,not retrieved,,,no open link known
+R2a1dfc65fc,not retrieved,,,no open link known
+R2a2a81f7c1,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R2a2ff80650,not retrieved,,,no open link known
+R2a4d607c4e,not retrieved,,,openalex: failed URLError; openalex: failed URLError
+R2a5f7f76f5,retrieved,openalex,https://www.mdpi.com/1099-4300/27/12/1233/pdf?version=1764932261,pdf
+R2abd9d2c6f,not retrieved,,,no open link known
+R2acb6b794f,retrieved,openalex,https://www.jstage.jst.go.jp/article/jwet/21/2/21_22-134/_pdf,pdf
+R2b02feb161,not retrieved,,,no open link known
+R2b15e2741e,not retrieved,,,no open link known
+R2b2b21ff73,retrieved,openalex,https://doi.org/10.9790/3021-04915660,pdf
+R2b334204a5,not retrieved,,,no open link known
+R2b645bac5e,not retrieved,,,no open link known
+R2b7a7dc30e,not retrieved,,,semantic_scholar: refused HTTP 403
+R2b92ea4bc0,not retrieved,,,no open link known
+R2bda08da5a,not retrieved,,,no open link known
+R2be5cd285a,not retrieved,,,openalex: not an article an HTML page or other content
+R2be7c360b8,not retrieved,,,openalex: not an article an HTML page or other content
+R2befd6a06d,not retrieved,,,openalex: not an article an HTML page or other content
+R2bf01298fb,retrieved,openalex,https://seer.ufu.br/index.php/biosciencejournal/article/download/66926/36207,pdf
+R2c1d06919b,not retrieved,,,no open link known
+R2c2111ca50,not retrieved,,,no open link known
+R2c3c5c8e9c,not retrieved,,,no open link known
+R2c6c75817f,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R2c8619fb48,not retrieved,,,no open link known
+R2ca9aeb987,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: refused HTTP 500
+R2cb25ad238,not retrieved,,,openalex: refused HTTP 403
+R2cfac0ad53,not retrieved,,,no open link known
+R2d022cf990,retrieved,europepmc,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5651842/fullTextXML,xml
+R2d313ed4b5,not retrieved,,,no open link known
+R2d531aeed1,retrieved,openalex,https://arxiv.org/pdf/2401.04004,pdf
+R2d563c0211,not retrieved,,,no open link known
+R2d7c1a279e,not retrieved,,,no open link known
+R2d8ff6f92b,on disk,,,pdf
+R2da16831c3,retrieved,openalex,https://scholarworks.aub.edu.lb/bitstreams/c461832e-d699-4951-b5f8-69f59336dc68/download,pdf
+R2da6549862,not retrieved,,,no open link known
+R2de391137b,not retrieved,,,no open link known
+R2e06e56be0,retrieved,europepmc,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10991893/fullTextXML,xml
+R2e0be61271,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R2e5a587fe8,not retrieved,,,semantic_scholar: not an article an HTML page or other content
+R2e64534f00,not retrieved,,,no open link known
+R2e649320ad,not retrieved,,,openalex: refused HTTP 403
+R2e9c928266,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content
+R2eb999461a,not retrieved,,,no open link known
+R2ee5cb13a1,retrieved,openalex,https://www.mdpi.com/2227-9717/13/1/126/pdf?version=1736143792,pdf
+R2f10f793e6,retrieved,openalex,https://www.mdpi.com/2311-5637/12/6/267/pdf,pdf
+R2f21cb9441,not retrieved,,,no open link known
+R2f48b65e42,not retrieved,,,no open link known
+R2fb631f5d5,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: failed URLError; openalex: refused HTTP 500; openalex: failed URLError; openalex: failed URLError
+R30405c6909,not retrieved,,,openalex: refused HTTP 403
+R30424890a4,not retrieved,,,no open link known
+R3042edf180,not retrieved,,,no open link known
+R3066d892da,not retrieved,,,no open link known
+R30b4d3ae7e,not retrieved,,,no open link known
+R30c2b873a5,not retrieved,,,openalex: failed URLError; openalex: not an article an HTML page or other content
+R30d3ade4a8,retrieved,openalex,https://ieeexplore.ieee.org/ielx7/6287639/9312710/09366748.pdf,pdf
+R31174b4bcd,not retrieved,,,no open link known
+R3138ca27eb,not retrieved,,,no open link known
+R313f968958,not retrieved,,,no open link known
+R317299461a,not retrieved,,,no open link known
+R3182e9b775,not retrieved,,,no open link known
+R31858bff28,not retrieved,,,no open link known
+R31aa6a88a9,not retrieved,,,no open link known
+R31b21ca180,not retrieved,,,no open link known
+R31d7d4007a,not retrieved,,,openalex: not an article an HTML page or other content; openalex: refused HTTP 403
+R31e0afce65,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R31ea6d99ca,not retrieved,,,openalex: refused HTTP 403
+R32583d035d,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403
+R3264681928,retrieved,openalex,https://brocku.scholaris.ca/bitstreams/5af68430-5418-4405-9b22-1ec42992b7ff/download,pdf
+R3269642450,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403
+R326d83d0e5,not retrieved,,,no open link known
+R3271c10949,not retrieved,,,no open link known
+R3285428980,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content
+R329f5b43cc,not retrieved,,,no open link known
+R32b94769c6,not retrieved,,,no open link known
+R32d84138e3,not retrieved,,,no open link known
+R32ff03a695,retrieved,openalex,https://psecommunity.org/wp-content/plugins/wpor/includes/file/2606/LAPSE-2026.0218-1v1.pdf,pdf
+R330674a350,retrieved,openalex,https://synsint.com/index.php/synsint/article/download/316/291,pdf
+R3324f8f185,retrieved,openalex,https://journal.umk.edu.my/index.php/jtrss/article/download/1737/1334,pdf
+R3330cecc77,not retrieved,,,openalex: failed InvalidURL; openalex: not an article an HTML page or other content
+R335a3fd11b,not retrieved,,,no open link known
+R33a8925513,not retrieved,,,no open link known
+R33b2533cc7,not retrieved,,,no open link known
+R33bb409bf8,on disk,,,pdf
+R33d6d435d4,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R3401bd1b56,not retrieved,,,no open link known
+R341d11d59c,retrieved,openalex,http://ousar.lib.okayama-u.ac.jp/files/public/5/55634/20180122131122284796/AIP_Conf_Proc_2016_050017.pdf,pdf
+R343023378c,not retrieved,,,no open link known
+R34543c2d2b,not retrieved,,,no open link known
+R345d6347b8,not retrieved,,,no open link known
+R3480a620b7,not retrieved,,,no open link known
+R349ea8c1fd,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403
+R34d21b5d37,not retrieved,,,no open link known
+R34d7410491,not retrieved,,,no open link known
+R34fd232023,not retrieved,,,no open link known
+R3504b9f960,not retrieved,,,no open link known
+R35056f8c92,not retrieved,,,no open link known
+R350a9ae87d,not retrieved,,,no open link known
+R351aad8c25,not retrieved,,,openalex: refused HTTP 403
+R35298042b5,not retrieved,,,no open link known
+R354cd94eea,not retrieved,,,no open link known
+R3560eefb76,not retrieved,,,no open link known
+R356c53140d,not retrieved,,,no open link known
+R3570fa8248,retrieved,openalex,https://repositori.irta.cat/bitstream/20.500.12327/2142/2/Otero_Near_2022.pdf,pdf
+R359e635648,not retrieved,,,no open link known
+R35dcfb6a83,not retrieved,,,openalex: refused HTTP 503
+R35e39d5cb8,not retrieved,,,semantic_scholar: not an article an HTML page or other content
+R360f1c6c9a,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R369a550cbb,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R36bb61b2d5,not retrieved,,,semantic_scholar: not an article an HTML page or other content
+R36e23a422b,not retrieved,,,no open link known
+R36ed195bc5,not retrieved,,,openalex: not an article an HTML page or other content
+R36f0bb6fd1,not retrieved,,,no open link known
+R3716040377,not retrieved,,,semantic_scholar: refused HTTP 403
+R3719308d44,not retrieved,,,no open link known
+R372d3113bb,not retrieved,,,no open link known
+R373c77d6ea,not retrieved,,,openalex: failed URLError; openalex: failed URLError
+R3780fff00c,not retrieved,,,openalex: not an article an HTML page or other content
+R37ced24dc2,not retrieved,,,no open link known
+R37f62346bd,not retrieved,,,openalex: not an article an HTML page or other content
+R37f9c29cb0,not retrieved,,,no open link known
+R381ca00328,retrieved,openalex,https://polen.itu.edu.tr/bitstreams/7633118c-9d64-4ac8-b343-ccfe37d5a47f/download,pdf
+R385da40685,not retrieved,,,no open link known
+R38910187b8,not retrieved,,,openalex: refused HTTP 418
+R389aa72845,not retrieved,,,openalex: refused HTTP 403
+R38f7aa84fa,not retrieved,,,no open link known
+R3905808f76,retrieved,openalex,https://ojs.istp-press.com/dmd/article/download/1597/850,pdf
+R3927c3f627,not retrieved,,,no open link known
+R392db7880f,not retrieved,,,no open link known
+R39449919ac,not retrieved,,,no open link known
+R395e8ba960,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content
+R396bb2db39,not retrieved,,,no open link known
+R3991229d43,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content
+R39d9784f0d,not retrieved,,,no open link known
+R39e86fd963,not retrieved,,,no open link known
+R39eb36c4dc,retrieved,openalex,https://www.mdpi.com/1996-1073/15/20/7685/pdf?version=1666089429,pdf
+R3a057b44df,not retrieved,,,no open link known
+R3a09bed520,not retrieved,,,no open link known
+R3a4a751520,not retrieved,,,no open link known
+R3a51642fec,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403
+R3a5d18ec66,not retrieved,,,no open link known
+R3a7417be2d,not retrieved,,,no open link known
+R3aa27626b1,not retrieved,,,no open link known
+R3af0626570,not retrieved,,,no open link known
+R3b3a062e47,not retrieved,,,openalex: failed URLError
+R3b4e5360fe,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403; openalex: not an article an HTML page or other content
+R3b7c62415f,retrieved,openalex,https://www.scielo.br/j/cagro/a/659zZYypCVXCLFrknQSXgPD/?lang=en&format=pdf,pdf
+R3b970c1adb,not retrieved,,,no open link known
+R3bb1640f74,not retrieved,,,openalex: not an article an HTML page or other content
+R3bc9a715cd,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403
+R3bd5f53bf4,not retrieved,,,no open link known
+R3c02f61b41,retrieved,openalex,https://doi.org/10.24275/rmiq/proc920,pdf
+R3c1176e7c1,not retrieved,,,no open link known
+R3c6dac94a7,not retrieved,,,no open link known
+R3c7797c93f,not retrieved,,,openalex: refused HTTP 403
+R3c9b115a29,not retrieved,,,openalex: not an article an HTML page or other content
+R3cca7b269b,not retrieved,,,no open link known
+R3cdf9e477d,not retrieved,,,no open link known
+R3d10c4f825,not retrieved,,,no open link known
+R3d17adad80,not retrieved,,,no open link known
+R3d2275c49d,not retrieved,,,no open link known
+R3d361cde50,not retrieved,,,no open link known
+R3d633ef2c7,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content
+R3d85dc3e70,not retrieved,,,no open link known
+R3d907ea755,not retrieved,,,no open link known
+R3d9dcb30b3,not retrieved,,,no open link known
+R3dafaecfce,not retrieved,,,openalex: not an article an HTML page or other content
+R3db589de60,not retrieved,,,no open link known
+R3db905c5a7,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R3e20a184cd,not retrieved,,,no open link known
+R3e3a184691,not retrieved,,,no open link known
+R3e402cdae4,retrieved,openalex,https://psecommunity.org/wp-content/plugins/wpor/includes/file/2506/LAPSE-2025.0155-1v1.pdf,pdf
+R3e6f3ddf15,not retrieved,,,no open link known
+R3e858260b5,not retrieved,,,openalex: refused HTTP 403
+R3ea0e765b1,not retrieved,,,no open link known
+R3ed88e8ab1,not retrieved,,,no open link known
+R3eda07b101,not retrieved,,,no open link known
+R3f5dd89bfa,not retrieved,,,no open link known
+R3f6155ea1b,not retrieved,,,no open link known
+R3f7ae302c1,not retrieved,,,openalex: not an article an HTML page or other content
+R3fa9ea4d21,not retrieved,,,no open link known
+R3fbbb94fae,not retrieved,,,no open link known
+R3fbca51dd9,not retrieved,,,no open link known
+R3fe4513cbe,retrieved,openalex,https://www.mdpi.com/2076-2607/10/5/948/pdf?version=1651324106,pdf
+R3ff879d54f,not retrieved,,,openalex: not an article an HTML page or other content
+R4024315975,retrieved,openalex,https://www.mdpi.com/2227-9717/9/7/1153/pdf?version=1627033322,pdf
+R4041b6cd93,not retrieved,,,openalex: refused HTTP 503
+R404599574c,not retrieved,,,no open link known
+R4064827d63,not retrieved,,,no open link known
+R406ea0c65a,not retrieved,,,no open link known
+R408ac62118,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403; openalex: refused HTTP 403
+R408e13aee2,not retrieved,,,no open link known
+R40b1269d4b,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R40bf132b7e,not retrieved,,,no open link known
+R40d96e67c8,not retrieved,,,no open link known
+R40dd7060c1,not retrieved,,,no open link known
+R410f4b830b,not retrieved,,,no open link known
+R411d373a25,not retrieved,,,no open link known
+R41956e3f62,not retrieved,,,no open link known
+R419995c055,not retrieved,,,no open link known
+R41bc407303,not retrieved,,,no open link known
+R41c5ede707,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R41cd4535fd,not retrieved,,,no open link known
+R41d04b8e2b,not retrieved,,,no open link known
+R41ef07ed7d,retrieved,openalex,https://arxiv.org/pdf/2608.02157,pdf
+R4216c298de,not retrieved,,,no open link known
+R4229946b81,not retrieved,,,no open link known
+R42483cc79f,retrieved,openalex,https://zenodo.org/records/18743125/files/smart-biogas-monitoring-system-with-real-time-visibility-predictive-analytics-and-safety-alerts-a-co-IJERTV15IS020398.pdf,pdf
+R4251a1d144,not retrieved,,,no open link known
+R428164e3e2,retrieved,openalex,https://www.mdpi.com/2227-9717/12/1/59/pdf?version=1703647043,pdf
+R428ee6e84d,not retrieved,,,no open link known
+R42aef1ea59,retrieved,openalex,https://arxiv.org/pdf/2610.39768,pdf
+R42ba227ca7,retrieved,openalex,https://www.mdpi.com/2076-3417/15/1/34/pdf?version=1735105025,pdf
+R42c6f8065d,not retrieved,,,no open link known
+R42da334630,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content
+R42e102537c,not retrieved,,,no open link known
+R42ec342785,not retrieved,,,no open link known
+R432309f22c,not retrieved,,,no open link known
+R4338589fc4,not retrieved,,,no open link known
+R433b5a258f,not retrieved,,,no open link known
+R435f009a23,not retrieved,,,no open link known
+R4376f93cd9,not retrieved,,,openalex: not an article an HTML page or other content
+R437c281986,retrieved,semantic_scholar,https://repositum.tuwien.at/bitstream/20.500.12708/613/2/Spindler%20Andre%20-%202012%20-%20Dynamic%20Mass%20Balancing%20for%20Wastewater%20Treatment%20Data...pdf,pdf
+R439e275bf3,not retrieved,,,no open link known
+R43a506b073,not retrieved,,,no open link known
+R43a5202484,retrieved,europepmc,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11471178/fullTextXML,xml
+R43a8ec8e89,not retrieved,,,no open link known
+R43cd2e1500,not retrieved,,,no open link known
+R43dcbd7425,not retrieved,,,no open link known
+R43eafc425c,not retrieved,,,openalex: refused HTTP 403
+R43ed59db53,not retrieved,,,no open link known
+R441296b82e,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R44230fa524,not retrieved,,,no open link known
+R4431ceb6a8,not retrieved,,,no open link known
+R447a9d13bb,retrieved,openalex,https://elar.urfu.ru/bitstream/10995/127291/1/ijepm_2023_v8_3_04.pdf,pdf
+R4483d1dcaf,not retrieved,,,no open link known
+R449586b73e,not retrieved,,,openalex: failed URLError; openalex: failed URLError; openalex: not an article an HTML page or other content
+R449a5de797,retrieved,openalex,https://www.mdpi.com/2311-5637/12/8/370/pdf?version=1786108312,pdf
+R44bcfab0a1,retrieved,openalex,https://arxiv.org/pdf/2404.15033,pdf
+R44c5c951c1,not retrieved,,,openalex: not an article an HTML page or other content
+R4500b446c6,not retrieved,,,no open link known
+R45061a2833,retrieved,openalex,https://www.mdpi.com/2071-1050/6/12/8348/pdf?version=1424779080,pdf
+R4519e630ca,not retrieved,,,no open link known
+R451b4e438f,not retrieved,,,no open link known
+R45301faee8,not retrieved,,,no open link known
+R45e0eaeaf6,not retrieved,,,no open link known
+R4623f89638,not retrieved,,,openalex: not an article an HTML page or other content
+R46463184dd,not retrieved,,,no open link known
+R466c61d2ca,retrieved,openalex,https://www.mdpi.com/2674-0389/3/4/31/pdf,pdf
+R467e216b9c,not retrieved,,,semantic_scholar: not an article an HTML page or other content
+R469a7f2dfb,retrieved,openalex,https://www.mic-journal.no/PDF/2013/MIC-2013-2-1.pdf,pdf
+R46ce51ab49,not retrieved,,,no open link known
+R46db86cea8,not retrieved,,,no open link known
+R4725e52ea3,not retrieved,,,no open link known
+R473468a16f,not retrieved,,,no open link known
+R4787c95b6c,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R47945a70e6,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R47a815f16e,retrieved,openalex,https://www.mdpi.com/2227-9717/11/3/823/pdf?version=1678433600,pdf
+R47c5eed197,not retrieved,,,no open link known
+R47dabe35a7,not retrieved,,,no open link known
+R47e7f987ae,retrieved,openalex,https://edepot.wur.nl/441473,pdf
+R47f27119b4,not retrieved,,,openalex: refused HTTP 520; openalex: not an article an HTML page or other content
+R4808651780,not retrieved,,,no open link known
+R4813d17630,not retrieved,,,no open link known
+R48156d61f8,not retrieved,,,no open link known
+R484563cdc6,not retrieved,,,openalex: refused HTTP 503
+R484f28a7e6,retrieved,openalex,https://www.tdx.cat/bitstream/10803/7746/4/Tmlro1de1.pdf,pdf
+R4850e6f195,not retrieved,,,no open link known
+R485528e507,not retrieved,,,no open link known
+R4860d915b4,not retrieved,,,no open link known
+R4866702787,not retrieved,,,no open link known
+R4869876c43,not retrieved,,,no open link known
+R4884814452,retrieved,europepmc,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12947187/fullTextXML,xml
+R48c4781ad2,not retrieved,,,no open link known
+R48c89704bf,not retrieved,,,openalex: refused HTTP 403
+R48f84dfb88,not retrieved,,,no open link known
+R4904b281a1,retrieved,openalex,https://www.mdpi.com/2673-3994/3/3/27/pdf?version=1657971473,pdf
+R49178287ff,retrieved,openalex,https://jbchees.ejournal.unri.ac.id/index.php/jbchees/article/download/113/89,pdf
+R4948788279,not retrieved,,,no open link known
+R49579c3f3a,not retrieved,,,no open link known
+R4966403cf5,not retrieved,,,no open link known
+R496ef7de20,not retrieved,,,semantic_scholar: refused HTTP 403
+R4972acabcb,not retrieved,,,no open link known
+R49baf101b4,not retrieved,,,no open link known
+R4a215e85aa,retrieved,openalex,https://www.researchsquare.com/article/rs-11526768/latest.pdf,pdf
+R4a3fca8b81,not retrieved,,,no open link known
+R4a46bd74a0,not retrieved,,,openalex: not an article an HTML page or other content
+R4a8da38f1b,not retrieved,,,no open link known
+R4ae9309d60,not retrieved,,,no open link known
+R4b18d0e6b5,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403
+R4b24288619,not retrieved,,,openalex: failed URLError; openalex: failed URLError
+R4b28bc49b6,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R4b28e1f85d,not retrieved,,,no open link known
+R4b2d7513e4,not retrieved,,,no open link known
+R4b48d9e5bf,not retrieved,,,no open link known
+R4b5dd58ba7,not retrieved,,,no open link known
+R4b5f1cdd4b,retrieved,openalex,https://www.mdpi.com/2227-9717/6/11/231/pdf?version=1542878967,pdf
+R4b642646cb,not retrieved,,,openalex: refused HTTP 403
+R4bb00e627b,not retrieved,,,no open link known
+R4bb8552ed1,not retrieved,,,semantic_scholar: refused HTTP 403
+R4bd78a6072,retrieved,openalex,https://arxiv.org/pdf/2610.05031,pdf
+R4be6550de3,not retrieved,,,openalex: failed URLError
+R4beabcc35a,not retrieved,,,no open link known
+R4c0424819e,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content
+R4c05be16c6,retrieved,arxiv,https://arxiv.org/pdf/2104.04774v1,pdf
+R4c2e81359c,retrieved,openalex,https://opus.lib.uts.edu.au/bitstream/10453/159039/2/Modelling%20Methane%20Production%20and%20Sulfate%20Reduction%20in%20Anaerobic%20Granular%20Sludge%20Reactor%20with%20Ethanol%20as%20Electron%20Donor.pdf,pdf
+R4c61a611f9,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403; openalex: not an article an HTML page or other content; openalex: refused HTTP 403; openalex: refused HTTP 403
+R4c6467d912,not retrieved,,,no open link known
+R4c791cdde5,not retrieved,,,no open link known
+R4c7b61bfb7,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403
+R4c81069848,not retrieved,,,no open link known
+R4c86a59cfd,not retrieved,,,no open link known
+R4c89796ae2,not retrieved,,,openalex: not an article an HTML page or other content
+R4cb3ae8db5,not retrieved,,,no open link known
+R4cefb8f070,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content
+R4cfbb530a5,not retrieved,,,no open link known
+R4d3536e55a,retrieved,openalex,https://www.mdpi.com/2227-9717/11/2/604/pdf?version=1676794463,pdf
+R4d5fb630df,not retrieved,,,no open link known
+R4d80c0c9bf,not retrieved,,,no open link known
+R4da9a8bca2,not retrieved,,,no open link known
+R4e13a38b3c,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R4e15bf2644,not retrieved,,,no open link known
+R4e19af5411,not retrieved,,,no open link known
+R4e2c936b87,not retrieved,,,no open link known
+R4e69eab504,not retrieved,,,openalex: refused HTTP 502; openalex: refused HTTP 500; openalex: not an article an HTML page or other content
+R4e8551117e,not retrieved,,,no open link known
+R4eb3b16b7f,not retrieved,,,no open link known
+R4ec6ee6cac,not retrieved,,,no open link known
+R4f03ddc20e,retrieved,openalex,https://www.mdpi.com/2071-1050/18/13/6880/pdf?version=1783350510,pdf
+R4f5116edd8,not retrieved,,,no open link known
+R4f5ad6b16e,not retrieved,,,no open link known
+R4f7f21a5ae,not retrieved,,,openalex: not an article an HTML page or other content
+R4f9c9a4ef2,not retrieved,,,no open link known
+R4fe0180e26,not retrieved,,,no open link known
+R4ff0970ca0,not retrieved,,,no open link known
+R4ff72d4ab4,retrieved,openalex,https://www.mdpi.com/1996-1073/15/22/8594/pdf?version=1668671118,pdf
+R5031d6ebb8,retrieved,openalex,https://psecommunity.org/wp-content/plugins/wpor/includes/file/2606/LAPSE-2026.0424-1v1.pdf,pdf
+R507d9da2a6,not retrieved,,,no open link known
+R508cd0dc7e,not retrieved,,,no open link known
+R509403fd1e,retrieved,openalex,https://www.mdpi.com/2076-3417/16/12/5941/pdf,pdf
+R50ea7d577e,not retrieved,,,no open link known
+R5106b07562,retrieved,openalex,https://www.mdpi.com/2227-9717/14/14/2298/pdf?version=1784104429,pdf
+R511b3422d2,not retrieved,,,no open link known
+R514f6065b4,not retrieved,,,openalex: refused HTTP 403
+R515736c18a,not retrieved,,,no open link known
+R51590214ef,not retrieved,,,openalex: not an article an HTML page or other content
+R517bf83b63,not retrieved,,,openalex: refused HTTP 418
+R517d3e7a2b,not retrieved,,,no open link known
+R5199837776,not retrieved,,,no open link known
+R51a40f7f68,retrieved,openalex,https://psecommunity.org/wp-content/plugins/wpor/includes/file/2607/LAPSE-2026.1201-1v1.pdf,pdf
+R51b7ce6191,not retrieved,,,no open link known
+R51bf16675b,retrieved,openalex,https://researchportal.murdoch.edu.au/view/delivery/61MUN_INST/12135710940007891/13136795610007891,pdf
+R51d7ab1596,not retrieved,,,no open link known
+R51f998ccdb,not retrieved,,,no open link known
+R52a178fe35,not retrieved,,,no open link known
+R52ab132fae,retrieved,openalex,https://arxiv.org/pdf/2609.08375,pdf
+R52b1fdae6b,not retrieved,,,no open link known
+R52cf956b5a,not retrieved,,,no open link known
+R52ea793843,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R5303a0e7b8,not retrieved,,,no open link known
+R53239298f9,not retrieved,,,no open link known
+R5342865e8d,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content
+R5369fe5615,not retrieved,,,no open link known
+R53a76e668b,not retrieved,,,openalex: refused HTTP 502; openalex: not an article an HTML page or other content
+R53d4653d80,retrieved,europepmc,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13648226/fullTextXML,xml
+R53e90d5370,not retrieved,,,no open link known
+R53e9ddb855,not retrieved,,,no open link known
+R53ee75590d,not retrieved,,,semantic_scholar: not an article an HTML page or other content
+R53fdad8f68,not retrieved,,,no open link known
+R54178c7b00,not retrieved,,,no open link known
+R5462de6912,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R546d6520f3,not retrieved,,,no open link known
+R54793d24c9,not retrieved,,,openalex: refused HTTP 403
+R548e2d65ac,not retrieved,,,no open link known
+R54d18ebde8,not retrieved,,,no open link known
+R55482724a9,not retrieved,,,no open link known
+R5556b0fba0,not retrieved,,,openalex: not an article an HTML page or other content
+R555a32262f,not retrieved,,,no open link known
+R555de7d0c0,not retrieved,,,openalex: not an article an HTML page or other content
+R556a5e3ff1,not retrieved,,,no open link known
+R556a64fa1e,not retrieved,,,no open link known
+R556c02ed29,not retrieved,,,no open link known
+R5580e1bd5d,not retrieved,,,no open link known
+R55abe1f579,not retrieved,,,no open link known
+R55b70ae894,not retrieved,,,no open link known
+R55e092315c,not retrieved,,,no open link known
+R55f7e12259,not retrieved,,,no open link known
+R561ac608a3,retrieved,openalex,https://biblio.ugent.be/publication/01KKBWHJNN2VYJ09JTHVHMET5M/file/01KKBWQY3Y6Q316VHE9DPEZS6R,pdf
+R564d533924,not retrieved,,,no open link known
+R566a3022b0,not retrieved,,,no open link known
+R56a3a3427a,not retrieved,,,no open link known
+R56a6252f27,retrieved,openalex,https://eprints.ums.edu.my/id/eprint/44207/1/24%20PAGES.pdf,pdf
+R56bab6f6f6,not retrieved,,,no open link known
+R56cedcf16c,not retrieved,,,no open link known
+R56e94068d9,not retrieved,,,no open link known
+R570c20851f,not retrieved,,,no open link known
+R57393f858e,not retrieved,,,no open link known
+R573e7fc7a9,not retrieved,,,no open link known
+R575f242c54,not retrieved,,,no open link known
+R57633f14b8,not retrieved,,,no open link known
+R576b669672,not retrieved,,,no open link known
+R576ba32133,retrieved,openalex,https://public-pages-files-2025.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2026.1810341/pdf,pdf
+R577c212703,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content
+R579a0d1e6d,not retrieved,,,no open link known
+R57a13fec19,not retrieved,,,no open link known
+R57bcce9f88,not retrieved,,,no open link known
+R57ff2a5c32,retrieved,openalex,https://bird.bcamath.org/bitstream/handle/20.500.11824/1278/AT_LF-jem_accepted.pdf;jsessionid=18D2E8CDD11A8CE94FCBBFCF2F4BB5AF?sequence=3,pdf
+R5818eeec59,not retrieved,,,no open link known
+R5840206339,not retrieved,,,no open link known
+R5848d3c224,not retrieved,,,no open link known
+R5859305fdc,not retrieved,,,no open link known
+R586c1a1130,retrieved,openalex,https://utoronto.scholaris.ca/bitstreams/20ed92fb-596a-4a60-bd3d-b43eb4d59be6/download,pdf
+R5890550552,not retrieved,,,openalex: refused HTTP 500
+R58936035e5,not retrieved,,,no open link known
+R58c1d9482f,not retrieved,,,no open link known
+R58cd965ed5,not retrieved,,,no open link known
+R58e2cff49b,not retrieved,,,no open link known
+R58e3168f81,not retrieved,,,no open link known
+R592c510887,retrieved,semantic_scholar,https://lirias.kuleuven.be/retrieve/d2e738fb-19a4-47d5-b8ce-41d64dee796f,pdf
+R5942df06cb,not retrieved,,,no open link known
+R5994339d9e,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403
+R59a6301347,not retrieved,,,openalex: failed URLError; openalex: failed URLError
+R59bfbb0ea4,not retrieved,,,no open link known
+R59e05217f4,not retrieved,,,openalex: not an article an HTML page or other content
+R59f6814804,not retrieved,,,no open link known
+R5a3bd7d3a1,not retrieved,,,no open link known
+R5a8fd69f34,retrieved,openalex,https://researchspace.ukzn.ac.za/bitstreams/c13e5de2-4fc6-486c-847e-2fbb40662bb2/download,pdf
+R5aaba4d4a4,not retrieved,,,no open link known
+R5abc5fc9a6,not retrieved,,,no open link known
+R5ae7d13387,not retrieved,,,no open link known
+R5b1d7bd034,not retrieved,,,no open link known
+R5b6822bdd2,not retrieved,,,no open link known
+R5b70ca5219,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403
+R5b70ecc56c,not retrieved,,,no open link known
+R5bd0c77981,not retrieved,,,openalex: failed URLError; openalex: failed URLError
+R5be0d93ee3,not retrieved,,,no open link known
+R5bf58c4e43,not retrieved,,,no open link known
+R5bf6ac7e44,not retrieved,,,no open link known
+R5bfe1fe0c8,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403
+R5c38d5e569,not retrieved,,,no open link known
+R5c557771ba,not retrieved,,,no open link known
+R5c5caa06f8,retrieved,openalex,https://www.mdpi.com/2227-9709/8/2/38/pdf?version=1622976224,pdf
+R5c5cb84073,not retrieved,,,openalex: refused HTTP 403
+R5c6a4e1d53,retrieved,europepmc,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13415293/fullTextXML,xml
+R5c6af490a8,not retrieved,,,no open link known
+R5c9c2d5c2a,not retrieved,,,no open link known
+R5ca1b59838,not retrieved,,,no open link known
+R5ca4361ea8,not retrieved,,,no open link known
+R5cc6f323ab,not retrieved,,,no open link known
+R5ccd0f5b27,not retrieved,,,no open link known
+R5ce2f819b2,not retrieved,,,no open link known
+R5d01ec7ad3,not retrieved,,,semantic_scholar: not an article an HTML page or other content
+R5d0c7d6804,not retrieved,,,no open link known
+R5d1548fdab,not retrieved,,,no open link known
+R5d1f74206b,not retrieved,,,no open link known
+R5d1fec1e0a,not retrieved,,,no open link known
+R5d2c91080b,not retrieved,,,no open link known
+R5d323d60d7,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; europepmc: refused HTTP 500
+R5d3d64e0a5,retrieved,openalex,https://iris.polito.it/bitstream/11583/2978255/4/1-s2.0-S0360544223007491-main.pdf,pdf
+R5d8698a640,not retrieved,,,no open link known
+R5d931e49ae,not retrieved,,,no open link known
+R5d93b50915,retrieved,europepmc,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13098368/fullTextXML,xml
+R5da2f8adae,not retrieved,,,openalex: not an article an HTML page or other content
+R5da43358e8,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403
+R5dbd1083e2,not retrieved,,,no open link known
+R5e335b3c7d,retrieved,openalex,https://arxiv.org/pdf/2405.19824,pdf
+R5e442e90cd,retrieved,openalex,https://arxiv.org/pdf/2607.12454,pdf
+R5e56a97c21,not retrieved,,,openalex: not an article an HTML page or other content
+R5e5dd4ba31,not retrieved,,,no open link known
+R5e6d00fb44,not retrieved,,,no open link known
+R5e79a4823f,not retrieved,,,no open link known
+R5eb62eeac9,not retrieved,,,no open link known
+R5ed5c56d2a,not retrieved,,,no open link known
+R5fb0a0dd44,not retrieved,,,no open link known
+R5fcc261580,not retrieved,,,no open link known
+R5fd994b90f,not retrieved,,,no open link known
+R6024bc0d49,not retrieved,,,no open link known
+R603c315c1a,not retrieved,,,no open link known
+R604e3da7f7,not retrieved,,,no open link known
+R60529d315f,not retrieved,,,no open link known
+R606e8c429a,not retrieved,,,no open link known
+R608b93c5a6,not retrieved,,,no open link known
+R60c2a32fd2,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R60c4d276ec,not retrieved,,,no open link known
+R60ceff6997,not retrieved,,,openalex: not an article an HTML page or other content
+R60e97c08f4,not retrieved,,,no open link known
+R60f16230f0,not retrieved,,,no open link known
+R60f7695e01,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R60fd0f49ec,retrieved,openalex,https://openresearch.surrey.ac.uk/view/delivery/44SUR_INST/12140125630002346/13140347260002346,pdf
+R610ddfd482,not retrieved,,,no open link known
+R6132afd3e7,not retrieved,,,no open link known
+R61483b8f39,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403; openalex: refused HTTP 403; openalex: refused HTTP 503
+R61743fbfd2,not retrieved,,,no open link known
+R6175c328b5,not retrieved,,,no open link known
+R61935d021f,retrieved,openalex,https://dspace.vsb.cz/bitstreams/3bc2b3dc-94ee-4c91-8176-6e680fc93672/download,pdf
+R623262dee1,retrieved,openalex,https://ecp.ep.liu.se/index.php/sims/article/download/543/503,pdf
+R6257be6d57,not retrieved,,,no open link known
+R626307ec8e,not retrieved,,,no open link known
+R6267a90cfc,not retrieved,,,no open link known
+R626f7e15cb,not retrieved,,,no open link known
+R62ae8c7e36,not retrieved,,,openalex: not an article an HTML page or other content; openalex: refused HTTP 403
+R62ba3fe32f,retrieved,openalex,https://rke.abertay.ac.uk/ws/files/8556056/Akunna_ModellingStart-upPerformanceOfAnaerobicDigestionOfSaline_Author_2014.pdf,pdf
+R62c987f866,not retrieved,,,no open link known
+R62d6c1327c,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R62f2630160,not retrieved,,,semantic_scholar: refused HTTP 523
+R630d892101,retrieved,openalex,https://www.aidic.it/cet/18/70/264.pdf,pdf
+R63283736c6,not retrieved,,,no open link known
+R633b8f1d57,not retrieved,,,openalex: not an article an HTML page or other content
+R634cf67c7b,not retrieved,,,no open link known
+R63704a74ae,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R6378547394,not retrieved,,,no open link known
+R638600d213,not retrieved,,,no open link known
+R63ac9e61d9,not retrieved,,,openalex: refused HTTP 404; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R63b11aea77,not retrieved,,,no open link known
+R63b3677264,not retrieved,,,no open link known
+R63c78f6709,not retrieved,,,no open link known
+R644752f83f,not retrieved,,,no open link known
+R64c4357136,not retrieved,,,no open link known
+R64cd010d82,not retrieved,,,no open link known
+R64d826dd4b,not retrieved,,,no open link known
+R64ef2a1bfd,not retrieved,,,no open link known
+R64f1fa5b4c,not retrieved,,,no open link known
+R651d383a51,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content; openalex: refused HTTP 403; openalex: refused HTTP 403; openalex: not an article an HTML page or other content
+R6537d40dad,retrieved,openalex,https://zenodo.org/record/6326160/files/IEECP%20-%20Article%20-189%20%28Tina%20Kegl%29.pdf,pdf
+R65427c61e2,not retrieved,,,no open link known
+R654a62a992,not retrieved,,,no open link known
+R657d1cd7ec,not retrieved,,,no open link known
+R6583371a1b,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R65b3bc8881,not retrieved,,,no open link known
+R65e5841a7c,not retrieved,,,no open link known
+R65fba64abb,not retrieved,,,openalex: not an article an HTML page or other content
+R65fc58be9d,not retrieved,,,semantic_scholar: not an article an HTML page or other content
+R66133faacf,retrieved,openalex,https://www.mdpi.com/1424-8220/16/2/244/pdf?version=1455793639,pdf
+R6613947de9,not retrieved,,,no open link known
+R661e7ca715,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R662c537b64,not retrieved,,,openalex: not an article an HTML page or other content
+R663704b719,not retrieved,,,no open link known
+R6672d46886,not retrieved,,,no open link known
+R66743e87d1,retrieved,semantic_scholar,https://www.agriculturejournals.cz/publicFiles/18_2016-RAE.pdf,pdf
+R6675046618,not retrieved,,,semantic_scholar: refused HTTP 403
+R667f0b5314,not retrieved,,,no open link known
+R6698ee74fa,not retrieved,,,no open link known
+R66af333e4c,not retrieved,,,openalex: failed URLError
+R66b7f633c9,not retrieved,,,no open link known
+R66ea53dec9,not retrieved,,,no open link known
+R66fb27463d,not retrieved,,,no open link known
+R67078119cb,not retrieved,,,no open link known
+R674bd9bbd1,retrieved,europepmc,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13250057/fullTextXML,xml
+R674e690485,not retrieved,,,no open link known
+R675a072a89,retrieved,openalex,https://hrcak.srce.hr/file/158084,pdf
+R6779d4d7d4,retrieved,openalex,https://www.mic-journal.no/PDF/2014/MIC-2014-1-3.pdf,pdf
+R677dd84948,retrieved,semantic_scholar,https://biblio.ugent.be/publication/405619/file/4347473.pdf,pdf
+R6784f731a0,retrieved,openalex,https://www.mic-journal.no/PDF/2019/MIC-2019-3-2.pdf,pdf
+R678b6e1233,not retrieved,,,no open link known
+R6796784f06,not retrieved,,,no open link known
+R67ca7a0ed1,not retrieved,,,no open link known
+R67d1e020eb,not retrieved,,,no open link known
+R67e745cc02,not retrieved,,,no open link known
+R67f477d2eb,not retrieved,,,no open link known
+R67f9b92c11,not retrieved,,,no open link known
+R682253ff09,retrieved,openalex,https://www.mdpi.com/1424-8220/24/8/2442/pdf?version=1712828554,pdf
+R68333b8fd8,not retrieved,,,no open link known
+R6853bc3b70,not retrieved,,,openalex: refused HTTP 400
+R6870bc0866,not retrieved,,,no open link known
+R687c04a1d2,retrieved,openalex,https://www.mdpi.com/1999-4893/19/3/183/pdf?version=1772358067,pdf
+R688ffc0a88,retrieved,arxiv,https://arxiv.org/pdf/2604.09166v3,pdf
+R6899bb9af6,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content
+R68a3eaf9ba,retrieved,openalex,https://openresearch.surrey.ac.uk/view/delivery/44SUR_INST/12237207300002346/13237357360002346,pdf
+R68f5e41a9e,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: refused HTTP 418; openalex: not an article an HTML page or other content
+R691609daba,not retrieved,,,openalex: refused HTTP 403
+R69227ed997,not retrieved,,,openalex: not an article an HTML page or other content
+R6922aaacec,not retrieved,,,no open link known
+R6936d150bb,not retrieved,,,no open link known
+R694503a37e,not retrieved,,,no open link known
+R6972115dbe,not retrieved,,,no open link known
+R697c4b909f,retrieved,openalex,https://unbscholar.lib.unb.ca/bitstreams/287488e0-d46e-46ed-a66e-ef7f2725612e/download,pdf
+R6986320fb5,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403
+R69a3d52cb2,retrieved,openalex,https://etheses.whiterose.ac.uk/25509/1/Raymond%20Improved%20Thesis%20V10.0%20docx.pdf,pdf
+R69bf6635ad,not retrieved,,,no open link known
+R69f179e2e0,not retrieved,,,no open link known
+R6a039e4131,not retrieved,,,no open link known
+R6a4b9fcfa5,not retrieved,,,no open link known
+R6a61b106a1,not retrieved,,,openalex: refused HTTP 403
+R6a6d7d2f99,not retrieved,,,no open link known
+R6a9c1ea44c,not retrieved,,,no open link known
+R6accf4afed,not retrieved,,,no open link known
+R6acea17978,retrieved,openalex,https://www.mdpi.com/2076-3417/16/9/4078/pdf?version=1778227729,pdf
+R6ad1327ee6,retrieved,openalex,https://www.mdpi.com/2079-9292/12/4/799/pdf?version=1675594997,pdf
+R6add19b86f,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R6adf26b459,not retrieved,,,no open link known
+R6af7d334cb,not retrieved,,,no open link known
+R6afc4c2f1a,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R6b0ccaa42c,not retrieved,,,no open link known
+R6b1686fd54,not retrieved,,,no open link known
+R6b21803259,not retrieved,,,no open link known
+R6b6c11f03e,not retrieved,,,no open link known
+R6b8b5c5a68,retrieved,openalex,https://open.uct.ac.za/bitstreams/a40b5d21-5ea5-4723-88fb-7ca5f82042e0/download,pdf
+R6ba050c317,not retrieved,,,no open link known
+R6ba405d9e4,not retrieved,,,no open link known
+R6bb09afa5a,not retrieved,,,openalex: not an article an HTML page or other content
+R6bd68bda35,not retrieved,,,no open link known
+R6bd8e194b8,not retrieved,,,no open link known
+R6c3ce2360d,not retrieved,,,no open link known
+R6c402996a5,not retrieved,,,no open link known
+R6c5b0d6a50,not retrieved,,,openalex: not an article an HTML page or other content
+R6c6cd47e6c,not retrieved,,,no open link known
+R6c73ef380b,not retrieved,,,openalex: not an article an HTML page or other content; openalex: refused HTTP 500
+R6c7b67a17c,not retrieved,,,openalex: refused HTTP 403
+R6ca156702d,not retrieved,,,no open link known
+R6cd86a0cdd,not retrieved,,,openalex: not an article an HTML page or other content
+R6ce9348e84,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R6d0a2bf863,not retrieved,,,openalex: not an article an HTML page or other content
+R6d11631d41,not retrieved,,,no open link known
+R6d20595a1d,not retrieved,,,no open link known
+R6d2094ac2c,not retrieved,,,no open link known
+R6d2ec17a08,not retrieved,,,no open link known
+R6d5d55ba90,not retrieved,,,no open link known
+R6d73e9ea2c,not retrieved,,,no open link known
+R6d8a87b81b,not retrieved,,,no open link known
+R6d8f068089,retrieved,openalex,https://benthamopen.com/contents/pdf/TOENVIEJ/TOENVIEJ-5-1.pdf,pdf
+R6d97218908,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content; openalex: refused HTTP 403
+R6db6e4d749,not retrieved,,,no open link known
+R6de2ecb6ea,not retrieved,,,no open link known
+R6df5c0d8f0,not retrieved,,,no open link known
+R6e34790586,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R6e5c81c8eb,not retrieved,,,no open link known
+R6e7108c5e5,not retrieved,,,no open link known
+R6e792c2798,not retrieved,,,no open link known
+R6e7eff13d3,not retrieved,,,no open link known
+R6ee533bd76,not retrieved,,,no open link known
+R6eef11250d,retrieved,openalex,https://lirias.kuleuven.be/retrieve/249d9c89-e6d9-4525-a6f4-9e1030c633d9,pdf
+R6ef3dcad62,not retrieved,,,no open link known
+R6f35e2167d,not retrieved,,,no open link known
+R6f372226fb,not retrieved,,,no open link known
+R6f41897804,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content
+R6f520e90ad,not retrieved,,,no open link known
+R6f6fac9ec5,retrieved,europepmc,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7816434/fullTextXML,xml
+R6f796d70f1,not retrieved,,,no open link known
+R6f94374ab6,not retrieved,,,openalex: not an article an HTML page or other content
+R6fcb422553,not retrieved,,,no open link known
+R6fd6b25582,not retrieved,,,no open link known
+R6fd91a8032,not retrieved,,,no open link known
+R6feff417b4,not retrieved,,,no open link known
+R7052e7638b,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R709b5c4826,retrieved,openalex,https://ecp.ep.liu.se/index.php/sims/article/download/375/333,pdf
+R70a45f7b76,not retrieved,,,no open link known
+R70b4597640,not retrieved,,,no open link known
+R710391f40a,not retrieved,,,no open link known
+R711a6e84ed,retrieved,openalex,https://repositum.tuwien.at/bitstream/20.500.12708/231539/1/Umprecht%20Alexandra%20-%202026%20-%20Investigating%20Transferability%20of%20Multivariate...pdf,pdf
+R713782d8ad,not retrieved,,,no open link known
+R715cc85461,not retrieved,,,no open link known
+R717165e05d,not retrieved,,,no open link known
+R718da49761,not retrieved,,,no open link known
+R719a5c9763,not retrieved,,,no open link known
+R71b1e0e37a,not retrieved,,,openalex: not an article an HTML page or other content
+R71eeb80140,retrieved,openalex,https://arxiv.org/pdf/2610.35391,pdf
+R71f86c3ecc,not retrieved,,,no open link known
+R71ff99272e,not retrieved,,,no open link known
+R720b898ab8,not retrieved,,,no open link known
+R721e1bb5f5,not retrieved,,,no open link known
+R7234d9d631,not retrieved,,,no open link known
+R726a8ae4d5,not retrieved,,,no open link known
+R728073a40b,not retrieved,,,no open link known
+R72bae6e8aa,not retrieved,,,no open link known
+R72de9f55c9,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content
+R72e3f8db35,not retrieved,,,no open link known
+R72fc4e1f35,not retrieved,,,no open link known
+R7326d67e87,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R7338c0f022,not retrieved,,,no open link known
+R734be9f206,not retrieved,,,openalex: failed InvalidURL; openalex: not an article an HTML page or other content
+R7376ac9b65,not retrieved,,,no open link known
+R73cc16d1d5,not retrieved,,,no open link known
+R73f34ce18e,not retrieved,,,no open link known
+R740fb5b1bb,not retrieved,,,no open link known
+R745206826a,not retrieved,,,no open link known
+R749fd5274f,not retrieved,,,semantic_scholar: not an article an HTML page or other content
+R74a6e1c5d4,not retrieved,,,no open link known
+R74aa365917,not retrieved,,,no open link known
+R74ac108c7b,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403
+R74aecac882,not retrieved,,,no open link known
+R74e390916f,not retrieved,,,no open link known
+R752f269a3c,not retrieved,,,no open link known
+R7548928274,not retrieved,,,no open link known
+R75942f7aaa,not retrieved,,,no open link known
+R75af681c6e,retrieved,semantic_scholar,https://www.mdpi.com/2076-3298/11/2/31/pdf?version=1706952548,pdf
+R75b86a0d52,not retrieved,,,openalex: not an article an HTML page or other content
+R75bf79c2de,not retrieved,,,openalex: refused HTTP 403
+R75c33b23a3,not retrieved,,,no open link known
+R75c3ec03d2,not retrieved,,,openalex: not an article an HTML page or other content; openalex: refused HTTP 503; openalex: refused HTTP 404; openalex: failed URLError; openalex: failed URLError
+R75c6f0a132,not retrieved,,,no open link known
+R75db8fa1be,retrieved,europepmc,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3901786/fullTextXML,xml
+R75fbe4b2a4,not retrieved,,,no open link known
+R76161b30c4,not retrieved,,,openalex: not an article an HTML page or other content
+R761c427a56,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R7622bdafd3,not retrieved,,,no open link known
+R7623d8a6af,not retrieved,,,no open link known
+R7623edb0c3,retrieved,semantic_scholar,https://ieeexplore.ieee.org/ielx7/6287639/6514899/10332173.pdf,pdf
+R762401a057,not retrieved,,,no open link known
+R764c952c99,not retrieved,,,no open link known
+R7695a852f5,not retrieved,,,no open link known
+R76c6fe7889,retrieved,openalex,https://thescipub.com/pdf/ajbbsp.2014.130.142.pdf,pdf
+R76d39ee8d6,not retrieved,,,semantic_scholar: not an article an HTML page or other content
+R76e2876a47,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R770c18d6cd,not retrieved,,,openalex: refused HTTP 403
+R7727ad760b,not retrieved,,,no open link known
+R772aefff9b,not retrieved,,,no open link known
+R7731abf424,not retrieved,,,openalex: not an article an HTML page or other content
+R773e15c0e3,not retrieved,,,no open link known
+R773e1ae225,not retrieved,,,no open link known
+R7783a6614b,not retrieved,,,no open link known
+R779c3b63ee,not retrieved,,,no open link known
+R77c7b4bca0,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: failed URLError; openalex: failed URLError
+R77fd1a9a8a,retrieved,arxiv,https://arxiv.org/pdf/2001.06916v2,pdf
+R7820f89b26,retrieved,openalex,https://papers.phmsociety.org/index.php/ijphm/article/download/3137/1983,pdf
+R78259442fc,not retrieved,,,no open link known
+R78636bfa0a,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403; openalex: not an article an HTML page or other content; europepmc: refused HTTP 500
+R789ac5602e,not retrieved,,,no open link known
+R789e9ee7ed,not retrieved,,,openalex: not an article an HTML page or other content
+R78a2f60b83,not retrieved,,,no open link known
+R78b4e0053e,not retrieved,,,no open link known
+R78b83cc2cc,not retrieved,,,no open link known
+R78f754c042,not retrieved,,,no open link known
+R79129fc165,not retrieved,,,openalex: refused HTTP 404; openalex: not an article an HTML page or other content
+R791777f89c,not retrieved,,,no open link known
+R7925b0a04c,not retrieved,,,no open link known
+R7934eadd91,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: failed URLError; openalex: failed URLError
+R793a2bac3d,not retrieved,,,no open link known
+R7969cc07d1,not retrieved,,,no open link known
+R797642f440,retrieved,openalex,https://www.mdpi.com/2227-7390/12/15/2317/pdf?version=1721904039,pdf
+R798fe83ef2,retrieved,openalex,https://www.researchsquare.com/article/rs-9863051/latest.pdf,pdf
+R79a1665a9c,not retrieved,,,openalex: failed URLError
+R79c341be51,not retrieved,,,openalex: refused HTTP 522
+R7a084e3048,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R7a1136c80f,not retrieved,,,no open link known
+R7a29394bb9,retrieved,openalex,https://cest.usp-pl.com/index.php/cest/article/download/737/463,pdf
+R7a2ab09152,not retrieved,,,no open link known
+R7a365bef58,not retrieved,,,no open link known
+R7a3bae69b9,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R7a4ad88037,not retrieved,,,no open link known
+R7a670579e8,not retrieved,,,no open link known
+R7a8fc53b69,not retrieved,,,no open link known
+R7ab1947520,retrieved,openalex,https://sbia.org.br/lnlm/wp-content/uploads/2026/12/vol24-no1-art4.pdf,pdf
+R7acea4e2e0,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: refused HTTP 403; openalex: not an article an HTML page or other content; europepmc: refused HTTP 500
+R7aeecfb136,not retrieved,,,no open link known
+R7b1bbe9265,not retrieved,,,no open link known
+R7b7ca0e906,retrieved,openalex,https://www.mdpi.com/2071-1050/15/14/11455/pdf?version=1690264950,pdf
+R7b80959f7b,retrieved,europepmc,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12874345/fullTextXML,xml
+R7b89561d11,not retrieved,,,no open link known
+R7b8e7393ba,not retrieved,,,no open link known
+R7bae74d3d8,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R7bb2e36373,not retrieved,,,no open link known
+R7bbb53baf9,not retrieved,,,no open link known
+R7bdb329eec,not retrieved,,,no open link known
+R7bed5f37a1,retrieved,openalex,https://www.mdpi.com/1996-1073/8/1/645/pdf?version=1426591204,pdf
+R7bf38125fe,not retrieved,,,no open link known
+R7c62d2cc1a,not retrieved,,,no open link known
+R7c76401997,not retrieved,,,no open link known
+R7c8c046e29,not retrieved,,,no open link known
+R7c94044a14,retrieved,openalex,https://iris.polito.it/bitstream/11583/2837601/3/2020ThermophilicRENE%20accepted%20manuscript.pdf,pdf
+R7c9496b834,retrieved,openalex,https://dk.um.si/Dokument.php?id=188335&dn=,pdf
+R7cb18e6692,not retrieved,,,no open link known
+R7cc050f26e,not retrieved,,,no open link known
+R7cdafef2bc,retrieved,openalex,https://digital.library.unt.edu/ark:/67531/metadc1109374/m2/1/high_res_d/6078313.pdf,pdf
+R7ce93e7122,not retrieved,,,no open link known
+R7ceb9937fe,not retrieved,,,no open link known
+R7d0f1dcaf9,not retrieved,,,no open link known
+R7d2335d356,not retrieved,,,no open link known
+R7d2e61a841,not retrieved,,,no open link known
+R7d5bdeeae9,not retrieved,,,no open link known
+R7d5e0b847b,not retrieved,,,no open link known
+R7d621e48bb,retrieved,openalex,https://arxiv.org/pdf/2611.05179,pdf
+R7d9744d60a,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R7d97c64e04,not retrieved,,,no open link known
+R7d98639548,retrieved,openalex,https://www.mdpi.com/2311-5637/8/2/65/pdf?version=1644473559,pdf
+R7dbef27b55,not retrieved,,,openalex: not an article an HTML page or other content
+R7dca26270f,not retrieved,,,no open link known
+R7df3e96848,not retrieved,,,no open link known
+R7e0a74ab29,not retrieved,,,no open link known
+R7e18faaa6b,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R7e24b749cb,not retrieved,,,no open link known
+R7e2bbc9c7e,not retrieved,,,no open link known
+R7e5c5fa368,retrieved,openalex,https://backend.orbit.dtu.dk/ws/files/326720743/Manuscript_Gaspari.pdf,pdf
+R7e63695a55,retrieved,openalex,https://www.aimspress.com/aimspress-data/mbe/2024/9/PDF/mbe-21-09-316.pdf,pdf
+R7e801d4a37,not retrieved,,,no open link known
+R7e8d86c6ba,not retrieved,,,no open link known
+R7edd713271,not retrieved,,,no open link known
+R7ede20c2f1,not retrieved,,,no open link known
+R7efe9cea3f,not retrieved,,,no open link known
+R7f0e570737,retrieved,openalex,https://www.mdpi.com/1996-1073/12/3/430/pdf?version=1548932261,pdf
+R7f23930fce,not retrieved,,,openalex: not an article an HTML page or other content
+R7f3eb999e9,retrieved,arxiv,https://arxiv.org/pdf/2205.11610v2,pdf
+R7f44387faa,not retrieved,,,no open link known
+R7f45f6bbe1,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R7f8e3a3e23,not retrieved,,,no open link known
+R7fa1053fe9,not retrieved,,,no open link known
+R7fab7a736c,retrieved,openalex,https://scholarlypublications.universiteitleiden.nl/download/1887/3736355/1?col=81522199340002711,pdf
+R7fbef9daa6,retrieved,openalex,https://iris.polito.it/bitstream/11583/3001682/2/conv_thesis.pdf,pdf
+R7fcba982a3,not retrieved,,,no open link known
+R7fd9af3d4c,not retrieved,,,no open link known
+R7fe402df19,not retrieved,,,no open link known
+R7fe86aa4ee,not retrieved,,,no open link known
+R7ffbf019bf,not retrieved,,,no open link known
+R8000c6f061,not retrieved,,,openalex: not an article an HTML page or other content
+R801311f9f0,not retrieved,,,no open link known
+R802478ab14,not retrieved,,,no open link known
+R804acb6776,not retrieved,,,no open link known
+R805f215b5b,not retrieved,,,no open link known
+R80640d4cc9,not retrieved,,,no open link known
+R8081b2b587,not retrieved,,,no open link known
+R80a0a52536,not retrieved,,,no open link known
+R80bfa378c2,not retrieved,,,no open link known
+R80ea9e4068,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R8102a2ce80,not retrieved,,,no open link known
+R8134e4f3c4,not retrieved,,,no open link known
+R81381cfa43,not retrieved,,,no open link known
+R813cfd9c18,not retrieved,,,no open link known
+R813fc8ada2,not retrieved,,,no open link known
+R814982628c,not retrieved,,,no open link known
+R815c71ed47,retrieved,openalex,https://www.researchsquare.com/article/rs-9774930/latest.pdf,pdf
+R81896ec91e,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content
+R8199da4041,not retrieved,,,openalex: not an article an HTML page or other content
+R81b8264917,not retrieved,,,no open link known
+R81ceefe021,not retrieved,,,no open link known
+R8206ffaaab,not retrieved,,,no open link known
+R820df37044,not retrieved,,,no open link known
+R8210c36d1c,not retrieved,,,no open link known
+R82212e8352,not retrieved,,,no open link known
+R8259ea166c,not retrieved,,,no open link known
+R82907c0c26,not retrieved,,,no open link known
+R829186e949,not retrieved,,,no open link known
+R82d98260c7,not retrieved,,,no open link known
+R82dbcbebdc,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R82e0201971,retrieved,openalex,https://nrc-publications.canada.ca/eng/view/accepted/?id=467a3151-6816-451d-af6c-edea2dd6a54d,pdf
+R82f97ef7cd,not retrieved,,,no open link known
+R830d32b01b,not retrieved,,,no open link known
+R831980246c,retrieved,europepmc,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6134764/fullTextXML,xml
+R8325b6afa3,not retrieved,,,no open link known
+R8327a320e0,not retrieved,,,no open link known
+R83394174ff,retrieved,openalex,https://arxiv.org/pdf/2310.15958,pdf
+R833c7e7485,not retrieved,,,no open link known
+R838038591f,not retrieved,,,no open link known
+R8393770231,not retrieved,,,openalex: refused HTTP 418
+R83b10cbfd8,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403; openalex: failed URLError; openalex: failed URLError
+R83b40729dc,not retrieved,,,no open link known
+R83d6264726,retrieved,openalex,https://www.preprints.org/frontend/manuscript/817be39ded5b20b94cf412f1f464923a/download_pub,pdf
+R83e947054c,retrieved,openalex,https://doi.org/10.58257/ijprems53619,pdf
+R83f77e98ed,not retrieved,,,openalex: refused HTTP 403
+R83fb33585c,retrieved,openalex,https://www.researchsquare.com/article/rs-3816127/latest.pdf,pdf
+R846df0c457,not retrieved,,,no open link known
+R84734c87a8,not retrieved,,,openalex: not an article an HTML page or other content
+R847b8173ae,not retrieved,,,no open link known
+R848ba3723a,not retrieved,,,no open link known
+R849bcdd84b,not retrieved,,,openalex: refused HTTP 403
+R84b4642d38,not retrieved,,,no open link known
+R84c3069e95,not retrieved,,,no open link known
+R84c360f9d0,not retrieved,,,no open link known
+R84df2aba2c,not retrieved,,,no open link known
+R84f2ff6dd2,retrieved,openalex,https://www.mdpi.com/2227-9717/9/4/667/pdf?version=1618041332,pdf
+R84fd4762fc,not retrieved,,,no open link known
+R8503ab7796,not retrieved,,,no open link known
+R850fc3fe51,not retrieved,,,no open link known
+R8573775fe8,not retrieved,,,no open link known
+R8586fc783b,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403; openalex: failed URLError
+R858e098835,not retrieved,,,no open link known
+R85b273b685,not retrieved,,,openalex: not an article an HTML page or other content
+R85e3f00bbd,not retrieved,,,no open link known
+R85e7773c26,retrieved,openalex,https://repository.tudelft.nl/file/File_eff8eb0c-27af-47da-9a23-d25af40dcd31,pdf
+R85ee1644d2,not retrieved,,,no open link known
+R85fbc2bc43,not retrieved,,,no open link known
+R8609ac051a,not retrieved,,,no open link known
+R864f19437f,not retrieved,,,no open link known
+R865daf7957,not retrieved,,,openalex: failed URLError
+R8664ce48e9,not retrieved,,,no open link known
+R867493592d,not retrieved,,,no open link known
+R86767beb86,not retrieved,,,no open link known
+R86a530404b,not retrieved,,,no open link known
+R86abf66e1a,retrieved,semantic_scholar,https://doi.org/10.24275/rmiq/ia23168,pdf
+R86bf09007f,not retrieved,,,no open link known
+R86d596ff13,not retrieved,,,no open link known
+R86ef9117ba,not retrieved,,,no open link known
+R8704c961cd,not retrieved,,,no open link known
+R8708d7a470,not retrieved,,,no open link known
+R871be27ffa,not retrieved,,,no open link known
+R872b2cbbb7,not retrieved,,,no open link known
+R872c4aab2f,retrieved,openalex,https://iro.uiowa.edu/view/delivery/01IOWA_INST/12730584360002771/13730794630002771,pdf
+R875faf2c0a,not retrieved,,,no open link known
+R8782008620,retrieved,openalex,https://orbi.umons.ac.be/bitstream/20.500.12907/56248/1/Carecci2026.pdf,pdf
+R8793e911bf,not retrieved,,,no open link known
+R87e0e23480,not retrieved,,,no open link known
+R87edf14d21,not retrieved,,,no open link known
+R880f2f24a9,not retrieved,,,openalex: not an article an HTML page or other content
+R8861c09d51,not retrieved,,,no open link known
+R887bb33e05,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content
+R88aff8192a,not retrieved,,,no open link known
+R88b45df329,not retrieved,,,no open link known
+R8907bdb279,not retrieved,,,no open link known
+R8936b3d48a,not retrieved,,,no open link known
+R8948a88c3e,not retrieved,,,no open link known
+R894f6a82ac,not retrieved,,,no open link known
+R896f32c3a1,not retrieved,,,openalex: not an article an HTML page or other content
+R897c6cd6d0,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R89847ead9c,not retrieved,,,no open link known
+R898eacbd7f,retrieved,europepmc,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6141805/fullTextXML,xml
+R89a096cb44,not retrieved,,,no open link known
+R89c49bc9ed,not retrieved,,,no open link known
+R89cf765e15,not retrieved,,,no open link known
+R89d161beb1,not retrieved,,,no open link known
+R89eb4abeed,not retrieved,,,no open link known
+R8a02765035,not retrieved,,,no open link known
+R8a03582cb8,retrieved,openalex,https://jurnal.polibatam.ac.id/index.php/JI/article/download/2025/1404,pdf
+R8a645b1aa3,not retrieved,,,no open link known
+R8a7667666a,not retrieved,,,no open link known
+R8abf3da6aa,not retrieved,,,openalex: not an article an HTML page or other content
+R8ae052638f,not retrieved,,,no open link known
+R8aea9e8b9a,not retrieved,,,no open link known
+R8b218e5040,retrieved,semantic_scholar,https://journals.utm.my/index.php/jurnalteknologi/article/download/8649/5154,pdf
+R8b3191b634,not retrieved,,,no open link known
+R8b3557044a,not retrieved,,,no open link known
+R8b4e2a3f75,not retrieved,,,no open link known
+R8b52cb9977,not retrieved,,,semantic_scholar: not an article an HTML page or other content
+R8b5ad00eb3,not retrieved,,,no open link known
+R8ba524434f,not retrieved,,,no open link known
+R8baacacf4d,not retrieved,,,no open link known
+R8bd5d0c736,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content
+R8be88422e7,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R8bfa91cf4d,not retrieved,,,no open link known
+R8c03e3e307,not retrieved,,,no open link known
+R8c2150fa7b,retrieved,openalex,https://www.researchsquare.com/article/rs-1167800/latest.pdf,pdf
+R8c6ac39b27,not retrieved,,,no open link known
+R8ca8d23968,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R8cdcab1bdd,not retrieved,,,openalex: failed URLError
+R8d0816326c,not retrieved,,,no open link known
+R8d0a1f7863,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content; openalex: failed URLError
+R8d0a81e225,retrieved,openalex,https://www.intechopen.com/citation-pdf-url/44514,pdf
+R8d1c8c68cf,not retrieved,,,no open link known
+R8d7e4a7009,not retrieved,,,no open link known
+R8d82b35dfb,not retrieved,,,openalex: not an article an HTML page or other content
+R8d97e1f962,not retrieved,,,no open link known
+R8ddede5b78,not retrieved,,,no open link known
+R8e080e24f9,retrieved,openalex,https://www.engj.org/index.php/ej/article/download/91/37/,pdf
+R8e2a8c8f0f,not retrieved,,,no open link known
+R8e5d920a65,retrieved,openalex,https://www.cetjournal.it/cet/22/96/073.pdf,pdf
+R8e5de0559f,not retrieved,,,openalex: refused HTTP 403
+R8e6efa16e3,not retrieved,,,no open link known
+R8e767b7fc1,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403; openalex: not an article an HTML page or other content; europepmc: refused HTTP 500
+R8e7899608d,not retrieved,,,no open link known
+R8eb2720108,not retrieved,,,no open link known
+R8ef056a95c,not retrieved,,,no open link known
+R8ef6be6d9b,not retrieved,,,no open link known
+R8f22ca117b,not retrieved,,,openalex: not an article an HTML page or other content
+R8f278a3fb6,not retrieved,,,no open link known
+R8f2ddb507c,not retrieved,,,no open link known
+R8f318ef2a4,not retrieved,,,no open link known
+R8f4e5b69fc,not retrieved,,,openalex: failed URLError; openalex: failed URLError
+R8f5a42d1a7,not retrieved,,,openalex: not an article an HTML page or other content
+R8f868d5516,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R8f9d8040b9,not retrieved,,,no open link known
+R8ff8449d4a,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R8fff7c7668,not retrieved,,,openalex: not an article an HTML page or other content
+R900e6d0621,not retrieved,,,openalex: not an article an HTML page or other content
+R903265a6c5,not retrieved,,,openalex: refused HTTP 503; openalex: refused HTTP 503; openalex: refused HTTP 404; openalex: refused HTTP 404
+R9071653c09,not retrieved,,,no open link known
+R90863dd9fc,not retrieved,,,no open link known
+R908ac5a49b,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403; openalex: not an article an HTML page or other content
+R909d323ed3,retrieved,openalex,https://orbi.umons.ac.be/bitstream/20.500.12907/46827/1/Pimentel2023b.pdf,pdf
+R90acd22271,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R90be23b044,retrieved,openalex,https://orbi.umons.ac.be/bitstream/20.500.12907/19451/1/Dewasme2019.pdf,pdf
+R90da50fae4,not retrieved,,,no open link known
+R90eac44a65,retrieved,openalex,https://arxiv.org/pdf/2510.17688,pdf
+R90ec8a2a2e,not retrieved,,,openalex: not an article an HTML page or other content
+R90f5f1d6cf,not retrieved,,,openalex: not an article an HTML page or other content
+R90fc93cfd4,not retrieved,,,no open link known
+R9107a759d1,not retrieved,,,no open link known
+R9129f16522,not retrieved,,,no open link known
+R912f14ccfb,retrieved,openalex,https://etech.sc.senai.br/revista-cientifica/article/download/1440/438,pdf
+R9158e66bda,not retrieved,,,no open link known
+R917cd736cc,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R918668a0a9,not retrieved,,,no open link known
+R918b8b68a2,not retrieved,,,no open link known
+R91bf3169b7,not retrieved,,,no open link known
+R91c2647c30,not retrieved,,,no open link known
+R92236e23bd,not retrieved,,,no open link known
+R9236ca0d13,retrieved,europepmc,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12572990/fullTextXML,xml
+R92449edad7,not retrieved,,,no open link known
+R924d21e78a,not retrieved,,,no open link known
+R9284b84d72,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403
+R928b3277b2,not retrieved,,,no open link known
+R92a51d4887,not retrieved,,,no open link known
+R92fcc6a80e,not retrieved,,,no open link known
+R930a18d723,retrieved,openalex,https://lirias.kuleuven.be/retrieve/796d156e-4c83-4e92-aa56-195f58e37042,pdf
+R9318a97548,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: failed URLError
+R93197d169a,not retrieved,,,no open link known
+R931e4ef76b,not retrieved,,,no open link known
+R933867cfd2,not retrieved,,,no open link known
+R93387a0ca1,retrieved,openalex,https://www.witpress.com/Secure/elibrary/papers/SDP22/SDP22020FU1.pdf,pdf
+R935c864160,retrieved,openalex,https://gatesopenresearch.org/articles/1-10/v1/pdf,pdf
+R93a2785cc0,not retrieved,,,no open link known
+R93a93ba3ed,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; europepmc: refused HTTP 500
+R93bb20467f,not retrieved,,,no open link known
+R93c1171d52,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R93c2a092bf,not retrieved,,,openalex: failed URLError; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R93dce9c52a,not retrieved,,,openalex: refused HTTP 502; openalex: not an article an HTML page or other content; openalex: refused HTTP 503
+R93f70e9baa,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R940a51a630,not retrieved,,,no open link known
+R942227ef03,not retrieved,,,no open link known
+R944022016c,retrieved,openalex,https://biblio.ugent.be/publication/3033143/file/3033147,pdf
+R946f34b9f8,not retrieved,,,no open link known
+R94764d826f,not retrieved,,,no open link known
+R948f934bb1,not retrieved,,,no open link known
+R94a69687f9,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content
+R94b49d19db,not retrieved,,,no open link known
+R94bc6cf365,retrieved,openalex,https://africanscholarpub.com/ajbar/article/download/1243/1165,pdf
+R94c5a10405,not retrieved,,,no open link known
+R94d01d480f,not retrieved,,,no open link known
+R950f6e0861,not retrieved,,,no open link known
+R9516d916b3,not retrieved,,,no open link known
+R9517c06747,retrieved,openalex,https://www.mdpi.com/2311-5637/10/12/639/pdf?version=1734097966,pdf
+R9528e53ea6,not retrieved,,,no open link known
+R95611dd7ca,not retrieved,,,no open link known
+R956d44f0fa,retrieved,openalex,https://psecommunity.org/wp-content/plugins/wpor/includes/file/2506/LAPSE-2025.0401-1v1.pdf,pdf
+R957fdad266,not retrieved,,,openalex: not an article an HTML page or other content
+R9589360c66,not retrieved,,,no open link known
+R9596b2353d,not retrieved,,,no open link known
+R95a2b47453,not retrieved,,,no open link known
+R95c5e2ccbf,not retrieved,,,openalex: refused HTTP 403
+R95dede4833,not retrieved,,,no open link known
+R95e5f0e5ca,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R9601bff6ad,not retrieved,,,no open link known
+R9602128e0f,not retrieved,,,no open link known
+R9678122155,retrieved,openalex,https://www.mdpi.com/2077-0375/12/2/151/pdf?version=1644315754,pdf
+R96b66409b5,retrieved,openalex,https://vbn.aau.dk/ws/files/528682201/1_s2.0_S0961953423001010_main.pdf,pdf
+R96bd809a0f,not retrieved,,,openalex: refused HTTP 403
+R96d5363227,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; europepmc: refused HTTP 500
+R96dccc9a01,not retrieved,,,no open link known
+R96fbf077c8,not retrieved,,,no open link known
+R970385537a,not retrieved,,,openalex: refused HTTP 403
+R97060c52df,not retrieved,,,no open link known
+R97185eb551,not retrieved,,,no open link known
+R973b768c93,not retrieved,,,openalex: not an article an HTML page or other content
+R973d0a461b,not retrieved,,,no open link known
+R973d802015,not retrieved,,,no open link known
+R9743070c7f,not retrieved,,,openalex: failed URLError; openalex: failed URLError
+R97569658a2,not retrieved,,,no open link known
+R975a54df49,retrieved,openalex,https://eprints.whiterose.ac.uk/10314/1/AD_Shanmugham_L_BIOSOLIDS_09.pdf,pdf
+R9783fb4e3e,retrieved,openalex,https://www.mdpi.com/2227-9717/11/10/2851/pdf?version=1695816615,pdf
+R9787d735ce,retrieved,openalex,https://vbn.aau.dk/ws/files/57464604/Nielsen_2007_prop_control_parameter.pdf,pdf
+R97a05029bc,not retrieved,,,no open link known
+R97f89ef5c5,not retrieved,,,no open link known
+R97fa3ca0c4,not retrieved,,,no open link known
+R981a04614f,not retrieved,,,no open link known
+R981d1e7de2,not retrieved,,,no open link known
+R98435b4ab2,retrieved,openalex,https://www.macrothink.org/journal/index.php/emsd/article/download/8118/6840,pdf
+R984f1e3bf6,not retrieved,,,no open link known
+R987d95fd5a,not retrieved,,,no open link known
+R98843f7878,not retrieved,,,no open link known
+R9887bc735e,not retrieved,,,openalex: not an article an HTML page or other content
+R98a7fb46f6,retrieved,openalex,https://doi.org/10.1515/aep-2015-0027,pdf
+R98d71cb755,not retrieved,,,no open link known
+R99709d67c4,not retrieved,,,no open link known
+R997b0d0650,not retrieved,,,no open link known
+R99c7451916,not retrieved,,,openalex: failed URLError
+R99e3b0a872,retrieved,openalex,https://www.mdpi.com/1420-3049/30/5/1092/pdf,pdf
+R99f46903db,not retrieved,,,no open link known
+R9a0f8a2a17,not retrieved,,,no open link known
+R9a37c9b245,not retrieved,,,no open link known
+R9a414fb099,not retrieved,,,no open link known
+R9a54778334,not retrieved,,,no open link known
+R9a5b33582c,not retrieved,,,no open link known
+R9a6411051a,not retrieved,,,no open link known
+R9aaf4bf32b,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403
+R9ac73bbef9,not retrieved,,,no open link known
+R9adf95d68e,not retrieved,,,no open link known
+R9afa6fc407,not retrieved,,,no open link known
+R9b04ebcbe2,not retrieved,,,semantic_scholar: not an article an HTML page or other content
+R9b1ac72df7,not retrieved,,,no open link known
+R9b2a3ad2e0,not retrieved,,,no open link known
+R9b4fc484c5,not retrieved,,,openalex: not an article an HTML page or other content
+R9b58a87e3e,not retrieved,,,openalex: not an article an HTML page or other content
+R9b715c65fe,not retrieved,,,no open link known
+R9b7ca1bb33,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content
+R9b826af882,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403; openalex: failed URLError; openalex: failed URLError
+R9bba45ac14,not retrieved,,,openalex: refused HTTP 403
+R9bbae29c6b,not retrieved,,,no open link known
+R9bcdc8c3d4,not retrieved,,,no open link known
+R9bd0212463,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+R9c00c9af5f,not retrieved,,,no open link known
+R9c07605b1e,not retrieved,,,no open link known
+R9c0f5c199d,retrieved,openalex,https://psecommunity.org/wp-content/plugins/wpor/includes/file/2606/LAPSE-2026.0512-1v1.pdf,pdf
+R9ca2b5ca86,retrieved,openalex,https://www.mdpi.com/2674-0389/5/2/14/pdf?version=1777537353,pdf
+R9cc4ee5c3f,retrieved,openalex,https://www.mdpi.com/2227-9717/12/9/1923/pdf?version=1725870315,pdf
+R9ce3e54a99,not retrieved,,,no open link known
+R9d1a0a53b6,retrieved,europepmc,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8490887/fullTextXML,xml
+R9d3cee4546,not retrieved,,,no open link known
+R9d48fce5db,not retrieved,,,no open link known
+R9d6658353c,retrieved,openalex,https://www.macrothink.org/journal/index.php/emsd/article/download/8116/6839,pdf
+R9d7e89e83d,retrieved,openalex,https://open.lnu.se/index.php/eco-tech/article/download/1520/1399,pdf
+R9d958e79de,not retrieved,,,no open link known
+R9db1ce6ac2,not retrieved,,,no open link known
+R9dc2a1cbcd,not retrieved,,,no open link known
+R9e007e95e8,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403; openalex: not an article an HTML page or other content; europepmc: refused HTTP 500
+R9e1da49ae9,not retrieved,,,no open link known
+R9e39888083,not retrieved,,,no open link known
+R9e7c02e64c,retrieved,arxiv,https://arxiv.org/pdf/1706.02187v1,pdf
+R9ed44c75bc,not retrieved,,,openalex: refused HTTP 403
+R9ee2b8fd3c,not retrieved,,,no open link known
+R9ee6c80cde,not retrieved,,,no open link known
+R9f059e2d83,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403
+R9f326817ba,not retrieved,,,no open link known
+R9f6dd99208,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content
+R9f7a04034c,not retrieved,,,openalex: refused HTTP 403
+R9f8c539424,not retrieved,,,semantic_scholar: not an article an HTML page or other content
+R9fc9642c61,not retrieved,,,no open link known
+R9fee704dea,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Ra004e26066,not retrieved,,,no open link known
+Ra02b7beeee,not retrieved,,,no open link known
+Ra04ef41551,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Ra051c7cb04,retrieved,europepmc,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13328306/fullTextXML,xml
+Ra05686aaa0,retrieved,openalex,https://arxiv.org/pdf/2610.19860,pdf
+Ra056bf7f0d,not retrieved,,,openalex: not an article an HTML page or other content
+Ra060487213,not retrieved,,,no open link known
+Ra072a84a4e,not retrieved,,,no open link known
+Ra07ea65dad,not retrieved,,,no open link known
+Ra0a9c17362,retrieved,openalex,https://ieeexplore.ieee.org/ielx7/6287639/9668973/09928291.pdf,pdf
+Ra0bbdc8d26,not retrieved,,,no open link known
+Ra12123377a,not retrieved,,,openalex: refused HTTP 403
+Ra1285e2639,not retrieved,,,openalex: not an article an HTML page or other content; europepmc: refused HTTP 500
+Ra15a80714c,retrieved,openalex,https://doi.org/10.32006/eeep.2019.2.2938,pdf
+Ra1889c16b1,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403; openalex: failed URLError; openalex: failed URLError
+Ra1bfa5ec5c,not retrieved,,,openalex: failed URLError; openalex: failed URLError
+Ra1cdd48e7b,not retrieved,,,no open link known
+Ra1d7096ee3,not retrieved,,,no open link known
+Ra1d8e0fb26,not retrieved,,,no open link known
+Ra21ee846b2,not retrieved,,,openalex: refused HTTP 403
+Ra23196aecd,not retrieved,,,no open link known
+Ra249a0883d,not retrieved,,,no open link known
+Ra257ef2ac9,retrieved,openalex,https://www.preprints.org/frontend/manuscript/5d0449b1e067c36a94ca559fb39fc38d/download_pub,pdf
+Ra269f9f444,not retrieved,,,semantic_scholar: not an article an HTML page or other content
+Ra28e2b29c9,not retrieved,,,no open link known
+Ra2a90232d5,not retrieved,,,openalex: not an article an HTML page or other content
+Ra2d73c15c1,not retrieved,,,no open link known
+Ra2f165d189,not retrieved,,,openalex: refused HTTP 503; openalex: not an article an HTML page or other content
+Ra2f2f31f8f,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Ra3626e5abe,not retrieved,,,no open link known
+Ra380f68019,not retrieved,,,no open link known
+Ra3b8251251,retrieved,openalex,https://air.unimi.it/bitstream/2434/384054/2/Evaluating%20an%20e%20nose%20ability%20to%20detect%20biogas%20plant%20efficiency%20a%20case%20study.pdf,pdf
+Ra3b86a19b0,retrieved,openalex,https://arxiv.org/pdf/2610.19098,pdf
+Ra3c4f9b608,not retrieved,,,no open link known
+Ra3feb02905,retrieved,openalex,https://doi.org/10.30638/eemj.2012.220,pdf
+Ra407555c00,not retrieved,,,no open link known
+Ra41105f391,not retrieved,,,no open link known
+Ra442dc69b4,not retrieved,,,no open link known
+Ra47b95c090,not retrieved,,,no open link known
+Ra49f60beff,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Ra4a3560ee8,retrieved,europepmc,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6643232/fullTextXML,xml
+Ra4b7b4f85c,not retrieved,,,no open link known
+Ra4c05dcc58,not retrieved,,,no open link known
+Ra4c142fdca,not retrieved,,,no open link known
+Ra4d5d8a0d9,not retrieved,,,semantic_scholar: not an article an HTML page or other content
+Ra50809edfb,not retrieved,,,no open link known
+Ra50b845907,not retrieved,,,no open link known
+Ra5616da718,not retrieved,,,no open link known
+Ra56f591071,not retrieved,,,openalex: failed URLError
+Ra591779933,not retrieved,,,no open link known
+Ra5a6547ec0,not retrieved,,,no open link known
+Ra5a7bead97,not retrieved,,,no open link known
+Ra5b5f0fcc2,not retrieved,,,no open link known
+Ra5f379f8e9,not retrieved,,,no open link known
+Ra61057a333,not retrieved,,,no open link known
+Ra646771fee,not retrieved,,,no open link known
+Ra64e15afad,not retrieved,,,no open link known
+Ra6792a3cba,not retrieved,,,no open link known
+Ra6aade81ed,not retrieved,,,no open link known
+Ra6abc4ac0d,retrieved,arxiv,https://arxiv.org/pdf/2501.05075v1,pdf
+Ra6dcb297ee,not retrieved,,,no open link known
+Ra6e152ec7d,not retrieved,,,no open link known
+Ra6fd489e8a,not retrieved,,,no open link known
+Ra770d7a815,not retrieved,,,no open link known
+Ra7ceba2569,retrieved,openalex,https://dspace.univ-tlemcen.dz/bitstreams/2aa875a6-9eb8-4341-996d-b73d16e94e59/download,pdf
+Ra7d493cd1f,not retrieved,,,openalex: refused HTTP 429; openalex: not an article an HTML page or other content
+Ra8176b51f6,not retrieved,,,no open link known
+Ra839633e8c,not retrieved,,,no open link known
+Ra851dddc3b,not retrieved,,,no open link known
+Ra87337d8ce,retrieved,openalex,https://www.mdpi.com/2073-4441/15/11/2079/pdf?version=1685519096,pdf
+Ra8a26ad15f,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Ra8a85fa8c7,not retrieved,,,no open link known
+Ra8aa0a54f8,retrieved,openalex,https://www.mdpi.com/2227-9717/9/1/106/pdf?version=1611031685,pdf
+Ra8d5a60582,not retrieved,,,openalex: not an article an HTML page or other content; openalex: failed URLError; openalex: failed URLError
+Ra8d6fc4c1b,not retrieved,,,no open link known
+Ra8dfe1e1a2,not retrieved,,,no open link known
+Ra8e90e082c,not retrieved,,,no open link known
+Ra961f11418,not retrieved,,,no open link known
+Ra96b734308,not retrieved,,,no open link known
+Ra97fcdde4b,not retrieved,,,no open link known
+Ra9833ddded,not retrieved,,,openalex: refused HTTP 403
+Ra98b891005,retrieved,openalex,https://www.mdpi.com/2076-3417/11/13/5803/pdf,pdf
+Ra993d0a5d5,not retrieved,,,no open link known
+Ra99a378400,not retrieved,,,no open link known
+Raa03b124c9,not retrieved,,,no open link known
+Raa472b89b3,not retrieved,,,openalex: failed RemoteDisconnected; openalex: not an article an HTML page or other content
+Raa51a96eaa,not retrieved,,,no open link known
+Raa57edb499,not retrieved,,,no open link known
+Raa8072e1d0,not retrieved,,,no open link known
+Raaaae2133f,not retrieved,,,semantic_scholar: not an article an HTML page or other content
+Raabe5da11e,retrieved,openalex,https://www.mdpi.com/1996-1073/14/10/2948/pdf?version=1621831841,pdf
+Raad6985959,not retrieved,,,no open link known
+Raaf0f8e4c6,not retrieved,,,semantic_scholar: refused HTTP 403
+Raaf53f893f,not retrieved,,,no open link known
+Raafb1c213a,not retrieved,,,no open link known
+Rab0307f464,not retrieved,,,no open link known
+Rab24176830,not retrieved,,,no open link known
+Rab417776be,not retrieved,,,no open link known
+Rab4e48058d,retrieved,openalex,https://ieeexplore.ieee.org/ielx7/8685265/10082867/09762006.pdf,pdf
+Rab7f1b10e8,not retrieved,,,no open link known
+Raba8016518,retrieved,openalex,https://revistas.udistrital.edu.co/index.php/reving/article/download/11395/12580,pdf
+Rabadd45348,retrieved,openalex,https://orbi.uliege.be/bitstream/2268/126832/1/10.1007_s00449-012-0757-6.pdf,pdf
+Rabbd49a57a,retrieved,openalex,https://www.mdpi.com/2227-9717/8/1/67/pdf?version=1578048556,pdf
+Rabd8c6e2b6,not retrieved,,,no open link known
+Rabf3e6d3fb,not retrieved,,,no open link known
+Rac10a014a3,not retrieved,,,no open link known
+Rac1306aea6,retrieved,europepmc,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5930344/fullTextXML,xml
+Rac2ce636d2,not retrieved,,,no open link known
+Rac317fc85c,not retrieved,,,semantic_scholar: not an article an HTML page or other content
+Rac34d7e516,retrieved,openalex,https://www.ajol.info/index.php/jasem/article/download/203947/192358,pdf
+Rac4da90c75,not retrieved,,,no open link known
+Rac56602bb3,not retrieved,,,no open link known
+Rac5d0f6054,retrieved,openalex,https://spectrum.library.concordia.ca/id/eprint/980604/1/Madani%20Hosseini-PhD-F2015.pdf,pdf
+Rac6637ec5c,not retrieved,,,no open link known
+Rac75f388b6,not retrieved,,,no open link known
+Rac8c6bf418,not retrieved,,,no open link known
+Raca7749acd,not retrieved,,,no open link known
+Raccc82450b,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Rad261585d6,not retrieved,,,no open link known
+Rad32c0f54d,not retrieved,,,no open link known
+Rad4c707d31,not retrieved,,,no open link known
+Rad6b18e16f,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Rad6b77246a,retrieved,europepmc,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13665592/fullTextXML,xml
+Rad9f8bd46a,not retrieved,,,openalex: not an article an HTML page or other content
+Radb0e5f5d5,retrieved,openalex,https://www.mdpi.com/1422-0067/16/10/23210/pdf?version=1443178695,pdf
+Radce088efe,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Radce7ddc2d,not retrieved,,,no open link known
+Rae21c582ac,not retrieved,,,no open link known
+Rae3fe71e9b,not retrieved,,,no open link known
+Rae4a26ee4d,retrieved,europepmc,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8225771/fullTextXML,xml
+Rae6fa83138,retrieved,openalex,http://eprints.maynoothuniversity.ie/4152/1/SM_Anaerobic_Digesters.pdf,pdf
+Rae89609551,not retrieved,,,openalex: failed UnicodeEncodeError; openalex: not an article an HTML page or other content
+Rae91926f4f,not retrieved,,,no open link known
+Raea09bfaa3,not retrieved,,,no open link known
+Raeac2a15eb,retrieved,openalex,https://journal.gnest.org/sites/default/files/Submissions/gnest_05281/gnest_05281_published.pdf,pdf
+Raeafb3e118,not retrieved,,,no open link known
+Raed1c12f3f,not retrieved,,,no open link known
+Raeddef5236,not retrieved,,,no open link known
+Raef026bd3a,not retrieved,,,no open link known
+Raef516f41e,not retrieved,,,no open link known
+Raf459abd56,not retrieved,,,no open link known
+Raf4d13617d,not retrieved,,,openalex: not an article an HTML page or other content
+Raf51b8cd81,not retrieved,,,no open link known
+Rafa676ce52,not retrieved,,,no open link known
+Rafbc95ecfc,not retrieved,,,no open link known
+Rafbd06ae7f,not retrieved,,,no open link known
+Rafc8a3b444,not retrieved,,,no open link known
+Rafedd21331,retrieved,openalex,https://arxiv.org/pdf/1805.12296,pdf
+Raff2366ace,not retrieved,,,no open link known
+Rb01d243976,retrieved,openalex,https://eurasianjournals.com/ej/article/download/821/821,pdf
+Rb02f8e33b3,not retrieved,,,openalex: not an article an HTML page or other content
+Rb03405a65c,not retrieved,,,no open link known
+Rb035bdf837,retrieved,openalex,http://eprints.maynoothuniversity.ie/4604/1/PhD%20Thesis%20%20Christian%20Wolf%202013%20-%20Simulation%2C%20Optimization%20and%20Instrumentation%20of%20Agricultural%20Biogas%20Plants.pdf,pdf
+Rb05b27f9c2,not retrieved,,,no open link known
+Rb073e3afbe,retrieved,openalex,https://zenodo.org/records/24391738/files/CausaGame-DAG.pdf,pdf
+Rb07cc7c9b4,retrieved,openalex,https://eprints.whiterose.ac.uk/98503/7/art%253A10.1007%252Fs00449-016-1577-x.pdf,pdf
+Rb07e32a7a1,not retrieved,,,no open link known
+Rb080a08e61,not retrieved,,,no open link known
+Rb08b698cac,not retrieved,,,openalex: refused HTTP 403
+Rb0b98bcdee,not retrieved,,,no open link known
+Rb0c5805456,not retrieved,,,no open link known
+Rb0d42fb861,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403
+Rb0f202b851,not retrieved,,,openalex: not an article an HTML page or other content
+Rb1093bb2d2,not retrieved,,,no open link known
+Rb110bcd24c,not retrieved,,,no open link known
+Rb113ade9e1,not retrieved,,,no open link known
+Rb1192ca3a7,not retrieved,,,openalex: not an article an HTML page or other content
+Rb11f85e7c7,retrieved,openalex,https://strathprints.strath.ac.uk/66872/1/Liu_etal_IEEE_TIE_2017_A_mixture_of_variational_canonical_correlation_analysis.pdf,pdf
+Rb123a16eeb,retrieved,openalex,https://www.mdpi.com/2077-0375/14/3/69/pdf?version=1710926596,pdf
+Rb13fd7fcf6,not retrieved,,,no open link known
+Rb14e9bf065,not retrieved,,,no open link known
+Rb15b04f93e,not retrieved,,,no open link known
+Rb15db7b363,not retrieved,,,no open link known
+Rb15f251306,not retrieved,,,openalex: refused HTTP 403
+Rb166b642c0,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Rb188a07c4a,not retrieved,,,no open link known
+Rb19d17bfbc,retrieved,openalex,https://dspace.lib.cranfield.ac.uk/bitstreams/7af1138a-2626-4c7d-b30a-f21e18573ba0/download,pdf
+Rb1a3f5dbfd,not retrieved,,,no open link known
+Rb1ad330af4,not retrieved,,,no open link known
+Rb253723321,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Rb261eb7e12,not retrieved,,,no open link known
+Rb28e205eba,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content
+Rb2abe15abf,not retrieved,,,no open link known
+Rb2d89884d4,retrieved,europepmc,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6498497/fullTextXML,xml
+Rb2eacf70b1,not retrieved,,,no open link known
+Rb2ed7607b7,not retrieved,,,no open link known
+Rb2f4795f80,not retrieved,,,no open link known
+Rb2fbf195ac,not retrieved,,,no open link known
+Rb30e65f61f,retrieved,openalex,https://scienpg.com/jea/index.php/jea/article/download/jea-2026-04-001/pdf,pdf
+Rb32df3c58d,not retrieved,,,openalex: not an article an HTML page or other content
+Rb34fa43f86,not retrieved,,,no open link known
+Rb3513cb346,retrieved,openalex,https://eprints.lib.hokudai.ac.jp/repo/huscap/all/52086/bt133_437-442.pdf,pdf
+Rb359c67815,not retrieved,,,no open link known
+Rb37c58c3c0,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Rb38023723c,retrieved,arxiv,https://arxiv.org/pdf/1805.12296v1,pdf
+Rb3a0bf7868,not retrieved,,,no open link known
+Rb401c83816,retrieved,openalex,https://hrcak.srce.hr/file/60235,pdf
+Rb40f0c96ec,not retrieved,,,no open link known
+Rb44683d940,not retrieved,,,no open link known
+Rb460913cfe,not retrieved,,,no open link known
+Rb48bb58481,not retrieved,,,openalex: not an article an HTML page or other content; openalex: refused HTTP 404
+Rb4a201e064,not retrieved,,,no open link known
+Rb4a7dadd06,not retrieved,,,no open link known
+Rb4b89b8755,not retrieved,,,no open link known
+Rb4fad910dc,retrieved,openalex,https://www.researchsquare.com/article/rs-7865028/latest.pdf,pdf
+Rb50ea5a12f,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content
+Rb533f5092f,not retrieved,,,no open link known
+Rb5515975bd,not retrieved,,,no open link known
+Rb558d061c8,retrieved,openalex,https://zenodo.org/record/5656199/files/B-Dec-8.pdf,pdf
+Rb5674fbaeb,retrieved,openalex,https://arxiv.org/pdf/2301.05068,pdf
+Rb56e9399a3,not retrieved,,,no open link known
+Rb56eef3d59,not retrieved,,,no open link known
+Rb577c05c6b,not retrieved,,,no open link known
+Rb58b56b16e,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Rb5f08400c0,not retrieved,,,no open link known
+Rb5f859f892,not retrieved,,,no open link known
+Rb6172225a7,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403
+Rb61a9932d4,retrieved,openalex,https://www.ideals.illinois.edu/items/98695/bitstreams/316041/data.pdf,pdf
+Rb631b10f5a,retrieved,openalex,https://researchspace.ukzn.ac.za/bitstreams/b394ad41-700d-4aed-ac44-5a725d8e87ed/download,pdf
+Rb6443463fb,not retrieved,,,no open link known
+Rb64927b28e,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: refused HTTP 403
+Rb65f7513bb,retrieved,openalex,https://www.dora.lib4ri.ch/eawag/dload/eawag:2165/PDF/view,pdf
+Rb6b19e12e4,not retrieved,,,no open link known
+Rb6e05e8591,not retrieved,,,no open link known
+Rb6e0943c90,not retrieved,,,no open link known
+Rb6fd0e1b4a,retrieved,openalex,https://journal.uthm.edu.my/index.php/ijie/article/download/4693/3203,pdf
+Rb7151b6fa3,not retrieved,,,no open link known
+Rb79e760af2,not retrieved,,,no open link known
+Rb7b8c02ba5,retrieved,openalex,https://periodicos.unitau.br/exatas/article/download/341/501,pdf
+Rb7d181d086,not retrieved,,,no open link known
+Rb7dcea4174,retrieved,openalex,https://dr.lib.iastate.edu/server/api/core/bitstreams/a1fc580e-fb90-4354-b64f-f055083b3a54/content,pdf
+Rb7df4df3e3,not retrieved,,,no open link known
+Rb7eef5a29b,not retrieved,,,no open link known
+Rb810c21f28,not retrieved,,,no open link known
+Rb829941879,not retrieved,,,semantic_scholar: not an article an HTML page or other content
+Rb848b1a603,not retrieved,,,no open link known
+Rb87fcebe46,not retrieved,,,openalex: not an article an HTML page or other content; openalex: refused HTTP 403
+Rb8995340ad,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content; openalex: refused HTTP 403
+Rb89ad79ea6,not retrieved,,,no open link known
+Rb89c8e1bb8,not retrieved,,,no open link known
+Rb8aba222ce,not retrieved,,,no open link known
+Rb8b08dc7cb,not retrieved,,,no open link known
+Rb8be3c55b0,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Rb8fa5c3b95,not retrieved,,,semantic_scholar: refused HTTP 403
+Rb8fcc1df72,not retrieved,,,semantic_scholar: not an article an HTML page or other content
+Rb9027ee84e,not retrieved,,,no open link known
+Rb903acf9b5,not retrieved,,,no open link known
+Rb91e64f9ae,not retrieved,,,no open link known
+Rb92c56f648,not retrieved,,,no open link known
+Rb94bb8d3d0,not retrieved,,,no open link known
+Rb94c8a742a,not retrieved,,,no open link known
+Rb9531458fb,not retrieved,,,no open link known
+Rb96aa67c46,not retrieved,,,no open link known
+Rb96cfa25e4,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403
+Rb9746dcb0b,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content
+Rb9a95336bd,not retrieved,,,no open link known
+Rb9c9ffe2ff,not retrieved,,,no open link known
+Rb9e0e9d95c,not retrieved,,,no open link known
+Rb9eb8dcf16,not retrieved,,,openalex: refused HTTP 404
+Rb9ef504e52,not retrieved,,,no open link known
+Rb9f05a8937,not retrieved,,,no open link known
+Rba1a5f58c2,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content
+Rba2a37508c,not retrieved,,,no open link known
+Rba2d697151,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content
+Rba4200ca78,retrieved,openalex,https://www.mdpi.com/1999-4893/19/2/127/pdf?version=1770288872,pdf
+Rba916ebca0,not retrieved,,,no open link known
+Rbab7117d92,retrieved,openalex,https://ecp.ep.liu.se/index.php/sims/article/download/523/483,pdf
+Rbac4d6f065,not retrieved,,,no open link known
+Rbaf3006cbb,not retrieved,,,no open link known
+Rbb2e5512ea,retrieved,semantic_scholar,https://geomatejournal.com/geomate/article/download/1937/1820/2706,pdf
+Rbb35baa515,not retrieved,,,no open link known
+Rbb4e223737,not retrieved,,,no open link known
+Rbb50a1141f,not retrieved,,,semantic_scholar: refused HTTP 403
+Rbbb50939be,retrieved,openalex,https://ojs.brazilianjournals.com.br/ojs/index.php/BJAER/article/download/90289/61375,pdf
+Rbbb8b3f339,not retrieved,,,openalex: refused HTTP 403
+Rbbc12c6454,not retrieved,,,openalex: failed URLError
+Rbbdf6502aa,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403; openalex: not an article an HTML page or other content; openalex: refused HTTP 403
+Rbbf9b205b1,not retrieved,,,no open link known
+Rbc09c52e28,not retrieved,,,no open link known
+Rbc22b89b06,not retrieved,,,openalex: not an article an HTML page or other content
+Rbc57a2747e,not retrieved,,,no open link known
+Rbc7848ccda,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Rbc95963f03,not retrieved,,,no open link known
+Rbc9ae2dec7,not retrieved,,,no open link known
+Rbcaeb0ab31,not retrieved,,,no open link known
+Rbcbd2acdf1,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Rbd456e3771,retrieved,openalex,https://www.scirp.org/pdf/cweee_2570444.pdf,pdf
+Rbdb8d9697c,not retrieved,,,no open link known
+Rbdbd21db87,not retrieved,,,openalex: not an article an HTML page or other content
+Rbdc4bd959e,not retrieved,,,openalex: not an article an HTML page or other content
+Rbdc8df6d6b,not retrieved,,,no open link known
+Rbdcb56dae3,not retrieved,,,no open link known
+Rbddce012e1,not retrieved,,,no open link known
+Rbdef00a42e,not retrieved,,,no open link known
+Rbe069f8057,not retrieved,,,no open link known
+Rbe1195c6e6,not retrieved,,,no open link known
+Rbe1c551fea,not retrieved,,,no open link known
+Rbe2a474eb7,not retrieved,,,no open link known
+Rbe3c645b25,retrieved,openalex,https://www.idosi.org/aejsr/4(3)09/17.pdf,pdf
+Rbe68f8454e,retrieved,openalex,https://www.mdpi.com/1424-8220/21/3/823/pdf?version=1611744308,pdf
+Rbe7d6aca6b,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Rbebcf97fe0,not retrieved,,,no open link known
+Rbec9e7f316,retrieved,openalex,https://sti.pensoft.net/article/211453/download/pdf/,pdf
+Rbec9e9214a,not retrieved,,,no open link known
+Rbed83e65a5,not retrieved,,,openalex: not an article an HTML page or other content
+Rbeeadefc2b,retrieved,openalex,https://www.osti.gov/servlets/purl/6281213,pdf
+Rbef94570e1,not retrieved,,,no open link known
+Rbefb35ffa5,retrieved,openalex,https://www.tdx.cat/bitstream/10803/670778/1/TESI%20Pezhman%20Kazemi.pdf,pdf
+Rbf04279995,not retrieved,,,no open link known
+Rbf078fb519,retrieved,semantic_scholar,https://doi.org/10.24275/10.24275/uam/izt/dcbi/revmexingquim/2018v17n2/alzate,pdf
+Rbf1d309ab9,not retrieved,,,openalex: refused HTTP 401
+Rbf3148345f,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content
+Rbf46065eee,not retrieved,,,semantic_scholar: not an article an HTML page or other content
+Rbf53a01919,not retrieved,,,no open link known
+Rbf75aa1086,not retrieved,,,no open link known
+Rbf85a4de35,not retrieved,,,no open link known
+Rbfb5bab761,retrieved,openalex,https://orgprints.org/14404/1/HENRIK_Nielsen_and_Angelidaki-full__paper%5B1%5D.pdf,pdf
+Rbfe1407882,not retrieved,,,no open link known
+Rbfebf13220,not retrieved,,,openalex: refused HTTP 400; openalex: not an article an HTML page or other content
+Rbff20397b2,not retrieved,,,openalex: failed URLError; openalex: failed URLError
+Rc01be9a600,not retrieved,,,no open link known
+Rc040530e89,not retrieved,,,no open link known
+Rc04d692b1e,not retrieved,,,no open link known
+Rc0565a0692,not retrieved,,,no open link known
+Rc05bd2b2dd,not retrieved,,,openalex: not an article an HTML page or other content
+Rc07a8abc21,not retrieved,,,openalex: not an article an HTML page or other content
+Rc0b55e5364,not retrieved,,,openalex: not an article an HTML page or other content
+Rc0d62bd35e,not retrieved,,,no open link known
+Rc0e3a30e90,retrieved,europepmc,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8857836/fullTextXML,xml
+Rc0e95f404b,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content
+Rc0f89741b9,not retrieved,,,semantic_scholar: not an article an HTML page or other content
+Rc1148a4857,not retrieved,,,no open link known
+Rc120ff30ed,not retrieved,,,no open link known
+Rc15c660e7e,not retrieved,,,no open link known
+Rc16283f436,not retrieved,,,no open link known
+Rc16fd508d2,not retrieved,,,no open link known
+Rc18399b51e,not retrieved,,,no open link known
+Rc18749c351,not retrieved,,,no open link known
+Rc18959b6da,not retrieved,,,openalex: failed URLError
+Rc1aeb2ac27,not retrieved,,,no open link known
+Rc1b1ed05cf,not retrieved,,,no open link known
+Rc1da3d29ba,not retrieved,,,no open link known
+Rc209f8ab40,not retrieved,,,no open link known
+Rc21d911fa8,not retrieved,,,no open link known
+Rc22c24602b,retrieved,openalex,https://ph01.tci-thaijo.org/index.php/easr/article/download/70183/57023,pdf
+Rc238c4b209,not retrieved,,,openalex: not an article an HTML page or other content
+Rc2438e35dc,retrieved,openalex,https://edepot.wur.nl/630732,pdf
+Rc251921bff,retrieved,openalex,https://www.mic-journal.no/PDF/2020/MIC-2020-2-7.pdf,pdf
+Rc253651442,not retrieved,,,no open link known
+Rc25c7c4d8d,not retrieved,,,no open link known
+Rc26cfbd61a,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403; openalex: not an article an HTML page or other content; europepmc: refused HTTP 500
+Rc277b1cb64,not retrieved,,,no open link known
+Rc29a368c10,not retrieved,,,no open link known
+Rc2f8a2014b,not retrieved,,,no open link known
+Rc338dbdbfe,retrieved,europepmc,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12528253/fullTextXML,xml
+Rc33d4a87af,not retrieved,,,semantic_scholar: refused HTTP 403
+Rc33ec120ba,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Rc3429e7db3,not retrieved,,,no open link known
+Rc3859b6832,not retrieved,,,openalex: refused HTTP 403
+Rc3bb8a3620,not retrieved,,,no open link known
+Rc3ed00af94,not retrieved,,,no open link known
+Rc44db8a2e3,retrieved,openalex,https://opus.lib.uts.edu.au/bitstream/10453/58161/2/Accepted%20Manuscript%20Performance%20of%20a%20microbial%20fuel%20cell%e2%80%93based%20biosensor%20for%20online%20monitoring%20%28BITE%2016686%29.pdf,pdf
+Rc45dd91a04,not retrieved,,,no open link known
+Rc484f28248,not retrieved,,,no open link known
+Rc493eb86f6,not retrieved,,,no open link known
+Rc494cfbcdf,retrieved,openalex,https://www.mdpi.com/2076-3417/13/4/2554/pdf?version=1676538323,pdf
+Rc4bf000874,retrieved,openalex,https://www.mdpi.com/2073-4441/18/4/453/pdf?version=1770879254,pdf
+Rc4ddc210df,not retrieved,,,no open link known
+Rc5293ca8b1,retrieved,openalex,https://www.jstage.jst.go.jp/article/jwet/10/2/10_87/_pdf,pdf
+Rc569366952,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: failed URLError; openalex: failed URLError
+Rc5795bb2f4,not retrieved,,,no open link known
+Rc5be0b007a,not retrieved,,,openalex: failed URLError
+Rc5d8a7bc47,not retrieved,,,no open link known
+Rc5e1660e2d,not retrieved,,,no open link known
+Rc61da4230f,not retrieved,,,no open link known
+Rc63a834a68,not retrieved,,,openalex: not an article an HTML page or other content
+Rc640e6b5f4,not retrieved,,,no open link known
+Rc6591d183e,retrieved,openalex,https://www.researchsquare.com/article/rs-9174971/latest.pdf,pdf
+Rc66f2a1f30,not retrieved,,,no open link known
+Rc687c531e2,not retrieved,,,no open link known
+Rc6c0a3171c,retrieved,openalex,https://doi.org/10.14428/esann/2023.es2023-133,pdf
+Rc6e31ba6ff,not retrieved,,,semantic_scholar: not an article an HTML page or other content
+Rc6f510c1fe,not retrieved,,,no open link known
+Rc6f571d2f1,not retrieved,,,no open link known
+Rc73f9f165e,not retrieved,,,no open link known
+Rc7696b3ef3,not retrieved,,,no open link known
+Rc7770c00f2,not retrieved,,,no open link known
+Rc77ab860d5,not retrieved,,,openalex: refused HTTP 403
+Rc780cc97b2,not retrieved,,,no open link known
+Rc79031d091,not retrieved,,,openalex: refused HTTP 503
+Rc7b001cf24,retrieved,openalex,https://libraetd.lib.virginia.edu/public_view/oid-d4aj3v2ubscs713q4im0/download?file=1_Adhikari_Dipesh_2025_PHD.pdf,pdf
+Rc7dd5a2c35,not retrieved,,,no open link known
+Rc7e7f0bf03,not retrieved,,,no open link known
+Rc7f80660ee,not retrieved,,,no open link known
+Rc83f1f2bcc,retrieved,openalex,https://www.mdpi.com/1996-1073/3/5/974/pdf?version=1426593271,pdf
+Rc8470ed78b,not retrieved,,,no open link known
+Rc853f7f432,not retrieved,,,semantic_scholar: not an article an HTML page or other content
+Rc85f464a14,not retrieved,,,no open link known
+Rc8772ddc75,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Rc898138f93,not retrieved,,,no open link known
+Rc8d6cbaa69,not retrieved,,,no open link known
+Rc8e550dff2,not retrieved,,,no open link known
+Rc8f3184899,not retrieved,,,openalex: not an article an HTML page or other content
+Rc8f80d3db9,retrieved,openalex,https://journals.itb.ac.id/index.php/jets/article/download/16234/5565,pdf
+Rc910a5bd8b,not retrieved,,,no open link known
+Rc92678ec62,not retrieved,,,no open link known
+Rc92eb71807,not retrieved,,,no open link known
+Rc932eb9a7b,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403; openalex: refused HTTP 403; openalex: refused HTTP 503
+Rc9569c1254,not retrieved,,,no open link known
+Rc96adf1d4f,not retrieved,,,openalex: not an article an HTML page or other content; openalex: refused HTTP 403; openalex: refused HTTP 403; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Rc975f492ee,not retrieved,,,no open link known
+Rc9b813534f,not retrieved,,,no open link known
+Rc9bc72004f,not retrieved,,,no open link known
+Rc9c4528cb8,not retrieved,,,no open link known
+Rc9f79e207e,retrieved,openalex,https://zenodo.org/record/7369162/files/16%20EHH2022_paper_9503?download=1,pdf
+Rca66897814,not retrieved,,,openalex: not an article an HTML page or other content
+Rca6e6a2f17,not retrieved,,,no open link known
+Rca7b9dcbe3,not retrieved,,,no open link known
+Rca848d285b,not retrieved,,,openalex: not an article an HTML page or other content
+Rcacb69b02d,not retrieved,,,no open link known
+Rcacb7ddabe,not retrieved,,,semantic_scholar: refused HTTP 503
+Rcad1938d80,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Rcad1a330e8,not retrieved,,,openalex: not an article an HTML page or other content; openalex: refused HTTP 403
+Rcae05dfbbc,not retrieved,,,semantic_scholar: not an article an HTML page or other content
+Rcb0ea2646f,not retrieved,,,no open link known
+Rcb1991426c,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Rcb472e2a55,not retrieved,,,no open link known
+Rcb491bd3dd,not retrieved,,,no open link known
+Rcb94fd5573,retrieved,openalex,https://jchr.org/index.php/JCHR/article/download/7124/4210,pdf
+Rcb99d77a54,not retrieved,,,openalex: not an article an HTML page or other content
+Rcbe0e705da,not retrieved,,,no open link known
+Rcbe4f713c4,not retrieved,,,openalex: not an article an HTML page or other content
+Rcbf632642f,not retrieved,,,openalex: refused HTTP 403
+Rcbfdaef363,not retrieved,,,no open link known
+Rcc0ad602b6,not retrieved,,,openalex: not an article an HTML page or other content
+Rcc13689787,not retrieved,,,no open link known
+Rcc3bce18b0,not retrieved,,,no open link known
+Rcc5112bafb,not retrieved,,,no open link known
+Rcc536c10c6,retrieved,openalex,https://journals.tultech.eu/index.php/jtse/article/download/696/509,pdf
+Rcc5e862512,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Rcc795f7e13,not retrieved,,,no open link known
+Rcc88753bdb,not retrieved,,,no open link known
+Rcc8fcb9de4,retrieved,openalex,https://researchonline.gcu.ac.uk/ws/files/26135220/Yazidi_et_al_ICREG18.pdf,pdf
+Rcc97b12b1d,not retrieved,,,semantic_scholar: refused HTTP 404
+Rcca49a41fb,not retrieved,,,no open link known
+Rccb4299cc0,retrieved,openalex,https://arxiv.org/pdf/2210.11164,pdf
+Rcce94981c7,retrieved,openalex,https://www.mdpi.com/2311-5637/9/3/297/pdf?version=1679134718,pdf
+Rccf4ee1855,not retrieved,,,no open link known
+Rcd10cf8846,not retrieved,,,no open link known
+Rcd48140d16,not retrieved,,,no open link known
+Rcd61889774,not retrieved,,,no open link known
+Rcd61ae2b80,not retrieved,,,no open link known
+Rcd836e9931,not retrieved,,,no open link known
+Rcda19e164d,not retrieved,,,openalex: refused HTTP 403
+Rcdad6001ed,not retrieved,,,no open link known
+Rcdbaa66572,not retrieved,,,no open link known
+Rcddb042392,not retrieved,,,no open link known
+Rcde4c68d49,retrieved,semantic_scholar,https://www.cetjournal.it/cet/23/99/001.pdf,pdf
+Rce059a20aa,not retrieved,,,openalex: not an article an HTML page or other content
+Rce15d2f11b,not retrieved,,,no open link known
+Rce1d6ae655,not retrieved,,,no open link known
+Rce2c839ae3,not retrieved,,,no open link known
+Rce452c1c29,not retrieved,,,no open link known
+Rce5c730b69,not retrieved,,,no open link known
+Rce5d5150ba,not retrieved,,,no open link known
+Rce8a2c773d,not retrieved,,,no open link known
+Rcea456fe7b,not retrieved,,,openalex: failed URLError
+Rceb559ee5e,not retrieved,,,openalex: not an article an HTML page or other content
+Rceb8c0069d,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403; openalex: refused HTTP 403
+Rceb9f7fadd,not retrieved,,,no open link known
+Rceba9ffb1e,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Rcebf83f360,not retrieved,,,no open link known
+Rcef66cc53a,not retrieved,,,no open link known
+Rcefde5609b,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content; openalex: refused HTTP 403
+Rcf1afaa89d,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403
+Rcf497a9a53,retrieved,openalex,https://polen.itu.edu.tr/bitstreams/8070169b-cf52-4de2-8cc9-d4b627bf7a85/download,pdf
+Rcf4a2f0d01,not retrieved,,,no open link known
+Rcf523c069c,not retrieved,,,no open link known
+Rcf6e0aa967,not retrieved,,,no open link known
+Rcf7bc5cbf2,not retrieved,,,openalex: not an article an HTML page or other content
+Rcf82abe7fb,retrieved,openalex,https://arxiv.org/pdf/2407.13731,pdf
+Rcf8f4e427c,not retrieved,,,no open link known
+Rcfb9835a1d,not retrieved,,,no open link known
+Rcfbef68272,not retrieved,,,openalex: refused HTTP 403
+Rcfc59a034b,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Rcfdf5ac28e,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Rd00b203614,not retrieved,,,no open link known
+Rd00ed0a884,not retrieved,,,no open link known
+Rd03b71c32b,not retrieved,,,no open link known
+Rd0676ae308,not retrieved,,,no open link known
+Rd071b75760,not retrieved,,,openalex: failed URLError
+Rd0791f087a,not retrieved,,,no open link known
+Rd07b06ced0,not retrieved,,,no open link known
+Rd0ae2e2013,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Rd0d11c53be,not retrieved,,,no open link known
+Rd0d681235a,retrieved,openalex,https://arxiv.org/pdf/2412.14492,pdf
+Rd0eba394d2,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Rd10c798b01,not retrieved,,,no open link known
+Rd117030e76,not retrieved,,,no open link known
+Rd158cef147,not retrieved,,,no open link known
+Rd16524f3a6,not retrieved,,,openalex: not an article an HTML page or other content; europepmc: refused HTTP 500
+Rd16902517b,not retrieved,,,no open link known
+Rd196c5b49a,retrieved,openalex,https://open.uct.ac.za/bitstreams/c4406ba9-f755-4eb9-938f-c6d61a958962/download,pdf
+Rd1a54a9e03,retrieved,openalex,https://openresearch.surrey.ac.uk/view/delivery/44SUR_INST/12138954410002346/13140614290002346,pdf
+Rd1d121cd34,not retrieved,,,no open link known
+Rd20b219263,not retrieved,,,no open link known
+Rd226c86ebd,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Rd24245758c,not retrieved,,,no open link known
+Rd24b97bb28,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content
+Rd2812b5fcd,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403
+Rd284f63f10,not retrieved,,,semantic_scholar: not an article an HTML page or other content
+Rd299c4ca4a,retrieved,openalex,https://www.ijsreat.com/archiver/archives/design_and_simulation_of_a_smart_waste_management_and_energy_recovery_system_using_plc_and_scada.pdf,pdf
+Rd2a867e99d,retrieved,openalex,https://psecommunity.org/wp-content/plugins/wpor/includes/file/2506/LAPSE-2025.0213-1v1.pdf,pdf
+Rd2bc79eb1a,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403
+Rd32294f87d,not retrieved,,,no open link known
+Rd33a61a6c3,not retrieved,,,no open link known
+Rd36f988159,not retrieved,,,no open link known
+Rd37677969c,not retrieved,,,no open link known
+Rd3835b9460,not retrieved,,,no open link known
+Rd3a9fe4c7e,not retrieved,,,no open link known
+Rd3bebacd6f,not retrieved,,,no open link known
+Rd3ce4f30ed,not retrieved,,,no open link known
+Rd3ee7a4a14,not retrieved,,,no open link known
+Rd4171f8dd1,not retrieved,,,openalex: not an article an HTML page or other content
+Rd42ae2e6a7,not retrieved,,,no open link known
+Rd4375deef1,not retrieved,,,no open link known
+Rd45824a6f1,not retrieved,,,no open link known
+Rd46a4e8530,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403
+Rd4a1e676ee,not retrieved,,,no open link known
+Rd4ae41c345,not retrieved,,,no open link known
+Rd4c5f27c79,not retrieved,,,openalex: failed URLError
+Rd4cfbfdc86,not retrieved,,,no open link known
+Rd4d7ac580d,not retrieved,,,no open link known
+Rd5112662ca,not retrieved,,,no open link known
+Rd521ae85d6,not retrieved,,,no open link known
+Rd52959549b,retrieved,openalex,https://www.mdpi.com/2311-5637/8/3/110/pdf?version=1646368247,pdf
+Rd5309183ee,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403; openalex: not an article an HTML page or other content; openalex: failed URLError
+Rd5461ec3a2,retrieved,openalex,https://www.mdpi.com/2227-9717/10/4/742/pdf?version=1649735656,pdf
+Rd54e0226ed,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Rd5550107b5,retrieved,openalex,https://jurnal.polinema.ac.id/index.php/jartel/article/download/8851/5363,pdf
+Rd57a919183,not retrieved,,,no open link known
+Rd58e1e3482,not retrieved,,,no open link known
+Rd5998681af,not retrieved,,,no open link known
+Rd5a790e8fa,not retrieved,,,openalex: refused HTTP 403
+Rd5ba94c5cb,not retrieved,,,no open link known
+Rd6207673c1,not retrieved,,,no open link known
+Rd6579c4728,not retrieved,,,openalex: refused HTTP 403
+Rd65a98d09d,retrieved,openalex,https://www.mdpi.com/2227-9717/12/4/661/pdf?version=1711460575,pdf
+Rd662347e68,not retrieved,,,no open link known
+Rd66f1bfae7,not retrieved,,,no open link known
+Rd67a331fb4,not retrieved,,,no open link known
+Rd69b075233,not retrieved,,,no open link known
+Rd6a559c355,not retrieved,,,no open link known
+Rd6ac17005c,not retrieved,,,no open link known
+Rd6b723c4e7,not retrieved,,,no open link known
+Rd6d5bb559f,not retrieved,,,semantic_scholar: not an article an HTML page or other content
+Rd701326d51,not retrieved,,,no open link known
+Rd70210376b,not retrieved,,,no open link known
+Rd713b0f984,not retrieved,,,openalex: refused HTTP 403
+Rd71f0dc23d,not retrieved,,,no open link known
+Rd72c07c454,not retrieved,,,no open link known
+Rd7454fd382,retrieved,openalex,https://www.osti.gov/servlets/purl/1134747,pdf
+Rd75c12a711,not retrieved,,,no open link known
+Rd75defd739,not retrieved,,,no open link known
+Rd7760ee237,not retrieved,,,no open link known
+Rd79613e535,not retrieved,,,openalex: failed URLError; openalex: failed URLError
+Rd7b9d0be2d,retrieved,openalex,https://www.researchsquare.com/article/rs-9151255/latest.pdf,pdf
+Rd7c4a7871f,not retrieved,,,openalex: refused HTTP 409
+Rd7c768161b,not retrieved,,,no open link known
+Rd7dac3aac0,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403
+Rd7dcc33095,not retrieved,,,openalex: refused HTTP 403
+Rd7eba2b79c,not retrieved,,,no open link known
+Rd7f166628a,not retrieved,,,no open link known
+Rd7f346d043,not retrieved,,,no open link known
+Rd8126c7e6d,not retrieved,,,no open link known
+Rd81472398c,not retrieved,,,no open link known
+Rd81fa3c7e1,retrieved,openalex,https://www.researchsquare.com/article/rs-5836313/latest.pdf,pdf
+Rd82124ec8c,not retrieved,,,no open link known
+Rd87a5b035c,not retrieved,,,no open link known
+Rd87d45f628,not retrieved,,,no open link known
+Rd8bd5694e1,retrieved,openalex,https://jisem-journal.com/index.php/journal/article/download/8923/4125,pdf
+Rd8dc73fd7a,not retrieved,,,no open link known
+Rd8e9f73086,not retrieved,,,no open link known
+Rd8f416d3af,retrieved,semantic_scholar,https://www.ejosdr.com/download/estimation-of-some-am2-model-parameters-from-a-derived-empirical-logistic-function-of-methane-14637.pdf,pdf
+Rd9044ceb36,not retrieved,,,no open link known
+Rd90ff2479c,not retrieved,,,no open link known
+Rd9169a4360,retrieved,openalex,https://www.ajol.info/index.php/wsa/article/download/5145/12794,pdf
+Rd91ffc1f06,not retrieved,,,no open link known
+Rd9754ecb24,retrieved,europepmc,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11695568/fullTextXML,xml
+Rd98ff345d6,not retrieved,,,no open link known
+Rd9eadcf411,not retrieved,,,no open link known
+Rda2e6fde67,not retrieved,,,no open link known
+Rda3ef8a3fc,retrieved,openalex,https://itc.ktu.lt/index.php/ITC/article/download/25367/14624,pdf
+Rda41911ddb,not retrieved,,,no open link known
+Rda65ccf456,not retrieved,,,no open link known
+Rda7833b976,not retrieved,,,no open link known
+Rda8d1eff79,not retrieved,,,openalex: refused HTTP 403
+Rdaa2e3e040,not retrieved,,,no open link known
+Rdad3158a55,not retrieved,,,no open link known
+Rdada109562,not retrieved,,,no open link known
+Rdb0744470e,not retrieved,,,openalex: refused HTTP 522
+Rdb085e9cc4,not retrieved,,,no open link known
+Rdb24454638,retrieved,openalex,https://re.public.polimi.it/bitstream/11311/1275023/1/Catenacci%20et%20al.%2c%202024.pdf,pdf
+Rdb2531e295,not retrieved,,,no open link known
+Rdb35e7e005,retrieved,semantic_scholar,http://www.nt.ntnu.no/users/skoge/prost/proceedings/ifac2005/Fullpapers/04757.pdf,pdf
+Rdb6908fe27,not retrieved,,,no open link known
+Rdb9e523664,not retrieved,,,no open link known
+Rdbad722dbe,not retrieved,,,no open link known
+Rdbb22c0035,not retrieved,,,no open link known
+Rdbc1612057,not retrieved,,,no open link known
+Rdbd3209a54,not retrieved,,,semantic_scholar: refused HTTP 403
+Rdc2036bd37,not retrieved,,,no open link known
+Rdc4c8c2a3c,not retrieved,,,no open link known
+Rdc5e44a3ce,not retrieved,,,no open link known
+Rdc895f8537,not retrieved,,,no open link known
+Rdcb4172b2c,not retrieved,,,no open link known
+Rdce12283df,not retrieved,,,no open link known
+Rdd4a23863c,not retrieved,,,no open link known
+Rdd603a53a2,not retrieved,,,openalex: not an article an HTML page or other content
+Rdd708202e7,not retrieved,,,no open link known
+Rdd795a9532,not retrieved,,,semantic_scholar: not an article an HTML page or other content
+Rddba57b736,retrieved,openalex,https://www.researchsquare.com/article/rs-113329/v1.pdf?c=1606526408000,pdf
+Rddc63d0bd5,retrieved,openalex,https://utoronto.scholaris.ca/bitstreams/227ecb04-a86b-4759-a30e-78abc0e14ddd/download,pdf
+Rddf2f16029,not retrieved,,,no open link known
+Rde10b1b3b4,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Rde120eff2e,not retrieved,,,no open link known
+Rde1a61f9a6,not retrieved,,,no open link known
+Rde22cdc456,not retrieved,,,no open link known
+Rde35880482,not retrieved,,,openalex: refused HTTP 302
+Rde77fea601,not retrieved,,,openalex: not an article an HTML page or other content
+Rde81a4efbe,not retrieved,,,no open link known
+Rdea2e61d47,retrieved,openalex,https://ieomsociety.org/proceedings/barcelona2026/180.pdf,pdf
+Rdec85f1f30,not retrieved,,,no open link known
+Rdf08734d3b,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Rdf387db990,not retrieved,,,no open link known
+Rdf3a6d4b38,not retrieved,,,no open link known
+Rdf548bf707,not retrieved,,,no open link known
+Rdf593df663,not retrieved,,,no open link known
+Rdf60aec661,not retrieved,,,no open link known
+Rdf7ab260e8,not retrieved,,,no open link known
+Rdf9da10e69,not retrieved,,,no open link known
+Rdfcd76af8b,retrieved,openalex,https://zenodo.org/records/24866247/files/article1_digesteur.pdf,pdf
+Rdfe15f4769,not retrieved,,,openalex: failed URLError
+Rdfe675dafa,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403; openalex: not an article an HTML page or other content; openalex: refused HTTP 403; openalex: refused HTTP 403
+Rdff94ada2e,retrieved,openalex,https://www.dora.lib4ri.ch/eawag/dload/eawag:21250/PDF2/view,pdf
+Re012f820b3,not retrieved,,,no open link known
+Re034d66f32,not retrieved,,,no open link known
+Re03621d2d7,not retrieved,,,semantic_scholar: not an article an HTML page or other content
+Re05cbc939b,not retrieved,,,no open link known
+Re0fb492e45,not retrieved,,,no open link known
+Re14dc32993,not retrieved,,,no open link known
+Re1a753770c,not retrieved,,,no open link known
+Re1bf4a7caa,not retrieved,,,no open link known
+Re1c25f51b4,not retrieved,,,no open link known
+Re1c9c0d5c8,not retrieved,,,no open link known
+Re1e6b3c4e8,not retrieved,,,no open link known
+Re20a068ab6,not retrieved,,,no open link known
+Re2255ebafb,retrieved,europepmc,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4845381/fullTextXML,xml
+Re24589a7d3,not retrieved,,,no open link known
+Re258b5f643,not retrieved,,,openalex: refused HTTP 404; openalex: not an article an HTML page or other content
+Re26753b4bc,not retrieved,,,no open link known
+Re277992a34,not retrieved,,,no open link known
+Re29b3d8d4e,not retrieved,,,no open link known
+Re2a39a98b8,not retrieved,,,no open link known
+Re2a69a9f4e,not retrieved,,,no open link known
+Re2b14a8437,not retrieved,,,no open link known
+Re2b8d78a64,not retrieved,,,no open link known
+Re2c60f3339,not retrieved,,,no open link known
+Re2ec89ff83,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Re2ed413654,not retrieved,,,no open link known
+Re3098e4b35,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403; openalex: refused HTTP 403
+Re31526442e,not retrieved,,,no open link known
+Re32206057b,not retrieved,,,no open link known
+Re35c5516e5,not retrieved,,,no open link known
+Re377c820a0,not retrieved,,,no open link known
+Re39398b659,not retrieved,,,no open link known
+Re39a064da8,not retrieved,,,no open link known
+Re3a023a562,not retrieved,,,openalex: refused HTTP 403
+Re3a7f284fa,not retrieved,,,no open link known
+Re3f20bda28,not retrieved,,,no open link known
+Re3f3d2834d,not retrieved,,,no open link known
+Re42e84bef5,retrieved,openalex,https://arxiv.org/pdf/2512.06148,pdf
+Re480dfac5c,not retrieved,,,no open link known
+Re4bb7d268e,not retrieved,,,no open link known
+Re50e2c4bb6,not retrieved,,,no open link known
+Re50ed0cc46,not retrieved,,,no open link known
+Re5311440e3,not retrieved,,,no open link known
+Re53d3c8615,not retrieved,,,no open link known
+Re54807096c,not retrieved,,,no open link known
+Re55fbc5433,not retrieved,,,no open link known
+Re5700ba552,not retrieved,,,semantic_scholar: failed URLError
+Re58548953d,not retrieved,,,no open link known
+Re5c677f7b9,not retrieved,,,no open link known
+Re5f3209a6a,not retrieved,,,semantic_scholar: not an article an HTML page or other content
+Re608408eb0,not retrieved,,,no open link known
+Re610538268,not retrieved,,,no open link known
+Re61c862f11,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content; openalex: failed URLError; openalex: not an article an HTML page or other content
+Re6336a009e,retrieved,openalex,https://www.mdpi.com/1996-1073/14/24/8252/pdf?version=1638957244,pdf
+Re6503f6564,not retrieved,,,no open link known
+Re668223158,retrieved,openalex,https://www.atlantis-press.com/article/125957480.pdf,pdf
+Re698ad56ff,not retrieved,,,no open link known
+Re6cfd6a838,retrieved,openalex,https://arxiv.org/pdf/2501.05075,pdf
+Re703641fdb,not retrieved,,,no open link known
+Re740bb06c5,not retrieved,,,no open link known
+Re74780ae6d,not retrieved,,,no open link known
+Re74cc1e456,not retrieved,,,no open link known
+Re74fc275c9,not retrieved,,,no open link known
+Re75ee57fa9,retrieved,openalex,https://www.mdpi.com/2674-0389/3/1/10/pdf?version=1709538725,pdf
+Re76465d1e3,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403
+Re78638548c,not retrieved,,,openalex: refused HTTP 503
+Re786611025,retrieved,openalex,https://orbi.uliege.be/bitstream/2268/100019/1/20%20Article%20AWA%201.pdf,pdf
+Re79299f2f3,not retrieved,,,no open link known
+Re799a3e919,not retrieved,,,no open link known
+Re7a7a06d33,not retrieved,,,no open link known
+Re7c0a0eeaf,not retrieved,,,no open link known
+Re7d8dde28d,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Re81da4b2f5,not retrieved,,,no open link known
+Re85abec828,not retrieved,,,no open link known
+Re8604a38cb,not retrieved,,,no open link known
+Re88d179c30,not retrieved,,,no open link known
+Re8bfd825de,not retrieved,,,no open link known
+Re8c5abff27,not retrieved,,,no open link known
+Re8c9760a6f,retrieved,openalex,https://orbi.umons.ac.be/bitstream/20.500.12907/14793/1/Extended_Kalman_Filter_Design_for_Semilinear_Distributed_Parameter_Systems_with_Application_to_Anaerobic_Digestion.pdf,pdf
+Re8ff7b925b,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: failed URLError
+Re9169b9b9f,retrieved,openalex,https://tidsskrift.dk/bce/article/download/21119/18620,pdf
+Re968eafd89,not retrieved,,,no open link known
+Re96a0a395b,not retrieved,,,no open link known
+Re99b04a676,not retrieved,,,no open link known
+Re9c7f9a867,not retrieved,,,no open link known
+Re9d1878994,not retrieved,,,no open link known
+Re9d9432251,not retrieved,,,no open link known
+Rea03f92426,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403; openalex: refused HTTP 418
+Rea0adcaf2b,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Rea6dbe156f,not retrieved,,,no open link known
+Rea7906b066,not retrieved,,,no open link known
+Reab9be3bcb,retrieved,openalex,https://vtechworks.lib.vt.edu/bitstreams/a70144dc-7742-48aa-862b-4fb5c41c19f1/download,pdf
+Readbc828b0,not retrieved,,,semantic_scholar: refused HTTP 403
+Reaefa70c72,retrieved,europepmc,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10575448/fullTextXML,xml
+Reb069859d6,not retrieved,,,no open link known
+Reb10bdd973,not retrieved,,,no open link known
+Reb3cae10ae,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Reb4da5081b,not retrieved,,,no open link known
+Reb52ad3776,not retrieved,,,openalex: refused HTTP 403
+Reb58e7a420,not retrieved,,,no open link known
+Rebb923ee27,retrieved,openalex,https://sigma.yildiz.edu.tr/storage/upload/pdfs/1635948338-en.pdf,pdf
+Rebf9d832cb,not retrieved,,,no open link known
+Rec0d355f72,not retrieved,,,no open link known
+Rec1d98f818,not retrieved,,,no open link known
+Rec321728f9,not retrieved,,,openalex: failed URLError; openalex: failed URLError
+Recaa758a09,not retrieved,,,openalex: not an article an HTML page or other content; openalex: refused HTTP 403; openalex: refused HTTP 403
+Recae056925,retrieved,openalex,https://re.public.polimi.it/bitstream/11311/879960/4/LFT%20modelling%20and%20identification%20of%20anaerobic%20digestion_11311-879960_Malpei.pdf,pdf
+Recc62c8f9f,not retrieved,,,no open link known
+Recdf05df08,not retrieved,,,no open link known
+Rece85ca5ef,not retrieved,,,no open link known
+Reced38260d,not retrieved,,,no open link known
+Red465df7e1,not retrieved,,,openalex: not an article an HTML page or other content
+Red5070f259,not retrieved,,,no open link known
+Red6ec0f6ac,not retrieved,,,no open link known
+Red6fa20aa5,not retrieved,,,no open link known
+Red7c7fb669,not retrieved,,,openalex: refused HTTP 403
+Redcc04e432,not retrieved,,,no open link known
+Redcf63aaad,not retrieved,,,no open link known
+Redf9b9d520,not retrieved,,,no open link known
+Ree1b59a1d2,not retrieved,,,no open link known
+Ree4a590d31,not retrieved,,,openalex: failed InvalidURL; openalex: not an article an HTML page or other content
+Ree667762b7,not retrieved,,,no open link known
+Reebce9caf8,not retrieved,,,no open link known
+Reec5f2cc80,not retrieved,,,semantic_scholar: not an article an HTML page or other content
+Reed20e25b9,retrieved,europepmc,https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10851387/fullTextXML,xml
+Ref05886eef,not retrieved,,,no open link known
+Ref13cf7380,not retrieved,,,no open link known
+Ref9a03581d,not retrieved,,,no open link known
+Refa185850e,not retrieved,,,openalex: refused HTTP 403
+Refaa824503,not retrieved,,,no open link known
+Refac5d66e9,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403
+Refb66a073a,not retrieved,,,no open link known
+Refcb0bdb9d,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Reff3ff30c7,not retrieved,,,no open link known
+Reff526aa80,not retrieved,,,no open link known
+Reffc9222ce,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content
+Rf0174a2b26,not retrieved,,,no open link known
+Rf01a2974c5,not retrieved,,,no open link known
+Rf0216572c1,not retrieved,,,openalex: not an article an HTML page or other content
+Rf021b5e574,not retrieved,,,no open link known
+Rf04b386993,retrieved,openalex,https://lirias.kuleuven.be/retrieve/70d78e5c-c883-4c80-9c33-3ecc48fdd7da,pdf
+Rf054ce7580,not retrieved,,,openalex: not an article an HTML page or other content
+Rf0a3744829,retrieved,semantic_scholar,https://watersa.net/article/download/8658/10356,pdf
+Rf0a95d4680,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content
+Rf0b0201466,not retrieved,,,no open link known
+Rf0be5d5ba1,not retrieved,,,no open link known
+Rf0d890de61,retrieved,openalex,https://zenodo.org/records/8093879/files/V08-N01-48-63.pdf,pdf
+Rf0dabeb879,not retrieved,,,no open link known
+Rf119fce0d6,not retrieved,,,no open link known
+Rf1755cc8dd,retrieved,openalex,https://utoronto.scholaris.ca/bitstreams/63688b02-0f32-4547-8b21-6a0277fed1a1/download,pdf
+Rf198f7e40d,not retrieved,,,no open link known
+Rf1c3b20cb0,not retrieved,,,no open link known
+Rf1f027712f,not retrieved,,,no open link known
+Rf2302c3eb5,not retrieved,,,no open link known
+Rf277307945,not retrieved,,,openalex: not an article an HTML page or other content
+Rf27ef36187,not retrieved,,,openalex: not an article an HTML page or other content
+Rf2b469ac32,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Rf2c27beb01,not retrieved,,,openalex: not an article an HTML page or other content
+Rf2cde72fbd,not retrieved,,,no open link known
+Rf2d51b4141,retrieved,openalex,https://doi.org/10.26832/24566632.2018.0303011,pdf
+Rf2e9c4ef31,not retrieved,,,no open link known
+Rf2f619cbd6,not retrieved,,,no open link known
+Rf32930b7ea,retrieved,semantic_scholar,https://epj.min-pan.krakow.pl/pdf-220373-147961?filename=Analysis-of-reliability-a.pdf,pdf
+Rf33d97f8b9,not retrieved,,,openalex: refused HTTP 403
+Rf3619c850e,not retrieved,,,no open link known
+Rf36ff54be9,not retrieved,,,no open link known
+Rf37c99ad7a,not retrieved,,,openalex: not an article an HTML page or other content
+Rf37dc2316e,not retrieved,,,no open link known
+Rf3b3603a32,not retrieved,,,no open link known
+Rf3b73c0f4b,not retrieved,,,no open link known
+Rf418cf56de,not retrieved,,,no open link known
+Rf41f9ce45e,not retrieved,,,no open link known
+Rf42016347d,not retrieved,,,no open link known
+Rf43226b959,not retrieved,,,no open link known
+Rf43ddbd9ff,not retrieved,,,openalex: failed URLError
+Rf4481e2fb4,not retrieved,,,no open link known
+Rf469c89339,not retrieved,,,no open link known
+Rf48560d0fe,not retrieved,,,openalex: not an article an HTML page or other content
+Rf4a1a4ba7e,not retrieved,,,no open link known
+Rf4c2ca9dfb,not retrieved,,,openalex: not an article an HTML page or other content
+Rf4e41b7958,not retrieved,,,openalex: refused HTTP 403
+Rf50ba80323,not retrieved,,,no open link known
+Rf5284a059d,not retrieved,,,no open link known
+Rf528a309b8,retrieved,openalex,https://orbi.umons.ac.be/bitstream/20.500.12907/12381/1/Sbarciog_IWA_Winery2017_3791663.pdf,pdf
+Rf52a6d79ec,not retrieved,,,no open link known
+Rf52d4aa470,not retrieved,,,no open link known
+Rf562aba619,not retrieved,,,no open link known
+Rf5688b5767,not retrieved,,,no open link known
+Rf585a524b7,not retrieved,,,no open link known
+Rf58d8fe2aa,retrieved,openalex,https://erem.ktu.lt/index.php/erem/article/download/5228/3320,pdf
+Rf5a433c811,retrieved,openalex,https://edepot.wur.nl/633113,pdf
+Rf5b8b193f1,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content
+Rf5c3f4da6c,not retrieved,,,no open link known
+Rf5e2baf76f,not retrieved,,,no open link known
+Rf5fb490897,not retrieved,,,no open link known
+Rf6273c3081,not retrieved,,,no open link known
+Rf64b0a3e61,not retrieved,,,no open link known
+Rf654845ffb,not retrieved,,,no open link known
+Rf69468aaf7,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Rf6c730b13f,not retrieved,,,no open link known
+Rf6edaec95a,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Rf708a971a2,not retrieved,,,no open link known
+Rf74eecb0e1,not retrieved,,,no open link known
+Rf7536d8c5a,not retrieved,,,no open link known
+Rf756ea72d1,not retrieved,,,openalex: failed URLError
+Rf764fb6d43,not retrieved,,,no open link known
+Rf7ec1c2cfb,retrieved,openalex,https://ora.ox.ac.uk/objects/uuid:d5a3994c-f65d-41b8-88a5-261e9dabd51f/files/mffd5844cb349402566cd1ae9b1e01691,pdf
+Rf7fc38160d,not retrieved,,,openalex: not an article an HTML page or other content
+Rf7ff27340a,not retrieved,,,no open link known
+Rf8044bf231,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403
+Rf863517de2,not retrieved,,,openalex: not an article an HTML page or other content; openalex: refused HTTP 500
+Rf8666b798b,not retrieved,,,no open link known
+Rf86f60d99c,not retrieved,,,no open link known
+Rf87461d1ab,not retrieved,,,no open link known
+Rf8865778ac,not retrieved,,,no open link known
+Rf88bf6d74e,not retrieved,,,no open link known
+Rf897f47201,not retrieved,,,no open link known
+Rf8c287a8ed,not retrieved,,,openalex: not an article an HTML page or other content
+Rf8e325770e,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Rf8fbde4d02,not retrieved,,,no open link known
+Rf930c19877,not retrieved,,,no open link known
+Rf9633944c2,not retrieved,,,no open link known
+Rf997cb4c87,not retrieved,,,no open link known
+Rfa077508db,not retrieved,,,no open link known
+Rfa07bae863,not retrieved,,,no open link known
+Rfa0c35bb47,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Rfa24859bcf,not retrieved,,,no open link known
+Rfa4b9cf7ef,retrieved,openalex,https://research.chalmers.se/publication/551626/file/551626_Fulltext.pdf,pdf
+Rfa6b7d5f46,not retrieved,,,no open link known
+Rfa8b82a08c,not retrieved,,,no open link known
+Rfa8c64d568,not retrieved,,,semantic_scholar: not an article an HTML page or other content
+Rfab2cfa71a,not retrieved,,,no open link known
+Rfaea73fa7f,retrieved,openalex,https://ddd.uab.cat/pub/artpub/2023/pmc_10506435/pmc_10506435.pdf,pdf
+Rfb15a147e7,not retrieved,,,no open link known
+Rfb6b652f8b,not retrieved,,,no open link known
+Rfb7e9a2c57,not retrieved,,,no open link known
+Rfb80a3a410,not retrieved,,,no open link known
+Rfb83c20d69,not retrieved,,,no open link known
+Rfb9e3cd63a,not retrieved,,,openalex: refused HTTP 403; openalex: not an article an HTML page or other content
+Rfbb626ed72,not retrieved,,,no open link known
+Rfbb79f37a5,not retrieved,,,no open link known
+Rfbbc82f681,not retrieved,,,no open link known
+Rfbc4cd8c9f,not retrieved,,,no open link known
+Rfbe19caa54,not retrieved,,,no open link known
+Rfbe9edb3c4,retrieved,openalex,https://bright-journal.org/Journal/index.php/JADS/article/download/779/496,pdf
+Rfbfa3f94d7,not retrieved,,,no open link known
+Rfc000ccd44,not retrieved,,,no open link known
+Rfc016c038f,not retrieved,,,openalex: refused HTTP 502; openalex: not an article an HTML page or other content
+Rfc0e8753bf,not retrieved,,,no open link known
+Rfc402b52b7,not retrieved,,,openalex: failed URLError; openalex: failed URLError; openalex: not an article an HTML page or other content
+Rfc45bda263,not retrieved,,,no open link known
+Rfc7c9d2257,not retrieved,,,no open link known
+Rfcaeee97fe,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content
+Rfcaf945dd1,not retrieved,,,semantic_scholar: not an article an HTML page or other content
+Rfcc607613e,not retrieved,,,no open link known
+Rfd237f9bd1,not retrieved,,,no open link known
+Rfd2e78ce30,not retrieved,,,openalex: not an article an HTML page or other content
+Rfd459ac601,not retrieved,,,no open link known
+Rfd780722dc,not retrieved,,,no open link known
+Rfd8edda667,not retrieved,,,no open link known
+Rfe338cd86b,not retrieved,,,no open link known
+Rfe3c4cc01e,not retrieved,,,openalex: not an article an HTML page or other content; openalex: not an article an HTML page or other content; openalex: failed URLError; openalex: failed URLError
+Rfe3cd2a359,not retrieved,,,openalex: failed URLError
+Rfe43942b12,not retrieved,,,no open link known
+Rfe4daceaae,not retrieved,,,no open link known
+Rfe6f872a8a,not retrieved,,,no open link known
+Rfe8f95b7cf,not retrieved,,,no open link known
+Rfe940d3f55,not retrieved,,,openalex: refused HTTP 403
+Rfeb46fce97,not retrieved,,,no open link known
+Rfebf4b89a6,retrieved,openalex,https://journal.gnest.org/sites/default/files/Submissions/gnest_02343/gnest_02343_published.pdf,pdf
+Rfed5e710e1,not retrieved,,,no open link known
+Rfeefe27cca,retrieved,openalex,https://open.uct.ac.za/bitstreams/23c08b48-abbb-453b-8fec-e32f695f8046/download,pdf
+Rff4460d438,not retrieved,,,no open link known
+Rff61a05b1b,not retrieved,,,no open link known
+Rff64037784,not retrieved,,,no open link known
+Rff97cdb3f0,not retrieved,,,no open link known
+Rff9d1275db,not retrieved,,,openalex: refused HTTP 403; openalex: refused HTTP 403
+Rffbbfffef9,not retrieved,,,no open link known
+Rfffc2ef381,not retrieved,,,no open link known
