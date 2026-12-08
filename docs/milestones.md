@@ -5006,3 +5006,22 @@ Offline throughout; no model call.
   machine-hours. **Blocked on the lead:** "launch: reader" for step 6, asked after step 2 merges.
 - **Next:** review and merge #60; relay steps 2 to 4 to the fast-diagnoser session, on a new
   branch from `main`, replicates 400 to 439 only.
+
+## Milestone 10 — the systematic review (the lead's ruling, 2026-12-07)
+
+### Session 2026-12-07 — the coordinator: the protocol
+
+- **Done.** `docs/review/protocol.md` version 1.0 (PRISMA-P): five questions, inclusion
+  and exclusion criteria for the core and for the scoping arm, sources, the two-pass
+  screening procedure and its safeguards, the extraction form, the appraisal checklist,
+  the synthesis plan. `docs/review/search/README.md`: the strings for Scopus, Web of
+  Science, OpenAlex, PubMed and arXiv. Decisions entry of this date.
+- **Piloted, not searched.** OpenAlex: 5,427 core records, about 1,000 for the arm; 20 of
+  21 known papers found.
+- **Waiting on the lead.** (1) Register the protocol on OSF and send the DOI. (2) Run
+  searches C, M1, M2 and M3 in Scopus and Web of Science and send the exports with the
+  record counts and the date.
+- **Next (the coordinator), once the registration exists.** Run the open-source searches,
+  merge and de-duplicate, screen the calibration round of 150 records, report the
+  agreement and any clarification of the criteria, then screen the rest.
+- **Blocked.** The formal search, on the registration.

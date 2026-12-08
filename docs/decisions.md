@@ -10560,3 +10560,64 @@ at the frozen P0, the frozen budgets and the frozen evaluator, on **replicates 3
 **Alternative rejected:** run it on rented machines to finish in hours. A Google Cloud
 project exists on the lead's side but is not connected to the sessions, and nothing else in
 steps 1 to 4 waits on this result.
+
+## 2026-12-07 — RULING (the lead): a systematic review comes before the build; its protocol and the four choices that shape it
+
+**Decision.** Before any new component is built, the project carries out a systematic
+review of the literature "with a standard scientific method": inclusion and exclusion
+criteria fixed in advance, full texts read. The protocol is `docs/review/protocol.md`
+(version 1.0), with the search strings in `docs/review/search/README.md`. It is frozen by
+the commit that adds it; no formal search had been run.
+
+**The lead's four choices** (asked and answered on 2026-12-07):
+
+1. **Scope:** anaerobic digestion as the core (fault diagnosis, and calibration and
+   recalibration of digestion models), plus a separate scoping arm on methods from
+   neighbouring fields (fault diagnosis in wastewater treatment; models trained on
+   simulation or built on language models).
+2. **Purpose:** publishable, as a thesis chapter and a journal paper. So: PRISMA 2020,
+   a protocol registered on OSF before the first formal search (the lead registers; the
+   text is the protocol), reproducible strings, quality appraisal.
+3. **Databases:** the lead runs the strings in Scopus and Web of Science through
+   institutional access and sends the exports; the coordinator runs OpenAlex, PubMed and
+   arXiv from here.
+4. **The lead's part in screening:** supplying PDFs of papers that are not open. Screening
+   is by the AI system in two independent passes, not by two people.
+
+**Set by the coordinator as standard practice, and why.**
+
+- **No date limit** (the lead was first told "2002 to today"). The pilot found about 220
+  records before 2002, among them work that later methods build on; a start date would
+  need a reason and there is none.
+- **Prediction-only studies are excluded** (criterion E3) but counted and reported as a
+  group: models that forecast gas production are numerous and are often presented as
+  monitoring.
+- **Simulation-only studies are included and flagged.** How much of the evidence rests on
+  simulated plants is one of the review's results.
+- **Database-assigned keywords are not searched**, only title, abstract and author
+  keywords.
+- **A checklist written for this review** replaces a risk-of-bias tool, since none is
+  validated for engineering studies of this kind; its items are adapted from PROBAST and
+  QUADAS-2 and fixed in the protocol.
+
+**The limitation this accepts, stated now so that it is not discovered later.** Two passes
+of one AI system are not two independent reviewers: their errors are correlated and their
+agreement will overstate reliability. The protocol's substitutes are a calibration round
+on the first 150 records, a check that the known papers survive, a re-read against full
+text of a random 5 per cent of the records excluded on title and abstract, the lead's
+right to overrule, and every decision published with its reason. The paper will say this
+in its methods and its limitations.
+
+**Pilot (not a search).** On OpenAlex the core string returns 5,427 records and the three
+arm strings 557, 74 and 373. A first version found 16 of the known papers; the final one
+finds 20 of 21. That figure is not an independent estimate of recall, because the same
+papers guided the wording; the independent measure is the share of included studies found
+only by citation searching (protocol 8.4).
+
+**Alternatives rejected.** A rapid review with one screener (not publishable as
+systematic); open sources only (a journal reviewer would ask why Scopus and Web of
+Science were not searched); a start date of 2002.
+
+**Consequence for the plan.** "launch: teacher" (stage 1 of the build plan put to the
+lead on 2026-12-07) is not given and is not asked for until the review's screening has
+shown what exists.

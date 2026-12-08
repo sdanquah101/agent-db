@@ -1,0 +1,309 @@
+# Fault diagnosis and model calibration for anaerobic digestion from routine plant data
+
+**Protocol for a systematic review, with a scoping arm on transferable methods**
+
+| | |
+|---|---|
+| Version | 1.0, 2026-12-07. Frozen by the commit that adds this file; no formal search had been run when it was written (section 7.6 records the pilot). |
+| Reporting standards | PRISMA-P 2015 for this protocol; PRISMA 2020 and PRISMA-S for the review; PRISMA-ScR for the scoping arm. Section 16 maps the PRISMA-P items to sections. |
+| Registration | To be registered on the Open Science Framework (OSF) by the lead **before the first formal search**. The registration DOI is recorded here as amendment A1. PROSPERO does not accept reviews without a health outcome. |
+| Authors | The lead (guarantor) and co-authors, to be named at registration. |
+| Amendments | Section 15. Any change after freezing is dated, described and justified there; the frozen text is never edited silently. |
+
+## 1. Why this review
+
+A model of an anaerobic digester stops matching its plant for one of five reasons: a
+**sensor** is wrong, the **feed** is not what the model was told, the reactor's **state**
+is not where the model thinks it is, a **parameter** has changed, or the model's
+**structure** is wrong. Each calls for a different response, and only one of them calls
+for recalibrating kinetics. Two literatures bear on this and are usually read apart:
+process monitoring and fault diagnosis of digesters, and calibration of digestion models.
+The project this review belongs to builds a system that names which of the five happened
+from routine plant data, recalibrates only when a parameter changed, and says so when the
+data cannot support an answer. Before building it we need to know, by a documented and
+repeatable method, what has been done, on what data, and how well it was tested.
+
+Existing reviews cover monitoring of digesters, modelling and identification, and
+machine learning for digestion. As far as we know none is a systematic review with a
+registered protocol, and none asks how diagnosis and calibration are connected. This will
+be checked: reviews are retrieved by the search and listed in the report.
+
+## 2. Questions
+
+**Core review (anaerobic digestion).**
+
+- **Q1.** What methods have been used to detect and diagnose faults and abnormal
+  conditions in anaerobic digestion, and which kinds of cause do they tell apart
+  (sensor, feed, process state, parameter, structure)?
+- **Q2.** What data do these methods need (variables, sampling frequency, record length,
+  instrumentation beyond what a working plant routinely has), and how were they tested:
+  on simulated, laboratory, pilot or full-scale data; with real faults whose cause was
+  recorded, or with injected ones; with what false-alarm rate on fault-free data; and
+  can they decline to answer?
+- **Q3.** How are dynamic models of anaerobic digestion calibrated and recalibrated
+  against plant data: which parameters, by what method, with what treatment of
+  identifiability, of uncertainty and of uncertain feed composition, with what test on
+  data not used for fitting, and what triggers a recalibration?
+- **Q4.** Which studies connect the two: decide whether a mismatch is a sensor, feed or
+  parameter problem before refitting, or test a method on a plant other than the one it
+  was developed on? Which studies publish their data or code?
+
+**Scoping arm (methods from neighbouring fields).**
+
+- **Q5.** In wastewater treatment and the process industries, what approaches exist to
+  fault diagnosis or model calibration that are (a) trained wholly or partly on simulated
+  data and tested on real data, (b) built on a pretrained general-purpose model such as a
+  language model, or (c) tested across plants; and what evidence do they give that the
+  approach transfers?
+
+The arm is a scoping review: it maps what exists and is not appraised study by study. It
+is reported separately from the core and its studies are never counted with the core's.
+
+## 3. Eligibility: core review
+
+A study is included if it meets **all** of I1 to I4 and **none** of E1 to E10.
+
+| | Inclusion |
+|---|---|
+| **I1 Process** | Anaerobic digestion for biogas production or waste or wastewater treatment, at any scale (laboratory, pilot, full), in continuous, semi-continuous or fed-batch operation; real or simulated. |
+| **I2 Task** | At least one of: **(a)** detecting, isolating or diagnosing a fault, anomaly, instability or sensor error, including early-warning indicators, and including soft sensors and state estimators **when they are used for or evaluated on monitoring or diagnosis**; **(b)** calibrating, identifying, or recalibrating a dynamic mechanistic or hybrid model of the process against time-series data, including identifiability and uncertainty analysis of such a calibration and data assimilation. |
+| **I3 Evidence** | Primary research that reports a method and a result obtained with data (measured or simulated). |
+| **I4 Form** | Journal article, full conference paper, preprint or doctoral thesis, in English, with a full text. |
+
+| | Exclusion (the first that applies is recorded) |
+|---|---|
+| **E1** | Not anaerobic digestion (aerobic treatment only, other fermentations, landfill gas, biogas upgrading or use downstream of the digester). |
+| **E2** | Anaerobic digestion, but neither task of I2: process optimisation, substrate or yield studies, microbiology, plant design, life-cycle or economic assessment, control design with no estimation or diagnosis component. |
+| **E3** | Prediction only: a model that forecasts gas production or an effluent quantity (statistical, machine-learned or mechanistic) with no monitoring, diagnosis or calibration question. *These are counted at the screening stage and reported as a group, because they are numerous and are often presented as monitoring.* |
+| **E4** | Curve fitting to batch assays only (first-order, Gompertz, Cone and similar fits to cumulative gas from biochemical methane potential tests). Estimation of the parameters of a dynamic mechanistic model from batch experiments **is** included. |
+| **E5** | Instrument work only: a new sensor or analytical method, or the calibration of an instrument (for example a spectroscopic calibration model for a concentration), with no use for process diagnosis or model calibration. |
+| **E6** | No data: a method proposed without any result, a position paper, an editorial. |
+| **E7** | Review, book chapter without original results, patent, abstract-only record. *Reviews are kept in a separate list for citation searching (section 8.4).* |
+| **E8** | Not in English. |
+| **E9** | Full text not obtained after the steps of section 9. *Listed in the report.* |
+| **E10** | Duplicate report of an included study. *The reports are merged; the most complete is the unit.* |
+
+Simulation-only studies are **included** and flagged: how much of the evidence rests on
+simulated plants is one of the review's results (Q2), not a reason to drop a study.
+No date limit: the pilot found about 220 records before 2002, among them the work that
+later methods build on.
+
+## 4. Eligibility: scoping arm
+
+Included if all hold: **(S1)** the process is wastewater treatment, a bioprocess or a
+process-industry plant (anaerobic digestion studies meeting section 3 belong to the core
+and are not repeated); **(S2)** the task is fault detection or diagnosis, soft sensing for
+monitoring, or model calibration; **(S3)** at least one of (a) trained wholly or partly on
+simulated data **and** evaluated on real plant data, (b) built on a pretrained
+general-purpose or foundation model, (c) evaluated on a plant other than the one used for
+development; **(S4)** primary research with a result, in English, with a full text.
+Reviews of fault diagnosis in wastewater treatment are kept as mapping sources and for
+citation searching.
+
+## 5. Information sources
+
+| Source | Run by | Why |
+|---|---|---|
+| Scopus | the lead (institutional access); export sent to the reviewer | Broadest coverage of engineering journals and proceedings |
+| Web of Science Core Collection | the lead; export sent to the reviewer | Second curated index; standard pairing with Scopus |
+| OpenAlex | the reviewer, by API | Open, reproducible by anyone, includes preprints and open-access links |
+| PubMed | the reviewer, by API | Microbiology- and health-adjacent journals |
+| arXiv | the reviewer, by API | Preprints in control and machine learning, where the scoping arm lives |
+| Citation searching | the reviewer, through OpenAlex | References of, and citations to, every included study and every retrieved review |
+| Consensus (semantic search over Semantic Scholar, OpenAlex, PubMed) | the reviewer | Supplementary only; anything found this way is labelled as such in the flow diagram |
+
+No grey literature beyond preprints and theses. Authors are not contacted for unpublished
+studies. The date each search was run is recorded; searches are re-run before submission
+if more than six months have passed.
+
+## 6. Search strategy
+
+Three concept blocks for the core (the process; the task, as diagnosis or as calibration;
+learned models) and four small searches for the arm. The exact strings for every source
+are in [`search/README.md`](search/README.md) and are part of this protocol.
+
+- Core: **process AND (diagnosis OR calibration OR learned-model)**, searched in title,
+  abstract and author keywords. Database-assigned keywords are not searched: they attach
+  words such as "calibration" and "monitoring" to papers that are not about them.
+- English; articles, conference papers, reviews and preprints; no date limit, except the
+  foundation-model search of the arm, which starts in 2017.
+
+## 7. Records
+
+7.1 **Storage.** Every record gets one row in `docs/review/records/records.csv` with a stable
+identifier, its source or sources, DOI, title, year and venue. Abstracts exported from
+Scopus and Web of Science are used for screening but not committed.
+
+7.2 **Duplicates.** Removed by DOI, then by normalised title with year; near matches
+(same title, year differing by one, typically a preprint and its article) are merged by
+hand and the merge recorded.
+
+7.3 **Missing abstracts.** A record with no abstract in any source is not excluded on its
+title unless the title alone meets an exclusion criterion; otherwise it goes to full-text
+screening.
+
+7.4 **Decisions.** Every screening decision, at both stages and from both passes, is
+kept with its criterion and a one-sentence reason in `docs/review/screening/`. Nothing is
+overwritten; the adjudicated decision is a third column.
+
+7.5 **Counts** for the PRISMA flow diagram are computed from these files by a script, not
+typed.
+
+7.6 **Pilot.** On 2026-12-07 the strings were piloted on OpenAlex only (counts and a
+check against 21 known papers; `search/README.md`). No record was screened.
+
+## 8. Selection
+
+8.1 **Who screens.** Screening is done by an AI system (a large language model working
+under this protocol), not by two human reviewers. This is a deviation from the two-human
+standard, made for capacity, and it is reported as a limitation. What replaces the second
+human:
+
+- **Two independent passes.** Each record is screened twice, in separate sessions that
+  cannot see each other's decisions, the second with the criteria presented in a different
+  order and with an instruction to argue for inclusion when in doubt.
+- **Disagreements** are resolved by a third pass that sees both reasons and the criteria
+  and must cite the criterion it applies. At the title-and-abstract stage any remaining
+  doubt means **include**.
+- **Agreement** between the two passes is reported (Cohen's kappa, and the raw table)
+  for each stage.
+- **Calibration first.** The first 150 records are screened, the disagreements read, and
+  the criteria's wording clarified if needed **before** the rest is screened. Any
+  clarification is an amendment (section 15).
+- **Known-paper check.** Each of the 20 known papers that the piloted search retrieves
+  must be carried forward at title and abstract, or be set aside only because it is a
+  review (E7). Any other outcome stops the screening until the cause is found.
+- **Audit sample.** A random 5 per cent of the records excluded at title and abstract is
+  re-read against the full text where one is openly available; the number wrongly
+  excluded is reported with its confidence interval.
+- **Human oversight.** The lead receives the list of included studies, the list excluded
+  at full text with reasons, and the audit result, and may overrule any decision; every
+  overruling is recorded.
+
+The two passes share one underlying model, so their errors are not independent in the
+way two people's are. The agreement statistic will therefore overstate reliability, and
+the report will say so.
+
+8.2 **Stage 1: title and abstract.** Decision: include, exclude (with the criterion), or
+unclear. Unclear goes forward.
+
+8.3 **Stage 2: full text.** The same two-pass procedure on the full text. One reason for
+exclusion is recorded per study, the first applicable in the order E1 to E10.
+
+8.4 **Citation searching.** After stage 2, the reference lists of the included studies
+and of the retrieved reviews, and the works citing the included studies, are screened in
+the same way. The share of included studies found only this way is reported: it is the
+independent measure of what the database searches missed.
+
+## 9. Obtaining full texts
+
+In order: an open-access copy located through OpenAlex; the publisher's open page; a
+preprint or repository copy of the same work (recorded as such, and the differences from
+the published version noted if the extraction depends on them); a PDF supplied by the
+lead through institutional access. A study whose full text cannot be obtained is
+excluded under E9 and listed. No access control is circumvented.
+
+## 10. Data extraction
+
+One form per study, in `docs/review/extraction/`, filled from the full text. Each form is
+filled by one pass and checked field by field against the full text by a second,
+independent pass; a disagreement is settled by quoting the passage.
+
+| Group | Items |
+|---|---|
+| Identity | Citation, DOI, year, country of the plant or laboratory, funding and competing interests as stated |
+| Process | Scale (laboratory, pilot, full; volume), reactor type, temperature regime, substrate, mode of operation |
+| Data | Measured or simulated (and the simulator); variables used; sampling frequency; record length; number of plants or reactors; which variables go beyond routine plant instrumentation; data and code availability |
+| Diagnosis (I2a) | Task (detect, isolate, diagnose, estimate); causes considered, mapped to sensor / feed / state / parameter / structure; how a fault's true cause was known (recorded real event, deliberately induced, injected into data, simulated); method family and model; training data; test data and how separated from training; metrics as reported (detection rate, false-alarm rate, delay, accuracy by class); behaviour on fault-free data; whether the method can abstain; comparison methods |
+| Calibration (I2b) | Model (ADM1, a reduction, other); parameters estimated and how chosen; estimation method; identifiability analysis; treatment of feed composition and of initial state; uncertainty reported; fit and validation metrics; validation on data not used for fitting; whether and when the model was recalibrated |
+| Link (Q4) | Any step that attributes a mismatch to a cause before refitting; any test on a second plant |
+| Authors' stated limits | As written |
+
+Numbers are extracted with their units as reported; conversions are done in the analysis
+and recorded. Where a paper reports several methods, each is a row.
+
+## 11. Appraisal of the included studies
+
+There is no validated risk-of-bias tool for engineering studies of this kind. The review
+uses a fixed checklist written for it, with items adapted from PROBAST (risk of bias in
+prediction-model studies) and QUADAS-2 (diagnostic accuracy studies) where they carry
+over. Each item is answered yes, partly, no or unclear, with the supporting passage.
+
+**Diagnosis studies.** (D1) Is the test data separate from the data used to build or tune
+the method, in time or by plant? (D2) Is the true cause of each fault established
+independently of the method under test? (D3) Is performance on fault-free data reported
+(false alarms)? (D4) Are the faults of a realistic size and kind for a working plant, or
+is this argued? (D5) Is the method compared with a simpler baseline on the same data?
+(D6) Is variability reported (repeated runs, several events, intervals)? (D7) Could the
+result be reproduced (data, code, or a complete description)?
+
+**Calibration studies.** (C1) Is identifiability of the estimated parameters examined?
+(C2) Is the model tested on data not used for fitting? (C3) Is parameter uncertainty
+reported? (C4) Is the uncertainty of the feed characterisation addressed? (C5) Are
+measurement errors, units and reference conditions stated? (C6) Is the fitted model
+compared with the uncalibrated or default model? (C7) Could the result be reproduced?
+
+No study is excluded on appraisal and no summary score is computed. The answers are
+reported per study and used in the synthesis (section 12). Appraisal uses the same
+two-pass procedure as extraction.
+
+## 12. Synthesis
+
+- **Narrative synthesis with structured tables**, organised by question. A meta-analysis
+  is not planned: the studies use different plants, faults and metrics.
+- **An evidence map** for Q1 and Q2: cause considered (five classes) against level of
+  test (simulated only; laboratory or pilot with induced faults; full scale with injected
+  faults; full scale with recorded real faults), with the number of studies in each cell.
+  Empty cells are the gaps.
+- **A second map** for Q3: model against the calibration practices of items C1 to C6.
+- **Counts over time** by method family, and the share of studies with open data or code.
+- **Where at least five studies report the same metric on the same benchmark**, the
+  values are tabulated side by side with their appraisal answers; they are not pooled.
+- **Planned comparisons:** by scale; by whether the data are routine; simulated-only
+  against real-data studies; before and after 2015.
+- **The scoping arm** is charted (approach, domain, source of training data, kind of
+  transfer tested, result) and summarised narratively.
+
+**Confidence in the findings.** GRADE does not fit. For each main statement the report
+says how many studies support it, at what level of test, and with what appraisal answers,
+and separates statements that rest on real plant data from those that rest on simulation.
+
+**Reporting bias.** Studies of methods that failed are unlikely to be published; the
+report will say what share of studies report any negative result, and will not interpret
+the absence of failures as evidence of success.
+
+## 13. Use of AI, and what the humans do
+
+Searching the open sources, screening, extraction and appraisal are carried out by an AI
+system following this protocol, as described in sections 8, 10 and 11, with every
+decision recorded with its reason. The lead runs the two subscription databases, supplies
+full texts that are not open, receives the lists and audit of section 8.1, may overrule
+any decision, and is responsible for the review. The report will describe this in its
+methods and limitations in these terms, and will name the system and its version.
+
+## 14. Availability
+
+The protocol, search strings, search log, record identifiers, every screening decision
+with its reason, the extraction forms, the appraisal answers and the analysis scripts are
+kept in this repository under `docs/review/` and released with the review. Publishers' abstracts
+and full texts are not redistributed.
+
+## 15. Amendments
+
+| No. | Date | Change | Reason |
+|---|---|---|---|
+| A1 | pending | OSF registration DOI to be added | Registration is made by the lead after this file is frozen and before the first formal search |
+
+## 16. PRISMA-P 2015 items
+
+| Item | Section | Item | Section |
+|---|---|---|---|
+| 1 Title | head | 10 Search strategy | 6, `search/README.md` |
+| 2 Registration | head, 15 | 11a Data management | 7 |
+| 3 Authors, contributions | head, 13 | 11b Selection process | 8 |
+| 4 Amendments | 15 | 11c Data collection process | 10 |
+| 5 Support | to be stated at registration | 12 Data items | 10 |
+| 6 Rationale | 1 | 13 Outcomes and prioritisation | 2, 10 |
+| 7 Objectives | 2 | 14 Risk of bias in individual studies | 11 |
+| 8 Eligibility criteria | 3, 4 | 15 Data synthesis | 12 |
+| 9 Information sources | 5 | 16 Meta-bias; 17 Confidence in cumulative evidence | 12 |
