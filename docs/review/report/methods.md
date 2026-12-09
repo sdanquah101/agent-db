@@ -25,8 +25,9 @@ plant (S1 to S4).
 interfaces and Scopus by its search interface, on 8 December 2026, with the strings in
 `docs/review/search/README.md` (process AND (diagnosis OR calibration OR learned model)
 for the core; four searches for the arm). Every query and its count are logged
-(`search/search_log.csv`). The planned Web of Science export and citation searching were
-not run for this version (A9).
+(`search/search_log.csv`). Backward and forward citation searching of the included studies
+was run once through OpenAlex (`citation/citation_search.py`). The planned Web of Science
+export was not run for this version (A9).
 
 **Records.** Records were merged by DOI and then by normalised title and year
 (`merge_records.py`); 116 near-duplicates were listed for checking. Records whose source

@@ -20,6 +20,7 @@ HERE = Path(__file__).resolve().parent
 REVIEW = HERE.parent
 EXTRACTION = REVIEW / "extraction" / "extraction.jsonl"
 RECORDS = REVIEW / "records" / "records.csv"
+CANDIDATES = REVIEW / "citation" / "candidates.csv"
 
 CAUSES = ["sensor", "feed", "state", "parameter", "structure"]
 LEVELS = [
@@ -94,6 +95,8 @@ def main() -> None:
     """Write the synthesis tables."""
     studies = load()
     recs = {r["record_id"]: r for r in csv.DictReader(RECORDS.open())}
+    for r in csv.DictReader(CANDIDATES.open()):
+        recs.setdefault(r["cand_id"], {"title": r["title"], "year": r["year"], "doi": r["doi"]})
     years = {k: v["year"] for k, v in recs.items()}
     core = [s for s in studies if s.get("arm") == "core"]
     arm = [s for s in studies if s.get("arm") != "core"]

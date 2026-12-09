@@ -5149,7 +5149,7 @@ whatever the lead decides from the four-seed tables; the coordinator reviews and
   90.5 %, kappa 0.67); 49 more included, 8 excluded; 24 await a second reading or
   adjudication. Stopped because every Consensus call needs the lead's approval in this
   session. 2,022 papers still need a text: `docs/review/screening/stage2c/still_needed.csv`.
-- **Extraction and appraisal** of the 145 included open-access studies: one pass filled,
+- **Extraction and appraisal** of 163 included studies (145 from open texts of the database records, 18 from citation searching): one pass filled,
   a second checked every field against the full text (199 corrections in 98 studies).
   `docs/review/extraction/`. Tables and evidence maps: `docs/review/synthesis/`.
 - **Main findings:** diagnosis rests on induced faults in laboratory and pilot reactors
@@ -5157,7 +5157,7 @@ whatever the lead decides from the four-seed tables; the coordinator reviews and
   structural 0; 1 method can abstain. Calibration rarely examines identifiability (13 of
   84) or feed uncertainty (2). No study tests a procedure that decides the cause of a
   mismatch before refitting.
-- **Citation searching** through OpenAlex: 5,232 new records; two passes on title and abstract (agreement 97.0 %, kappa 0.86); 731 go to full text, 92 judged includable by at least one pass. Their texts are the first task of version 2.
+- **Citation searching** through OpenAlex: 5,232 new records; two passes on title and abstract (agreement 97.0 %, kappa 0.86); 731 go to full text, 92 judged includable by at least one pass; 27 had open texts, 18 included and extracted (11 % of all included studies were found only this way).
 - **Human verification sheets** ready for the lead: `docs/review/verification/`.
 - **Next:** the lead's PDFs and Web of Science export; the verification sheets; then
   extraction of the 49 Consensus inclusions and version 2.
