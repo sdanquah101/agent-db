@@ -5114,3 +5114,29 @@ whatever the lead decides from the four-seed tables; the coordinator reviews and
   drawn separately for title-only exclusions (59) and abstract exclusions (190).
 - **Full texts:** open-access retrieval running (`docs/review/fulltext/fetch_fulltexts.py`).
 
+### Session 2026-12-08 (evening) — the coordinator: open full texts
+
+- **#68 merged** (protocol, search, stage 1 screening) at `f642405`.
+- **Open-access retrieval** (`docs/review/fulltext/retrieval.csv`): 384 of 2,458 records
+  in hand (2,209 going forward and 249 in the audit samples). Of those going forward: 333
+  (15 %); 312 of the 1,486 that had an abstract, 21 of the 723 screened on title alone.
+  Of the audit sample, 51 of 249. Of the 1,876 not obtained, 1,391 have no open copy that
+  any source knows, 700 are Elsevier DOIs and 282 have no DOI.
+- **Waiting on the lead:** PDFs of the paywalled papers, starting with the 519 core
+  records included on abstract; the library's Elsevier institutional token would cover
+  about 700 at once.
+- **Next:** stage 2 (full-text screening) needs the lead's go-ahead with a cost estimate.
+
+### Session 2026-12-09 — the coordinator: stage 2, first round
+
+- **Full-text screening** of the 384 papers with an open copy (333 going forward + 51
+  audit, blind), two passes and an adjudicator: agreement 96.4 %, kappa 0.92.
+- **145 of 333 included** (core 126, arm 19). Calibration 74, diagnosis 62, both 6;
+  full-scale data alone 13 (first counts; `docs/review/screening/stage2_round1_report.md`).
+- **Audit:** 0 of 50 abstract-stage exclusions overturned (95 % upper bound 7.1 %); the
+  title-only audit has 1 paper and needs more full texts.
+- **Waiting on the lead:** paywalled PDFs (list sent 8 Dec) or the Elsevier institutional
+  token; the OSF or Zenodo identifier; the Web of Science export.
+- **Next, on the lead's word:** data extraction on the 145, or more stage 2 rounds as
+  PDFs arrive.
+
