@@ -1,0 +1,6 @@
+{"record_id": "R950f6e0861", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R95dede4833", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R96d5363227", "decision": "include", "criterion": "I", "reason": "ADM1 extension for microaeration calibrated (sensitivity-guided, trial-and-error minimisation of squared error) against ~200 d time-series data from a continuous pilot sewage sludge digester; km_SOB, stoichiometric and kP parameters estimated.", "text_ok": true, "language": "en", "task": "calibration", "data": "pilot", "note": "", "source": "consensus", "parts_read": 1}
+{"record_id": "R973b768c93", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R981d1e7de2", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R99c7451916", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}

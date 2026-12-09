@@ -1,0 +1,6 @@
+{"record_id": "R2330103fd7", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R238a8a733f", "decision": "not_available", "criterion": "-", "reason": "no full text", "source": "consensus", "parts_read": 0}
+{"record_id": "R23e72acb74", "decision": "not_available", "criterion": "-", "reason": "not found in Consensus", "source": "consensus", "parts_read": 0}
+{"record_id": "R242a556e61", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R2434aa5bdd", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R248ea2d665", "decision": "include", "criterion": "I", "reason": "Determines AM2 dynamic-model parameters k2 and k3 from lab batch-reactor measurements (VFA time series, methane) and validates them by simulating the AM2 ODEs against the measured VFA time series; dynamic mechanistic model identification from batch data is in scope per E4.", "text_ok": true, "language": "en", "task": "calibration", "data": "lab", "note": "Batch reactor only; parameters derived largely from yield ratios, with the VFA time series used to validate the dynamic model. Borderline on clarification 3.", "source": "consensus", "parts_read": 1}

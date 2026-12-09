@@ -1,0 +1,6 @@
+{"record_id": "R345d6347b8", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R350a9ae87d", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R359e635648", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R35dcfb6a83", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R369a550cbb", "decision": "include", "criterion": "I", "reason": "Calibrates and cross-validates an ADM1-based dynamic HS-AD model against time-series data from nine lab batch digesters, assessing practical identifiability of 35 parameters and 32 initial conditions with variance-based GSA and ABC; dynamic mechanistic model from batch experiments is included under E4.", "text_ok": true, "language": "en", "task": "calibration", "data": "lab", "note": "Batch-only operation, but I1 tension resolved by E4's explicit inclusion of dynamic mechanistic model calibration from batch experiments.", "source": "consensus", "parts_read": 1}
+{"record_id": "R372d3113bb", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}

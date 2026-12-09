@@ -1,0 +1,6 @@
+{"record_id": "R13be613040", "decision": "not_available", "criterion": "-", "reason": "no full text", "source": "consensus", "parts_read": 0}
+{"record_id": "R14ad7baa7e", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R14f1714fa4", "decision": "exclude", "criterion": "X3", "reason": "PCA-KS sensor-fault detection for an activated-sludge WWTP, developed and evaluated only on BSM1 simulated data; no real-plant evaluation, no pretrained/foundation model, no evaluation on a different plant.", "text_ok": true, "language": "en", "task": "diagnosis", "data": "simulated", "note": "", "source": "consensus", "parts_read": 1}
+{"record_id": "R150288a7a1", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R1526f9bf18", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R155be738d9", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}

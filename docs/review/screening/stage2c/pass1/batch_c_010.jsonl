@@ -1,0 +1,6 @@
+{"record_id": "R1f799181e8", "decision": "include", "criterion": "I", "reason": "Lab AnMBR treating latex wastewater; dynamic AM2b biological model parameters identified by least squares against 128-day time series of TSS, COD, VFA and methane, and a fouling model calibrated on TMP cycle data and validated on further cycles.", "text_ok": true, "language": "en", "task": "calibration", "data": "lab", "note": "", "source": "consensus", "parts_read": 1}
+{"record_id": "R20271c527f", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R2075308dac", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R2088a3c8d1", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R218143e2dc", "decision": "not_available", "criterion": "-", "reason": "no full text", "source": "consensus", "parts_read": 0}
+{"record_id": "R227fcc88f7", "decision": "not_available", "criterion": "-", "reason": "no full text", "source": "consensus", "parts_read": 0}

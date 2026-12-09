@@ -1,0 +1,6 @@
+{"record_id": "R272fd18ff8", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R31ea6d99ca", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R3271c10949", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R349ea8c1fd", "decision": "exclude", "criterion": "X3", "reason": "Ultrasonic sensing plus ML to monitor completion of lab-scale honey-water mixing and pipe fouling cleaning; transfer is between lab test sections and reattached sensors, trained on real lab data only, no pretrained general model and no other plant.", "text_ok": true, "language": "en", "task": "diagnosis", "data": "lab", "note": "S1/S2 borderline (lab rigs emulating food-process unit operations; ML soft sensing of process state); decided on S3.", "source": "consensus", "parts_read": 1}
+{"record_id": "R36e23a422b", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R41c5ede707", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}

@@ -1,0 +1,6 @@
+{"record_id": "Rf33d97f8b9", "decision": "not_available", "criterion": "-", "reason": "no full text", "source": "consensus", "parts_read": 0}
+{"record_id": "Rf37c99ad7a", "decision": "include", "criterion": "I", "reason": "Derives a reduced dynamic AD model and estimates its kinetic/stoichiometric parameters by weighted least squares against ADM1-simulated time series and real 1 m3 fixed-bed digester data, with FIM-based confidence intervals and sensitivity/identifiability analysis.", "text_ok": true, "language": "en", "task": "calibration", "data": "mixed", "note": "", "source": "consensus", "parts_read": 1}
+{"record_id": "Rf3b73c0f4b", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rf418cf56de", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rf41f9ce45e", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rf42016347d", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}

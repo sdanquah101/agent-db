@@ -1,0 +1,6 @@
+{"record_id": "R42e102537c", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R4623f89638", "decision": "not_available", "criterion": "-", "reason": "no full text", "source": "consensus", "parts_read": 0}
+{"record_id": "R514f6065b4", "decision": "not_available", "criterion": "-", "reason": "no full text", "source": "consensus", "parts_read": 0}
+{"record_id": "R6986320fb5", "decision": "include", "criterion": "I", "reason": "Bayesian (nested sampling) parameter estimation of a first-principles CHO fed-batch bioprocess model; NN surrogate trained wholly on simulated HSSM data, then used to estimate parameters from real experimental Sartorius AMBR 250 bioreactor data (S3a).", "text_ok": true, "language": "en", "task": "calibration", "data": "mixed", "note": "Real data are lab-scale (AMBR 250 mL) experimental batches rather than an industrial plant; counted as real process data for S3(a)."}
+{"record_id": "R75b86a0d52", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R7d2335d356", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}

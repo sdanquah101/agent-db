@@ -1,0 +1,6 @@
+{"record_id": "Re3098e4b35", "decision": "include", "criterion": "I", "reason": "Lab batch AD of food waste at 3-30% TS; ADM1 calibrated in AQUASIM (khy_ch, khy_pr, khy_li, km_ac estimated) against methane production time series per TS group, with cross-group validation. Dynamic mechanistic model estimated from batch experiments, which E4 includes.", "text_ok": true, "language": "en", "task": "calibration", "data": "lab", "note": "Batch-only operation; included because E4 explicitly keeps dynamic mechanistic model estimation from batch experiments.", "source": "consensus", "parts_read": 1}
+{"record_id": "Re480dfac5c", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Re50e2c4bb6", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Re54807096c", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Re55fbc5433", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Re5700ba552", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}

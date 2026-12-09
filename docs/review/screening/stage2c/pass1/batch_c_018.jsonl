@@ -1,0 +1,6 @@
+{"record_id": "R3a057b44df", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R3a51642fec", "decision": "include", "criterion": "I", "reason": "Lab CSTR digesting food waste subjected to organic overloading; evaluates methane content, gas rate, pH and individual VFAs as early-warning indicators of process imbalance, with measured results.", "text_ok": true, "language": "en", "task": "diagnosis", "data": "lab", "note": "", "source": "consensus", "parts_read": 1}
+{"record_id": "R3aa27626b1", "decision": "not_available", "criterion": "-", "reason": "not found in Consensus", "source": "consensus", "parts_read": 0}
+{"record_id": "R3b4e5360fe", "decision": "include", "criterion": "I", "reason": "Extended ADM1 model of a full-scale IC reactor; kinetic parameters estimated by least squares (lsqcurvefit) against two full-scale dynamic datasets, then used for optimisation.", "text_ok": true, "language": "en", "task": "calibration", "data": "full", "note": "", "source": "consensus", "parts_read": 1}
+{"record_id": "R3b970c1adb", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R3bd5f53bf4", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}

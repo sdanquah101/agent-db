@@ -1,0 +1,6 @@
+{"record_id": "R511b3422d2", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R51d7ab1596", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R52b1fdae6b", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R52cf956b5a", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R5342865e8d", "decision": "not_available", "criterion": "-", "reason": "no full text", "source": "consensus", "parts_read": 0}
+{"record_id": "R53a76e668b", "decision": "include", "criterion": "I", "reason": "Two-stage continuous anaerobic co-digestion; nine parameters of a dynamic ODE model identified against daily hydrogen and methane time series (active-set, GA, COA, MPA) and validated on an independent continuous dataset.", "text_ok": true, "language": "en", "task": "calibration", "data": "lab", "note": "", "source": "consensus", "parts_read": 1}

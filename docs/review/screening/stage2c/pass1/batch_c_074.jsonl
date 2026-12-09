@@ -1,0 +1,6 @@
+{"record_id": "Rd701326d51", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rd75c12a711", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rd7c768161b", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rd7dac3aac0", "decision": "include", "criterion": "I", "reason": "Substrate prediction module inversely applies ADM1, estimating influent fractions (inert, soluble, carbohydrate) by optimisation against 365-day time-series outputs (biogas, VFA, pH) of a simulated codigestion digester; reports estimation results.", "text_ok": true, "language": "en", "task": "calibration", "data": "simulated", "note": "Input/state estimation of a dynamic ADM1 against time series, framed as a soft sensor; counted under I2(b).", "source": "consensus", "parts_read": 1}
+{"record_id": "Rd90ff2479c", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rdaa2e3e040", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}

@@ -1,0 +1,6 @@
+{"record_id": "R4725e52ea3", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R4787c95b6c", "decision": "include", "criterion": "I", "reason": "Simulated CSTR anaerobic digestion; a Takagi-Sugeno supervisor detects the process state and disturbance size (trajectories leading to washout) using a TS/PCA biomass-substrate observer, so the control scheme includes estimation and instability detection, with simulation results.", "text_ok": true, "language": "en", "task": "diagnosis", "data": "simulated", "note": "Borderline with E2: primarily a control paper; included because detection of washout-bound disturbances and a state observer are integral components.", "source": "consensus", "parts_read": 1}
+{"record_id": "R47945a70e6", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R47c5eed197", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R485528e507", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R48c89704bf", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}

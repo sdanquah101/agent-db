@@ -1,0 +1,6 @@
+{"record_id": "R53e9ddb855", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R5556b0fba0", "decision": "include", "criterion": "I", "reason": "Lab-scale semi-continuous anaerobic SBR with headspace microaeration; a dynamic AQUASIM sulfur model was calibrated (kLa, ki, SRB yield adjusted) against online time-series H2S data, followed by sensitivity analysis.", "text_ok": true, "language": "en", "task": "calibration", "data": "lab", "note": "In-digester H2S removal by microaeration, not downstream upgrading, so E1 not applied; calibration is manual fit to six cycles.", "source": "consensus", "parts_read": 1}
+{"record_id": "R555a32262f", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R555de7d0c0", "decision": "not_available", "criterion": "-", "reason": "no full text", "source": "consensus", "parts_read": 0}
+{"record_id": "R556a64fa1e", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R56bab6f6f6", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}

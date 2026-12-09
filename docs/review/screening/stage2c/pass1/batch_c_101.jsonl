@@ -1,0 +1,6 @@
+{"record_id": "R0de9d16c66", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R0df6b3e3fb", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R0f0fcabebb", "decision": "exclude", "criterion": "E3", "reason": "Data-driven PCA-PSO-LSSVM soft sensor predicting effluent COD of a full-scale UMIC anaerobic reactor, with online model updating; evaluated only on prediction accuracy, not used for fault detection or diagnosis, and no mechanistic model calibrated.", "text_ok": true, "language": "en", "task": "neither", "data": "full", "note": "", "source": "consensus", "parts_read": 1}
+{"record_id": "R0f7ebc49f0", "decision": "not_available", "criterion": "-", "reason": "no full text", "source": "consensus", "parts_read": 0}
+{"record_id": "R0f979f7163", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R10e502afab", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}

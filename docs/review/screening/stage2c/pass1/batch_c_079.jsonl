@@ -1,0 +1,6 @@
+{"record_id": "Re74cc1e456", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Re7a7a06d33", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Re85abec828", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Re99b04a676", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Re9d9432251", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rea03f92426", "decision": "include", "criterion": "I", "reason": "Structural identifiability (Taylor series) and parameter estimation of the ADM1 protein degradation sub-model against VFA, ammonia and methane time series from simultaneous batch experiments; dynamic mechanistic model calibrated from batch data, so E4 does not apply.", "text_ok": true, "language": "en", "task": "calibration", "data": "lab", "note": "Batch-only experiments; included under the E4 carve-out for dynamic mechanistic model parameter estimation from batch experiments.", "source": "consensus", "parts_read": 1}

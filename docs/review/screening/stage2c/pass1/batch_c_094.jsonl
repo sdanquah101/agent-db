@@ -1,0 +1,6 @@
+{"record_id": "R013e322360", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R019e9d8af8", "decision": "not_available", "criterion": "-", "reason": "no full text", "source": "consensus", "parts_read": 0}
+{"record_id": "R01ad3ca6e2", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R01b7ff7978", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R0223041b47", "decision": "include", "criterion": "I", "reason": "Designs an H-infinity discrete-time nonlinear state observer (software sensor) for the AM2-type AD model, motivated by process monitoring, and evaluates its estimates of unmeasured states in simulation with disturbed dynamics and corrupted measurements.", "text_ok": true, "language": "en", "task": "diagnosis", "data": "simulated", "note": "Borderline: state estimator evaluated in simulation for monitoring of unmeasured states; no explicit fault detection; authors mention later use for control.", "source": "consensus", "parts_read": 1}
+{"record_id": "R025fa3bad1", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}

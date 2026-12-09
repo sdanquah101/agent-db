@@ -1,0 +1,6 @@
+{"record_id": "R3c1176e7c1", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R3d633ef2c7", "decision": "not_available", "criterion": "-", "reason": "no full text", "source": "consensus", "parts_read": 0}
+{"record_id": "R3d85dc3e70", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R3db905c5a7", "decision": "include", "criterion": "I", "reason": "Extended ADM1 of a full-scale sewage sludge digester calibrated (disintegration constant, inert fractions, by least squares with Luus-Jaakola search) against 141 days of reconciled plant time series and validated on 832 further days; includes local sensitivity analysis.", "text_ok": true, "language": "en", "task": "calibration", "data": "full", "note": "", "source": "consensus", "parts_read": 1}
+{"record_id": "R3e3a184691", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R3e6f3ddf15", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}

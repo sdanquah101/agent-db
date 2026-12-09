@@ -1,0 +1,6 @@
+{"record_id": "R7dbef27b55", "decision": "not_available", "criterion": "-", "reason": "no full text", "source": "consensus", "parts_read": 0}
+{"record_id": "R7e18faaa6b", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R90acd22271", "decision": "not_available", "criterion": "-", "reason": "no full text", "source": "consensus", "parts_read": 0}
+{"record_id": "Rabf3e6d3fb", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rbdbd21db87", "decision": "not_available", "criterion": "-", "reason": "no full text", "source": "consensus", "parts_read": 0}
+{"record_id": "Rc33d4a87af", "decision": "include", "criterion": "I", "reason": "Fault detection on Tennessee-Eastman process data (process industry, simulated) using a ResNet34 whose pre-trained weights are transferred and only later layers retrained; meets S3(b) via a pretrained general-purpose network; reports accuracy results.", "text_ok": true, "language": "en", "task": "diagnosis", "data": "simulated", "note": "S3(b) borderline: pretrained backbone is a general-purpose image CNN (source domain unnamed), not a foundation or language model; if S3(b) is read as foundation models only, this is X3.", "source": "consensus", "parts_read": 1}

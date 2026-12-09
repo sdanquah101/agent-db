@@ -1,0 +1,6 @@
+{"record_id": "R661e7ca715", "decision": "include", "criterion": "I", "reason": "ANNs with wrapper feature selection diagnose acidogenic states and foaming (process imbalances) from online data of a 1 m3 pilot upflow fixed-bed anaerobic digester; reports selected variables and RMSE results.", "text_ok": true, "language": "en", "task": "diagnosis", "data": "pilot", "note": "", "source": "consensus", "parts_read": 1}
+{"record_id": "R6672d46886", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R6675046618", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R67e745cc02", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R6853bc3b70", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R691609daba", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}

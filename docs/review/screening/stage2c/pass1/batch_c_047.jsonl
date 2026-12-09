@@ -1,0 +1,6 @@
+{"record_id": "R88b45df329", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R896f32c3a1", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R89847ead9c", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R89a096cb44", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R8aea9e8b9a", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R8d0a1f7863", "decision": "include", "criterion": "I", "reason": "Lab EGSB reactor under a solvent shock load; quantitative image-analysis parameter LfA rose 52 h before the effluent VSS peak and is proposed and evaluated as an early-warning indicator of washout events.", "text_ok": true, "language": "en", "task": "diagnosis", "data": "lab", "note": "Diagnosis component is an early-warning indicator shown on a single shock-load experiment; borderline but meets I2(a).", "source": "consensus", "parts_read": 1}

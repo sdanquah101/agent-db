@@ -1,0 +1,6 @@
+{"record_id": "Rcad1938d80", "decision": "include", "criterion": "I", "reason": "Calibrates ADM1 on a continuously fed 3 m3 cow-dung digester. Picks 7 kinetic parameters by sensitivity analysis, fits them with fminsearch to 22 days of gas flow, VFA and COD time series and validates on the remaining 23 days.", "text_ok": true, "language": "en", "task": "calibration", "data": "pilot", "note": "", "source": "consensus", "parts_read": 1}
+{"record_id": "Rcb0ea2646f", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rcb99d77a54", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rcd10cf8846", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rcd48140d16", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rcd836e9931", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}

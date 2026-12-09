@@ -1,0 +1,6 @@
+{"record_id": "R8d7e4a7009", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R8f868d5516", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R8f9d8040b9", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R903265a6c5", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R90da50fae4", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R90ec8a2a2e", "decision": "include", "criterion": "I", "reason": "Calibrates 48 parameters of a dynamic mechanistic ODE BioModel against time-series CH4 flow rates from lab batch digesters (sensitivity analysis plus gradient-based active-set optimisation), validated on two other datasets; dynamic-model calibration from batch data is included under E4.", "text_ok": true, "language": "en", "task": "calibration", "data": "lab", "note": "Batch-mode lab data taken from the literature; the paper also optimises the process, but the calibration part meets I2(b).", "source": "consensus", "parts_read": 1}
