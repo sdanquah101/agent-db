@@ -5157,8 +5157,7 @@ whatever the lead decides from the four-seed tables; the coordinator reviews and
   structural 0; 1 method can abstain. Calibration rarely examines identifiability (13 of
   84) or feed uncertainty (2). No study tests a procedure that decides the cause of a
   mismatch before refitting.
-- **Citation searching** through OpenAlex: 5,232 new candidates; see the report for the
-  screening result.
+- **Citation searching** through OpenAlex: 5,232 new records; two passes on title and abstract (agreement 97.0 %, kappa 0.86); 731 go to full text, 92 judged includable by at least one pass. Their texts are the first task of version 2.
 - **Human verification sheets** ready for the lead: `docs/review/verification/`.
 - **Next:** the lead's PDFs and Web of Science export; the verification sheets; then
   extraction of the 49 Consensus inclusions and version 2.

@@ -17,7 +17,7 @@ tested, and whether any study connects the two.
 
 **Methods.** Protocol written before the search and made public before it (registration
 completed afterwards). OpenAlex, PubMed, arXiv and Scopus searched on 8 December 2026;
-backward and forward citation searching through OpenAlex. Two independent screening
+backward and forward citation searching through OpenAlex (5,232 further records). Two independent screening
 passes by an AI system at each stage, adjudication of disagreements, an audit of
 exclusions; extraction and appraisal (a checklist adapted from PROBAST and QUADAS-2) by
 one pass, checked field by field against the full text by a second. Narrative synthesis
@@ -25,7 +25,7 @@ with evidence maps; no meta-analysis.
 
 **Results.** 13,224 records, 7,242 after deduplication; 2,209 went to full text. Of the
 2,458 reports sought (including audit samples), 384 open-access texts were obtained and 63
-more were read in full through Consensus; 2,022 remain to be retrieved or finished. 145
+more were read in full through Consensus; 2,022 remain to be retrieved or finished, and citation searching sent 731 more records to full text. 145
 studies were included and fully extracted (126 core, 19 scoping arm), and 49 more were
 included through Consensus and await extraction. Of the 126 core studies, 49 diagnose
 faults and 84 calibrate models; only 10 do both. **Diagnosis rests on laboratory and pilot
@@ -86,7 +86,9 @@ See [`methods.md`](methods.md); the protocol and its nine amendments are in
 | Excluded at full text, through Consensus (E2 3, E3 2, E9 2, X3 1) | 8 |
 | **Included, extracted** (126 core, 19 scoping arm; two arm reports are one study) | **145** |
 | Included through Consensus, extraction pending (48 core, 1 arm) | 49 |
-| Citation searching: new candidates screened | CITATION_ROW |
+| Citation searching (OpenAlex, 131 included studies with a DOI): new records not already found | 5,232 |
+| of which excluded on title and abstract | 4,501 |
+| of which going to full text (64 included by both passes, 28 by one, 639 unclear; 588 from reference lists, 143 from citing works) | 731 |
 
 **Agreement.** Title and abstract: 95.6 to 97.8 % agreement, kappa 0.91 to 0.94 on
 forward against exclude (`screening/stage1_report.md`). Full text, open texts: 96.4 %,
@@ -94,6 +96,14 @@ kappa 0.92 on 384 papers, 14 disagreements adjudicated. Full text through Consen
 90.5 %, kappa 0.67 on 63 papers read by both passes; 6 disagreements are not yet
 adjudicated because the adjudicator would need to re-read the text through Consensus.
 Both passes are the same model, so these figures measure consistency, not correctness.
+
+**Citation searching.** Two passes screened the 5,232 new records on title and
+abstract with 97.0 % agreement (kappa 0.86 on forward against exclude); 731 go to full
+text, and 213 were flagged as possible scoping-arm studies. 92 were judged includable by
+at least one pass, against 2,209 records sent to full text from the database searches: the
+database searches missed a substantial body of relevant work, mostly older papers reached
+through reference lists. Their full texts are not yet obtained, so they are not in the
+synthesis; they are the first task of version 2.
 
 **Audit of exclusions.** Of 50 records excluded on their abstract and re-read on full
 text, none was eligible (95 % interval 0 % to 7.1 %). Only one of the 59 records excluded
@@ -217,7 +227,8 @@ counts above may not hold for the rest. (2) **Screening, extraction and appraisa
 by one AI model in independent passes**, not by two people; no human has yet verified a
 sample (sheets are ready: `../verification/`). (3) **Web of Science was not searched**;
 citation searching was done once, through OpenAlex, on the 131 included studies with a
-DOI. (4) The protocol was made public before the search but registered after it. (5) The
+DOI, and its 731 records going to full text are not yet read. That 92 records found this
+way looked includable on their abstracts says the database searches missed relevant work. (4) The protocol was made public before the search but registered after it. (5) The
 appraisal checklist is the review's own; "partly" answers dominate some items. (6) The
 mapping of each study's faults to five causes, and of its test to a level, is ours.
 
