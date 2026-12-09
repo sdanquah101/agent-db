@@ -5127,3 +5127,16 @@ whatever the lead decides from the four-seed tables; the coordinator reviews and
   about 700 at once.
 - **Next:** stage 2 (full-text screening) needs the lead's go-ahead with a cost estimate.
 
+### Session 2026-12-09 — the coordinator: stage 2, first round
+
+- **Full-text screening** of the 384 papers with an open copy (333 going forward + 51
+  audit, blind), two passes and an adjudicator: agreement 96.4 %, kappa 0.92.
+- **145 of 333 included** (core 126, arm 19). Calibration 74, diagnosis 62, both 6;
+  full-scale data alone 13 (first counts; `docs/review/screening/stage2_round1_report.md`).
+- **Audit:** 0 of 50 abstract-stage exclusions overturned (95 % upper bound 7.1 %); the
+  title-only audit has 1 paper and needs more full texts.
+- **Waiting on the lead:** paywalled PDFs (list sent 8 Dec) or the Elsevier institutional
+  token; the OSF or Zenodo identifier; the Web of Science export.
+- **Next, on the lead's word:** data extraction on the 145, or more stage 2 rounds as
+  PDFs arrive.
+
