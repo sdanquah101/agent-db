@@ -5161,3 +5161,14 @@ whatever the lead decides from the four-seed tables; the coordinator reviews and
 - **Human verification sheets** ready for the lead: `docs/review/verification/`.
 - **Next:** the lead's PDFs and Web of Science export; the verification sheets; then
   extraction of the 49 Consensus inclusions and version 2.
+
+### Session 2026-12-10 — the coordinator: the review manuscript
+
+- **Manuscript drafted** from the version 1 review: `docs/review/paper/manuscript.md`
+  (also `.docx` and `.pdf`), about 4,200 words with 4 figures, 1 table and the
+  supplementary table of 163 included studies (`supplementary_S1_included_studies.csv`).
+  Built by `make_figures.py` and `build_manuscript.py` from the extraction files.
+- **Not yet submittable:** most eligible reports are unread (2,022 plus 704 from citation
+  searching), no human verification yet, Web of Science not searched, authors and
+  declarations to be completed by the lead.
+- **Next, on the lead's word:** the lead's PDFs and the verification sheets; then version 2.

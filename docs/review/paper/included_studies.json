@@ -1,0 +1,2754 @@
+[
+ {
+  "record_id": "R020b06468c",
+  "arm": "core",
+  "authors": [
+   "\u0393\u03b5\u03c1\u03ac\u03c3\u03b9\u03bc\u03bf\u03c2 \u039a\u03b1\u03bd\u03ad\u03bb\u03bb\u03bf\u03c2",
+   "Asimina Tremouli",
+   "Georgios Arvanitakis",
+   "G\u00e9rasimos Lyberatos"
+  ],
+  "title": "Computational Analysis of the Kinetic Processes of Microbial Electrolysis Cell-Assisted Anaerobic Digestion Using the ADM1",
+  "year": 2023,
+  "venue": "Water",
+  "volume": "15",
+  "issue": "22",
+  "pages": "3939",
+  "doi": "10.3390/w15223939"
+ },
+ {
+  "record_id": "R031220d709",
+  "arm": "core",
+  "authors": [],
+  "title": "Development of a sustainable process to reduce CO2 emissions using anaerobic treatment of industrial pulp and paper wastewater",
+  "year": "2015",
+  "venue": "Spectrum Research Repository (Concordia University)",
+  "volume": null,
+  "issue": null,
+  "pages": "",
+  "doi": ""
+ },
+ {
+  "record_id": "R035d35c6bd",
+  "arm": "core",
+  "authors": [
+   "Rebecca Wittum",
+   "Arne N\u00e4gel",
+   "Gabriel Wittum"
+  ],
+  "title": "Modeling process instability in anaerobic digestion by using a thermodynamically corrected model",
+  "year": 2026,
+  "venue": "Frontiers in Bioengineering and Biotechnology",
+  "volume": "14",
+  "issue": null,
+  "pages": "1880446-1880446",
+  "doi": "10.3389/fbioe.2026.1880446"
+ },
+ {
+  "record_id": "R056af38680",
+  "arm": "core",
+  "authors": [
+   "Zuojun Ning"
+  ],
+  "title": "Modeling of simultaneous removal of easily degradable substrates and chlorinated phenols in UASB reactors.",
+  "year": 1997,
+  "venue": "uO Research (University of Ottawa)",
+  "volume": null,
+  "issue": null,
+  "pages": "",
+  "doi": "10.20381/ruor-13849"
+ },
+ {
+  "record_id": "R05b51417d2",
+  "arm": "core",
+  "authors": [
+   "Ivet Ferrer",
+   "Fel\u00edcitas V\u00e1zquez",
+   "Xavier Font"
+  ],
+  "title": "Long term operation of a thermophilic anaerobic reactor: Process stability and efficiency at decreasing sludge retention time",
+  "year": 2010,
+  "venue": "Bioresource Technology",
+  "volume": "101",
+  "issue": "9",
+  "pages": "2972-2980",
+  "doi": "10.1016/j.biortech.2009.12.006"
+ },
+ {
+  "record_id": "R0658226a69",
+  "arm": "core",
+  "authors": [
+   "Simon Hellmann",
+   "Terrance Wilms",
+   "Stefan Streif",
+   "S\u00f6ren Weinrich"
+  ],
+  "title": "A tutorial to multirate extended Kalman filter design for monitoring of agricultural anaerobic digestion plants",
+  "year": 2026,
+  "venue": "Journal of Process Control",
+  "volume": "162",
+  "issue": null,
+  "pages": "103703-103703",
+  "doi": "10.1016/j.jprocont.2026.103703"
+ },
+ {
+  "record_id": "R093149e769",
+  "arm": "core",
+  "authors": [
+   "E Vald\u00e9s",
+   "David Gabriel",
+   "Daniel Gonz\u00e1lez",
+   "Giulio Munz"
+  ],
+  "title": "Modelling the long-term dynamics and inhibitory effects of crude glycerol impurities in a methanogenic and sulfidogenic UASB bioreactor",
+  "year": 2025,
+  "venue": "Water Research",
+  "volume": "274",
+  "issue": null,
+  "pages": "123158-123158",
+  "doi": "10.1016/j.watres.2025.123158"
+ },
+ {
+  "record_id": "R0c210d2585",
+  "arm": "core",
+  "authors": [
+   "Puteri Kusuma Wardhani"
+  ],
+  "title": "Mathematical and Experimental Study of Anaerobic Digestion Process and Biogas Generation from Fruit and Vegetable Waste",
+  "year": 2017,
+  "venue": "Okayama University Scientific Achievement Repository (Okayama University)",
+  "volume": null,
+  "issue": null,
+  "pages": "",
+  "doi": "10.18926/55542"
+ },
+ {
+  "record_id": "R0c26a50151",
+  "arm": "core",
+  "authors": [
+   "L. Chen",
+   "Tianlong Zheng",
+   "Q. CAO",
+   "Y. ZHOU",
+   "X. Liu",
+   "Dong Li"
+  ],
+  "title": "EARLY WARNING OF INSTABILITY DURING MESOPHILIC ANAEROBIC DIGESTION OF CHICKEN MANURE",
+  "year": 2020,
+  "venue": "Applied Ecology and Environmental Research",
+  "volume": "18",
+  "issue": "1",
+  "pages": "331-343",
+  "doi": "10.15666/aeer/1801_331343"
+ },
+ {
+  "record_id": "R0c2a369eb0",
+  "arm": "core",
+  "authors": [],
+  "title": "Derivation of a reduced-order model for anaerobic digestion control",
+  "year": "2017",
+  "venue": "ORBi UMONS",
+  "volume": null,
+  "issue": null,
+  "pages": "",
+  "doi": ""
+ },
+ {
+  "record_id": "R1013506566",
+  "arm": "core",
+  "authors": [
+   "Davide Poggio",
+   "Mark Walker",
+   "W. Nimmo",
+   "Lin Ma",
+   "Mohamed M. Pourkashanian"
+  ],
+  "title": "Modelling the anaerobic digestion of solid organic waste \u2013 Substrate characterisation method for ADM1 using a combined biochemical and kinetic parameter estimation approach",
+  "year": 2016,
+  "venue": "Waste Management",
+  "volume": "53",
+  "issue": null,
+  "pages": "40-54",
+  "doi": "10.1016/j.wasman.2016.04.024"
+ },
+ {
+  "record_id": "R1198214175",
+  "arm": "core",
+  "authors": [
+   "P.M. Alvarado-Reyna",
+   "Alonso Albalate-Ram\u00edrez",
+   "Ever Efra\u00edn Garc\u00eda-Balandr\u00e1n",
+   "Carlos Escamilla\u2010Alvarado",
+   "Uriel Galv\u00e1n\u2010Arzola",
+   "Luis Ramiro Miramontes-Mart\u00ednez",
+   "Pasiano Rivas\u2010Garc\u00eda"
+  ],
+  "title": "Evaluation of the reaction capacity of early warning indicators to failures in biogas production systems",
+  "year": 2024,
+  "venue": "Revista Mexicana de Ingenier\u00eda Qu\u00edmica",
+  "volume": "23",
+  "issue": "3",
+  "pages": "1-30",
+  "doi": "10.24275/rmiq/bio24313"
+ },
+ {
+  "record_id": "R13c819b393",
+  "arm": "core",
+  "authors": [
+   "Rommel Angel Mayorga Vargas",
+   "Yoisdel Castillo \u00c1lvarez",
+   "Reinier Jim\u00e9nez Borges",
+   "Luis Angel Iturralde Carrera",
+   "P.Y. Sevilla-Camacho",
+   "Jos\u00e9 Billerman Robles-Ocampo",
+   "Juvenal Rodr\u00edguez\u2010Res\u00e9ndiz"
+  ],
+  "title": "Integrated Methodological Framework for Small-Scale Anaerobic Biodigesters: Traceability Between Design, Operation, and Sustainability",
+  "year": 2026,
+  "venue": "AgriEngineering",
+  "volume": "8",
+  "issue": "7",
+  "pages": "285",
+  "doi": "10.3390/agriengineering8070285"
+ },
+ {
+  "record_id": "R13d30c5c3b",
+  "arm": "core",
+  "authors": [
+   "Xiao Xiong Zha",
+   "Panagiotis Tsapekos",
+   "Merlin Alvarado-Morales",
+   "Xiwu L\u00fc",
+   "\u0130rini Angelidaki"
+  ],
+  "title": "Potassium inhibition during sludge and biopulp co-digestion; experimental and model-based approaches",
+  "year": 2020,
+  "venue": "Waste Management",
+  "volume": "113",
+  "issue": null,
+  "pages": "304-311",
+  "doi": "10.1016/j.wasman.2020.06.007"
+ },
+ {
+  "record_id": "R19d219b968",
+  "arm": "core",
+  "authors": [
+   "Zhenyu Xiao",
+   "Zhaoyang Duan"
+  ],
+  "title": "Observer Design for State and Parameter Estimation for Two-Time-Scale Nonlinear Systems",
+  "year": 2024,
+  "venue": "Processes",
+  "volume": "12",
+  "issue": "12",
+  "pages": "2875",
+  "doi": "10.3390/pr12122875"
+ },
+ {
+  "record_id": "R1aba71d491",
+  "arm": "core",
+  "authors": [
+   "Donatella Caniani",
+   "Alida Cosenza",
+   "Giovanni Esposito",
+   "Luigi Frunzo",
+   "Riccardo Gori",
+   "Giacomo Bellandi",
+   "Marianna Caivano",
+   "Giorgio Mannina"
+  ],
+  "title": "A New Plant Wide Modelling Approach for the Reduction of Greenhouse Gas Emission from Wastewater Treatment Plants",
+  "year": 2017,
+  "venue": "Lecture notes in civil engineering",
+  "volume": "4",
+  "issue": null,
+  "pages": "489-496",
+  "doi": "10.1007/978-3-319-58421-8_77"
+ },
+ {
+  "record_id": "R1cf600e082",
+  "arm": "core",
+  "authors": [
+   "Abdul Hadi"
+  ],
+  "title": "Interpretable Deep Learning for Early Detection of Acidogenic Overload in Industrial Anaerobic Digesters: Moving CNN Models from Prediction to Operator Action",
+  "year": 2026,
+  "venue": "",
+  "volume": null,
+  "issue": null,
+  "pages": "",
+  "doi": "10.13140/rg.2.2.33438.98882"
+ },
+ {
+  "record_id": "R1d360702b3",
+  "arm": "core",
+  "authors": [
+   "Albino Mart\u00ednez\u2010Sibaja",
+   "C.M. Astorga\u2010Zaragoza",
+   "Alejandro Alvarado-Lassman",
+   "R. Posada",
+   "Gerardo \u00c1guila Rodr\u00edguez",
+   "Jos\u00e9 Pastor Rodr\u00edguez-Jarqu\u00edn",
+   "Manuel Adam\u2010Medina"
+  ],
+  "title": "Simplified Interval Observer Scheme: A New Approach for Fault Diagnosis in Instruments",
+  "year": 2011,
+  "venue": "Sensors",
+  "volume": "11",
+  "issue": "1",
+  "pages": "612-622",
+  "doi": "10.3390/s110100612"
+ },
+ {
+  "record_id": "R1d88ac597a",
+  "arm": "core",
+  "authors": [
+   "Hanifrahmawan Sudibyo",
+   "Zata Lini Shabrina",
+   "Hartika Rafih Wondah",
+   "Retno Tri Hastuti",
+   "Chandra Wahyu Purnomo",
+   "Wiratni Budhijanto"
+  ],
+  "title": "ANAEROBIC DIGESTION OF LANDFILL LEACHATE WITH NATURAL ZEOLITE AND SUGARCANE BAGASSE FLY ASH AS THE MICROBIAL IMMOBILIZATION MEDIA IN PACKED BED REACTOR",
+  "year": 2018,
+  "venue": "Acta Polytechnica",
+  "volume": "58",
+  "issue": "1",
+  "pages": "57-68",
+  "doi": "10.14311/ap.2018.58.0057"
+ },
+ {
+  "record_id": "R1e06569fed",
+  "arm": "core",
+  "authors": [],
+  "title": "Modification and experimental calibration of ADM1 for modelling the anaerobic digestion of solid wastes in demand driven applications",
+  "year": "2015",
+  "venue": "White Rose eTheses Online (University of Leeds, The University of Sheffield, University of York)",
+  "volume": null,
+  "issue": null,
+  "pages": "",
+  "doi": ""
+ },
+ {
+  "record_id": "R24e3d34c3a",
+  "arm": "core",
+  "authors": [
+   "Olympia Nikolaeva Roeva",
+   "Elena I. Chorukova"
+  ],
+  "title": "Metaheuristic Algorithms to Optimal Parameters Estimation of a Model of Two-Stage Anaerobic Digestion of Corn Steep Liquor",
+  "year": 2022,
+  "venue": "Applied Sciences",
+  "volume": "13",
+  "issue": "1",
+  "pages": "199",
+  "doi": "10.3390/app13010199"
+ },
+ {
+  "record_id": "R24faea14fe",
+  "arm": "core",
+  "authors": [
+   "Arianna Catenacci",
+   "Matteo Grana",
+   "Francesca Malpei",
+   "Elena Ficara"
+  ],
+  "title": "Optimizing ADM1 Calibration and Input Characterization for Effective Co-Digestion Modelling",
+  "year": 2021,
+  "venue": "Water",
+  "volume": "13",
+  "issue": "21",
+  "pages": "3100",
+  "doi": "10.3390/w13213100"
+ },
+ {
+  "record_id": "R274baa7cf2",
+  "arm": "core",
+  "authors": [
+   "Hilario Flores-Mejia",
+   "Antonio Lara-Musule",
+   "Eliseo Hern\u00e1ndez\u2010Mart\u00ednez",
+   "Ricardo Aguilar\u2010L\u00f3pez",
+   "H\u00e9ctor Puebla"
+  ],
+  "title": "Indirect Monitoring of Anaerobic Digestion for Cheese Whey Treatment",
+  "year": 2021,
+  "venue": "Processes",
+  "volume": "9",
+  "issue": "3",
+  "pages": "539",
+  "doi": "10.3390/pr9030539"
+ },
+ {
+  "record_id": "R28412eb7f2",
+  "arm": "core",
+  "authors": [
+   "Xavier Goux",
+   "Magdalena Ca\u0142usi\u0144ska",
+   "S\u00e9bastien Lemaigre",
+   "Martyna Marynowska",
+   "Michael Klocke",
+   "Thomas Udelhoven",
+   "\u00c9mile Benizri",
+   "Philippe Delfosse"
+  ],
+  "title": "Microbial community dynamics in replicate anaerobic digesters exposed sequentially to increasing organic loading rate, acidosis, and process recovery",
+  "year": 2015,
+  "venue": "Biotechnology for Biofuels",
+  "volume": "8",
+  "issue": "1",
+  "pages": "122-122",
+  "doi": "10.1186/s13068-015-0309-9"
+ },
+ {
+  "record_id": "R2acb6b794f",
+  "arm": "core",
+  "authors": [
+   "Meng Sun",
+   "Xi Zhang",
+   "Bing Liu",
+   "Rajeev Goel",
+   "Mitsuharu Terashima",
+   "Hidenari Yasui"
+  ],
+  "title": "Upgrading ADM1 by Addition of Lag Phase Sub-model to Simulate Acidic Inhibition of Methanogenic Reactor",
+  "year": 2023,
+  "venue": "Journal of Water and Environment Technology",
+  "volume": "21",
+  "issue": "2",
+  "pages": "129-140",
+  "doi": "10.2965/jwet.22-134"
+ },
+ {
+  "record_id": "R2da16831c3",
+  "arm": "core",
+  "authors": [
+   "Nabil M. Atallah",
+   "M. El\u2010Fadel",
+   "Sophia A. Ghanimeh",
+   "Pascal Elias Saikaly",
+   "Majdi R. Abou Najm"
+  ],
+  "title": "Performance optimization and validation of ADM1 simulations under anaerobic thermophilic conditions",
+  "year": 2014,
+  "venue": "Bioresource Technology",
+  "volume": "174",
+  "issue": null,
+  "pages": "243-255",
+  "doi": "10.1016/j.biortech.2014.09.143"
+ },
+ {
+  "record_id": "R2ee5cb13a1",
+  "arm": "core",
+  "authors": [
+   "Daniela Plato\u0161ov\u00e1",
+   "Ji\u0159\u00ed Rus\u00edn",
+   "Radek Svoboda",
+   "Mark\u00e9ta Va\u0161inkov\u00e1"
+  ],
+  "title": "Will Dissolved Hydrogen Reveal the Instability of the Anaerobic Digestion Process?",
+  "year": 2025,
+  "venue": "Processes",
+  "volume": "13",
+  "issue": "1",
+  "pages": "126",
+  "doi": "10.3390/pr13010126"
+ },
+ {
+  "record_id": "R2f10f793e6",
+  "arm": "core",
+  "authors": [
+   "Alejandra Velasco-P\u00e9rez",
+   "Jos\u00e9 Vian",
+   "H\u00e9ctor Puebla",
+   "Mariana Rodr\u00edguez-Jara",
+   "Ad\u00e1n Cabal\u2010Prieto",
+   "Roc\u00edo Solar-Gonz\u00e1lez",
+   "Javier Emanuel Bulbarela-Marini",
+   "Tania Garc\u00eda-Herrera",
+   "Jes\u00fas Atenodoro-Alonso",
+   "Emmanuel de Jes\u00fas Ram\u00edrez\u2010Rivera"
+  ],
+  "title": "Effects of Substrate Composition, S/I Ratio, and Particle Size on Food Waste Anaerobic Digestion Using a Modified ADM1-R3 Model",
+  "year": 2026,
+  "venue": "Fermentation",
+  "volume": "12",
+  "issue": "6",
+  "pages": "267",
+  "doi": "10.3390/fermentation12060267"
+ },
+ {
+  "record_id": "R32ff03a695",
+  "arm": "core",
+  "authors": [
+   "Benaissa Dekhici",
+   "Rohit Murali",
+   "Philippe H. Trinh"
+  ],
+  "title": "OpenAD-lib: Open-Source Framework for Uncertainty-Aware Anaerobic Digestion Digital Twins",
+  "year": 2026,
+  "venue": "Systems and Control Transactions",
+  "volume": "6",
+  "issue": null,
+  "pages": "131-142",
+  "doi": "10.69997/sct.190606"
+ },
+ {
+  "record_id": "R330674a350",
+  "arm": "core",
+  "authors": [
+   "Hamidreza Shiran",
+   "Gholamreza Nabi Bidhendi",
+   "Naser Mehrdadi",
+   "Amirhossein Choopani"
+  ],
+  "title": "Energy recovery wastewater treatment plants through anaerobic digestion",
+  "year": 2025,
+  "venue": "Synthesis and Sintering",
+  "volume": "5",
+  "issue": "4",
+  "pages": "284-296",
+  "doi": "10.53063/synsint.2025.54316"
+ },
+ {
+  "record_id": "R341d11d59c",
+  "arm": "core",
+  "authors": [
+   "Puteri Kusuma Wardhani",
+   "Masaji Watanabe"
+  ],
+  "title": "Numerical study on anaerobic digestion of fruit and vegetable waste: Biogas generation",
+  "year": 2016,
+  "venue": "AIP conference proceedings",
+  "volume": "1707",
+  "issue": null,
+  "pages": "050017-050017",
+  "doi": "10.1063/1.4940849"
+ },
+ {
+  "record_id": "R3905808f76",
+  "arm": "arm",
+  "authors": [
+   "Adri\u00e1n Rodr\u00edguez Ramos",
+   "Jos\u00e9 Manuel Bernal de L\u00e1zaro",
+   "Ant\u00f4nio Jos\u00e9 da Silva Neto",
+   "Orestes Llanes\u2010Santiago"
+  ],
+  "title": "A Generalizable and Interpretable Deep Transfer Learning Framework for Industrial Condition Monitoring under Noise-Induced Domain Shift",
+  "year": 2026,
+  "venue": "Journal of Dynamics Monitoring and Diagnostics",
+  "volume": null,
+  "issue": null,
+  "pages": "",
+  "doi": "10.37965/jdmd.2026.1597"
+ },
+ {
+  "record_id": "R39eb36c4dc",
+  "arm": "core",
+  "authors": [
+   "Luis G. Cort\u00e9s",
+   "Julio Barbancho",
+   "Diego F. Larios",
+   "J.D. Marin-Batista",
+   "A.F. Mohedano",
+   "C. Portilla",
+   "M. Angeles De la Rubia"
+  ],
+  "title": "Full-Scale Digesters: An Online Model Parameter Identification Strategy",
+  "year": 2022,
+  "venue": "Energies",
+  "volume": "15",
+  "issue": "20",
+  "pages": "7685",
+  "doi": "10.3390/en15207685"
+ },
+ {
+  "record_id": "R3c02f61b41",
+  "arm": "core",
+  "authors": [
+   "Luis Ramiro Miramontes-Mart\u00ednez",
+   "Ricardo G\u00f3mez-Gonz\u00e1lez",
+   "Jos\u00e9 Enrique Botello-\u00c1lvarez",
+   "Carlos Escamilla\u2010Alvarado",
+   "Alonso Albalate-Ram\u00edrez",
+   "Pasiano Rivas\u2010Garc\u00eda"
+  ],
+  "title": "Semi-continuous anaerobic co-digestion of vegetable waste and cow manure: a study of process stabilization",
+  "year": 2020,
+  "venue": "Revista Mexicana de Ingenier\u00eda Qu\u00edmica",
+  "volume": "19",
+  "issue": "3",
+  "pages": "1117-1134",
+  "doi": "10.24275/rmiq/proc920"
+ },
+ {
+  "record_id": "R3e402cdae4",
+  "arm": "core",
+  "authors": [
+   "Benaissa Dekhici",
+   "Michael Short"
+  ],
+  "title": "Data-Driven Modelling of Biogas Production Using Multi-Task Gaussian Processes",
+  "year": 2025,
+  "venue": "Systems and Control Transactions",
+  "volume": "4",
+  "issue": null,
+  "pages": "26-32",
+  "doi": "10.69997/sct.121877"
+ },
+ {
+  "record_id": "R428164e3e2",
+  "arm": "core",
+  "authors": [
+   "Ru Jia",
+   "Young\u2010Chae Song",
+   "Zhengkai An",
+   "Keugtae Kim",
+   "Chae-Young Lee",
+   "Byung-Uk Bae"
+  ],
+  "title": "A New Comprehensive Indicator for Monitoring Anaerobic Digestion: A Principal Component Analysis Approach",
+  "year": 2023,
+  "venue": "Processes",
+  "volume": "12",
+  "issue": "1",
+  "pages": "59",
+  "doi": "10.3390/pr12010059"
+ },
+ {
+  "record_id": "R42aef1ea59",
+  "arm": "core",
+  "authors": [
+   "Rohit Murali",
+   "Benaissa Dekhici",
+   "Tao Chen",
+   "Dongda Zhang",
+   "Michael Short"
+  ],
+  "title": "Multi-output LSTM soft sensors for industrial anaerobic co-digestion using LSTM-beta-VAE generative data augmentation",
+  "year": 2026,
+  "venue": "arXiv",
+  "volume": null,
+  "issue": null,
+  "pages": "",
+  "doi": "10.48550/arxiv.2610.39768"
+ },
+ {
+  "record_id": "R42ba227ca7",
+  "arm": "core",
+  "authors": [
+   "Sotirios D. Kalamaras",
+   "Maria-Athina Tsitsimpikou",
+   "Christos A. Tzenos",
+   "Antonios A. Lithourgidis",
+   "Dimitra S. Pitsikoglou",
+   "Thomas \u0391. Kotsopoulos"
+  ],
+  "title": "A Low-Cost IoT System Based on the ESP32 Microcontroller for Efficient Monitoring of a Pilot Anaerobic Biogas Reactor",
+  "year": 2024,
+  "venue": "Applied Sciences",
+  "volume": "15",
+  "issue": "1",
+  "pages": "34",
+  "doi": "10.3390/app15010034"
+ },
+ {
+  "record_id": "R449a5de797",
+  "arm": "core",
+  "authors": [
+   "Han Cheng",
+   "Xiangwei Li",
+   "Salma Tabassum",
+   "Hongbo Liu"
+  ],
+  "title": "Application of Resident Disease Screening Paradigm on Early Warning of Instability of Anaerobic Digestion of Food Waste",
+  "year": 2026,
+  "venue": "Fermentation",
+  "volume": "12",
+  "issue": "8",
+  "pages": "370",
+  "doi": "10.3390/fermentation12080370"
+ },
+ {
+  "record_id": "R466c61d2ca",
+  "arm": "core",
+  "authors": [
+   "Andr\u00e9s Donoso\u2010Bravo",
+   "Mar\u00eda Constanza Sadino-Riquelme",
+   "Mart\u00edn Vicencio",
+   "Fernando Zorrilla",
+   "Basti\u00e1n Valdebenito",
+   "Felipe Hansen"
+  ],
+  "title": "How Scheduled Maintenance Affects Anaerobic Digester Supervision Through Modelling: A Practical Approach",
+  "year": 2024,
+  "venue": "Methane",
+  "volume": "3",
+  "issue": "4",
+  "pages": "561-568",
+  "doi": "10.3390/methane3040031"
+ },
+ {
+  "record_id": "R469a7f2dfb",
+  "arm": "core",
+  "authors": [
+   "F. Haugen, R. Bakke, and B. Lie",
+   "R. Bakke",
+   "B. Lie"
+  ],
+  "title": "dapting Dynamic Mathematical Models to a Pilot Anaerobic Digestion Reactor",
+  "year": 2013,
+  "venue": "Modeling Identification and Control A Norwegian Research Bulletin",
+  "volume": "34",
+  "issue": "2",
+  "pages": "35-54",
+  "doi": "10.4173/mic.2013.2.1"
+ },
+ {
+  "record_id": "R47e7f987ae",
+  "arm": "core",
+  "authors": [
+   "Vicente Tonamellotl Sedano N\u00fa\u00f1ez"
+  ],
+  "title": "Energy conservation mechanisms and electron transfer in syntrophic propionate-oxidizing microbial consortia",
+  "year": 2018,
+  "venue": "",
+  "volume": null,
+  "issue": null,
+  "pages": "",
+  "doi": "10.18174/441473"
+ },
+ {
+  "record_id": "R484f28a7e6",
+  "arm": "arm",
+  "authors": [],
+  "title": "Multivariate Statistical Process Control and Case-Based Reasoning for situation assessment of Sequencing Batch Reactors",
+  "year": "2008",
+  "venue": "LA Referencia (Red Federada de Repositorios Institucionales de Publicaciones Cient\u00edficas)",
+  "volume": null,
+  "issue": null,
+  "pages": "",
+  "doi": ""
+ },
+ {
+  "record_id": "R4a215e85aa",
+  "arm": "core",
+  "authors": [
+   "Thu Huong Nguyen",
+   "Taira Hidaka"
+  ],
+  "title": "Anaerobic Digestion as an Electron Economy: An Objective-Oriented Electron Allocation Framework",
+  "year": 2026,
+  "venue": "Research Square",
+  "volume": null,
+  "issue": null,
+  "pages": "",
+  "doi": "10.21203/rs.3.rs-11526768/v1"
+ },
+ {
+  "record_id": "R4bd78a6072",
+  "arm": "arm",
+  "authors": [
+   "Donghwan Kim"
+  ],
+  "title": "When LLMs Sit Above Diagnostic Tools: Unrealized Complementarity in Industrial Fault Diagnosis",
+  "year": 2026,
+  "venue": "arXiv",
+  "volume": null,
+  "issue": null,
+  "pages": "",
+  "doi": "10.48550/arxiv.2610.05031"
+ },
+ {
+  "record_id": "R4c05be16c6",
+  "arm": "core",
+  "authors": [
+   "D.B. Panaro",
+   "Maria Rosaria Mattei",
+   "Giovanni Esposito",
+   "J.P. Steyer",
+   "Florinda Capone",
+   "Luigi Frunzo"
+  ],
+  "title": "A modelling and simulation study of anaerobic digestion in plug-flow reactors",
+  "year": 2021,
+  "venue": "Communications in Nonlinear Science and Numerical Simulation",
+  "volume": "105",
+  "issue": null,
+  "pages": "106062-106062",
+  "doi": "10.1016/j.cnsns.2021.106062"
+ },
+ {
+  "record_id": "R4c2e81359c",
+  "arm": "core",
+  "authors": [
+   "Jing Sun",
+   "Xiaohu Dai",
+   "Qilin Wang",
+   "Yuting Pan",
+   "Bing\u2010Jie Ni"
+  ],
+  "title": "Modelling Methane Production and Sulfate Reduction in Anaerobic Granular Sludge Reactor with Ethanol as Electron Donor",
+  "year": 2016,
+  "venue": "Scientific Reports",
+  "volume": "6",
+  "issue": "1",
+  "pages": "35312-35312",
+  "doi": "10.1038/srep35312"
+ },
+ {
+  "record_id": "R4ff72d4ab4",
+  "arm": "core",
+  "authors": [
+   "Luis G. Cort\u00e9s",
+   "Julio Barbancho",
+   "Diego F. Larios",
+   "J.D. Marin-Batista",
+   "A.F. Mohedano",
+   "C. Portilla",
+   "M. Angeles De la Rubia"
+  ],
+  "title": "Full-Scale Digesters: Model Predictive Control with Online Kinetic Parameter Identification Strategy",
+  "year": 2022,
+  "venue": "Energies",
+  "volume": "15",
+  "issue": "22",
+  "pages": "8594",
+  "doi": "10.3390/en15228594"
+ },
+ {
+  "record_id": "R5031d6ebb8",
+  "arm": "arm",
+  "authors": [
+   "Jingkang Liang",
+   "G\u00fcrkan Sin"
+  ],
+  "title": "A Large Language Model Enhanced Fault Diagnosis Framework for Chemical Processes",
+  "year": 2026,
+  "venue": "Systems and Control Transactions",
+  "volume": "6",
+  "issue": null,
+  "pages": "1769-1775",
+  "doi": "10.69997/sct.118894"
+ },
+ {
+  "record_id": "R51bf16675b",
+  "arm": "core",
+  "authors": [
+   "Wipa Charles",
+   "Naomi P. Carnaje",
+   "Ralf Cord\u2010Ruwisch"
+  ],
+  "title": "Methane conversion efficiency as a simple control parameter for an anaerobic digester at high loading rates",
+  "year": 2011,
+  "venue": "Water Science & Technology",
+  "volume": "64",
+  "issue": "2",
+  "pages": "534-540",
+  "doi": "10.2166/wst.2011.082"
+ },
+ {
+  "record_id": "R5d3d64e0a5",
+  "arm": "core",
+  "authors": [
+   "Giuseppe Campo",
+   "Alberto Cerutti",
+   "Mariachiara Zanetti",
+   "M. De Ceglia",
+   "Gerardo Scibilia",
+   "Barbara Ruffino"
+  ],
+  "title": "A modelling approach for the assessment of energy recovery and impact on the water line of sludge pre-treatments",
+  "year": 2023,
+  "venue": "Energy",
+  "volume": "274",
+  "issue": null,
+  "pages": "127355-127355",
+  "doi": "10.1016/j.energy.2023.127355"
+ },
+ {
+  "record_id": "R5d93b50915",
+  "arm": "core",
+  "authors": [
+   "Dries Boers",
+   "Olivier Chapleur",
+   "Anders F. Andersson",
+   "Anna Schn\u00fcrer"
+  ],
+  "title": "Comparing the performance of functional versus taxonomic metagenomics for detecting ammonia disturbances in the biogas system",
+  "year": 2026,
+  "venue": "FEMS Microbiology Ecology",
+  "volume": "102",
+  "issue": "5",
+  "pages": "fiag029",
+  "doi": "10.1093/femsec/fiag029"
+ },
+ {
+  "record_id": "R5e335b3c7d",
+  "arm": "core",
+  "authors": [
+   "Antoine Picard-Weibel",
+   "Gabriel Capson\u2010Tojo",
+   "Benjamin Guedj",
+   "Roman Moscoviz"
+  ],
+  "title": "Bayesian uncertainty quantification for anaerobic digestion models",
+  "year": 2023,
+  "venue": "Bioresource Technology",
+  "volume": "394",
+  "issue": null,
+  "pages": "130147-130147",
+  "doi": "10.1016/j.biortech.2023.130147"
+ },
+ {
+  "record_id": "R5e442e90cd",
+  "arm": "arm",
+  "authors": [
+   "Martin Uray",
+   "Saverio Messineo",
+   "Roland Kwitt",
+   "Stefan Huber"
+  ],
+  "title": "Exploring Zero-Shot Foundation Models for Multivariate Time Series Anomaly Detection",
+  "year": 2026,
+  "venue": "arXiv",
+  "volume": null,
+  "issue": null,
+  "pages": "",
+  "doi": "10.48550/arxiv.2607.12454"
+ },
+ {
+  "record_id": "R62ba3fe32f",
+  "arm": "core",
+  "authors": [
+   "A. Hierholtzer",
+   "Joseph C. Akunna"
+  ],
+  "title": "Modelling start-up performance of anaerobic digestion of saline-rich macro-algae",
+  "year": 2014,
+  "venue": "Water Science & Technology",
+  "volume": "69",
+  "issue": "10",
+  "pages": "2059-2065",
+  "doi": "10.2166/wst.2014.100"
+ },
+ {
+  "record_id": "R6537d40dad",
+  "arm": "core",
+  "authors": [
+   "Tina Kegl"
+  ],
+  "title": "Calibration of anaerobic digestion BioModel by using multi-objective optimization and full-scale biogas plant data",
+  "year": 2022,
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "volume": null,
+  "issue": null,
+  "pages": "",
+  "doi": "10.5281/zenodo.6326159"
+ },
+ {
+  "record_id": "R675a072a89",
+  "arm": "core",
+  "authors": [],
+  "title": "Mathematical approach for improving the reliability of parameter calibration in modeling of anaerobic digestion processes",
+  "year": "2011",
+  "venue": "Hr\u010dak Portal of scientific journals of Croatia (University Computing Centre)",
+  "volume": null,
+  "issue": null,
+  "pages": "",
+  "doi": ""
+ },
+ {
+  "record_id": "R6779d4d7d4",
+  "arm": "core",
+  "authors": [
+   "Shuai Wang",
+   "Jon Hovland",
+   "Rune Bakke"
+  ],
+  "title": "Modeling and simulation of lab-scale anaerobic co-digestion of MEA waste",
+  "year": 2014,
+  "venue": "Modeling Identification and Control A Norwegian Research Bulletin",
+  "volume": "35",
+  "issue": "1",
+  "pages": "31-41",
+  "doi": "10.4173/mic.2014.1.3"
+ },
+ {
+  "record_id": "R6784f731a0",
+  "arm": "core",
+  "authors": [
+   "Shadi Attar",
+   "Finn Aakre Haugen"
+  ],
+  "title": "Dynamic model adaptation to an anaerobic digestion reactor of a water resource recovery facility",
+  "year": 2019,
+  "venue": "Modeling Identification and Control A Norwegian Research Bulletin",
+  "volume": "40",
+  "issue": "3",
+  "pages": "143-160",
+  "doi": "10.4173/mic.2019.3.2"
+ },
+ {
+  "record_id": "R687c04a1d2",
+  "arm": "core",
+  "authors": [
+   "Bibars Amangeldy",
+   "Assiya Boltaboyeva",
+   "Nurdaulet Tasmurzayev",
+   "Zhanel Baigarayeva",
+   "\u0411\u0430\u0433\u043b\u0430\u043d \u0418\u043c\u0430\u043d\u0431\u0435\u043a",
+   "Aliya Jemal Getahun",
+   "Dinara Turmakhanbet",
+   "Moldir Kuatova",
+   "Waldemar W\u00f3jcik"
+  ],
+  "title": "Explainable Machine Learning for Volatile Fatty Acid Soft-Sensing in Anaerobic Digestion: A Pilot Feasibility Study",
+  "year": 2026,
+  "venue": "Algorithms",
+  "volume": "19",
+  "issue": "3",
+  "pages": "183",
+  "doi": "10.3390/a19030183"
+ },
+ {
+  "record_id": "R69a3d52cb2",
+  "arm": "core",
+  "authors": [],
+  "title": "Optimization of small-scale low-cost anaerobic digestion system: Model-based analysis",
+  "year": "2019",
+  "venue": "White Rose eTheses Online (University of Leeds, The University of Sheffield, University of York)",
+  "volume": null,
+  "issue": null,
+  "pages": "",
+  "doi": ""
+ },
+ {
+  "record_id": "R6ad1327ee6",
+  "arm": "core",
+  "authors": [
+   "Isa\u00edas Ju\u00e1rez-Barojas",
+   "R. Posada",
+   "Alejandro Alvarado-Lassman",
+   "Jos\u00e9 Pastor Rodr\u00edguez-Jarqu\u00edn"
+  ],
+  "title": "Condition-Based Maintenance of an Anaerobic Reactor Using Artificial Intelligence",
+  "year": 2023,
+  "venue": "Electronics",
+  "volume": "12",
+  "issue": "4",
+  "pages": "799",
+  "doi": "10.3390/electronics12040799"
+ },
+ {
+  "record_id": "R6d8f068089",
+  "arm": "core",
+  "authors": [
+   "Giovanni Esposito"
+  ],
+  "title": "Bio-Methane Potential Tests To Measure The Biogas Production From The Digestion and Co-Digestion of Complex Organic Substrates",
+  "year": 2012,
+  "venue": "The Open Environmental Engineering Journal",
+  "volume": "5",
+  "issue": "1",
+  "pages": "1-8",
+  "doi": "10.2174/1874829501205010001"
+ },
+ {
+  "record_id": "R6eef11250d",
+  "arm": "core",
+  "authors": [
+   "Jo De Vrieze",
+   "Michiel De Waele",
+   "Pascal Boeckx",
+   "Nico Boon"
+  ],
+  "title": "Isotope Fractionation in Biogas Allows Direct Microbial Community Stability Monitoring in Anaerobic Digestion",
+  "year": 2018,
+  "venue": "Environmental Science & Technology",
+  "volume": "52",
+  "issue": "11",
+  "pages": "6704-6713",
+  "doi": "10.1021/acs.est.8b00723"
+ },
+ {
+  "record_id": "R71eeb80140",
+  "arm": "arm",
+  "authors": [
+   "Erdal Ayd\u0131n",
+   "Yaman Arkun"
+  ],
+  "title": "Autonomous structural discovery of bioprocess dynamics and kinetics via LLM-driven agents",
+  "year": 2026,
+  "venue": "Chemical Engineering Research and Design",
+  "volume": "236",
+  "issue": null,
+  "pages": "732-749",
+  "doi": "10.1016/j.cherd.2026.11.058"
+ },
+ {
+  "record_id": "R76c6fe7889",
+  "arm": "core",
+  "authors": [
+   "Echiegu"
+  ],
+  "title": "KINETIC MODELLING OF CONTINUOUS-MIX ANAEROBIC REACTORS OPERATING UNDER DIURNALLY CYCLIC TEMPERATURE ENVIRONMENT",
+  "year": 2014,
+  "venue": "American journal of biochemistry & biotechnology/American journal of biochemistry and biotechnology",
+  "volume": "10",
+  "issue": "2",
+  "pages": "130-142",
+  "doi": "10.3844/ajbbsp.2014.130.142"
+ },
+ {
+  "record_id": "R77fd1a9a8a",
+  "arm": "core",
+  "authors": [],
+  "title": "Infrequent adverse event prediction in low carbon energy production using machine learning",
+  "year": "2020",
+  "venue": "arXiv",
+  "volume": null,
+  "issue": null,
+  "pages": "",
+  "doi": ""
+ },
+ {
+  "record_id": "R7820f89b26",
+  "arm": "arm",
+  "authors": [
+   "Karl L\u00f6wenmark",
+   "Cees Taal",
+   "Stephan Schnabel",
+   "Marcus Liwicki",
+   "Fredrik Sandin"
+  ],
+  "title": "Technical Language Supervision for Intelligent Fault Diagnosis in Process Industry",
+  "year": 2022,
+  "venue": "International Journal of Prognostics and Health Management",
+  "volume": "13",
+  "issue": "2",
+  "pages": "",
+  "doi": "10.36001/ijphm.2022.v13i2.3137"
+ },
+ {
+  "record_id": "R797642f440",
+  "arm": "core",
+  "authors": [
+   "Olympia Nikolaeva Roeva",
+   "Gergana Roeva",
+   "Elena I. Chorukova"
+  ],
+  "title": "Crow Search Algorithm for Modelling an Anaerobic Digestion Process: Algorithm Parameter Influence",
+  "year": 2024,
+  "venue": "Mathematics",
+  "volume": "12",
+  "issue": "15",
+  "pages": "2317",
+  "doi": "10.3390/math12152317"
+ },
+ {
+  "record_id": "R7ab1947520",
+  "arm": "core",
+  "authors": [
+   "Antonio Felype Maciel",
+   "Otac\u00edlio B.L. Neto",
+   "Michela Mulas",
+   "Hamse Kjerstadius"
+  ],
+  "title": "Modelling, Estimation and Control for an Up-flow Anaerobic Sludge Blanket Reactor Treating Blackwater Towards Resource Recovery",
+  "year": 2026,
+  "venue": "Learning and Nonlinear Models",
+  "volume": null,
+  "issue": null,
+  "pages": "46-59",
+  "doi": "10.21528/lnlm-vol24-no1-art4"
+ },
+ {
+  "record_id": "R7b7ca0e906",
+  "arm": "core",
+  "authors": [
+   "Nicos Solomou",
+   "Dimitris Malamis",
+   "Elli Maria Barampouti",
+   "Sofia Mai",
+   "Maria Loizidou"
+  ],
+  "title": "The Design and Performance Prediction Model of an Integrated Scheme of a Membrane Bioreactor and Anaerobic Digester for the Treatment of Domestic Wastewater and Biowaste",
+  "year": 2023,
+  "venue": "Sustainability",
+  "volume": "15",
+  "issue": "14",
+  "pages": "11455-11455",
+  "doi": "10.3390/su151411455"
+ },
+ {
+  "record_id": "R7b80959f7b",
+  "arm": "core",
+  "authors": [
+   "Sofia Tisocco",
+   "S\u00f6ren Weinrich",
+   "Henrik Bjarne M\u00f8ller",
+   "Alastair James Ward",
+   "Liam Kilmartin",
+   "Xinmin Zhan",
+   "P. Crosson"
+  ],
+  "title": "Machine learning vs. ADM1: Reliable biogas prediction with minimal data requirements in full-scale plants",
+  "year": 2026,
+  "venue": "Environmental Science and Ecotechnology",
+  "volume": "29",
+  "issue": null,
+  "pages": "100662-100662",
+  "doi": "10.1016/j.ese.2026.100662"
+ },
+ {
+  "record_id": "R7bed5f37a1",
+  "arm": "core",
+  "authors": [
+   "Jan Moestedt",
+   "Jonas Malmborg",
+   "Erik Nordell"
+  ],
+  "title": "Determination of Methane and Carbon Dioxide Formation Rate Constants for Semi-Continuously Fed Anaerobic Digesters",
+  "year": 2015,
+  "venue": "Energies",
+  "volume": "8",
+  "issue": "1",
+  "pages": "645-655",
+  "doi": "10.3390/en8010645"
+ },
+ {
+  "record_id": "R7c94044a14",
+  "arm": "core",
+  "authors": [
+   "Barbara Ruffino",
+   "Alberto Cerutti",
+   "Giuseppe Campo",
+   "Gerardo Scibilia",
+   "Eugenio Lorenzi",
+   "Mariachiara Zanetti"
+  ],
+  "title": "Thermophilic vs. mesophilic anaerobic digestion of waste activated sludge: Modelling and energy balance for its applicability at a full scale WWTP",
+  "year": 2020,
+  "venue": "Renewable Energy",
+  "volume": "156",
+  "issue": null,
+  "pages": "235-248",
+  "doi": "10.1016/j.renene.2020.04.068"
+ },
+ {
+  "record_id": "R7c9496b834",
+  "arm": "core",
+  "authors": [
+   "Tina Kegl",
+   "Paramasivan Balasubramanian",
+   "Bikash Chandra Maharaj"
+  ],
+  "title": "Mathematical Model-Based Optimization of Trace Metal Dosage in Anaerobic Batch Bioreactors",
+  "year": 2025,
+  "venue": "Bioengineering",
+  "volume": "12",
+  "issue": "2",
+  "pages": "117",
+  "doi": "10.3390/bioengineering12020117"
+ },
+ {
+  "record_id": "R7d621e48bb",
+  "arm": "arm",
+  "authors": [
+   "Javal Vyas",
+   "Mehmet Mercang\u00f6z"
+  ],
+  "title": "OperAItor: An Agentic Framework for Fault-Tolerant Operation of Chemical Processes",
+  "year": 2026,
+  "venue": "arXiv",
+  "volume": null,
+  "issue": null,
+  "pages": "",
+  "doi": "10.48550/arxiv.2611.05179"
+ },
+ {
+  "record_id": "R7e5c5fa368",
+  "arm": "core",
+  "authors": [
+   "Maria Gaspari",
+   "Merlin Alvarado-Morales",
+   "Panagiotis Tsapekos",
+   "\u0130rini Angelidaki",
+   "Panagiotis Kougias"
+  ],
+  "title": "Simulating the performance of biogas reactors co-digesting ammonia and/or fatty acid rich substrates",
+  "year": 2022,
+  "venue": "Biochemical Engineering Journal",
+  "volume": "190",
+  "issue": null,
+  "pages": "108741-108741",
+  "doi": "10.1016/j.bej.2022.108741"
+ },
+ {
+  "record_id": "R7f0e570737",
+  "arm": "core",
+  "authors": [
+   "Hanane Bouchareb",
+   "Samia Semcheddine",
+   "Mohamed Naguib Harmas",
+   "N.K. M\u2019Sirdi",
+   "Aziz Naamane"
+  ],
+  "title": "Virtual Sensors to Drive Anaerobic Digestion under a Synergetic Controller",
+  "year": 2019,
+  "venue": "Energies",
+  "volume": "12",
+  "issue": "3",
+  "pages": "430",
+  "doi": "10.3390/en12030430"
+ },
+ {
+  "record_id": "R7fbef9daa6",
+  "arm": "arm",
+  "authors": [
+   "Alessio Mascolini"
+  ],
+  "title": "Generative modelling for improved decision making in data-limited applications",
+  "year": 2025,
+  "venue": "PORTO@Iris",
+  "volume": null,
+  "issue": null,
+  "pages": "",
+  "doi": "10.13121/polito/porto/3001682"
+ },
+ {
+  "record_id": "R815c71ed47",
+  "arm": "core",
+  "authors": [
+   "Yanuar Chandra Wirasembada",
+   "Bora Shin",
+   "Allen Kurniawan",
+   "Jae Woo Lee",
+   "Daniel Cha",
+   "Jinwoo Cho"
+  ],
+  "title": "Distinguishing Process Failure from Physiological Saturation: A Novel Dynamic Model for Efficiency Assessment in Two-Stage Anaerobic Digestion",
+  "year": 2026,
+  "venue": "Research Square",
+  "volume": null,
+  "issue": null,
+  "pages": "",
+  "doi": "10.21203/rs.3.rs-9774930/v1"
+ },
+ {
+  "record_id": "R82e0201971",
+  "arm": "core",
+  "authors": [
+   "B. Tartakovsky",
+   "Shuqi Mu",
+   "Yingzhi Zeng",
+   "S.J. Lou",
+   "Serge R. Guiot",
+   "Ping Wu"
+  ],
+  "title": "Anaerobic digestion model No. 1-based distributed parameter model of an anaerobic reactor: II. Model validation",
+  "year": 2007,
+  "venue": "Bioresource Technology",
+  "volume": "99",
+  "issue": "9",
+  "pages": "3676-3684",
+  "doi": "10.1016/j.biortech.2007.07.061"
+ },
+ {
+  "record_id": "R83394174ff",
+  "arm": "core",
+  "authors": [
+   "Simon Hellmann",
+   "Terrance Wilms",
+   "Stefan Streif",
+   "S\u00f6ren Weinrich"
+  ],
+  "title": "Comparison of Unscented Kalman Filter Design for Agricultural Anaerobic Digestion Model",
+  "year": 2024,
+  "venue": "European Control Conference (ECC)",
+  "volume": null,
+  "issue": null,
+  "pages": "1729-1735",
+  "doi": "10.23919/ecc64448.2024.10591126"
+ },
+ {
+  "record_id": "R83e947054c",
+  "arm": "core",
+  "authors": [
+   "Farhan Tariq Banday",
+   "Janaki Kandasamy"
+  ],
+  "title": "BIOGAS YIELD FORECASTING USING SEQUENCE-TO-SEQUENCE LSTM WITH ERROR-BASED ANOMALY DETECTION AND POST HOC USABILITY",
+  "year": 2026,
+  "venue": "International Journal of Progressive Research in Engineering Management and Science",
+  "volume": null,
+  "issue": null,
+  "pages": "",
+  "doi": "10.58257/ijprems53619"
+ },
+ {
+  "record_id": "R84f2ff6dd2",
+  "arm": "arm",
+  "authors": [
+   "Yu-Da Hsiao",
+   "Jia\u2010Lin Kang",
+   "David Shan\u2010Hill Wong"
+  ],
+  "title": "Development of Robust and Physically Interpretable Soft Sensor for Industrial Distillation Column Using Transfer Learning with Small Datasets",
+  "year": 2021,
+  "venue": "Processes",
+  "volume": "9",
+  "issue": "4",
+  "pages": "667",
+  "doi": "10.3390/pr9040667"
+ },
+ {
+  "record_id": "R86abf66e1a",
+  "arm": "core",
+  "authors": [
+   "G.E. Vera-Perez",
+   "Ricardo Dom\u00ednguez-Puerto",
+   "Artemio P\u00e9rez-L\u00f3pez",
+   "Efr\u00e9n Fitz-Rodr\u00edguez",
+   "Teodoro Espinosa\u2010Solares"
+  ],
+  "title": "Modelling the perturbation effects of the chicken litter overloading shocks on long-term semicontinuous anaerobic digesters",
+  "year": 2023,
+  "venue": "Revista Mexicana de Ingenier\u00eda Qu\u00edmica",
+  "volume": "22",
+  "issue": "3",
+  "pages": "1-27",
+  "doi": "10.24275/rmiq/ia23168"
+ },
+ {
+  "record_id": "R8782008620",
+  "arm": "core",
+  "authors": [
+   "Davide Carecci",
+   "Laurent Dewasme",
+   "Elena Ficara",
+   "Alain Vande Wouwer",
+   "Gianni Ferretti",
+   "Santiago Garc\u00eda-Gen"
+  ],
+  "title": "Model predictive control of anaerobic co-digestion: Experimental validation of a robust tube-based scheme",
+  "year": 2026,
+  "venue": "Control Engineering Practice",
+  "volume": "174",
+  "issue": null,
+  "pages": "107052-107052",
+  "doi": "10.1016/j.conengprac.2026.107052"
+ },
+ {
+  "record_id": "R8b218e5040",
+  "arm": "core",
+  "authors": [
+   "Hathaikarn Thongpan",
+   "Rachadaporn Thongnan",
+   "Nirattisai Rakmak",
+   "Chairat Siripatana"
+  ],
+  "title": "MODELING OF BATCH AND CONTINUOUS ANAEROBIC DIGESTION OF PALM OIL MILL EFFLUENT: THE EFFECT OF WASTEWATER-SLUDGE RATIO",
+  "year": 2016,
+  "venue": "Jurnal Teknologi",
+  "volume": "78",
+  "issue": "5-6",
+  "pages": "",
+  "doi": "10.11113/jt.v78.8649"
+ },
+ {
+  "record_id": "R8c2150fa7b",
+  "arm": "core",
+  "authors": [
+   "Sarafadeen Ayinde Azeez",
+   "Danshehu Bagudu Gwandangaji"
+  ],
+  "title": "Modeling Anaerobic Co-digestion of Food Wastes and Cattle Manure in an Industrial Plant: a System Dynamic Approach",
+  "year": 2022,
+  "venue": "Research Square",
+  "volume": null,
+  "issue": null,
+  "pages": "",
+  "doi": "10.21203/rs.3.rs-1167800/v1"
+ },
+ {
+  "record_id": "R8e080e24f9",
+  "arm": "core",
+  "authors": [
+   "Sarun Tejasen",
+   "Kittikhun Taruyanon"
+  ],
+  "title": "Modelling of Two-Stage Anaerobic Treating Wastewater from a Molasses-Based Ethanol Distillery with the IWA Anaerobic Digestion Model No.1",
+  "year": 2010,
+  "venue": "Engineering Journal",
+  "volume": "14",
+  "issue": "1",
+  "pages": "25",
+  "doi": "10.4186/ej.2010.14.1.25"
+ },
+ {
+  "record_id": "R909d323ed3",
+  "arm": "core",
+  "authors": [
+   "Guilherme A. Pimentel",
+   "Laurent Dewasme",
+   "Alain Vande Wouwer"
+  ],
+  "title": "On the Number of Reactions and Stoichiometry of Bioprocess Macroscopic Models: an Implicit Sparse Identification Approach",
+  "year": 2023,
+  "venue": "IFAC-PapersOnLine",
+  "volume": "56",
+  "issue": "2",
+  "pages": "9721-9726",
+  "doi": "10.1016/j.ifacol.2023.10.285"
+ },
+ {
+  "record_id": "R90be23b044",
+  "arm": "core",
+  "authors": [
+   "Laurent Dewasme",
+   "Mihaela Sbarciog",
+   "Edmundo Rocha\u2010C\u00f3zatl",
+   "Finn Aakre Haugen",
+   "Alain Vande Wouwer"
+  ],
+  "title": "State and unknown input estimation of an anaerobic digestion reactor with experimental validation",
+  "year": 2019,
+  "venue": "Control Engineering Practice",
+  "volume": "85",
+  "issue": null,
+  "pages": "280-289",
+  "doi": "10.1016/j.conengprac.2019.02.003"
+ },
+ {
+  "record_id": "R930a18d723",
+  "arm": "core",
+  "authors": [
+   "Juan G. Rueda-Escobedo",
+   "Mihaela Sbarciog",
+   "Jaime A. Moreno",
+   "Jan Frans M. van Impe",
+   "Alain Vande Wouwer"
+  ],
+  "title": "Robust state and input estimation with enhanced convergence rate for monitoring anaerobic digestion",
+  "year": 2022,
+  "venue": "Journal of Process Control",
+  "volume": "117",
+  "issue": null,
+  "pages": "169-180",
+  "doi": "10.1016/j.jprocont.2022.07.014"
+ },
+ {
+  "record_id": "R935c864160",
+  "arm": "core",
+  "authors": [
+   "Justin Shih",
+   "Ato Fanyin-Martin",
+   "Edris Taher",
+   "Kartik Chandran"
+  ],
+  "title": "Implementation and process analysis of pilot scale multi-phase anaerobic fermentation and digestion of faecal sludge in Ghana",
+  "year": 2017,
+  "venue": "Gates Open Research",
+  "volume": "1",
+  "issue": null,
+  "pages": "10-10",
+  "doi": "10.12688/gatesopenres.12754.1"
+ },
+ {
+  "record_id": "R9517c06747",
+  "arm": "core",
+  "authors": [
+   "Sarah E. Daly",
+   "Jiqin Q Ni"
+  ],
+  "title": "Machine Learning Prediction of Foaming in Anaerobic Co-Digestion from Six Key Process Parameters",
+  "year": 2024,
+  "venue": "Fermentation",
+  "volume": "10",
+  "issue": "12",
+  "pages": "639",
+  "doi": "10.3390/fermentation10120639"
+ },
+ {
+  "record_id": "R9678122155",
+  "arm": "core",
+  "authors": [
+   "Magela Odriozola",
+   "Jules B. van Lier",
+   "Henri Spanjers"
+  ],
+  "title": "Optimising the Flux Enhancer Dosing Strategy in a Pilot-Scale Anaerobic Membrane Bioreactor by Mathematical Modelling",
+  "year": 2022,
+  "venue": "Membranes",
+  "volume": "12",
+  "issue": "2",
+  "pages": "151",
+  "doi": "10.3390/membranes12020151"
+ },
+ {
+  "record_id": "R9787d735ce",
+  "arm": "core",
+  "authors": [
+   "Henrik Bangs\u00f8 Nielsen",
+   "Hinrich Uellendahl",
+   "Birgitte K. Ahring"
+  ],
+  "title": "Regulation and optimization of the biogas process: Propionate as a key parameter",
+  "year": 2007,
+  "venue": "Biomass and Bioenergy",
+  "volume": "31",
+  "issue": "11-12",
+  "pages": "820-830",
+  "doi": "10.1016/j.biombioe.2007.04.004"
+ },
+ {
+  "record_id": "R98a7fb46f6",
+  "arm": "core",
+  "authors": [
+   "Katarzyna Bu\u0142kowska",
+   "Ireneusz Bia\u0142obrzewski",
+   "Zygmunt M. Gusiatin",
+   "E. Klimiuk",
+   "Tomasz Pok\u00f3j"
+  ],
+  "title": "ADM1-based modeling of anaerobic codigestion of maize silage and cattle manure \u2013 calibration of parameters and model verification (part II) / Modelowanie kofermentacji kiszonki kukurydzy i obornika bydl\u0119cego za pomoc\u0105 ADM1 \u2013 kalibracja i weryfikacja modelu (cz\u0119\u015b\u0107 II)",
+  "year": 2015,
+  "venue": "Archives of Environmental Protection",
+  "volume": "41",
+  "issue": "3",
+  "pages": "20-27",
+  "doi": "10.1515/aep-2015-0027"
+ },
+ {
+  "record_id": "R99e3b0a872",
+  "arm": "core",
+  "authors": [
+   "Harvey Rutland",
+   "Jiseon You",
+   "Haixia Liu",
+   "Kyle Bowman"
+  ],
+  "title": "Application of Machine Learning for FOS/TAC Soft Sensing in Bio-Electrochemical Anaerobic Digestion",
+  "year": 2025,
+  "venue": "Molecules",
+  "volume": "30",
+  "issue": "5",
+  "pages": "1092",
+  "doi": "10.3390/molecules30051092"
+ },
+ {
+  "record_id": "R9c0f5c199d",
+  "arm": "arm",
+  "authors": [
+   "Kyle Territo",
+   "Jos\u00e9 A. Romagnoli"
+  ],
+  "title": "Connecting the Dots: A Graph-based Approach for Unsupervised Learning and Adaptive Process Monitoring with LLM-assisted Fault Diagnosis",
+  "year": 2026,
+  "venue": "Systems and Control Transactions",
+  "volume": "6",
+  "issue": null,
+  "pages": "2473-2480",
+  "doi": "10.69997/sct.104309"
+ },
+ {
+  "record_id": "R9ca2b5ca86",
+  "arm": "core",
+  "authors": [
+   "Xiaowen Zhu",
+   "Edgar Blanco",
+   "Manpreet Bhatti",
+   "Aiduan Li Borrion"
+  ],
+  "title": "Performance Prediction of Long-Term Anaerobic Digestion Operation of Food Waste Using a Combined Approach of Time-Series Analysis Techniques and Biomethane Potential Test Results",
+  "year": 2026,
+  "venue": "Methane",
+  "volume": "5",
+  "issue": "2",
+  "pages": "14",
+  "doi": "10.3390/methane5020014"
+ },
+ {
+  "record_id": "R9cc4ee5c3f",
+  "arm": "core",
+  "authors": [
+   "Andrea Alvarado-Vallejo",
+   "\u00d3scar Mar\u00edn-Pe\u00f1a",
+   "Erik Samuel Rosas-Mendoza",
+   "Juan Manuel M\u00e9ndez-Contreras",
+   "Alejandro Alvarado-Lassman"
+  ],
+  "title": "The Valorization of Fruit and Vegetable Wastes Using an Anaerobic Fixed Biofilm Reactor: A Case of Discarded Tomatoes from a Traditional Market",
+  "year": 2024,
+  "venue": "Processes",
+  "volume": "12",
+  "issue": "9",
+  "pages": "1923",
+  "doi": "10.3390/pr12091923"
+ },
+ {
+  "record_id": "R9d1a0a53b6",
+  "arm": "core",
+  "authors": [
+   "Yifeng Huang",
+   "Yongwen Ma",
+   "Jinquan Wan",
+   "Yan Wang"
+  ],
+  "title": "Modeling the Performance of Full-Scale Anaerobic Biochemical System Treating Deinking Pulp Wastewater Based on Modified Anaerobic Digestion Model No. 1",
+  "year": 2021,
+  "venue": "Frontiers in Microbiology",
+  "volume": "12",
+  "issue": null,
+  "pages": "755398-755398",
+  "doi": "10.3389/fmicb.2021.755398"
+ },
+ {
+  "record_id": "R9d6658353c",
+  "arm": "core",
+  "authors": [
+   "Mahsa Madani Hosseini",
+   "Catherine N. Mulligan",
+   "Suzelle F. Barrington"
+  ],
+  "title": "In-Storage-Psychrophilic-Anaerobic-Digestion (ISPAD) process. Part I: Model Development and Calibration",
+  "year": 2015,
+  "venue": "Environmental Management and Sustainable Development",
+  "volume": "4",
+  "issue": "2",
+  "pages": "165-192",
+  "doi": "10.5296/emsd.v4i2.8116"
+ },
+ {
+  "record_id": "R9e7c02e64c",
+  "arm": "core",
+  "authors": [],
+  "title": "Monitoring management criterion of an anaerobic digester using an explicit model based on temperature and pH",
+  "year": "2017",
+  "venue": "arXiv",
+  "volume": null,
+  "issue": null,
+  "pages": "",
+  "doi": ""
+ },
+ {
+  "record_id": "Ra05686aaa0",
+  "arm": "arm",
+  "authors": [
+   "Kristoffer Hjelmen Nesland",
+   "Bjarne Grimstad",
+   "Antorweep Chakravorty",
+   "Dan Sui"
+  ],
+  "title": "Text-Informed Training Data Filtering for Enhanced Virtual Flow Meter Performance",
+  "year": 2026,
+  "venue": "arXiv",
+  "volume": null,
+  "issue": null,
+  "pages": "",
+  "doi": "10.48550/arxiv.2610.19860"
+ },
+ {
+  "record_id": "Ra15a80714c",
+  "arm": "core",
+  "authors": [
+   "Samia Semcheddine",
+   "Hanane Bouchareb"
+  ],
+  "title": "ROBUST CONTROL AND STATE ESTIMATION OF A THREE-STAGE ANAEROBIC DIGESTION PROCESS",
+  "year": 2019,
+  "venue": "Ecological Engineering and Environment Protection",
+  "volume": null,
+  "issue": null,
+  "pages": "29-38",
+  "doi": "10.32006/eeep.2019.2.2938"
+ },
+ {
+  "record_id": "Ra3b8251251",
+  "arm": "core",
+  "authors": [
+   "A. Costa",
+   "F.M. Tangorra",
+   "Mauro Zaninelli",
+   "R. Oberti",
+   "Antoniotto Guidobono Cavalchini",
+   "Giovanni Savoini",
+   "M. Lazzari"
+  ],
+  "title": "Evaluating an e-nose ability to detect biogas plant efficiency: a case study",
+  "year": 2016,
+  "venue": "Italian Journal of Animal Science",
+  "volume": "15",
+  "issue": "1",
+  "pages": "116-123",
+  "doi": "10.1080/1828051x.2016.1147930"
+ },
+ {
+  "record_id": "Ra3b86a19b0",
+  "arm": "core",
+  "authors": [
+   "Simon Hellmann",
+   "Leander Lerch",
+   "Terrance Wilms",
+   "Moritz Reumsch\u00fcssel",
+   "Alberto Meola",
+   "F\u00e9lix Sylvestre Delory",
+   "Steffi Knorn",
+   "Stefan Streif",
+   "S\u00f6ren Weinrich"
+  ],
+  "title": "Global Parameter Identification and Uncertainty Quantification of reduced-order ADM1 using Maximum Likelihood Estimation and Bayesian Inference",
+  "year": 2026,
+  "venue": "arXiv",
+  "volume": null,
+  "issue": null,
+  "pages": "",
+  "doi": "10.48550/arxiv.2610.19098"
+ },
+ {
+  "record_id": "Ra6abc4ac0d",
+  "arm": "arm",
+  "authors": [],
+  "title": "A Text-Based Knowledge-Embedded Soft Sensing Modeling Approach for General Industrial Process Tasks Based on Large Language Model",
+  "year": "2025",
+  "venue": "arXiv",
+  "volume": null,
+  "issue": null,
+  "pages": "",
+  "doi": ""
+ },
+ {
+  "record_id": "Ra8aa0a54f8",
+  "arm": "core",
+  "authors": [
+   "Daniela Plato\u0161ov\u00e1",
+   "Ji\u0159\u00ed Rus\u00edn",
+   "Jan Plato\u0161",
+   "Kate\u0159ina Smutn\u00e1",
+   "Roman Buryjan"
+  ],
+  "title": "Case Study of Anaerobic Digestion Process Stability Detected by Dissolved Hydrogen Concentration",
+  "year": 2021,
+  "venue": "Processes",
+  "volume": "9",
+  "issue": "1",
+  "pages": "106",
+  "doi": "10.3390/pr9010106"
+ },
+ {
+  "record_id": "Rabadd45348",
+  "arm": "core",
+  "authors": [
+   "Gilles Adam",
+   "S\u00e9bastien Lemaigre",
+   "Anne-Claude Romain",
+   "Jacques Nicolas",
+   "Philippe Delfosse"
+  ],
+  "title": "Evaluation of an electronic nose for the early detection of organic overload of anaerobic digesters",
+  "year": 2012,
+  "venue": "Bioprocess and Biosystems Engineering",
+  "volume": "36",
+  "issue": "1",
+  "pages": "23-33",
+  "doi": "10.1007/s00449-012-0757-6"
+ },
+ {
+  "record_id": "Rabbd49a57a",
+  "arm": "core",
+  "authors": [
+   "Pezhman Kazemi",
+   "Jean\u2010Philippe Steyer",
+   "Christophe Bengoa",
+   "Josep Font",
+   "Jaume Giralt"
+  ],
+  "title": "Robust Data-Driven Soft Sensors for Online Monitoring of Volatile Fatty Acids in Anaerobic Digestion Processes",
+  "year": 2020,
+  "venue": "Processes",
+  "volume": "8",
+  "issue": "1",
+  "pages": "67",
+  "doi": "10.3390/pr8010067"
+ },
+ {
+  "record_id": "Rac5d0f6054",
+  "arm": "core",
+  "authors": [],
+  "title": "Acidification of In-Storage Psychrophilic Anaerobic Digestion (ISPAD) Content to Reduce Ammonia Volatilization",
+  "year": "2015",
+  "venue": "Spectrum Research Repository (Concordia University)",
+  "volume": null,
+  "issue": null,
+  "pages": "",
+  "doi": ""
+ },
+ {
+  "record_id": "Rad6b77246a",
+  "arm": "arm",
+  "authors": [
+   "Han Bit Kim",
+   "Janghan Lee",
+   "Seoyeon Kim",
+   "Jihoon Kim",
+   "Moo Sun Hong"
+  ],
+  "title": "LLM\u2010Guided Parameter Optimization for Mechanistic CHO Cell Bioreactor Models",
+  "year": 2026,
+  "venue": "Biotechnology and Bioengineering",
+  "volume": "123",
+  "issue": "11",
+  "pages": "3175-3182",
+  "doi": "10.1002/bit.70300"
+ },
+ {
+  "record_id": "Radb0e5f5d5",
+  "arm": "core",
+  "authors": [
+   "Athaydes Francisco Leite",
+   "Leandro Janke",
+   "Zuopeng Lv",
+   "Hauke Harms",
+   "Hans Hermann Richnow",
+   "Marcell Nikolausz"
+  ],
+  "title": "Improved Monitoring of Semi-Continuous Anaerobic Digestion of Sugarcane Waste: Effects of Increasing Organic Loading Rate on Methanogenic Community Dynamics",
+  "year": 2015,
+  "venue": "International Journal of Molecular Sciences",
+  "volume": "16",
+  "issue": "10",
+  "pages": "23210-23226",
+  "doi": "10.3390/ijms161023210"
+ },
+ {
+  "record_id": "Rae6fa83138",
+  "arm": "core",
+  "authors": [
+   "Daniel Gaida",
+   "Christian Wolf",
+   "C. Meyer",
+   "Andr\u00e9 Stuhlsatz",
+   "Jens Lippel",
+   "Thomas B\u00e4ck",
+   "Michael Bongards",
+   "Se\u00e1n McLoone"
+  ],
+  "title": "State estimation for anaerobic digesters using the ADM1",
+  "year": 2012,
+  "venue": "Water Science & Technology",
+  "volume": "66",
+  "issue": "5",
+  "pages": "1088-1095",
+  "doi": "10.2166/wst.2012.286"
+ },
+ {
+  "record_id": "Rb01d243976",
+  "arm": "core",
+  "authors": [],
+  "title": "Modification of the anaerobic digestion model No.1 (ADM1) for lignocellulosic biomass",
+  "year": "2018",
+  "venue": "Eurasian Journal of Analytical Chemistry",
+  "volume": null,
+  "issue": null,
+  "pages": "",
+  "doi": ""
+ },
+ {
+  "record_id": "Rb035bdf837",
+  "arm": "core",
+  "authors": [
+   "Christian Wolf",
+   "Doctoral Dissertation"
+  ],
+  "title": "Simulation, optimization and instrumentation of agricultural biogas plants",
+  "year": 2013,
+  "venue": "Maynooth University ePrints and eTheses Archive (Maynooth University)",
+  "volume": null,
+  "issue": null,
+  "pages": "",
+  "doi": "10.13140/2.1.4875.2641"
+ },
+ {
+  "record_id": "Rb07cc7c9b4",
+  "arm": "core",
+  "authors": [
+   "Raymond Ogundu Owhondah",
+   "Mark Walker",
+   "Lin Ma",
+   "W. Nimmo",
+   "D.B. Ingham",
+   "Davide Poggio",
+   "Mohamed M. Pourkashanian"
+  ],
+  "title": "Assessment and parameter identification of simplified models to describe the kinetics of semi-continuous biomethane production from anaerobic digestion of green and food waste",
+  "year": 2016,
+  "venue": "Bioprocess and Biosystems Engineering",
+  "volume": "39",
+  "issue": "6",
+  "pages": "977-992",
+  "doi": "10.1007/s00449-016-1577-x"
+ },
+ {
+  "record_id": "Rb123a16eeb",
+  "arm": "core",
+  "authors": [
+   "Boum\u00e9di\u00e8ne Benyahia",
+   "Amine Charfi",
+   "Geoffroy Lesage",
+   "Marc H\u00e9ran",
+   "Brahim Cherki",
+   "J\u00e9r\u00f4me Harmand"
+  ],
+  "title": "Coupling a Simple and Generic Membrane Fouling Model with Biological Dynamics: Application to the Modeling of an Anaerobic Membrane BioReactor (AnMBR)",
+  "year": 2024,
+  "venue": "Membranes",
+  "volume": "14",
+  "issue": "3",
+  "pages": "69",
+  "doi": "10.3390/membranes14030069"
+ },
+ {
+  "record_id": "Rb19d17bfbc",
+  "arm": "core",
+  "authors": [
+   "Yanxin Liu",
+   "Ying Jiang",
+   "Nasreen Nasar",
+   "Yadira Baj\u00f3n-Fern\u00e1ndez",
+   "Philip Longhurst",
+   "Weisi Guo",
+   "Mei Lei",
+   "I. Bortone"
+  ],
+  "title": "Improving ADM1 predictions via Bayesian analysis for continuous anaerobic digestion",
+  "year": 2026,
+  "venue": "Journal of Environmental Management",
+  "volume": "398",
+  "issue": null,
+  "pages": "128537-128537",
+  "doi": "10.1016/j.jenvman.2025.128537"
+ },
+ {
+  "record_id": "Rb2d89884d4",
+  "arm": "core",
+  "authors": [
+   "Yiran Wu",
+   "Adam Kovalovszki",
+   "Jiahao Pan",
+   "Cong Lin",
+   "Hongbin Liu",
+   "Na Duan",
+   "\u0130rini Angelidaki"
+  ],
+  "title": "Early warning indicators for mesophilic anaerobic digestion of corn stalk: a combined experimental and simulation approach",
+  "year": 2019,
+  "venue": "Biotechnology for Biofuels",
+  "volume": "12",
+  "issue": "1",
+  "pages": "106-106",
+  "doi": "10.1186/s13068-019-1442-7"
+ },
+ {
+  "record_id": "Rb30e65f61f",
+  "arm": "arm",
+  "authors": [
+   "Mehedi Hassan Maruf",
+   "Mostafizur Rahman",
+   "Md. Mamunur Roshid"
+  ],
+  "title": "A Deep Autoencoder-based Adaptive Control Chart Framework under Weak Supervision for Industrial Anomaly Detection",
+  "year": 2026,
+  "venue": "Journal of Engineering Advancements",
+  "volume": null,
+  "issue": null,
+  "pages": "133-147",
+  "doi": "10.38032/jea.2026.04.001"
+ },
+ {
+  "record_id": "Rb3513cb346",
+  "arm": "core",
+  "authors": [
+   "Andr\u00e9s Donoso\u2010Bravo",
+   "Wasala M.K.R.T.W. Bandara",
+   "Hisashi Satoh",
+   "Gonzalo Ru\u00edz-Filippi"
+  ],
+  "title": "Explicit temperature-based model for anaerobic digestion: Application in domestic wastewater treatment in a UASB reactor",
+  "year": 2013,
+  "venue": "Bioresource Technology",
+  "volume": "133",
+  "issue": null,
+  "pages": "437-442",
+  "doi": "10.1016/j.biortech.2013.01.174"
+ },
+ {
+  "record_id": "Rb4fad910dc",
+  "arm": "core",
+  "authors": [
+   "Koushik Garain",
+   "Chao-Jui Chang",
+   "Jer\u2010Horng Wu",
+   "Hsiao\u2010Pei Lu",
+   "Arndt Telschow",
+   "Chun\u2010Wei Chang",
+   "Chih\u2010hao Hsieh"
+  ],
+  "title": "Early warning signals to anticipate critical transitions in high-dimensional systems",
+  "year": 2026,
+  "venue": "Nature Communications",
+  "volume": null,
+  "issue": null,
+  "pages": "",
+  "doi": "10.1038/s41467-026-79852-4"
+ },
+ {
+  "record_id": "Rbd456e3771",
+  "arm": "core",
+  "authors": [
+   "Etienne Yves-Martial Beugre",
+   "Th\u00e9ophile Gnagne"
+  ],
+  "title": "Integrating Rheology into ADM1: A Viscosity-Driven Model (ADM1_Visc) for Dry Anaerobic Digestion",
+  "year": 2026,
+  "venue": "Computational Water Energy and Environmental Engineering",
+  "volume": "15",
+  "issue": "01",
+  "pages": "1-14",
+  "doi": "10.4236/cweee.2026.151001"
+ },
+ {
+  "record_id": "Rbe68f8454e",
+  "arm": "arm",
+  "authors": [
+   "Francesco Curreri",
+   "Luca Patan\u00e9",
+   "Maria Gabriella Xibilia"
+  ],
+  "title": "RNN- and LSTM-Based Soft Sensors Transferability for an Industrial Process",
+  "year": 2021,
+  "venue": "Sensors",
+  "volume": "21",
+  "issue": "3",
+  "pages": "823",
+  "doi": "10.3390/s21030823"
+ },
+ {
+  "record_id": "Rc0e3a30e90",
+  "arm": "core",
+  "authors": [
+   "Carmen De Crescenzo",
+   "Antonia Marzocchella",
+   "Despina Karatza",
+   "Antonio Molino",
+   "Pamela Ceron\u2010Chafla",
+   "Ralph E.F. Lindeboom",
+   "Jules B. van Lier",
+   "Simeone Chianese",
+   "Dino Musmarra"
+  ],
+  "title": "Modelling of autogenerative high-pressure anaerobic digestion in a batch reactor for the production of pressurised biogas",
+  "year": 2022,
+  "venue": "Biotechnology for Biofuels and Bioproducts",
+  "volume": "15",
+  "issue": "1",
+  "pages": "20-20",
+  "doi": "10.1186/s13068-022-02117-x"
+ },
+ {
+  "record_id": "Rcc8fcb9de4",
+  "arm": "core",
+  "authors": [],
+  "title": "Numerical model estimation of Biomethane production using an anaerobic CSTR: model formulation, parameter estimation and uncertainty/sensitivity analysis",
+  "year": "2018",
+  "venue": "ResearchOnline",
+  "volume": null,
+  "issue": null,
+  "pages": "",
+  "doi": ""
+ },
+ {
+  "record_id": "Rcf497a9a53",
+  "arm": "core",
+  "authors": [],
+  "title": "Anaerobik \u00e7amur \u00e7\u00fcr\u00fctme prosesinden biyogaz \u00fcretiminin g\u00fcvenilir tahminine y\u00f6nelik tesis geneli proses analizi",
+  "year": "2024",
+  "venue": "Istanbul Technical University Academic Open Archive (Istanbul Technical University)",
+  "volume": null,
+  "issue": null,
+  "pages": "",
+  "doi": ""
+ },
+ {
+  "record_id": "Rd0d681235a",
+  "arm": "arm",
+  "authors": [
+   "Abdullah Khan",
+   "Rahul Nahar",
+   "Hao Chen",
+   "Gonzalo E. Constante\u2010Flores",
+   "Can Li"
+  ],
+  "title": "FaultExplainer: Leveraging large language models for interpretable fault detection and diagnosis",
+  "year": 2025,
+  "venue": "Computers & Chemical Engineering",
+  "volume": "199",
+  "issue": null,
+  "pages": "109152-109152",
+  "doi": "10.1016/j.compchemeng.2025.109152"
+ },
+ {
+  "record_id": "Rd1a54a9e03",
+  "arm": "core",
+  "authors": [
+   "Anthony Wu"
+  ],
+  "title": "Process modelling with limited data : application studies in waste treatment and pharmaceutical processes.",
+  "year": 2020,
+  "venue": "University of Surrey Open Research repository",
+  "volume": null,
+  "issue": null,
+  "pages": "",
+  "doi": "10.15126/thesis.00851912"
+ },
+ {
+  "record_id": "Rd2a867e99d",
+  "arm": "core",
+  "authors": [
+   "Rohit Murali",
+   "Benaissa Dekhici",
+   "Tao Chen",
+   "Dongda Zhang",
+   "Michael Short"
+  ],
+  "title": "Mechanistic and Data-Driven Models for Predicting Biogas Production in Anaerobic Digestion Processes",
+  "year": 2025,
+  "venue": "Systems and Control Transactions",
+  "volume": "4",
+  "issue": null,
+  "pages": "388-393",
+  "doi": "10.69997/sct.176459"
+ },
+ {
+  "record_id": "Rd52959549b",
+  "arm": "core",
+  "authors": [
+   "Ibrahim Shaba Mohammed",
+   "Risu Na",
+   "Naoto Shimizu"
+  ],
+  "title": "Modeling Anaerobic Co-Digestion of Corn Stover Hydrochar and Food Waste for Sustainable Biogas Production",
+  "year": 2022,
+  "venue": "Fermentation",
+  "volume": "8",
+  "issue": "3",
+  "pages": "110",
+  "doi": "10.3390/fermentation8030110"
+ },
+ {
+  "record_id": "Rd5461ec3a2",
+  "arm": "core",
+  "authors": [
+   "Elena I. Chorukova",
+   "Lyudmila Kabaivanova",
+   "Venelin Hubenov",
+   "Ivan S. Simeonov",
+   "Olympia Nikolaeva Roeva"
+  ],
+  "title": "Mathematical Model of a Thermophilic Anaerobic Digestion for Methane Production of Wheat Straw",
+  "year": 2022,
+  "venue": "Processes",
+  "volume": "10",
+  "issue": "4",
+  "pages": "742",
+  "doi": "10.3390/pr10040742"
+ },
+ {
+  "record_id": "Rdb24454638",
+  "arm": "core",
+  "authors": [
+   "Arianna Catenacci",
+   "Davide Carecci",
+   "Alberto Leva",
+   "Arianna Guerreschi",
+   "Gianni Ferretti",
+   "Elena Ficara"
+  ],
+  "title": "Towards maximization of parameters identifiability: Development of the CalOpt tool and its application to the anaerobic digestion model",
+  "year": 2024,
+  "venue": "Chemical Engineering Journal",
+  "volume": "499",
+  "issue": null,
+  "pages": "155743-155743",
+  "doi": "10.1016/j.cej.2024.155743"
+ },
+ {
+  "record_id": "Rdff94ada2e",
+  "arm": "arm",
+  "authors": [
+   "Mariane Yvonne Schneider",
+   "Viviane Furrer",
+   "Eleonora Sprenger",
+   "Juan Pablo Carbajal",
+   "Kris Villez",
+   "Max Maurer"
+  ],
+  "title": "Benchmarking Soft Sensors for Remote Monitoring of On-Site Wastewater Treatment Plants",
+  "year": 2020,
+  "venue": "Environmental Science & Technology",
+  "volume": "54",
+  "issue": "17",
+  "pages": "10840-10849",
+  "doi": "10.1021/acs.est.9b07760"
+ },
+ {
+  "record_id": "Re6cfd6a838",
+  "arm": "arm",
+  "authors": [
+   "Shuo Tong",
+   "Han Liu",
+   "Runyuan Guo",
+   "Xueqiong Tian",
+   "Wenqing Wang",
+   "Jing Xin",
+   "Ding Liu",
+   "Youmin M. Zhang"
+  ],
+  "title": "A text-based knowledge-embedded soft sensing modeling approach for industrial process tasks based on large language model",
+  "year": 2026,
+  "venue": "Control Engineering Practice",
+  "volume": "177",
+  "issue": null,
+  "pages": "107208-107208",
+  "doi": "10.1016/j.conengprac.2026.107208"
+ },
+ {
+  "record_id": "Re8c9760a6f",
+  "arm": "core",
+  "authors": [
+   "Ivan Francisco Yupanqui Tello",
+   "Daniel Coutinho",
+   "Alain Vande Wouwer"
+  ],
+  "title": "Extended Kalman Filter Design for Semilinear Distributed Parameter Systems with Application to Anaerobic Digestion",
+  "year": 2021,
+  "venue": "SYSTEM THEORY CONTROL AND COMPUTING JOURNAL",
+  "volume": "1",
+  "issue": "1",
+  "pages": "95-103",
+  "doi": "10.52846/stccj.2021.1.1.18"
+ },
+ {
+  "record_id": "Recae056925",
+  "arm": "core",
+  "authors": [
+   "Alessandro Della Bona",
+   "Gianni Ferretti",
+   "Elena Ficara",
+   "Francesca Malpei"
+  ],
+  "title": "LFT modelling and identification of anaerobic digestion",
+  "year": 2014,
+  "venue": "Control Engineering Practice",
+  "volume": "36",
+  "issue": null,
+  "pages": "1-11",
+  "doi": "10.1016/j.conengprac.2014.11.008"
+ },
+ {
+  "record_id": "Reed20e25b9",
+  "arm": "core",
+  "authors": [
+   "Yuhong Wang",
+   "Pengfei Yan"
+  ],
+  "title": "RegGAN: A Virtual Sample Generative Network for Developing Soft Sensors with Small Data",
+  "year": 2024,
+  "venue": "ACS Omega",
+  "volume": "9",
+  "issue": "5",
+  "pages": "5954-5965",
+  "doi": "10.1021/acsomega.3c09762"
+ },
+ {
+  "record_id": "Rf04b386993",
+  "arm": "core",
+  "authors": [
+   "Philippe Nimmegeers",
+   "Joost Lauwers",
+   "Dries Telen",
+   "Filip Logist",
+   "Jan Frans M. van Impe"
+  ],
+  "title": "Identifiability of large-scale non-linear dynamic network models applied to the ADM1-case study",
+  "year": 2017,
+  "venue": "Mathematical Biosciences",
+  "volume": "288",
+  "issue": null,
+  "pages": "21-34",
+  "doi": "10.1016/j.mbs.2017.02.008"
+ },
+ {
+  "record_id": "Rf528a309b8",
+  "arm": "core",
+  "authors": [],
+  "title": "Estimation and control of winery wastewater treatment by anaerobic digestion",
+  "year": "2017",
+  "venue": "ORBi UMONS",
+  "volume": null,
+  "issue": null,
+  "pages": "",
+  "doi": ""
+ },
+ {
+  "record_id": "Rfa4b9cf7ef",
+  "arm": "core",
+  "authors": [
+   "Bethlehem Abera",
+   "Mengesha Mamo",
+   "Getachew Bekele",
+   "Torsten Wik"
+  ],
+  "title": "Joint state and parameter estimation for Anaerobic Digestion using PSO - tuned EKF based on the modified AMOCO model",
+  "year": 2026,
+  "venue": "Biomass and Bioenergy",
+  "volume": "213",
+  "issue": null,
+  "pages": "109365-109365",
+  "doi": "10.1016/j.biombioe.2026.109365"
+ },
+ {
+  "record_id": "Rfebf4b89a6",
+  "arm": "core",
+  "authors": [],
+  "title": "Mathematical modeling of primary sludge anaerobic hydrolysis",
+  "year": 2019,
+  "venue": "Global NEST Journal",
+  "volume": null,
+  "issue": null,
+  "pages": "",
+  "doi": "10.30955/gnj.002343"
+ },
+ {
+  "record_id": "W2143326070",
+  "arm": "core",
+  "authors": [
+   "Francisco\u2010Ronay L\u00f3pez\u2010Estrada",
+   "Jean\u2010Christophe Ponsart",
+   "C.M. Astorga\u2010Zaragoza",
+   "Jorge Luis Camas\u2010Anzueto",
+   "Didier Theilliol"
+  ],
+  "title": "Robust sensor fault estimation for descriptor-LPV systems with unmeasurable gain scheduling functions: Application to an anaerobic bioreactor",
+  "year": 2015,
+  "venue": "International Journal of Applied Mathematics and Computer Science",
+  "volume": "25",
+  "issue": "2",
+  "pages": "233-244",
+  "doi": "10.1515/amcs-2015-0018"
+ },
+ {
+  "record_id": "W2174866754",
+  "arm": "core",
+  "authors": [
+   "Morris Elya Demitry",
+   "Jianming Zhong",
+   "Conly L. Hansen",
+   "Michael J. McFarland"
+  ],
+  "title": "Modifying the ADM1 Model to Predict the Operation of an Anaerobic Digester Co-digesting Municipal Sludge with Bakery Waste",
+  "year": 2015,
+  "venue": "Environment and Pollution",
+  "volume": "4",
+  "issue": "4",
+  "pages": "",
+  "doi": "10.5539/ep.v4n4p38"
+ },
+ {
+  "record_id": "W2289980895",
+  "arm": "core",
+  "authors": [
+   "Wenche Hennie Bergland",
+   "Carlos Dinamarca",
+   "Rune Bakke"
+  ],
+  "title": "Temperature Effects in Anaerobic Digestion Modeling",
+  "year": 2015,
+  "venue": "Link\u00f6ping electronic conference proceedings",
+  "volume": "119",
+  "issue": null,
+  "pages": "261-269",
+  "doi": "10.3384/ecp15119261"
+ },
+ {
+  "record_id": "W2542166871",
+  "arm": "core",
+  "authors": [
+   "Nattawut Yingthavorn",
+   "Nirattisai Rakmak",
+   "Prawit Kongjan",
+   "Chairat Siripatana"
+  ],
+  "title": "MATHEMATICAL MODELING OF EXISTING TWO STAGE ANAEROBIC DIGESTION PROCESS FOR PALM OIL MILL WASTEWATER",
+  "year": 2016,
+  "venue": "Jurnal Teknologi",
+  "volume": "78",
+  "issue": "10-4",
+  "pages": "",
+  "doi": "10.11113/jt.v78.9886"
+ },
+ {
+  "record_id": "W2563881815",
+  "arm": "core",
+  "authors": [
+   "Wenche Hennie Bergland",
+   "Rune Bakke"
+  ],
+  "title": "Modelling Anaerobic Digestion during Temperature and Load Variations",
+  "year": 2016,
+  "venue": "International Journal of Energy Production and Management",
+  "volume": "1",
+  "issue": "4",
+  "pages": "393-402",
+  "doi": "10.2495/eq-v1-n4-393-402"
+ },
+ {
+  "record_id": "W2783451976",
+  "arm": "core",
+  "authors": [
+   "Marcelo Leite Conde Elaiuy",
+   "Aiduan Li Borrion",
+   "Davide Poggio",
+   "Julia A. Stegemann",
+   "Edson Aparecido Abdul Nour"
+  ],
+  "title": "ADM1 modelling of large-scale covered in-ground anaerobic reactor treating sugarcane vinasse",
+  "year": 2018,
+  "venue": "Water Science & Technology",
+  "volume": "77",
+  "issue": "5",
+  "pages": "1397-1409",
+  "doi": "10.2166/wst.2018.013"
+ },
+ {
+  "record_id": "W2944139338",
+  "arm": "core",
+  "authors": [
+   "Magela Odriozola",
+   "Edo Abraham",
+   "Maria Lousada-Ferreira",
+   "Henri Spanjers",
+   "Jules B. van Lier"
+  ],
+  "title": "Identification of the Methanogenesis Inhibition Mechanism Using Comparative Analysis of Mathematical Models",
+  "year": 2019,
+  "venue": "Frontiers in Bioengineering and Biotechnology",
+  "volume": "7",
+  "issue": null,
+  "pages": "93-93",
+  "doi": "10.3389/fbioe.2019.00093"
+ },
+ {
+  "record_id": "W3003726546",
+  "arm": "core",
+  "authors": [
+   "L. Laxmana Naik"
+  ],
+  "title": "An investigation of the potential and the limitations of small-scale biogas in urban Africa",
+  "year": 2019,
+  "venue": "Open University of Cape Town (University of Cape Town)",
+  "volume": null,
+  "issue": null,
+  "pages": "",
+  "doi": ""
+ },
+ {
+  "record_id": "W3015895844",
+  "arm": "core",
+  "authors": [
+   "Claudio B. Arroyo",
+   "Antonio Lara-Musule",
+   "Ervin Jes\u00fas \u00c1lvarez S\u00e1nchez",
+   "Gloria Maribel Trejo-Aguilar",
+   "Juan\u2010Rodrigo Bastidas\u2010Oyanedel",
+   "Eliseo Hern\u00e1ndez\u2010Mart\u00ednez"
+  ],
+  "title": "An Unstructured Model for Anaerobic Treatment of Raw Cheese Whey for Volatile Fatty Acids Production",
+  "year": 2020,
+  "venue": "Energies",
+  "volume": "13",
+  "issue": "7",
+  "pages": "1850",
+  "doi": "10.3390/en13071850"
+ },
+ {
+  "record_id": "W3160680005",
+  "arm": "core",
+  "authors": [
+   "Giovanna Lovato",
+   "Adam Kovalovszki",
+   "Merlin Alvarado-Morales",
+   "Arnaud J\u00e9glot",
+   "Jos\u00e9 Alberto Domingues Rodrigues",
+   "\u0130rini Angelidaki"
+  ],
+  "title": "Modelling bioaugmentation: Engineering intervention in anaerobic digestion",
+  "year": 2021,
+  "venue": "Renewable Energy",
+  "volume": "175",
+  "issue": null,
+  "pages": "1080-1087",
+  "doi": "10.1016/j.renene.2021.04.096"
+ },
+ {
+  "record_id": "W3193571895",
+  "arm": "core",
+  "authors": [
+   "Sotirios D. Kalamaras",
+   "Georgios Vitoulis",
+   "Maria Lida Christou",
+   "Themistoklis Sfetsas",
+   "Spiridon Tziakas",
+   "Vassilios P. Fragos",
+   "Petros E. Samaras",
+   "Thomas \u0391. Kotsopoulos"
+  ],
+  "title": "The Effect of Ammonia Toxicity on Methane Production of a Full-Scale Biogas Plant\u2014An Estimation Method",
+  "year": 2021,
+  "venue": "Energies",
+  "volume": "14",
+  "issue": "16",
+  "pages": "5031",
+  "doi": "10.3390/en14165031"
+ },
+ {
+  "record_id": "W4200154522",
+  "arm": "core",
+  "authors": [
+   "Naoto Shimizu",
+   "Kazuto Yoshida"
+  ],
+  "title": "Development of an Efficient Anaerobic Co-digestion Process for Biogas from Food Waste and Paper",
+  "year": 2021,
+  "venue": "Environment Control in Biology",
+  "volume": "59",
+  "issue": "4",
+  "pages": "165-171",
+  "doi": "10.2525/ecb.59.165"
+ },
+ {
+  "record_id": "W4366090558",
+  "arm": "core",
+  "authors": [
+   "Abraham Efra\u00edm Rodriguez-Mata",
+   "Emanuel G\u00f3mez-Vidal",
+   "Carlos Alexander Lucho-Constantino",
+   "Jes\u00fas A. Medrano-Hermosillo",
+   "Rogelio Enrique Baray-Arana",
+   "Pablo Antonio L\u00f3pez P\u00e9rez"
+  ],
+  "title": "State Estimation in a Biodigester via Nonlinear Logistic Observer: Theoretical and Simulation Approach",
+  "year": 2023,
+  "venue": "Processes",
+  "volume": "11",
+  "issue": "4",
+  "pages": "1234",
+  "doi": "10.3390/pr11041234"
+ },
+ {
+  "record_id": "W4385668527",
+  "arm": "core",
+  "authors": [
+   "Alonso Albalate-Ram\u00edrez",
+   "M\u00f3nica Mar\u00eda Alcal\u00e1-Rodr\u00edguez",
+   "Luis Ramiro Miramontes-Mart\u00ednez",
+   "Alejandro Estrada\u2010Baltazar",
+   "Uriel Galv\u00e1n\u2010Arzola",
+   "Brenda Nelly L\u00f3pez-Hern\u00e1ndez",
+   "Jos\u00e9 Rub\u00e9n Morones\u2010Ram\u00edrez",
+   "J.R. Morones-Ram\u00edrez"
+  ],
+  "title": "The importance of substrate formulation on the hydrolysis process in anaerobic digestion: a numerical and experimental study",
+  "year": 2023,
+  "venue": "Revista Mexicana de Ingenier\u00eda Qu\u00edmica",
+  "volume": "22",
+  "issue": "2",
+  "pages": "1-24",
+  "doi": "10.24275/rmiq/bio239"
+ },
+ {
+  "record_id": "W4399444727",
+  "arm": "core",
+  "authors": [
+   "Michel SOUOP TAGNE",
+   "George Elambo Nkeng",
+   "Paul Nestor Djomou Djonga",
+   "Yvette Jiokap Nono"
+  ],
+  "title": "Co-digestion of Waste Coffee and Cocoa Hulls: Modeling of Biogas Production by the Particle Swarm Method",
+  "year": 2023,
+  "venue": "Journal of Energy and Power Engineering",
+  "volume": "17",
+  "issue": "4",
+  "pages": "",
+  "doi": "10.17265/1934-8975/2023.04.002"
+ },
+ {
+  "record_id": "W4402647300",
+  "arm": "core",
+  "authors": [
+   "Jos\u00e9 Vian",
+   "Alejandra Velasco-P\u00e9rez",
+   "Roc\u00edo Solar Gonz\u00e1lez",
+   "Tania Garc\u00eda-Herrera",
+   "H\u00e9ctor Puebla",
+   "Guadalupe Vivar-Vera"
+  ],
+  "title": "Particle Size Effect on Anaerobic Digestion of Fruit and Vegetable Waste",
+  "year": 2024,
+  "venue": "Fermentation",
+  "volume": "10",
+  "issue": "9",
+  "pages": "485",
+  "doi": "10.3390/fermentation10090485"
+ },
+ {
+  "record_id": "W4411815381",
+  "arm": "core",
+  "authors": [
+   "Davide Carecci",
+   "Giulia Quarta",
+   "Arianna Catenacci",
+   "Gianni Ferretti",
+   "Elena Ficara"
+  ],
+  "title": "Modelling of agro-zootechnical anaerobic co-digestion for full-scale applications",
+  "year": 2025,
+  "venue": "Systems and Control Transactions",
+  "volume": "4",
+  "issue": null,
+  "pages": "2310-2315",
+  "doi": "10.69997/sct.193145"
+ },
+ {
+  "record_id": "W7128474653",
+  "arm": "core",
+  "authors": [
+   "Durmus Cesur",
+   "Maurice L. Albertson",
+   "Linda L. Henk",
+   "Amy J. Pruden",
+   "Pierre Y. Juli\u00ebn",
+   "Mohammed M. Siddiqui"
+  ],
+  "title": "Extension of Anaerobic Digestion Model No. 1 and its implementation",
+  "year": 2004,
+  "venue": "Digital Collections of Colorado (Colorado State University)",
+  "volume": null,
+  "issue": null,
+  "pages": "",
+  "doi": "10.25675/3.026068"
+ }
+]
