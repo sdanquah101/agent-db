@@ -5190,11 +5190,12 @@ whatever the lead decides from the four-seed tables; the coordinator reviews and
 - **Next:** unchanged from the entries above.
 
 
-### Session 2026-12-10 (later) — the coordinator: progress report
+### Session 2026-12-10 (later) — the coordinator: progress report on the review
 
-- **What:** `docs/progress_report/progress_report.{md,docx,pdf}`, a 10-page progress
-  report for the period 2 September to 10 December 2026, drafted at the lead's request:
-  the systematic review and its methodology, the test bench, the results of P0, P1, P2
-  and the fast detectors, difficulties, outputs and the plan for the next period.
+- **What:** `docs/progress_report/progress_report.{md,docx,pdf}`, a 12-page progress
+  report on the systematic review only, at the lead's request: purpose, questions,
+  methodology, flow of records, checks on the screening, findings so far, departures from
+  the protocol, limitations, outputs, and the work remaining. It does not describe the
+  bench or the experiments.
 - **To be filled in by the lead:** the name and the addressee in the header.
 - **Next:** unchanged from the entries above.

@@ -1,382 +1,480 @@
 ---
-title: "Progress report: diagnosing the cause of mismatch between digester models and plant data"
-subtitle: "Reporting period: 2 September to 10 December 2026"
+title: "Progress report: systematic review of fault diagnosis and model calibration for anaerobic digestion"
+subtitle: "Status at 10 December 2026"
 ---
 
 | | |
 |---|---|
-| **Project** | AD-AgentBench: an open benchmark for diagnosing why a model of an anaerobic digester disagrees with its plant |
+| **Title of the review** | Fault diagnosis and model calibration for anaerobic digestion: a systematic review, with a scoping review of transferable methods |
 | **Prepared by** | [name] |
 | **Prepared for** | [supervisor or committee] |
 | **Date** | 10 December 2026 |
 
 # 1. Summary
 
-**The research problem.** A mathematical model of an anaerobic digester often stops
-matching the plant's measurements. The cause can lie in one of five places: a faulty
-sensor, a wrong feed record, an unexpected condition of the microbes in the tank, a
-changed rate constant of the biology, or a process the model leaves out. The usual
-response is to refit the rate constants, which is right for only one of the five. This
-project asks whether software, including AI agents, can work out the true cause first.
+**What the review is about.** A mathematical model of an anaerobic digester often stops
+matching the plant it describes. The cause can be a faulty sensor, a wrong feed record,
+a change in the condition of the microbes, a change in a rate constant of the biology,
+or a process the model leaves out. Only one of these is corrected by refitting the
+model. The review asks how faults in digesters have been diagnosed, how digester models
+have been calibrated, how well each was tested, and whether any study connects the two.
 
-**What was done in this period.** There were three strands of work.
+**Where it stands.** A first version of the review is complete. It is based on the
+papers that could be read without a subscription. A manuscript has been drafted from it.
+The review is not yet ready to submit, mainly because most of the eligible papers are
+behind paywalls and have not been read.
 
-1. **A test bench was built.** It simulates digester plants in which the true cause of
-   a mismatch is known and hidden, so that any diagnosis method can be marked right or
-   wrong.
-2. **Diagnosis methods were tested on it.** Three were tested: a fixed script, a single
-   AI agent and a team of AI agents. A set of fast purpose-built detectors was added
-   later and tried on real plant data.
-3. **A systematic review of the literature was carried out**, to establish what has
-   already been published. A first version is complete and a manuscript is drafted.
+**Main numbers.**
 
-**The main results.**
+- 13,224 records were found in four databases, and 7,242 remained after duplicates were
+  removed.
+- 2,209 were judged worth reading in full. Of these, 465 full texts have been read so
+  far.
+- 163 studies are included and fully extracted.
 
-- **The bench works and is realistic.** All 22 independent comparisons with a real
-  municipal plant fall inside limits that were set in advance.
-- **None of the three methods diagnoses reliably.** The script gets 17 of 78 test cases
-  exactly right and never identifies a feed fault. The AI agent reports a fault on every
-  healthy plant.
-- **The reason is the same for all three.** A fitted model never matches even a healthy
-  plant closely, and the methods cannot tell this normal mismatch from a fault.
-- **Purpose-built detectors are accurate but mostly silent.** They are right 98.5 % of
-  the time when they name a fault on simulated plants, but they name only 16 to 29 % of
-  the faults. Their settings did not carry over to a real plant.
-- **The literature has the same gap.** Among 163 studies reviewed, none tests a
-  procedure that decides the cause of a mismatch before refitting the model.
+**Main finding so far.** Fault diagnosis has been demonstrated mostly on small
+laboratory reactors that were deliberately overloaded, and rarely on real faults at
+full-scale plants. Calibration studies seldom check whether their parameters can be
+determined from the data. No study tests a procedure that decides the cause of a
+mismatch before the model is refitted.
 
-**Status at a glance.**
+**Status of each stage.**
 
-| Work package | Status |
+| Stage | Status |
 |---|---|
-| Design document (proposal, version 0.3) | Complete |
-| Real plant data: search, download, checking | Complete for this phase |
-| Simulator: model, three plants, feed generator, sensor model | Complete and frozen |
-| Fault scenarios (20) and test cases (117) | Complete and frozen |
-| Tools, budgets, sandbox, scoring program | Complete and frozen |
-| Method 1: fixed script (P0) | Complete; run on 78 cases, repeated four times |
-| Method 2: single AI agent (P1) | Developed and frozen; full testing not yet run |
-| Method 3: team of AI agents (P2) | Three designs tried; none works yet; paused |
-| Fast detectors (P3) | Built and tested on simulated plants |
-| Test on real plant data (transfer study) | Five of ten steps done |
-| Systematic review | Version 1 complete; manuscript drafted; not yet ready to submit |
+| Protocol | Complete (version 1.0, 7 December 2026), with nine dated amendments |
+| Database search | Complete for four databases; Web of Science still to do |
+| Removal of duplicates | Complete |
+| Screening on title and abstract | Complete |
+| Retrieval of full texts | Partly complete: 465 read, 2,022 still to obtain |
+| Screening on full text | Complete for the texts obtained |
+| Citation searching | Run once; most of its records still to read |
+| Data extraction and quality appraisal | Complete for 163 studies; 49 more waiting |
+| Synthesis | Complete for version 1 |
+| Checking by a person | Not started; the sheets are prepared |
+| Registration of the protocol | Started after the search; identifier still to add |
+| Manuscript | Drafted (about 7,000 words); not ready to submit |
 
-# 2. Aim and research questions
+# 2. Background and purpose
 
-The aim is an open, reproducible benchmark on which methods for diagnosing model–plant
-mismatch can be compared fairly, and a first comparison of a scripted method with
-AI-agent methods on it.
+Two bodies of literature bear on keeping a digester model useful in operation. One is
+about monitoring digesters and diagnosing faults: warning indicators, statistical
+monitoring, estimators of unmeasured quantities, and learned classifiers. The other is
+about calibrating models against plant data. They are usually reviewed separately.
 
-The five research questions, from the design document:
+They meet at one practical question. When a model no longer matches its plant, is the
+plant different from what the model assumes, or are the data wrong? The answer decides
+what should be done, and refitting the model is the right action in only one case.
 
-1. What can be diagnosed from the data at each level of plant instrumentation?
-2. Does an AI agent that chooses its own steps diagnose better than a fixed script?
-3. Does a team of agents do better than a single agent, given the same tools and budget?
-4. Does choosing laboratory tests by their expected usefulness beat a fixed schedule?
-5. What does each approach cost?
+The review was undertaken to establish what is already known before further research is
+designed. It has three purposes:
 
-# 3. The systematic review
+- to describe what methods exist and what data they need;
+- to judge how well those methods were tested;
+- to find out whether the question above has been answered by a tested method.
 
-## 3.1 Purpose
+# 3. Review questions
 
-On 7 December it was decided that a systematic review should come before any further
-building, to establish what has been done on two questions that are usually reviewed
-separately: how faults in digesters are diagnosed, and how digester models are
-calibrated. The review also asks whether any study links the two. A smaller scoping
-review covers related methods from wastewater treatment and the process industries.
+The protocol sets five questions.
 
-## 3.2 Methodology
+- **Q1.** What methods have been used to detect and diagnose faults and abnormal
+  conditions in anaerobic digesters?
+- **Q2.** What data do these methods need, and how were they tested?
+- **Q3.** How are dynamic models of anaerobic digestion calibrated and recalibrated
+  against plant data?
+- **Q4.** Which studies connect the two, by deciding what kind of problem a mismatch is
+  before the model is refitted?
+- **Q5.** In wastewater treatment and the process industries, what approaches exist that
+  are trained on simulated data and tested on real data, are built on a pretrained
+  general model, or are tested on a second plant?
 
-**Protocol.** A written protocol (version 1.0, 7 December 2026) fixed the questions,
-the eligibility rules, the search and the method of appraisal before the search was run.
-It follows the PRISMA 2020 reporting standard. Nine later amendments are recorded with
-dates and reasons.
+Q1 to Q4 form the main systematic review. Q5 is a smaller **scoping review**, which
+maps a neighbouring field without appraising each study in the same depth.
 
-**Eligibility.** A study was included if it concerned anaerobic digestion, at any scale
-and with real or simulated data, and either diagnosed faults or calibrated a dynamic
-model against time-series data. Studies that only forecast gas production, reviews, and
-papers without data were excluded. Ten exclusion rules were defined, and the first that
-applied was recorded for each excluded paper.
+# 4. Methodology
 
-**Search.** Four databases were searched on 8 December 2026: OpenAlex, Scopus, PubMed and
-arXiv. Every search string and its count is logged. The reference lists of the included
-studies, and the papers that cite them, were then searched once.
+## 4.1 Protocol and reporting standards
 
-**Screening.** Each record was screened twice, independently, by an AI system working
-under the protocol. The second pass saw the criteria in a different order and was told
-to argue for inclusion when in doubt. Disagreements were settled by a third pass on the
-full text. A calibration round on 150 records came first. As a check, a random 5 % of
-the excluded records was re-read on full text.
+A protocol was written before the search (version 1.0, 7 December 2026). It fixes the
+questions, the eligibility rules, the databases, the search strings, the screening
+procedure, the extraction form, the appraisal checklist and the plan for synthesis.
 
-**Data extraction.** One form was completed for each included study. It records the
-process, the data, the method, how it was tested, and which of the five causes it
-considered. A first pass filled the form from the full text. A second pass checked every
-field against the full text and recorded each correction.
+The review is reported to the PRISMA 2020 standard for systematic reviews, PRISMA-S for
+the search, and PRISMA-ScR for the scoping review.
 
-**Quality appraisal.** Each study was assessed on a checklist written for this review
-and adapted from two established tools (PROBAST and QUADAS-2). It has seven items for
-diagnosis studies and seven for calibration studies.
+The protocol was made public in the project's repository before the formal search was
+run. Its registration on the Open Science Framework was started but not completed before
+the search. The review is therefore not described as prospectively registered.
 
-**Synthesis.** The findings are summarised in tables and evidence maps. No
-meta-analysis was done, because the studies use different plants, faults and measures.
+Every later change to the protocol is recorded as a numbered amendment with its date and
+reason. There are nine (Section 7).
 
-## 3.3 Progress in numbers
+## 4.2 Eligibility
+
+**Included in the main review.** A study had to meet all four conditions:
+
+1. it concerns anaerobic digestion, at any scale, with real or simulated data;
+2. it either detects or diagnoses faults, abnormal conditions or sensor errors, or it
+   calibrates a dynamic model against time-series data;
+3. it is primary research that reports a result;
+4. it is in English and its full text can be obtained.
+
+**Excluded.** Ten exclusion rules were defined, and the first that applied was recorded
+for each excluded paper. The main ones are:
+
+- another process, or another task;
+- forecasting of gas production alone, with no diagnosis or calibration;
+- curve fitting to batch tests;
+- development of an instrument, with no use for diagnosis or calibration;
+- papers with no data;
+- reviews;
+- duplicates.
+
+Studies that only forecast gas production were excluded but counted, because they are
+numerous and are often presented as monitoring.
+
+**No date limit** was applied. A pilot found about 220 relevant records from before
+2002, including work that later methods build on.
+
+**Simulation-only studies were included and flagged**, since how much of the evidence
+rests on simulation is itself a result of the review.
+
+**Scoping review.** Studies from wastewater treatment, bioprocesses and the process
+industries were included if they addressed the same tasks with one of the three
+approaches named in Q5.
+
+## 4.3 Information sources and search
+
+Four sources were searched on 8 December 2026:
+
+| Source | Records |
+|---|---|
+| OpenAlex | 6,431 |
+| Scopus | 5,523 |
+| PubMed | 1,211 |
+| arXiv | 59 |
+| **Total** | **13,224** |
+
+The search combined terms for the process with terms for diagnosis, calibration or
+learned models. Only titles, abstracts and authors' keywords were searched. Every search
+string and its count is logged.
+
+Before the formal search, the search string was piloted against 21 papers already known
+to be relevant. The final string finds 20 of them.
+
+**Citation searching.** The reference lists of the included studies, and the papers that
+cite them, were searched once through OpenAlex. This was done for the 131 included
+studies that have a DOI.
+
+**Not yet done.** A search of Web of Science was planned and has not been run.
+
+## 4.4 Handling of records
+
+- Records were merged by DOI, and then by title and year. This removed 5,982
+  duplicates.
+- 85 records that their source classed as data sets, corrections and similar were set
+  aside as not research reports.
+- Where a record had no abstract, one was looked up by DOI from other open sources.
+  1,890 records still had none and were screened on the title alone. On a title alone, a
+  record was excluded only if the title itself met an exclusion rule.
+
+## 4.5 Selection of studies
+
+Screening was carried out by an AI system (a large language model) working under the
+protocol, not by two human reviewers. The procedure has six safeguards for that reason.
+
+- **Two independent passes.** Every record was screened twice. The second pass was given
+  the criteria in a different order and was told to argue for inclusion when in doubt.
+- **A calibration round first.** The two passes were first run on 150 records and their
+  disagreements examined. Three clarifications to the wording of the criteria followed.
+  The criteria themselves did not change.
+- **Disagreements go forward.** At the title and abstract stage, a record on which the
+  passes disagreed went forward to full text.
+- **Adjudication at full text.** Disagreements at full text were settled by a third
+  pass.
+- **An audit of exclusions.** A random 5 % of the records excluded on title and abstract
+  was re-read on full text, mixed in unmarked among the others, to check whether eligible
+  studies were being lost.
+- **Every decision is recorded with its reason.**
+
+## 4.6 Obtaining full texts
+
+Open-access copies were located through OpenAlex, Semantic Scholar, Europe PMC and
+arXiv. This yielded 384 full texts. A further 81 were read through the Consensus
+service, which supplies open copies it holds. Texts read that way were not stored.
+
+No abstract or full text is kept in the repository, under the publishers' terms. Only
+the decisions and the extracted data are kept.
+
+## 4.7 Data extraction
+
+One form was completed for each included study. It records:
+
+- the study's identity, the process and the scale;
+- the data: which variables, how often measured, for how long, and whether the data and
+  code are open;
+- for diagnosis: the task, which of the five causes were considered, how the true cause
+  was known, the method, the test design, the measures of performance, behaviour on
+  fault-free data, and whether the method can decline to answer;
+- for calibration: the model, the parameters fitted, the method, whether identifiability
+  was examined, how the feed and the starting condition were treated, uncertainty,
+  validation and recalibration;
+- any link the study makes between diagnosis and calibration;
+- the limitations the authors state.
+
+A first pass filled the form from the full text. A second, independent pass checked
+every field against the full text, corrected it and recorded each correction. The second
+pass made 199 corrections in 98 studies.
+
+## 4.8 Quality appraisal
+
+No validated tool exists for judging engineering studies of this kind. A checklist was
+therefore written for the review and fixed in the protocol. Its items are adapted from
+two established tools, PROBAST and QUADAS-2. It has seven items for diagnosis studies
+and seven for calibration studies. Each is answered yes, partly, no or unclear, with the
+supporting passage from the paper.
+
+Examples of the items:
+
+- for diagnosis: whether the test data were separate from the data used to build the
+  method, whether behaviour on fault-free data was reported, and whether the method was
+  compared with a simpler one;
+- for calibration: whether identifiability was examined, whether the model was tested on
+  data not used for fitting, and whether uncertainty was reported.
+
+No study was excluded on the basis of its appraisal.
+
+## 4.9 Synthesis
+
+The findings are brought together in a narrative with structured tables:
+
+- an **evidence map** of which causes have been studied, at which level of testing;
+- a map of calibration practice by type of model;
+- counts over time, and counts of open data and code.
+
+No meta-analysis was carried out, because the studies use different plants, faults and
+measures of performance. The tables are produced by a script from the checked
+extraction file, so they can be regenerated.
+
+# 5. Progress to date
+
+## 5.1 Timeline
+
+| Date (2026) | Work done |
+|---|---|
+| 7 December | Decision to carry out the review; protocol written and made public |
+| 8 December | Formal search; merging of records; calibration round; screening on title and abstract; retrieval of open full texts |
+| 9 December | Full-text screening; reading through Consensus; data extraction and appraisal; citation searching; synthesis; version 1 of the report |
+| 10 December | Version 1 filed in the repository; manuscript drafted |
+
+## 5.2 Flow of records
 
 ![Figure 1. Flow of records through the review, version 1.](figures/fig_review_flow.png)
 
 | Step | Count |
 |---|---|
-| Records found in the four databases | 13,224 |
-| After removing duplicates | 7,242 |
+| Records identified | 13,224 |
+| Duplicates removed | 5,982 |
+| Set aside as not research reports | 85 |
 | Screened on title and abstract | 7,157 |
-| Sent forward to full-text reading | 2,209 |
-| Full texts obtained and read | 465 |
-| Full texts sought but not yet obtained | 2,022 |
-| Extra records from citation searching | 5,232 |
-| **Studies included and fully extracted** | **163** |
+| Excluded at title and abstract | 4,948 |
+| Going forward to full text | 2,209 |
+| Reports sought, including 249 audit records | 2,458 |
+| Full texts obtained openly | 384 |
+| Read through Consensus | 81 |
+| Sought but not yet retrieved or finished | 2,022 |
+| Excluded at full text | 196 |
+| Included and extracted, from the database search | 145 |
+| Included through Consensus, extraction still to do | 49 |
+| New records from citation searching | 5,232 |
+| of which going forward to full text | 731 |
+| of which read so far | 27 |
+| Included and extracted, from citation searching | 18 |
+| **Included and extracted in total** | **163** |
 
-Of the 163, 144 belong to the main review and 19 to the scoping review. Among the 144,
-53 diagnose faults, 98 calibrate models and 10 do both.
+Of the 163 studies, 144 belong to the main review and 19 to the scoping review.
 
-**Consistency of screening.** The two passes agreed on 96 to 98 % of records (kappa 0.91
-to 0.94). In the audit, none of 50 excluded records proved eligible when re-read.
+## 5.3 Checks on the screening
 
-## 3.4 Main findings of the review
+**Agreement between the two passes.**
 
-**On fault diagnosis (53 studies).**
+| Stage | Agreement | Kappa |
+|---|---|---|
+| Title and abstract | 95.6 to 97.8 % | 0.91 to 0.94 |
+| Full text, open copies (384 papers) | 96.4 % | 0.92 |
+| Full text, through Consensus (63 papers) | 90.5 % | 0.67 |
+| Citation searching, title and abstract | 97.0 % | 0.86 |
 
-- 27 rest on laboratory or pilot reactors that were deliberately overloaded, and 11 on
-  simulation alone.
-- Only 4 use faults recorded at a full-scale plant. None injects known faults into
-  full-scale data.
-- 4 consider sensor faults. None treats a wrong model structure as a fault to diagnose.
-- 45 need measurements beyond what a normal plant records.
-- Only 2 methods can decline to give an answer.
+Kappa is a measure of agreement that allows for agreement by chance. Values above 0.8
+are conventionally read as very good. Both passes are the same AI model, so these
+figures measure consistency and not correctness.
 
-**On model calibration (98 studies).**
+**Audit of exclusions.** Of 50 records that were excluded on their abstract and then
+re-read on full text, none proved eligible. The 95 % upper limit on the share of
+eligible studies being lost at that stage is 7.1 %. Only one of the records excluded on
+title alone had an open full text. It was correctly excluded, but one record is too few
+to conclude anything.
 
-- 15 examine whether the fitted parameters can be determined from the data at all.
-- 30 test the fitted model on data not used for fitting.
-- 14 report uncertainty in the parameters, and 2 treat uncertainty in the feed
-  composition.
+**What the database search missed.** 18 of the 163 included studies (11 %) were found
+only by citation searching. This is the protocol's measure of how much the database
+search missed. The true share is likely to be higher, because most of the records from
+citation searching have not yet been read.
 
-**On the link between the two.** No study tests a procedure that decides between the
-five causes before refitting. Where a cause is named, it is almost always suggested
-afterwards, in words.
+# 6. Findings so far
 
-**What this means for the project.** The gap the project addresses is real and is not
-filled in the published literature. The review also shows what a useful benchmark must
-offer: known causes, routine measurements only, periods with no fault, and a way for a
-method to abstain. The bench described in Section 4 has all four.
+These findings rest on the open-access evidence and may change when the remaining papers
+are read.
 
-## 3.5 What remains for the review
+## 6.1 The included studies
 
-Version 1 rests on the papers that could be read freely. It is not yet ready for
-submission to a journal. Four things are outstanding:
+Of the 144 studies in the main review:
 
-- **Unread papers.** 2,022 reports behind paywalls have not been read. The PDFs, or an
-  institutional access token, are needed.
-- **Human checking.** Screening and extraction were done by an AI system. Two passes of
-  one system are not two independent reviewers. Sheets for a person to check a sample of
-  the decisions are prepared and waiting.
-- **Web of Science.** The planned search of this database has not been run.
-- **Registration and authorship.** The protocol's registration number, the author list
-  and the declarations are to be added.
+- 53 diagnose faults, 98 calibrate models, and 10 do both;
+- 70 use laboratory reactors, 18 pilot plants, 14 full-scale plants, 22 a mixture, and
+  18 simulation only;
+- more than a third were published from 2023 onwards.
 
-# 4. The test bench
+![Figure 2. Studies in the main review by period of publication and
+type.](figures/fig_over_time.png)
 
-## 4.1 Methodology
+## 6.2 Fault diagnosis (Q1 and Q2)
 
-![Figure 2. How the parts of the bench fit together.](figures/fig_bench_overview.png)
+![Figure 3. Diagnosis studies by the cause considered and the level at which the method
+was tested. A study is counted once for each cause it
+considers.](figures/fig_evidence_map.png)
 
-**Real data as a reference.** Open data from real plants was searched for and
-downloaded with checksums. The main source is three years of daily records, and eleven
-months of one-minute sensor records, from the municipal plant at Muscatine, Iowa. No open
-daily record was found for a farm digester, so that plant type rests on published
-summary figures.
+- **Where methods were tested.** 27 of the 53 studies rest on laboratory or pilot
+  reactors with deliberately induced faults, and 11 on simulation alone. Only 4 use
+  faults recorded at full-scale plants. None injects known faults into full-scale data.
+- **Which causes were studied.** Almost every study concerns a feed event or the
+  condition of the tank, typically acidification after overloading. Sensor faults are
+  considered in 4 studies. No study treats a wrong model structure as something to be
+  diagnosed.
+- **Methods used.** Model-based estimators 13, rule-based and expert systems 9, neural
+  networks 7, principal component analysis and related monitoring 6, other machine
+  learning 6, and other indicators 12.
+- **Data needed.** 45 of the 53 need measurements beyond what a working plant routinely
+  records, most often frequent measurement of volatile fatty acids.
+- **Quality of testing.**
+  - Test data were clearly separate from the data used to build the method in 5
+    studies, and partly in 17.
+  - Behaviour on fault-free data was reported fully in 2, and partly in 23.
+  - 21 compared the method with a simpler one.
+  - 2 methods can decline to give an answer.
+- **Openness.** Data are open in 7 studies and code in 4.
 
-**A simulated plant with a known truth.** The simulator is built on ADM1, the standard
-model of anaerobic digestion, with four extensions. It has three plants: a farm digester
-and two municipal digesters that differ only in their feed. A feed generator produces
-irregular deliveries and an imperfect feed log. A sensor model adds noise, drift, stuck
-readings, gaps and reporting delays. Each plant is observed at three levels of
-instrumentation, from basic to research grade.
+## 6.3 Model calibration (Q3)
 
-**Injected faults.** Seventeen types of fault can be injected, each at one layer of the
-simulator: sensors, feed, starting condition, rate constants or model structure. The
-layer is the correct answer. Twenty scenarios were defined in nine levels of difficulty,
-from a healthy plant to two faults at once. Combined with the plants and instrument
-levels, they give 117 test cases.
+The 98 calibration studies use ADM1 (28), a reduced form of ADM1 (24), the AM2 model (9)
+or another model (37).
 
-**Keeping the answer hidden.** Each simulated run is written in two separate places:
-what an operator would see, and the hidden truth. Methods under test run in a sandbox
-that cannot reach the hidden part. Independent reviews found several subtle leaks, such
-as file names, the order in which files were created and the time each computation took.
-Each was closed.
+| Practice | Yes | Partly |
+|---|---|---|
+| Identifiability of the parameters examined | 15 | 23 |
+| Model tested on data not used for fitting | 30 | 18 |
+| Uncertainty of the parameters reported | 14 | 13 |
+| Uncertainty in feed composition treated | 2 | 32 |
+| Compared with the uncalibrated model | 19 | 15 |
 
-**Equal conditions.** Every method must use the same 19 numerical tools through one
-gateway. The gateway enforces the same limits on computing time, number of simulations
-and laboratory tests, and logs every call.
+33 studies recalibrate their model or describe when they would. Data are open in 8
+studies and code in 10.
 
-**Scoring.** A scoring program marks each run from the logs alone, on 127 measures. They
-cover whether the cause was named correctly, whether the method abstained when it should
-have, whether its claims are backed by logged evidence, how good its forecasts are, and
-what it cost. A key measure is how often a method wrongly changes a rate constant when
-the fault lay elsewhere.
+## 6.4 The link between diagnosis and calibration (Q4)
 
-## 4.2 Checking the bench
+63 of the 144 studies say something about where a mismatch between model and plant came
+from. Read one by one, almost all of these are explanations offered afterwards, in
+words.
 
-**Realism.** Twenty-four healthy simulated runs were compared with the Muscatine record.
-The limits were written down before the comparison. All 22 independent comparisons pass.
-The comparison exposed three errors in the first version of the simulator, which were
-corrected: the grease feed was assumed too concentrated, the buffering capacity was too
-low, and the plant's acid measurement was a titration and not a chemical analysis.
+A handful of studies act on such an explanation before refitting. Examples are a
+stepwise check after maintenance that found a heating fault, and a table of symptoms
+that points to one sensor.
 
-**Is a poor result the method's fault or the bench's?** Two studies addressed this.
+**No study tests a procedure that decides between the five causes before the model is
+recalibrated.**
 
-- When the script was given three and ten times the computing budget, or the true feed
-  record, none of its wrong answers changed. Its failures are not caused by those
-  handicaps.
-- An analysis using full knowledge of the simulator showed that on about a quarter of
-  the cases the record does not contain enough information for any method to name the
-  cause. On those cases the right response is to abstain.
+## 6.5 The scoping review (Q5)
 
-# 5. Results from the methods tested
+19 reports, describing 18 studies, were included. Ten use pretrained general models
+(large language models or general time-series models), three transfer from simulation to
+real data, and two transfer between plants. Most date from 2025 and 2026, and most are
+tested on one standard simulated chemical process. Results are mixed, and simple methods
+often do as well or better. None is applied to anaerobic digestion.
 
-## 5.1 The fixed script (P0)
+## 6.6 What the findings point to
 
-The script follows twelve fixed steps: check the sensors, check the mass balance, screen
-the parameters, fit, estimate uncertainty, examine what the fit could not explain, and
-apply ordered rules to name the cause.
+- The evidence that digester faults can be diagnosed from routine full-scale data is
+  thin.
+- Sensor faults and structural errors are almost unstudied.
+- The step that would tell a data problem from a real change in the plant, before
+  refitting, is missing from the literature.
 
-![Figure 3. Exact answers of the script by type of fault, on 78 test
-cases.](figures/fig_p0_by_level.png)
+# 7. Departures from the protocol
 
-- **17 of 78 cases exactly right (22 %).** On four repeats with different random draws
-  the score was 17, 12, 17 and 13.
-- **No feed fault and no state fault was identified**, on any repeat.
-- **On 44 of the 66 faulty cases it reported that nothing was wrong.**
-- **It wrongly changed a rate constant on 22 of 68 cases** where the fault was not in the
-  biology.
-- **Its uncertainty ranges are far too narrow.** Ranges claimed to hold the true value
-  90 % of the time held it 4 % of the time.
+Nine amendments are recorded in the protocol. In brief:
 
-## 5.2 The single AI agent (P1)
-
-A large language model chooses each step itself, under the same limits as the script.
-It was developed on ten cases and then frozen. These are development figures, not a
-formal test.
-
-- The main label was right on 4 of 10 cases.
-- **It never concluded that a healthy plant was healthy.**
-- It made no claim that its logged evidence did not support, which shows the safeguards
-  work.
-- A detailed audit of its reasoning found that it had the relevant process knowledge but
-  applied it to the wrong situation. It read the normal mismatch of a healthy plant as a
-  fault, because nothing told it what normal looks like on that plant.
-
-## 5.3 The team of AI agents (P2)
-
-Three designs were tried over two months.
-
-- The first, mostly code with a model consulted at fixed points, got 3 of 6 runs right.
-  The model added nothing beyond the code.
-- The second used seven tool-using agents. Its live trials produced no usable answer. A
-  review showed that, as designed, it could not have reached a correct answer on any
-  faulty case.
-- The third relies on one statistical test per type of fault. A preliminary study found
-  that such tests identified the true fault on 0 of 42 faulty runs. The work was paused.
-
-## 5.4 Fast purpose-built detectors (P3) and the test on real data
-
-Since general methods failed, a separate small detector was built for each kind of
-fault, designed around the particular mark that fault leaves in the data.
-
-**On simulated plants, on runs never used in development:**
-
-- 654 faults named correctly and 10 wrongly: 98.5 % correct;
-- 1 of 640 healthy runs wrongly given a fault;
-- under one second per run;
-- but an answer on only 16 to 29 % of faulty runs.
-
-**On real data.** Known faults were injected into the Muscatine record and into records
-from four small farm digesters. With thresholds set from the plant's own history, the
-detectors flagged 23 % of untouched periods, against a limit of 5 %, and 59 % of their
-named faults were right, against a target of 95 %. With thresholds set from simulation
-alone, they flagged every period. The detectors do not yet carry over to real plants.
-
-# 6. What has been learned
-
-1. **The central obstacle is the normal mismatch.** After fitting, a model still differs
-   from a healthy simulated plant by 5 to 19 times the sensor noise. Every method tested
-   fails at the same point: telling this background from a fault.
-2. **How the work is organised matters less than detection.** A script, one agent and a
-   team of agents fail in the same place.
-3. **Some faults cannot be found by any method** from the available measurements. A
-   sound method must recognise this and abstain.
-4. **Accuracy is achievable when a method is allowed to stay silent**, as the fast
-   detectors show.
-5. **Methods built on simulated plants do not automatically work on real ones.** This is
-   now the main open question of the project.
-6. **The literature does not contain a tested answer** to the question the project asks.
-
-# 7. Difficulties encountered
-
-| Difficulty | What was done |
+| No. | Amendment |
 |---|---|
-| Open data for farm digesters does not exist | That plant type was built from published summary figures and is reported separately |
-| Early in the project, three components were each built twice by separate working sessions | A rule was introduced that a component starts only on explicit instruction; no repeat since |
-| Reviews found ways for a method to read the hidden answers | The hidden data was moved to a separate location and a sandbox was built |
-| Computing time, not the number of simulations, proved to be the binding limit | Budgets were reset from measured costs |
-| Most eligible papers for the review are behind paywalls | Version 1 was closed on the open-access evidence; the remainder is listed |
-| Live trials of the agent team failed for practical reasons (account credit, restarts, a programming error) | Each was fixed; the design itself was then reviewed and found unworkable |
+| A1 | The protocol was made public before the search, but registration was completed afterwards |
+| A2 | Scopus was searched through its programming interface, not exported by hand |
+| A3 | Trial runs made before the formal search are disclosed; no record from them was screened |
+| A4 | Records that are not research reports were set aside before screening |
+| A5 | Three clarifications to the wording of the criteria, after the calibration round |
+| A6 | Records with no abstract were screened on title alone, and audited separately |
+| A7 | Full-text screening started with the texts in hand, with audit records mixed in unmarked |
+| A8 | Further full texts were read through the Consensus service |
+| A9 | Version 1 was closed on the evidence obtainable on 9 December 2026 |
 
-# 8. Outputs of this period
+A9 is the most important. It means that every count in this report describes the
+open-access evidence only.
 
-- **Design document**, version 0.3.
-- **The benchmark**, in a version-controlled repository: simulator, scenarios, tools,
-  sandbox, scoring program, and 978 automatic test functions.
-- **A log of every decision**, with its date, reason and the alternatives rejected.
-- **Technical reports** on the realism check, the script's baseline, the two checks on
-  the bench, the audit of the AI agent, the fast detectors and the real-data test.
-- **A full project report** (66 pages) explaining the work for a new reader.
-- **The systematic review, version 1**, with its protocol, search log, screening
-  decisions and data extracted from 163 studies.
-- **A draft manuscript of the review** (about 7,000 words, 4 figures, 3 tables).
+# 8. Limitations of the review as it stands
 
-# 9. Plan for the next period
+1. **Most eligible papers have not been read.** 2,022 of the 2,458 reports sought have
+   not been retrieved, and 704 of the 731 records sent forward by citation searching are
+   unread. Open-access papers tend to be newer and are not a random sample.
+2. **Screening, extraction and appraisal were done by one AI model**, in independent
+   passes, and not by two people. No person has yet checked a sample.
+3. **Web of Science has not been searched.**
+4. **The protocol was registered after the search began.**
+5. **The appraisal checklist is the review's own**, and "partly" answers dominate some
+   items.
+6. **Assigning each study's faults to one of five causes is the review's judgement.**
 
-**Systematic review.**
+# 9. Outputs so far
 
-1. Obtain and read the paywalled papers.
-2. Have a person check a sample of the screening and extraction decisions.
-3. Run the Web of Science search.
-4. Produce version 2 and complete the manuscript for submission.
+- **Protocol**, version 1.0, with nine amendments.
+- **Search log**: every query and its count.
+- **Screening records**: both passes' decision and reason for every record.
+- **Extraction file**: one checked record for each of the 163 included studies.
+- **Table of study characteristics** and appraisal answers, one row per study.
+- **Summary tables and evidence maps**, with the script that produces them.
+- **Version 1 report** and its methods section.
+- **Draft manuscript**: about 7,000 words, 4 figures, 3 tables, and a supplementary
+  table of the included studies.
+- **Checking sheets** for a person to verify a sample of the screening and extraction
+  decisions.
 
-**Transfer to real plants.**
+# 10. Work remaining and plan
 
-5. Train a diagnosis model on a large number of invented plants with widely varied
-   sizes, feeds and instruments, so that a real plant looks like one more variation.
-6. Compare it with the hand-built detectors on the real records, against pass marks
-   already fixed: at least 95 % of named faults correct, and at most 5 % of untouched
-   periods flagged.
-7. Run the final test once, on material held back for the purpose.
-8. Draft the paper on the benchmark and its findings.
+**To complete the review.**
 
-**Decisions needed.**
+1. **Obtain the unread papers.** The list of 2,022 is prepared. The PDFs, or an
+   institutional access token, are needed.
+2. **Screen and extract them** by the same two-pass procedure.
+3. **Extract the 49 studies** already included through Consensus.
+4. **Read the remaining records from citation searching.**
+5. **Run the Web of Science search** and screen any new records.
+6. **Have a person check a sample** of the screening and extraction decisions, using the
+   prepared sheets, and report the result.
+7. **Complete the registration** and add its identifier to the protocol.
+8. **Issue version 2** of the report, and revise the manuscript.
+9. **Add authors, affiliations and declarations**, and submit.
 
-- Whether the fast detectors become a fourth registered method on the bench.
-- When, and whether, to resume the team-of-agents method.
-- Whether to run the full formal comparison of the script with the single agent.
+**What is needed from others.**
 
-# 10. Limitations to keep in view
-
-- Every simulated plant shares one underlying model, so a method may be suited to that
-  model and not to real plants in general.
-- One real plant anchors two of the three simulated plants, and the third has no real
-  time series behind it.
-- Most results rest on one random draw per test case. Only the script has been repeated.
-- The two AI methods have so far been run on ten cases or fewer.
-- The real-data test covers one plant and one year.
-- The review's screening and extraction have not yet been checked by a person, and most
-  eligible papers are still unread.
+| Need | From |
+|---|---|
+| Access to paywalled papers | Library or supervisor |
+| Web of Science export | Library |
+| A second person to check a sample of decisions | Supervisor or colleague |
+| Agreement on authorship and target journal | Supervisor |
