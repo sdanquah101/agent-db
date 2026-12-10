@@ -5172,3 +5172,19 @@ whatever the lead decides from the four-seed tables; the coordinator reviews and
   searching), no human verification yet, Web of Science not searched, authors and
   declarations to be completed by the lead.
 - **Next, on the lead's word:** the lead's PDFs and the verification sheets; then version 2.
+
+
+### Session 2026-12-10 — the coordinator: project technical report
+
+- **What:** `docs/project_report/project_report.{md,docx,pdf}`, a report of the work to
+  date written for a reader who took no part in it (about 28,000 words of body text, 66
+  pages, 2 figures, a glossary). It explains the background, the real data used and how
+  it was handled, the simulator, fault injection and the 117 cells, the layout of the
+  generated runs, how the bench was made ready (G1, registry, jail, scoring, positive
+  control, distinguishability), P0, P1 and P2 with their limitations, the fast detectors
+  and the transfer study.
+- **Left out at the lead's instruction:** the two datasets added on 2026-12-07, which no
+  experiment has used.
+- **Sources:** committed records on `main` at `e662c35` only, gathered by five read-only
+  passes; nothing under `truth_store/` was read. Figures: `make_figures.py`.
+- **Next:** unchanged from the entries above.
