@@ -1,0 +1,68 @@
+## Methods
+
+**Protocol and registration.** The review followed a protocol written before the search
+(`docs/review/protocol.md`, version 1.0, 7 December 2026) and reported to PRISMA 2020 and
+PRISMA-S, with PRISMA-ScR for the scoping arm. The protocol was made public in the
+project's repository before the formal search; registration on the Open Science Framework
+was completed afterwards, so the review is not described as prospectively registered
+(amendment A1). Nine amendments (A1 to A9) are listed with their dates and reasons in the
+protocol's section 15. The most consequential is A9: on the lead's instruction this
+version of the review was closed on the evidence obtainable on 9 December 2026.
+
+**Eligibility.** Core review: anaerobic digestion at any scale, real or simulated (I1);
+detecting, isolating or diagnosing faults, anomalies, instability or sensor errors, or
+calibrating, identifying or recalibrating a dynamic mechanistic or hybrid model against
+time-series data (I2); primary research with a result (I3); in English, with a full text
+(I4). Ten exclusion criteria (E1 to E10), the first that applied being recorded, set
+aside other processes, other tasks (including forecasting alone, E3, and batch-assay
+curve fits, E4), instrument work, papers without data, reviews, non-English papers,
+papers without an obtainable full text (E9) and duplicates. Scoping arm: wastewater,
+bioprocess or process-industry plants, the same tasks, and methods trained on simulated
+data and tested on real data, built on a pretrained general model, or tested on a second
+plant (S1 to S4).
+
+**Information sources and search.** OpenAlex, PubMed and arXiv by their public
+interfaces and Scopus by its search interface, on 8 December 2026, with the strings in
+`docs/review/search/README.md` (process AND (diagnosis OR calibration OR learned model)
+for the core; four searches for the arm). Every query and its count are logged
+(`search/search_log.csv`). Backward and forward citation searching of the included studies
+was run once through OpenAlex (`citation/citation_search.py`). The planned Web of Science
+export was not run for this version (A9).
+
+**Records.** Records were merged by DOI and then by normalised title and year
+(`merge_records.py`); 116 near-duplicates were listed for checking. Records whose source
+classified them as data sets, errata and similar were set aside as not research reports
+(A4). Missing abstracts were taken from Semantic Scholar and Crossref by DOI.
+
+**Selection.** Screening was carried out by an AI system (a large language model,
+Claude, made by Anthropic, working under the protocol) in two independent passes per
+record, the second with the criteria in a different order and told to argue for
+inclusion when in doubt; disagreements went forward at title and abstract and were settled
+by a third, adjudicating pass at full text. A calibration round of 150 records preceded
+screening (A5). Records with no abstract were screened on title alone, excluded only when
+the title itself met a criterion (A6). A random 5 % of the exclusions at title and abstract
+(drawn separately for exclusions on title alone) was re-read blind on full text as an
+audit. Full texts were obtained from open-access copies located through OpenAlex,
+Semantic Scholar, Europe PMC and arXiv, and then through the Consensus service (A8), which
+supplies open copies it holds; the texts read through Consensus were not stored.
+
+**Data extraction and appraisal.** One form per study (protocol section 10 and
+`extraction/instructions_extraction.md`): identity, process, data (including which
+variables go beyond routine instrumentation and whether data and code are open),
+diagnosis (task, causes considered, mapped to sensor, feed, state, parameter or structure;
+how the true cause was known; method; test design; metrics; fault-free behaviour; ability
+to abstain), calibration (model, parameters, method, identifiability, feed and initial
+state, uncertainty, validation, recalibration), the link between the two (Q4), and the
+authors' stated limits. Appraisal used the review's own checklist adapted from PROBAST and
+QUADAS-2 (seven items for diagnosis, D1 to D7, and seven for calibration, C1 to C7),
+answered yes, partly, no or unclear with the supporting passage. A first pass filled the
+form from the full text; a second, independent pass checked every field against the full
+text, corrected it and recorded each correction. No study was excluded on appraisal.
+
+**Synthesis.** Narrative synthesis with structured tables (protocol section 12): an
+evidence map of cause considered against level of test (simulated only; laboratory or
+pilot with induced faults; full scale with injected faults; full scale with recorded real
+faults), a map of calibration practice by model, counts over time and of open data and
+code, and the planned comparisons. No meta-analysis: the studies use different plants,
+faults and metrics. Tables are generated by `synthesis/synthesise.py` from the checked
+extraction file.

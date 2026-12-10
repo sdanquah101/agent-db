@@ -1,0 +1,6 @@
+{"record_id": "Refaa824503", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Refac5d66e9", "decision": "exclude", "criterion": "E2", "reason": "Model extension (acetate oxidation pathway). Ammonia inhibition fitted to initial slopes of batch assays; pilot and full-scale start-up data used only for validation runs, with no dynamic-model parameter estimation against time series and no diagnosis task.", "text_ok": true, "language": "en", "task": "neither", "data": "mixed", "note": "Abstract says 'calibration results', but the text shows only a batch inhibition fit plus validation simulations; it could be read as borderline I2(b).", "source": "consensus", "parts_read": 1}
+{"record_id": "Refb66a073a", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Reff3ff30c7", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rf01a2974c5", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rf0be5d5ba1", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}

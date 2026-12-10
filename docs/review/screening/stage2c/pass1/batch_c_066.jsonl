@@ -1,0 +1,6 @@
+{"record_id": "Rc2f8a2014b", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rc33ec120ba", "decision": "include", "criterion": "I", "reason": "Solid-state AD in leach-bed reactors; a dynamic AM2-type kinetic model coupled to a mobile-immobile water model is calibrated (fmincon least squares) on methane flow, cumulative methane and VFA time series, then validated, with sensitivity and identifiability discussion.", "text_ok": true, "language": "en", "task": "calibration", "data": "lab", "note": "Reactors run in batch with leachate recirculation; included under the E4 rule that fitting a dynamic mechanistic model to batch experiments is in scope.", "source": "consensus", "parts_read": 1}
+{"record_id": "Rc45dd91a04", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rc493eb86f6", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rc5795bb2f4", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rc5d8a7bc47", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}

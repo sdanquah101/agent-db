@@ -1,0 +1,6 @@
+{"record_id": "R58c1d9482f", "decision": "not_available", "criterion": "-", "reason": "no full text", "source": "consensus", "parts_read": 0}
+{"record_id": "R58cd965ed5", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R59a6301347", "decision": "exclude", "criterion": "E7", "reason": "AM2 calibration to ADM1, validation and sensitivity results are reproduced from cited studies (Arzate et al. [75], paper [80]); the paper's own content is illustrative simulations of AM2 equations with chosen decay rates, a review-like recap without original calibration results.", "text_ok": true, "language": "en", "task": "calibration", "data": "mixed", "note": "Borderline: paper says the extended AM2 was 'developed in this study' and fmincon calibration is described, but every calibration result is attributed to cited papers.", "source": "consensus", "parts_read": 2}
+{"record_id": "R5b1d7bd034", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R5be0d93ee3", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R5bf58c4e43", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}

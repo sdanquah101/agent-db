@@ -1,0 +1,6 @@
+{"record_id": "R2e9c928266", "decision": "include", "criterion": "I", "reason": "Two-population Contois/Monod ODE model of AD calibrated (10 parameters plus initial conditions, trust-region regression) against CH4/CO2 time series from five batch runs; calibrated model then simulates continuous and semi-batch digesters. Dynamic mechanistic calibration from batch data, not a curve fit.", "text_ok": true, "language": "en", "task": "calibration", "data": "lab", "note": "Borderline: calibration data are batch BMP-type runs; included under E4's carve-out for dynamic mechanistic models, with continuous operation only simulated.", "source": "consensus", "parts_read": 1}
+{"record_id": "R30405c6909", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R329f5b43cc", "decision": "not_available", "criterion": "-", "reason": "not found in Consensus", "source": "consensus", "parts_read": 0}
+{"record_id": "R32d84138e3", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R33b2533cc7", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R34543c2d2b", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}

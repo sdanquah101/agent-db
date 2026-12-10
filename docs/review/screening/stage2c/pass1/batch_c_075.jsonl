@@ -1,0 +1,6 @@
+{"record_id": "Rdb085e9cc4", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rdb9e523664", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rdbad722dbe", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rdbd3209a54", "decision": "include", "criterion": "I", "reason": "Proposes Shewhart individual-measures control charts as a stability (instability-detection) test for semi-continuous AD and applies it to daily biogas and TVS removal data from a lab poultry-litter digester, comparing with VFA/TA.", "text_ok": true, "language": "en", "task": "diagnosis", "data": "lab", "note": "", "source": "consensus", "parts_read": 1}
+{"record_id": "Rdc5e44a3ce", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rdd795a9532", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}

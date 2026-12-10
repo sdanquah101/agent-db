@@ -1,0 +1,6 @@
+{"record_id": "R1d3037a6e9", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R1f9fc60e62", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R208b45a607", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R209160911a", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R20f137ce4e", "decision": "not_available", "criterion": "-", "reason": "no full text", "source": "consensus", "parts_read": 0}
+{"record_id": "R210c724345", "decision": "exclude", "criterion": "E2", "reason": "Lab-scale start-up study of olive-mill waste and cattle manure co-digestion; VFA levels and ratios are tracked against literature thresholds to guide reinoculation and confirm stability, but no detection or diagnosis method is proposed or evaluated, and no model is calibrated.", "text_ok": true, "language": "en", "task": "neither", "data": "lab", "note": "Borderline with I2(a): VFA trends are used as conventional inhibition indicators during start-up, not as a studied monitoring method.", "source": "consensus", "parts_read": 1}

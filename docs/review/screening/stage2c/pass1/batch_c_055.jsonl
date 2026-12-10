@@ -1,0 +1,6 @@
+{"record_id": "Ra6e152ec7d", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Ra839633e8c", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Ra851dddc3b", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Ra8d5a60582", "decision": "include", "criterion": "I", "reason": "Compares an augmented EKF and a continuous-discrete unknown input observer estimating states and unknown influent concentration of a Hill AD model from simulated daily methane-flow measurements, for monitoring the AD process; estimation errors reported.", "text_ok": true, "language": "en", "task": "calibration", "data": "simulated", "note": "State and unknown-input estimation (data assimilation) framed as monitoring; could also be read as I2(a) soft sensor for monitoring."}
+{"record_id": "Ra99a378400", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Raa57edb499", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}

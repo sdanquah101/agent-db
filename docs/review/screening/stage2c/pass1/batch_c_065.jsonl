@@ -1,0 +1,6 @@
+{"record_id": "Rc05bd2b2dd", "decision": "not_available", "criterion": "-", "reason": "not found in Consensus", "source": "consensus", "parts_read": 0}
+{"record_id": "Rc1aeb2ac27", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rc209f8ab40", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rc25c7c4d8d", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rc26cfbd61a", "decision": "include", "criterion": "I", "reason": "Lab-scale semi-continuous CSTR driven by stepwise organic overload to process failure; sludge surface charge evaluated against FOS/TAC, pH, CH4 and F420 fluorescence as an indicator/early warning of process deterioration, with measured time-series results.", "text_ok": true, "language": "en", "task": "diagnosis", "data": "lab", "note": "Indicator measurement is used to detect a process disturbance (overload), so not E5 per amendment A5.2.", "source": "consensus", "parts_read": 1}
+{"record_id": "Rc277b1cb64", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}

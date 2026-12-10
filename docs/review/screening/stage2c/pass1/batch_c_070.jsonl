@@ -1,0 +1,6 @@
+{"record_id": "Rcddb042392", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rce2c839ae3", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rceba9ffb1e", "decision": "include", "criterion": "I", "reason": "Semi-continuous lab-scale CSTR digesters overloaded with rapeseed oil; evaluates VFA/Ca, PO4/Ca and PO4 ratios as early warning indicators of process failure, warning 3-7 days before failure across nine experiments.", "text_ok": true, "language": "en", "task": "diagnosis", "data": "lab", "note": "", "source": "consensus", "parts_read": 1}
+{"record_id": "Rcf7bc5cbf2", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rcf8f4e427c", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rcfb9835a1d", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}

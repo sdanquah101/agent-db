@@ -1,0 +1,6 @@
+{"record_id": "R04703ae089", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R0477edb195", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R0485f8d652", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R04b5ab7b14", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R04b8959b3a", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R04cda43446", "decision": "exclude", "criterion": "X3", "reason": "Dynamic transfer PLS soft sensor; each dataset (TE simulation, debutanizer, SRU) is split into earlier source and later target periods of the same process. No sim-to-real transfer, no pretrained model, no evaluation on a different plant.", "text_ok": true, "language": "en", "task": "neither", "data": "mixed", "note": "Soft sensing for quality prediction under operating-condition drift; transfer is across time/operating conditions within one plant.", "source": "consensus", "parts_read": 1}

@@ -1,0 +1,6 @@
+{"record_id": "R9b2a3ad2e0", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R9bba45ac14", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R9bd0212463", "decision": "include", "criterion": "I", "reason": "Two-stage leach-bed/packed-bed AD of maize silage; hydrolase/esterase activities monitored over time, and a sudden esterase drop is shown to detect a process disruption (methane content fall on day 9), used as a disturbance indicator with measured data.", "text_ok": true, "language": "en", "task": "diagnosis", "data": "pilot", "note": "Mostly correlation/monitoring study; the disturbance-detection result (Figs 5-6) decides I2(a).", "source": "consensus", "parts_read": 1}
+{"record_id": "R9c00c9af5f", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R9c07605b1e", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R9d958e79de", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}

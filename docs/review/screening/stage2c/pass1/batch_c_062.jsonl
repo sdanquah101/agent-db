@@ -1,0 +1,6 @@
+{"record_id": "Rba916ebca0", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rbac4d6f065", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rbbc12c6454", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rbbdf6502aa", "decision": "include", "criterion": "I", "reason": "ADM1da model adjusted (substrate composition) against 52-day pilot-plant time series (RMSE, R2), and a pulse-response soft sensor classifies digester stability degree to moderate a PI feeding controller; simulation results reported.", "text_ok": true, "language": "en", "task": "both", "data": "mixed", "note": "Borderline: main aim is control; calibration is manual and the stability soft sensor is evaluated only through control performance in simulation."}
+{"record_id": "Rbbf9b205b1", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rbc09c52e28", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}

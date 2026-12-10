@@ -1,0 +1,6 @@
+{"record_id": "R7a3bae69b9", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R7acea4e2e0", "decision": "include", "criterion": "I", "reason": "Lab CSTRs fed VFAs continuously vs discontinuously with overload disturbances; kinetic parameters of a modified ADM1 were fitted to time-series VFA, biomass, pH-drop and methanogen-ratio data, a dynamic mechanistic model calibration (I2b).", "text_ok": true, "language": "en", "task": "calibration", "data": "lab", "note": "Main aim is microbial resource management/feeding regime; ADM1 parameter fitting is a secondary but explicit component.", "source": "consensus", "parts_read": 1}
+{"record_id": "R7b1bbe9265", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R7c8c046e29", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R7d2e61a841", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R7dca26270f", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}

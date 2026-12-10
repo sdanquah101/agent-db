@@ -1,0 +1,6 @@
+{"record_id": "R0a020b2d35", "decision": "exclude", "criterion": "E2", "reason": "AQUASIM model of anaerobic hydrolysis/sulphate reduction in a falling sludge bed reactor, built from literature kinetics; only settling coefficients matched to steady-state averages, no time-series calibration. Used for operating-trend and sensitivity analysis, no diagnosis.", "text_ok": true, "language": "en", "task": "neither", "data": "pilot", "note": "Steady-state calibration only (clarification 3).", "source": "consensus", "parts_read": 1}
+{"record_id": "R0a7a543dcb", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R0b17c05073", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R0b6b866c83", "decision": "not_available", "criterion": "-", "reason": "not found in Consensus", "source": "consensus", "parts_read": 0}
+{"record_id": "R0bd564b373", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R0c5450790c", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}

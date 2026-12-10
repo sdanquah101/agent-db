@@ -1,0 +1,6 @@
+{"record_id": "R6257be6d57", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R626307ec8e", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R62c987f866", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R62d6c1327c", "decision": "exclude", "criterion": "E2", "reason": "Observer-based H-infinity tracking control of an AM2 digester model; the nonlinear state observer serves only the feedback controller and is not used or evaluated for monitoring, fault or instability diagnosis; no model calibration.", "text_ok": true, "language": "en", "task": "neither", "data": "simulated", "note": "Has an estimation component (state observer), but only for control; judged not I2(a).", "source": "consensus", "parts_read": 1}
+{"record_id": "R63b3677264", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R644752f83f", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}

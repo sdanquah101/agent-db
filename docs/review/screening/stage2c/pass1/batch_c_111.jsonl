@@ -1,0 +1,6 @@
+{"record_id": "R2b645bac5e", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R2b7a7dc30e", "decision": "not_available", "criterion": "-", "reason": "no full text", "source": "consensus", "parts_read": 0}
+{"record_id": "R2bda08da5a", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R2be5cd285a", "decision": "exclude", "criterion": "E1", "reason": "Bayesian (DREAM) calibration and model-structure selection of a mechanistic model, but the system is anaerobic degradation of municipal solid waste in landfill lysimeters, treated as ideally mixed batch, aimed at landfill emission prediction; not an anaerobic digester.", "text_ok": true, "language": "en", "task": "calibration", "data": "pilot", "note": "Landfill rather than digester; also batch operation, outside I1 operation modes.", "source": "consensus", "parts_read": 1}
+{"record_id": "R2c3c5c8e9c", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R2da6549862", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}

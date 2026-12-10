@@ -1,0 +1,6 @@
+{"record_id": "Rf5e2baf76f", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rf69468aaf7", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rf6edaec95a", "decision": "include", "criterion": "I", "reason": "Full-scale biogas plant monitored through agitator breakdown and overloading; early warning indicators (EWI-VFA/Ca, EWI-PO4/Ca) evaluated on measured data and shown to signal overloading/foaming 1-2 days ahead and process imbalance.", "text_ok": true, "language": "en", "task": "diagnosis", "data": "full", "note": "Short communication; main focus is mixing, foaming and microbial community, but the early-warning indicators are applied to and evaluated on the disturbance."}
+{"record_id": "Rf7536d8c5a", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rf8666b798b", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rf8865778ac", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}

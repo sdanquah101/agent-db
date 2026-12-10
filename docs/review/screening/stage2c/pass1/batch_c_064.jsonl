@@ -1,0 +1,6 @@
+{"record_id": "Rbe7d6aca6b", "decision": "not_available", "criterion": "-", "reason": "no full text", "source": "consensus", "parts_read": 0}
+{"record_id": "Rbf04279995", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rbfebf13220", "decision": "not_available", "criterion": "-", "reason": "no full text", "source": "consensus", "parts_read": 0}
+{"record_id": "Rbff20397b2", "decision": "include", "criterion": "I", "reason": "Designs an invariant observer estimating all substrate and biomass states of a dynamic two-step AD (AM2-type) CSTR model from methane flow rate only; convergence shown on a 75-day simulation with varying dilution rate.", "text_ok": true, "language": "en", "task": "calibration", "data": "simulated", "note": "State estimation (software sensor) of a dynamic model against simulated time series; counted as I2(b) state estimation per clarification 3, motivated by monitoring.", "source": "consensus", "parts_read": 1}
+{"record_id": "Rc040530e89", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rc0565a0692", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}

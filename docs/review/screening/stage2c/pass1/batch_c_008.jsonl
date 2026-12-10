@@ -1,0 +1,6 @@
+{"record_id": "R1856494e48", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R18b5c55bb6", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R19d4bd2b48", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R1b00e65b03", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R1b71512537", "decision": "include", "criterion": "I", "reason": "ADM1 (Contois hydrolysis) is calibrated against a year of operating data from a continuous lab digester fed with microalgae, adjusting the particulate inert COD fraction over time so that simulated methane production matches the measurements.", "text_ok": true, "language": "en", "task": "calibration", "data": "lab", "note": "Pilot HRAP for the wastewater; the digester is a 1.5 L lab CSTR. BMP tests were used to support the calibration.", "source": "consensus", "parts_read": 2}
+{"record_id": "R1b792faf97", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}

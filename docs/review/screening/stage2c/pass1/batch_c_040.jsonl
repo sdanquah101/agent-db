@@ -1,0 +1,6 @@
+{"record_id": "R75db8fa1be", "decision": "exclude", "criterion": "E9", "reason": "Text supplied for this DOI is a different paper: an in vitro study of endotoxin binding by clay minerals using the LAL assay, not the methanogenic coculture biomass quantification paper.", "text_ok": false, "language": "en", "task": "neither", "data": "none", "note": "Consensus returned wrong paper for DOI 10.1186/2191-0855-4-1", "source": "consensus", "parts_read": 1}
+{"record_id": "R7622bdafd3", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R76e2876a47", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R7727ad760b", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R772aefff9b", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R77c7b4bca0", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}

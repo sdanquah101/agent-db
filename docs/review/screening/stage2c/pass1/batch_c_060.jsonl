@@ -1,0 +1,6 @@
+{"record_id": "Rb6443463fb", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rb64927b28e", "decision": "include", "criterion": "I", "reason": "Upgraded dynamic BioModel (80 ODEs) with three inhibition types; 187 parameters calibrated by sensitivity analysis plus active-set gradient optimization against two years of daily full-scale CSTR biogas plant time series, with calibration and validation statistics.", "text_ok": true, "language": "en", "task": "calibration", "data": "full", "note": "", "source": "consensus", "parts_read": 1}
+{"record_id": "Rb6e0943c90", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rb87fcebe46", "decision": "not_available", "criterion": "-", "reason": "no full text", "source": "consensus", "parts_read": 0}
+{"record_id": "Rb8b08dc7cb", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rb94c8a742a", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}

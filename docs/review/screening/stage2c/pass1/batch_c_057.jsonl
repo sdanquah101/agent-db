@@ -1,0 +1,6 @@
+{"record_id": "Rad32c0f54d", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rad6b18e16f", "decision": "include", "criterion": "I", "reason": "Calibrates hydrolysis, propionate and acetate uptake rates of a dynamic 29-ODE ADM1-type TPAD model against time-series biogas, propionate and acetate data from continuous sewage-sludge digesters, comparing manual and fmincon/GlobalSearch fitting with cross-validation.", "text_ok": true, "language": "en", "task": "calibration", "data": "mixed", "note": "Experimental data taken from two published studies (pilot and lab-scale TPAD reactors).", "source": "consensus", "parts_read": 1}
+{"record_id": "Rad9f8bd46a", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rae21c582ac", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Rae3fe71e9b", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "Raf51b8cd81", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}

@@ -1,0 +1,6 @@
+{"record_id": "Red7c7fb669", "decision": "not_available", "criterion": "-", "reason": "no full text", "source": "consensus", "parts_read": 0}
+{"record_id": "Rf0216572c1", "decision": "not_available", "criterion": "-", "reason": "no full text", "source": "consensus", "parts_read": 0}
+{"record_id": "Rfab2cfa71a", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R002aacad96", "decision": "exclude", "criterion": "E3", "reason": "UASB reactor treating coffee wastewater; static multiple linear regression models predict buffering indices and biogas/methane production from measured variables. Prediction only, no fault diagnosis and no dynamic mechanistic model calibration.", "text_ok": true, "language": "en", "task": "neither", "data": "lab", "note": "", "source": "consensus", "parts_read": 1}
+{"record_id": "R0037ed56d2", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
+{"record_id": "R00b5b31edd", "decision": "not_available", "criterion": "-", "reason": "blocked", "source": "consensus", "parts_read": 0}
