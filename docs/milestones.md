@@ -5161,3 +5161,16 @@ whatever the lead decides from the four-seed tables; the coordinator reviews and
 - **Human verification sheets** ready for the lead: `docs/review/verification/`.
 - **Next:** the lead's PDFs and Web of Science export; the verification sheets; then
   extraction of the 49 Consensus inclusions and version 2.
+
+
+### Session 2026-12-10 — the coordinator: project technical report
+
+- **What:** `docs/project_report/project_report.{md,docx,pdf}`, a report of the work to
+  date for the lead (about 10,500 words of body text, 2 figures, 20 tables). It covers the
+  real datasets and their structure, ingestion, the simulator, fault injection and the
+  117 cells, the layout of the generated runs, how the bench was made ready (G1, registry,
+  jail, evaluation, positive control, distinguishability), P0, P1 and P2 with their
+  limitations, and the current work (bake-off, transfer study, new anchor data, review).
+- **Sources:** committed records on `main` at `e662c35` only, gathered by five read-only
+  passes; nothing under `truth_store/` was read. Figures: `make_figures.py`.
+- **Next:** unchanged from the entries above.
