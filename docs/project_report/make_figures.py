@@ -75,8 +75,8 @@ def figure1() -> None:
         0.28,
         0.34,
         "Real data (anchor/)",
-        "Muscatine WRRF (daily + SCADA)\nILRI farm digesters\nHellmann lab reactor\n"
-        "Harvard (read in place)\nTisocco statistics (Plant A)",
+        "Muscatine plant, Iowa\n(daily file + one-minute file)\n\nILRI farm digesters\n\n"
+        "Published statistics\n(Tisocco) for Plant A",
     )
     box(
         ax,
