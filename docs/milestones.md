@@ -5188,3 +5188,14 @@ whatever the lead decides from the four-seed tables; the coordinator reviews and
 - **Sources:** committed records on `main` at `e662c35` only, gathered by five read-only
   passes; nothing under `truth_store/` was read. Figures: `make_figures.py`.
 - **Next:** unchanged from the entries above.
+
+
+### Session 2026-12-10 (later) — the coordinator: progress report on the review
+
+- **What:** `docs/progress_report/progress_report.{md,docx,pdf}`, a 12-page progress
+  report on the systematic review only, at the lead's request: purpose, questions,
+  methodology, flow of records, checks on the screening, findings so far, departures from
+  the protocol, limitations, outputs, and the work remaining. It does not describe the
+  bench or the experiments.
+- **To be filled in by the lead:** the name and the addressee in the header.
+- **Next:** unchanged from the entries above.
