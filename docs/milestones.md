@@ -5199,3 +5199,26 @@ whatever the lead decides from the four-seed tables; the coordinator reviews and
   bench or the experiments.
 - **To be filled in by the lead:** the name and the addressee in the header.
 - **Next:** unchanged from the entries above.
+
+
+### Session 2026-12-14 — the coordinator: review, abstracts found for unread records (A10)
+
+- **Why:** the lead has no access to paywalled papers and asked for the abstracts of the
+  unread records that had none to be found, so those records can be screened on the
+  abstract instead of waiting for a full text.
+- **What:** `docs/review/fetch_abstracts_more.py` found 800 of 1,320 missing abstracts
+  (OpenAIRE 540, Europe PMC 151, Semantic Scholar 62, OpenAlex 45, publisher page 2). The
+  800 records were screened twice on title and abstract under the unchanged stage 1
+  instructions (12 screener runs): 459 excluded, 341 still forward; agreement 91.5 %,
+  kappa 0.85; no include-against-exclude disagreement. Recorded as protocol amendment
+  A10; results in `docs/review/screening/stage1c_report.md` and `stage1c/`.
+- **Effect:** reports sought and not retrieved fall from 2,022 to 1,876 (database
+  searches) and from 704 to 415 (citation search). The new list is
+  `stage1c/still_needed_after_a10.csv`.
+- **Found on the way:** 2 of 26 audit records excluded on a title alone are unclear on the
+  abstract and now go forward. The ScienceDirect interface refuses abstract requests with
+  the lead's key (HTTP 403).
+- **Not done:** version 1 of the report, the manuscript and the progress report still
+  carry the figures before A10. No abstract or full text is committed.
+- **Next, on the lead's word:** abstracts for the 1,167 title-alone exclusions; the papers
+  still needed; version 2 of the report.
