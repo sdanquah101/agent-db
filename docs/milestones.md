@@ -5245,3 +5245,29 @@ whatever the lead decides from the four-seed tables; the coordinator reviews and
   No full text is committed.
 - **Next, on the lead's word:** extraction of the 108; the papers still needed (the lead
   has the list of the 676 most likely); version 2 of the report.
+
+
+### Session 2026-12-14 (night) — the coordinator: review, extraction of the 59 (A12)
+
+- **Why:** the lead gave the word: "go ahead and extract the 59 new studies".
+- **What:** the 59 studies included under A11 (54 core, 5 arm) were extracted and appraised
+  from their full texts by two passes (21 batches, 42 runs) under the unchanged
+  instructions of version 1. Forms in `docs/review/extraction/round3/`, built by
+  `round3_combine.py`; report in `docs/review/extraction/round3_report.md`; protocol
+  amendment A12.
+- **Result:** the checking pass changed 100 fields in 41 studies and no task, scale, data
+  source or appraisal answer. Core studies: 30 calibration, 19 diagnosis, 4 both, 1
+  neither. 222 forms are now extracted (163 in version 1, 59 here).
+- **Found on the way:** (1) both passes doubt that 20 of the 54 core studies meet I2, and
+  that 3 coded "both" calibrate anything (`round3/classification_in_doubt.csv`); (2) thesis
+  W199291196 reports the same study as W2143326070, already in version 1; (3) thesis
+  R40b1269d4b was included although the article it is built on (R96b66409b5) was excluded
+  under E5 in round 1 (`round3/linked_reports.csv`); (4) no master's thesis among the 59;
+  three technical reports.
+- **For the lead to rule on:** the three technical reports under I4; R40b1269d4b; whether
+  the 20 doubtful studies are screened again against I2 before version 2.
+- **Not done:** the 49 studies included through Consensus are not extracted (their texts
+  can be read only through Consensus). Version 1 of the report, the manuscript and the
+  progress report are unchanged. No full text is committed.
+- **Next, on the lead's word:** the rulings above; extraction of the 49; version 2.
+

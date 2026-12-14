@@ -1,0 +1,60 @@
+batch,record_id,arm,task,document_kind,changed,kept_unsure
+x01,W3013361597,core,diagnosis,preprint,0,0
+x01,W4386011364,core,calibration,,1,0
+x01,R282aaee17d,arm,diagnosis,,1,0
+x01,Rdada109562,core,diagnosis,,2,0
+x01,W1991948983,core,diagnosis,,0,1
+x02,Rb1192ca3a7,core,both,,2,1
+x02,R0afaec8fd4,core,calibration,,2,1
+x02,Re277992a34,core,diagnosis,,0,0
+x03,W2324674727,core,calibration,,1,0
+x03,Ra2a90232d5,core,calibration,technical report,3,0
+x03,R9b58a87e3e,core,diagnosis,,0,0
+x03,W4281826423,core,calibration,,1,0
+x03,W2920933359,core,calibration,,1,0
+x04,R06d07aba54,core,diagnosis,,0,0
+x04,R37f62346bd,core,calibration,preprint,3,0
+x04,R50ea7d577e,arm,diagnosis,,3,0
+x04,Rb02f8e33b3,core,calibration,,3,0
+x04,Radce088efe,core,diagnosis,,3,0
+x05,W1601819134,core,calibration,doctoral thesis,2,0
+x06,Rff9d1275db,core,diagnosis,preprint,1,0
+x06,W3113371677,core,diagnosis,,3,0
+x06,R4b24288619,core,calibration,,0,0
+x06,R5d323d60d7,core,calibration,,1,0
+x06,W4413779530,core,diagnosis,,0,0
+x07,R8f22ca117b,core,calibration,,2,0
+x07,R142622bd32,core,diagnosis,,1,0
+x07,W2969416456,core,calibration,,0,0
+x07,R210c724345,core,diagnosis,,0,0
+x07,W3008240583,core,calibration,,1,0
+x08,W2944678113,core,diagnosis,doctoral thesis,8,0
+x09,Rbdbd21db87,arm,diagnosis,,1,0
+x09,W7202273014,core,neither,,1,0
+x09,W4415766059,core,diagnosis,preprint,1,0
+x10,W3154781238,core,calibration,,1,0
+x10,R2befd6a06d,core,diagnosis,,0,0
+x10,W2754625564,core,calibration,,0,0
+x10,W2602080729,core,calibration,,3,0
+x11,R9b4fc484c5,core,both,technical report,4,2
+x12,Re76465d1e3,arm,diagnosis,preprint,1,1
+x12,W3146843249,core,calibration,,0,1
+x12,W2105098982,core,calibration,,0,0
+x12,R31d7d4007a,core,calibration,,0,0
+x13,W3114922034,core,diagnosis,,0,0
+x13,Recaa758a09,core,calibration,preprint,0,0
+x13,W3128218456,core,calibration,,1,0
+x13,Rd2bc79eb1a,core,calibration,preprint,3,0
+x13,W4390883219,core,calibration,,2,0
+x14,R973b768c93,core,calibration,doctoral thesis,7,1
+x15,R84734c87a8,core,diagnosis,doctoral thesis,2,0
+x15,W4400612842,core,calibration,,2,0
+x16,W7213318976,core,calibration,,1,0
+x16,R162a6ac5c7,arm,diagnosis,,0,0
+x16,R651d383a51,core,calibration,preprint,0,0
+x16,Rd5309183ee,core,calibration,,1,0
+x17,Red465df7e1,core,both,technical report,8,1
+x18,W199291196,core,diagnosis,doctoral thesis,2,0
+x19,W2291374221,core,calibration,doctoral thesis,4,0
+x20,R40b1269d4b,core,diagnosis,doctoral thesis,6,1
+x21,Rd4171f8dd1,core,both,doctoral thesis,4,1
