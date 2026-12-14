@@ -114,6 +114,11 @@ passes included these. Both extraction passes read the whole text, where the scr
 passes read at most the first 100,000 characters. The lead may wish these 20 looked at
 again against I2 before version 2.
 
+*Added 15 December 2026:* on the lead's word the 20 were screened again on the whole text
+(amendment A13, `screening/stage2e_report.md`). Three were excluded (W1991948983,
+W4413779530, W2969416456); 17 stay. Their forms stay in `round3/` and are marked
+excluded by `screening/stage2e/decisions.csv`.
+
 **2. One study is in the review twice, and one inclusion contradicts round 1**
 (`round3/linked_reports.csv`).
 

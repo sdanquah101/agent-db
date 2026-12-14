@@ -5271,3 +5271,23 @@ whatever the lead decides from the four-seed tables; the coordinator reviews and
   progress report are unchanged. No full text is committed.
 - **Next, on the lead's word:** the rulings above; extraction of the 49; version 2.
 
+
+### Session 2026-12-15 — the coordinator: review, whole-text re-screening of 20 doubtful inclusions (A13)
+
+- **Why:** the lead gave the word: "go ahead and re-screen the 20 doubtful studies" (the
+  20 whose eligibility under I2 both extraction passes doubted, A12).
+- **What:** the 20, with 10 control studies of the same round mixed in unmarked, were
+  screened again on the whole text by two passes (22 runs) under the unchanged stage 2
+  instructions; a third pass settled the 2 disagreements. Protocol amendment A13; results
+  in `docs/review/screening/stage2e_report.md` and `stage2e/`, built by
+  `stage2e_results.py`.
+- **Result:** 3 of the 20 excluded (W1991948983 E2, W4413779530 E2, W2969416456 E3); 17
+  kept; 0 of the 10 controls excluded. Agreement 28 of 30.
+- **Effect:** included records 271 to 268 (version 2 counts 267 studies, W199291196 and
+  W2143326070 being one); 219 extraction forms for included records; 49 (Consensus) await
+  extraction.
+- **Still for the lead:** R40b1269d4b was kept by both passes on its whole text, though its
+  article R96b66409b5 was excluded under E5 in round 1; the three technical reports under
+  I4.
+- **Next, on the lead's word:** those rulings; extraction of the 49; version 2.
+
