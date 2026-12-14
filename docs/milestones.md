@@ -5222,3 +5222,26 @@ whatever the lead decides from the four-seed tables; the coordinator reviews and
   carry the figures before A10. No abstract or full text is committed.
 - **Next, on the lead's word:** abstracts for the 1,167 title-alone exclusions; the papers
   still needed; version 2 of the report.
+
+
+### Session 2026-12-14 (later) — the coordinator: review, third round of full-text screening (A11)
+
+- **Why:** the lead will not get an institutional token and gave the word to screen the
+  free copies a second retrieval sweep had found.
+- **What:** `docs/review/fulltext/fetch_fulltexts_more.py` found 185 open copies among the
+  2,726 reports not retrieved. 131 were screened on full text by two passes (44 screener
+  runs) under the unchanged stage 2 instructions, audit records mixed in blind; a third
+  pass settled the 2 disagreements. Agreement 98.5 %, kappa 0.97. Recorded as protocol
+  amendment A11; results in `docs/review/screening/stage2d_report.md` and `stage2d/`.
+- **Result:** 59 of 118 records going forward are included (54 core, 5 arm); 0 of 13
+  audited exclusions overturned (with round 1: 0 of 62 abstract exclusions, upper bound
+  5.8 %). The review now counts 271 included studies, of which 108 await extraction.
+- **Effect:** reports still to obtain fall from 2,291 to 2,163 (database searches 1,803,
+  citation search 360). The new list is `stage2d/still_needed_after_round3.csv`.
+- **For the lead to rule on:** three included records are technical reports, a form I4
+  does not name; some included theses may be master's theses.
+- **Not done:** extraction of the 59 (and of the 49 included through Consensus); version 1
+  of the report, the manuscript and the progress report still carry the earlier figures.
+  No full text is committed.
+- **Next, on the lead's word:** extraction of the 108; the papers still needed (the lead
+  has the list of the 676 most likely); version 2 of the report.
