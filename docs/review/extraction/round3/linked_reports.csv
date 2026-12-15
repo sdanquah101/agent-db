@@ -1,0 +1,13 @@
+record_id,document,other_report,other_report_record,status_of_other_report,consequence
+W199291196,doctoral thesis,"Int. J. Appl. Math. Comput. Sci. 2015, doi 10.1515/amcs-2015-0018",W2143326070,included and extracted in version 1,the same digester example: count as one study in version 2
+W199291196,doctoral thesis,"IFAC-PapersOnLine 2015, doi 10.1016/j.ifacol.2015.11.133",W2212725222,citation-search record still to obtain,link when obtained
+W1601819134,doctoral thesis,"Bioresource Technology 2010, doi 10.1016/j.biortech.2009.11.069 (chapter 5)",R38910187b8,still to obtain,the thesis stands for the article; link if the article is obtained
+W2291374221,doctoral thesis,"Water Research 2015, doi 10.1016/j.watres.2014.12.026 (chapter 3)",R0709611d70,still to obtain,the thesis stands for the article; link if the article is obtained
+W2291374221,doctoral thesis,"Chemical Engineering Journal 2014, doi 10.1016/j.cej.2014.03.057 (chapter 2)",Re4be6c8872,excluded on the title at stage 1 (E2),none: the chapter is the experiment and the calibration is chapter 3
+R40b1269d4b,doctoral thesis,"Biomass and Bioenergy 2023, doi 10.1016/j.biombioe.2023.106803 (publication I)",R96b66409b5,excluded on the full text in round 1 (E5) by both passes,inconsistent with the inclusion of the thesis: for the lead to rule on
+R40b1269d4b,doctoral thesis,"Bioresources and Bioprocessing 2024, doi 10.1186/s40643-024-00740-0 (same reactor; not confirmed as one of the embedded publications)",R146473614e,excluded on the full text in round 1 (E5) by both passes,as above
+Rd4171f8dd1,doctoral thesis,"Chem. Eng. Technol. 2020, doi 10.1002/ceat.201900354 (chapter 6)",,not among the review's records,none
+R9b4fc484c5,technical report,"Journal papers the report cites for the same experiments (Hickey and Switzenbaum 1990 and 1991; Hickey et al. 1987)",,not among the review's records,none
+W3013361597,preprint (arXiv),"Automatica 2021, doi 10.1016/j.automatica.2021.109635",W3013361597,the same record: the preprint was read in place of the article,none
+Recaa758a09,preprint (bioRxiv),"Water Research, doi 10.1016/j.watres.2025.125272",Recaa758a09,the same record: the preprint was read in place of the article,none
+R651d383a51,preprint (bioRxiv),Energy Conversion and Management: X,R651d383a51,the same record: the preprint was read in place of the article,none

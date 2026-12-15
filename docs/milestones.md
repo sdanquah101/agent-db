@@ -5245,3 +5245,49 @@ whatever the lead decides from the four-seed tables; the coordinator reviews and
   No full text is committed.
 - **Next, on the lead's word:** extraction of the 108; the papers still needed (the lead
   has the list of the 676 most likely); version 2 of the report.
+
+
+### Session 2026-12-14 (night) — the coordinator: review, extraction of the 59 (A12)
+
+- **Why:** the lead gave the word: "go ahead and extract the 59 new studies".
+- **What:** the 59 studies included under A11 (54 core, 5 arm) were extracted and appraised
+  from their full texts by two passes (21 batches, 42 runs) under the unchanged
+  instructions of version 1. Forms in `docs/review/extraction/round3/`, built by
+  `round3_combine.py`; report in `docs/review/extraction/round3_report.md`; protocol
+  amendment A12.
+- **Result:** the checking pass changed 100 fields in 41 studies and no task, scale, data
+  source or appraisal answer. Core studies: 30 calibration, 19 diagnosis, 4 both, 1
+  neither. 222 forms are now extracted (163 in version 1, 59 here).
+- **Found on the way:** (1) both passes doubt that 20 of the 54 core studies meet I2, and
+  that 3 coded "both" calibrate anything (`round3/classification_in_doubt.csv`); (2) thesis
+  W199291196 reports the same study as W2143326070, already in version 1; (3) thesis
+  R40b1269d4b was included although the article it is built on (R96b66409b5) was excluded
+  under E5 in round 1 (`round3/linked_reports.csv`); (4) no master's thesis among the 59;
+  three technical reports.
+- **For the lead to rule on:** the three technical reports under I4; R40b1269d4b; whether
+  the 20 doubtful studies are screened again against I2 before version 2.
+- **Not done:** the 49 studies included through Consensus are not extracted (their texts
+  can be read only through Consensus). Version 1 of the report, the manuscript and the
+  progress report are unchanged. No full text is committed.
+- **Next, on the lead's word:** the rulings above; extraction of the 49; version 2.
+
+
+### Session 2026-12-15 — the coordinator: review, whole-text re-screening of 20 doubtful inclusions (A13)
+
+- **Why:** the lead gave the word: "go ahead and re-screen the 20 doubtful studies" (the
+  20 whose eligibility under I2 both extraction passes doubted, A12).
+- **What:** the 20, with 10 control studies of the same round mixed in unmarked, were
+  screened again on the whole text by two passes (22 runs) under the unchanged stage 2
+  instructions; a third pass settled the 2 disagreements. Protocol amendment A13; results
+  in `docs/review/screening/stage2e_report.md` and `stage2e/`, built by
+  `stage2e_results.py`.
+- **Result:** 3 of the 20 excluded (W1991948983 E2, W4413779530 E2, W2969416456 E3); 17
+  kept; 0 of the 10 controls excluded. Agreement 28 of 30.
+- **Effect:** included records 271 to 268 (version 2 counts 267 studies, W199291196 and
+  W2143326070 being one); 219 extraction forms for included records; 49 (Consensus) await
+  extraction.
+- **Still for the lead:** R40b1269d4b was kept by both passes on its whole text, though its
+  article R96b66409b5 was excluded under E5 in round 1; the three technical reports under
+  I4.
+- **Next, on the lead's word:** those rulings; extraction of the 49; version 2.
+
