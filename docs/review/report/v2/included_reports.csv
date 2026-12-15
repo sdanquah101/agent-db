@@ -1,0 +1,269 @@
+record_id,arm,found_by,full_text_round,data_extracted,counted_under,year,doi,title
+R0027b88379,core,database search,Consensus,no,R0027b88379,2012,10.1016/j.watres.2012.12.007,Modelling inhibitory effects of long chain fatty acids in the anaerobic digestion process
+R020b06468c,core,database search,round 1,yes,R020b06468c,2023,10.3390/w15223939,Computational Analysis of the Kinetic Processes of Microbial Electrolysis Cell-Assisted Anaerobic Digestion Using the ADM1
+R0223041b47,core,database search,Consensus,no,R0223041b47,2017,10.1016/j.ifacol.2017.08.1635,An LMI-Based H∞ Discrete-Time Nonlinear State Observer Design for an Anaerobic Digestion Model
+R031220d709,core,database search,round 1,yes,R031220d709,2015,,Development of a sustainable process to reduce CO2 emissions using anaerobic treatment of industrial pulp and paper wastewater
+R035d35c6bd,core,database search,round 1,yes,R035d35c6bd,2026,10.3389/fbioe.2026.1880446,Modeling process instability in anaerobic digestion by using a thermodynamically corrected model
+R056af38680,core,database search,round 1,yes,R056af38680,1997,10.20381/ruor-13849,Modeling of simultaneous removal of easily degradable substrates and chlorinated phenols in UASB reactors.
+R05b51417d2,core,database search,round 1,yes,R05b51417d2,2010,10.1016/j.biortech.2009.12.006,Long term operation of a thermophilic anaerobic reactor: Process stability and efficiency at decreasing sludge retention time
+R0658226a69,core,database search,round 1,yes,R0658226a69,2025,10.1016/j.jprocont.2026.103703,A Tutorial to Multirate Extended Kalman Filter Design for Monitoring of Agricultural Anaerobic Digestion Plants
+R06d07aba54,core,database search,round 3,yes,R06d07aba54,2026,10.30837/2522-9818.2026.3.176,Mathematical model for integrated assessment of daily biogas plant operating modes using industrial production data
+R093149e769,core,database search,round 1,yes,R093149e769,2025,10.1016/j.watres.2025.123158,Modelling the long-term dynamics and inhibitory effects of crude glycerol impurities in a methanogenic and sulfidogenic UASB bioreactor
+R0afaec8fd4,core,database search,round 3,yes,R0afaec8fd4,2019,10.3384/ecp20170,"Proceedings of The 60th SIMS Conference on Simulation and Modelling SIMS 2019, August 12-16, Västerås, Sweden"
+R0c210d2585,core,database search,round 1,yes,R0c210d2585,2017,10.18926/55542,Mathematical and Experimental Study of Anaerobic Digestion Process and Biogas Generation from Fruit and Vegetable Waste
+R0c26a50151,core,database search,round 1,yes,R0c26a50151,2020,10.15666/aeer/1801_331343,EARLY WARNING OF INSTABILITY DURING MESOPHILIC ANAEROBIC DIGESTION OF CHICKEN MANURE
+R0c2a369eb0,core,database search,round 1,yes,R0c2a369eb0,2017,,Derivation of a reduced-order model for anaerobic digestion control
+R1013506566,core,database search,round 1,yes,R1013506566,2016,10.1016/j.wasman.2016.04.024,Modelling the anaerobic digestion of solid organic waste – Substrate characterisation method for ADM1 using a combined biochemical and kinetic parameter estimation approach
+R111edff90b,core,database search,Consensus,no,R111edff90b,2016,10.1186/s13705-016-0095-7,Process upsets in a full-scale anaerobic digestion bioreactor: over-acidification and foam formation during biogas production
+R1198214175,core,database search,round 1,yes,R1198214175,2024,10.24275/rmiq/bio24313,Evaluation of the reaction capacity of early warning indicators to failures in biogas production systems
+R13c819b393,core,database search,round 1,yes,R13c819b393,2026,10.3390/agriengineering8070285,"Integrated Methodological Framework for Small-Scale Anaerobic Biodigesters: Traceability Between Design, Operation, and Sustainability"
+R13d30c5c3b,core,database search,round 1,yes,R13d30c5c3b,2020,10.1016/j.wasman.2020.06.007,Potassium inhibition during sludge and biopulp co-digestion; experimental and model-based approaches
+R142622bd32,core,database search,round 3,yes,R142622bd32,2021,10.1007/s13399-021-02043-2,High-resolution monitoring of VFA dynamics reveals process failure and exponential decrease of biogas production
+R162a6ac5c7,arm,database search,round 3,yes,R162a6ac5c7,2026,10.1109/access.2026.3710824,CausalOpsBench: A Reproducible Interventional-Replay Benchmark for Topology-Aware Operational Incident Response
+R19d219b968,core,database search,round 1,yes,R19d219b968,2024,10.3390/pr12122875,Observer Design for State and Parameter Estimation for Two-Time-Scale Nonlinear Systems
+R1aba71d491,core,database search,round 1,yes,R1aba71d491,2017,10.1007/978-3-319-58421-8_77,A New Plant Wide Modelling Approach for the Reduction of Greenhouse Gas Emission from Wastewater Treatment Plants
+R1b71512537,core,database search,Consensus,no,R1b71512537,2015,10.1016/j.algal.2015.04.008,"Microalgae production in wastewater treatment systems, anaerobic digestion and modelling using ADM1"
+R1cf600e082,core,database search,round 1,yes,R1cf600e082,2026,10.13140/rg.2.2.33438.98882,Interpretable Deep Learning for Early Detection of Acidogenic Overload in Industrial Anaerobic Digesters: Moving CNN Models from Prediction to Operator Action
+R1d360702b3,core,database search,round 1,yes,R1d360702b3,2011,10.3390/s110100612,Simplified interval observer scheme: a new approach for fault diagnosis in instruments.
+R1d88ac597a,core,database search,round 1,yes,R1d88ac597a,2018,10.14311/ap.2018.58.0057,ANAEROBIC DIGESTION OF LANDFILL LEACHATE WITH NATURAL ZEOLITE AND SUGARCANE BAGASSE FLY ASH AS THE MICROBIAL IMMOBILIZATION MEDIA IN PACKED BED REACTOR
+R1e06569fed,core,database search,round 1,yes,R1e06569fed,2015,,Modification and experimental calibration of ADM1 for modelling the anaerobic digestion of solid wastes in demand driven applications
+R1f799181e8,core,database search,Consensus,no,R1f799181e8,2017,10.1016/j.biortech.2017.08.003,A modelling approach to study the fouling of an anaerobic membrane bioreactor for industrial wastewater treatment.
+R210c724345,core,database search,round 3,yes,R210c724345,2022,10.1016/j.fuel.2022.124901,Start-up of the mesophilic anaerobic co-digestion of two-phase olive-mill waste and cattle manure using volatile fatty acids as process control parameter
+R24e3d34c3a,core,database search,round 1,yes,R24e3d34c3a,2022,10.3390/app13010199,Metaheuristic Algorithms to Optimal Parameters Estimation of a Model of Two-Stage Anaerobic Digestion of Corn Steep Liquor
+R24faea14fe,core,database search,round 1,yes,R24faea14fe,2021,10.3390/w13213100,Optimizing ADM1 Calibration and Input Characterization for Effective Co-Digestion Modelling
+R274baa7cf2,core,database search,round 1,yes,R274baa7cf2,2021,10.3390/pr9030539,Indirect Monitoring of Anaerobic Digestion for Cheese Whey Treatment
+R282aaee17d,arm,database search,round 3,yes,R282aaee17d,2025,10.24507/ijicic.21.06.1791,THE APPLICATION OF BILINEAR COLLABORATIVE TRANSFER LEARNING IN BLAST FURNACE ANOMALY DETECTION
+R28412eb7f2,core,database search,round 1,yes,R28412eb7f2,2015,10.1186/s13068-015-0309-9,"Microbial community dynamics in replicate anaerobic digesters exposed sequentially to increasing organic loading rate, acidosis, and process recovery"
+R2a4d607c4e,core,database search,Consensus,no,R2a4d607c4e,2017,10.13189/ujar.2017.050303,Numerical Study of Anaerobic Digestion Processes and Biogas Generation from Fruit and Vegetable Waste
+R2acb6b794f,core,database search,round 1,yes,R2acb6b794f,2023,10.2965/jwet.22-134,Upgrading ADM1 by Addition of Lag Phase Sub-model to Simulate Acidic Inhibition of Methanogenic Reactor
+R2befd6a06d,core,database search,round 3,yes,R2befd6a06d,2026,10.3390/fermentation12110507,Anaerobic Digestion of the Soluble Organic Fraction of Municipal Solid Waste Under Inhibition Conditions: Biomass State Observer and Control
+R2c6c75817f,core,database search,Consensus,no,R2c6c75817f,2021,10.1016/j.biortech.2021.125802,Considering syntrophic acetate oxidation and ionic strength improves the performance of models for food waste anaerobic digestion
+R2da16831c3,core,database search,round 1,yes,R2da16831c3,2014,10.1016/j.biortech.2014.09.143,Performance optimization and validation of ADM1 simulations under anaerobic thermophilic conditions
+R2e5a587fe8,core,database search,Consensus,no,R2e5a587fe8,2023,10.1007/s11783-024-1810-9,Application of a simplified ADM1 for full-scale anaerobic co-digestion of cattle slurry and grass silage: assessment of input variability
+R2e9c928266,core,database search,Consensus,no,R2e9c928266,2021,10.1016/j.energy.2021.122911,Technoeconomic analysis of biogas production using simple and effective mechanistic model calibrated with biomethanation potential experiments of water lettuce (pistia stratiotes) inoculated by buffalo dung
+R2ee5cb13a1,core,database search,round 1,yes,R2ee5cb13a1,2025,10.3390/pr13010126,Will Dissolved Hydrogen Reveal the Instability of the Anaerobic Digestion Process?
+R2f10f793e6,core,database search,round 1,yes,R2f10f793e6,2026,10.3390/fermentation12060267,"Effects of Substrate Composition, S/I Ratio, and Particle Size on Food Waste Anaerobic Digestion Using a Modified ADM1-R3 Model"
+R31d7d4007a,core,database search,round 3,yes,R31d7d4007a,2025,10.1016/j.renene.2025.123333,Experimental evaluation and data-driven modeling of a household anaerobic digester for waste-to-biogas conversion
+R32ff03a695,core,database search,round 1,yes,R32ff03a695,2026,10.69997/sct.190606,OpenAD-lib: Open-Source Framework for Uncertainty-Aware Anaerobic Digestion Digital Twins
+R330674a350,core,database search,round 1,yes,R330674a350,2025,10.53063/synsint.2025.54316,Energy recovery wastewater treatment plants through anaerobic digestion
+R341d11d59c,core,database search,round 1,yes,R341d11d59c,2016,10.1063/1.4940849,Numerical study on anaerobic digestion of fruit and vegetable waste: Biogas generation
+R369a550cbb,core,database search,Consensus,no,R369a550cbb,2019,10.1016/j.watres.2019.114932,Assessing practical identifiability during calibration and cross-validation of a structured model for high-solids anaerobic digestion
+R37f62346bd,core,database search,round 3,yes,R37f62346bd,2022,10.21203/rs.3.rs-1167800/v2,Modeling Anaerobic Co-digestion of Food Wastes and Cattle Manure in an Industrial Plant: A System Dynamic Approach
+R3905808f76,arm,database search,round 1,yes,R3905808f76,2026,10.37965/jdmd.2026.1597,A Generalizable and Interpretable Deep Transfer Learning Framework for Industrial Condition Monitoring under Noise-Induced Domain Shift
+R39eb36c4dc,core,database search,round 1,yes,R39eb36c4dc,2022,10.3390/en15207685,Full-Scale Digesters: An Online Model Parameter Identification Strategy
+R3a51642fec,core,database search,Consensus,no,R3a51642fec,2019,10.1088/1755-1315/227/2/022021,Evaluation of parameters for monitoring an anaerobic digestion process
+R3b4e5360fe,core,database search,Consensus,yes,R3b4e5360fe,2018,10.1002/bit.26807,Model‐based analysis and optimization of a full‐scale industrial high‐rate anaerobic bioreactor
+R3c02f61b41,core,database search,round 1,yes,R3c02f61b41,2020,10.24275/rmiq/proc920,Semi-continuous anaerobic co-digestion of vegetable waste and cow manure: a study of process stabilization
+R3e402cdae4,core,database search,round 1,yes,R3e402cdae4,2025,10.69997/sct.121877,Data-Driven Modelling of Biogas Production Using Multi-Task Gaussian Processes
+R40b1269d4b,core,database search,round 3,yes,R40b1269d4b,2025,10.14279/depositonce-24045,Anaerobic digestion and dark fermentation flexibilization using a gradient-based monitoring strategy in a plug-flow reactor
+R428164e3e2,core,database search,round 1,yes,R428164e3e2,2023,10.3390/pr12010059,A New Comprehensive Indicator for Monitoring Anaerobic Digestion: A Principal Component Analysis Approach
+R42aef1ea59,core,database search,round 1,yes,R42aef1ea59,2026,10.48550/arxiv.2610.39768,Multi-output LSTM soft sensors for industrial anaerobic co-digestion using LSTM-beta-VAE generative data augmentation
+R42ba227ca7,core,database search,round 1,yes,R42ba227ca7,2024,10.3390/app15010034,A Low-Cost IoT System Based on the ESP32 Microcontroller for Efficient Monitoring of a Pilot Anaerobic Biogas Reactor
+R449a5de797,core,database search,round 1,yes,R449a5de797,2026,10.3390/fermentation12080370,Application of Resident Disease Screening Paradigm on Early Warning of Instability of Anaerobic Digestion of Food Waste
+R466c61d2ca,core,database search,round 1,yes,R466c61d2ca,2024,10.3390/methane3040031,How Scheduled Maintenance Affects Anaerobic Digester Supervision Through Modelling: A Practical Approach
+R469a7f2dfb,core,database search,round 1,yes,R469a7f2dfb,2013,10.4173/mic.2013.2.1,dapting Dynamic Mathematical Models to a Pilot Anaerobic Digestion Reactor
+R4787c95b6c,core,database search,Consensus,no,R4787c95b6c,2010,,Fuzzy Control Strategy for an Anaerobic Wastewater Treatment Process
+R47e7f987ae,core,database search,round 1,yes,R47e7f987ae,2018,10.18174/441473,Energy conservation mechanisms and electron transfer in syntrophic propionate-oxidizing microbial consortia
+R484f28a7e6,arm,database search,round 1,yes,R484f28a7e6,2008,,Multivariate Statistical Process Control and Case-Based Reasoning for situation assessment of Sequencing Batch Reactors
+R4a215e85aa,core,database search,round 1,yes,R4a215e85aa,2026,10.21203/rs.3.rs-11526768/v1,Anaerobic Digestion as an Electron Economy: An Objective-Oriented Electron Allocation Framework
+R4b24288619,core,database search,round 3,yes,R4b24288619,2026,10.25974/fhms-19940,Machine learning vs. ADM1: Reliable biogas prediction with minimal data requirements in full-scale plants
+R4bd78a6072,arm,database search,round 1,yes,R4bd78a6072,2026,10.48550/arxiv.2610.05031,When LLMs Sit Above Diagnostic Tools: Unrealized Complementarity in Industrial Fault Diagnosis
+R4c05be16c6,core,database search,round 1,yes,R4c05be16c6,2021,10.1016/j.cnsns.2021.106062,A modeling and simulation study of anaerobic digestion in plug-flow reactors
+R4c2e81359c,core,database search,round 1,yes,R4c2e81359c,2016,10.1038/srep35312,Modelling Methane Production and Sulfate Reduction in Anaerobic Granular Sludge Reactor with Ethanol as Electron Donor
+R4c89796ae2,core,database search,Consensus,yes,R4c89796ae2,2016,10.5539/ep.v5n2p41,Extending the Applications of the ADM1 to Predict Performance of the Induced Bed Reactor (IBR) Co-Digesting Municipal Sludge with Bakery Waste
+R4e13a38b3c,core,database search,Consensus,yes,R4e13a38b3c,2013,10.1016/j.wasman.2013.11.011,Application of an early warning indicator and CaO to maximize the time–space-yield of an completely mixed waste digester using rape seed oil as co-substrate
+R4ff72d4ab4,core,database search,round 1,yes,R4ff72d4ab4,2022,10.3390/en15228594,Full-Scale Digesters: Model Predictive Control with Online Kinetic Parameter Identification Strategy
+R5031d6ebb8,arm,database search,round 1,yes,R5031d6ebb8,2026,10.69997/sct.118894,A Large Language Model Enhanced Fault Diagnosis Framework for Chemical Processes
+R50ea7d577e,arm,database search,round 3,yes,R50ea7d577e,2024,10.4230/oasics.dx.2024.31,Using Multi-Modal LLMs to Create Models for Fault Diagnosis
+R51bf16675b,core,database search,round 1,yes,R51bf16675b,2011,10.2166/wst.2011.082,Methane conversion efficiency as a simple control parameter for an anaerobic digester at high loading rates
+R53a76e668b,core,database search,Consensus,yes,R53a76e668b,2025,10.3390/math13101601,Advanced Mathematical Modeling of Hydrogen and Methane Production in a Two-Stage Anaerobic Co-Digestion System
+R5556b0fba0,core,database search,Consensus,no,R5556b0fba0,2021,10.1016/j.bej.2021.107951,Key parameters influencing hydrogen sulfide removal in microaerobic sequencing batch reactor
+R5d323d60d7,core,database search,round 3,yes,R5d323d60d7,2020,10.1007/s00449-020-02404-7,Biogas production management systems with model predictive control of anaerobic digestion processes
+R5d3d64e0a5,core,database search,round 1,yes,R5d3d64e0a5,2023,10.1016/j.energy.2023.127355,A modelling approach for the assessment of energy recovery and impact on the water line of sludge pre-treatments
+R5d93b50915,core,database search,round 1,yes,R5d93b50915,2026,10.1093/femsec/fiag029,Comparing the performance of functional versus taxonomic metagenomics for detecting ammonia disturbances in the biogas system
+R5e335b3c7d,core,database search,round 1,yes,R5e335b3c7d,2024,10.1016/j.biortech.2023.130147,Bayesian Uncertainty Quantification for Anaerobic Digestion models
+R5e442e90cd,arm,database search,round 1,yes,R5e442e90cd,2026,10.48550/arxiv.2607.12454,Exploring Zero-Shot Foundation Models for Multivariate Time Series Anomaly Detection
+R62ba3fe32f,core,database search,round 1,yes,R62ba3fe32f,2014,10.2166/wst.2014.100,Modelling start-up performance of anaerobic digestion of saline-rich macro-algae
+R651d383a51,core,database search,round 3,yes,R651d383a51,2026,10.1016/j.ecmx.2026.102135,Modelling anaerobic co-digestion with agricultural feedstock: model validation and cross-reactor verification
+R6537d40dad,core,database search,round 1,yes,R6537d40dad,2022,10.5281/zenodo.6326159,Calibration of anaerobic digestion BioModel by using multi-objective optimization and full-scale biogas plant data
+R661e7ca715,core,database search,Consensus,no,R661e7ca715,2010,10.2175/106143009x12529484815359,Selecting the Most Relevant Variables for Anaerobic Digestion Imbalances: Two Case Studies
+R675a072a89,core,database search,round 1,yes,R675a072a89,2011,,Mathematical approach for improving the reliability of parameter calibration in modeling of anaerobic digestion processes
+R6779d4d7d4,core,database search,round 1,yes,R6779d4d7d4,2014,10.4173/mic.2014.1.3,Modeling and simulation of lab-scale anaerobic co-digestion of MEA waste
+R6784f731a0,core,database search,round 1,yes,R6784f731a0,2019,10.4173/mic.2019.3.2,Dynamic model adaptation to an anaerobic digestion reactor of a water resource recovery facility
+R687c04a1d2,core,database search,round 1,yes,R687c04a1d2,2026,10.3390/a19030183,Explainable Machine Learning for Volatile Fatty Acid Soft-Sensing in Anaerobic Digestion: A Pilot Feasibility Study
+R6986320fb5,arm,database search,Consensus,no,R6986320fb5,2024,10.1002/aic.18634,Noise aware parameter estimation in bioprocesses: Using neural network surrogate models with nonuniform data sampling
+R69a3d52cb2,core,database search,round 1,yes,R69a3d52cb2,2019,,Optimization of small-scale low-cost anaerobic digestion system: Model-based analysis
+R6ad1327ee6,core,database search,round 1,yes,R6ad1327ee6,2023,10.3390/electronics12040799,Condition-Based Maintenance of an Anaerobic Reactor Using Artificial Intelligence
+R6d8f068089,core,database search,round 1,yes,R6d8f068089,2012,10.2174/1874829501205010001,Bio-Methane Potential Tests To Measure The Biogas Production From The Digestion and Co-Digestion of Complex Organic Substrates
+R6eef11250d,core,database search,round 1,yes,R6eef11250d,2018,10.1021/acs.est.8b00723,Isotope Fractionation in Biogas Allows Direct Microbial Community Stability Monitoring in Anaerobic Digestion
+R71eeb80140,arm,database search,round 1,yes,R71eeb80140,2026,10.1016/j.cherd.2026.11.058,Autonomous structural discovery of bioprocess dynamics and kinetics via LLM-driven agents
+R76c6fe7889,core,database search,round 1,yes,R76c6fe7889,2014,10.3844/ajbbsp.2014.130.142,KINETIC MODELLING OF CONTINUOUS-MIX ANAEROBIC REACTORS OPERATING UNDER DIURNALLY CYCLIC TEMPERATURE ENVIRONMENT
+R77fd1a9a8a,core,database search,round 1,yes,R77fd1a9a8a,2020,,Infrequent adverse event prediction in low carbon energy production using machine learning
+R7820f89b26,arm,database search,round 1,yes,R7820f89b26,2022,10.36001/ijphm.2022.v13i2.3137,Technical Language Supervision for Intelligent Fault Diagnosis in Process Industry
+R789e9ee7ed,core,database search,Consensus,no,R789e9ee7ed,2017,10.4172/1948-5948.1000341,Kinetic Modeling of Mixed Culture Process of Anaerobic Co-digestion of Vegetable Wastes with Pistia stratiotes: A Scientific Attempt on Biomethanationy
+R797642f440,core,database search,round 1,yes,R797642f440,2024,10.3390/math12152317,Crow Search Algorithm for Modelling an Anaerobic Digestion Process: Algorithm Parameter Influence
+R7ab1947520,core,database search,round 1,yes,R7ab1947520,2026,10.21528/lnlm-vol24-no1-art4,"Modelling, Estimation and Control for an Up-flow Anaerobic Sludge Blanket Reactor Treating Blackwater Towards Resource Recovery"
+R7acea4e2e0,core,database search,Consensus,yes,R7acea4e2e0,2018,10.1186/s13068-018-1279-5,Intermittent fasting for microbes: how discontinuous feeding increases functional stability in anaerobic digestion
+R7b7ca0e906,core,database search,round 1,yes,R7b7ca0e906,2023,10.3390/su151411455,The Design and Performance Prediction Model of an Integrated Scheme of a Membrane Bioreactor and Anaerobic Digester for the Treatment of Domestic Wastewater and Biowaste
+R7b80959f7b,core,database search,round 1,yes,R7b80959f7b,2026,10.1016/j.ese.2026.100662,Machine learning vs. ADM1: Reliable biogas prediction with minimal data requirements in full-scale plants
+R7bed5f37a1,core,database search,round 1,yes,R7bed5f37a1,2015,10.3390/en8010645,Determination of Methane and Carbon Dioxide Formation Rate Constants for Semi-Continuously Fed Anaerobic Digesters
+R7c94044a14,core,database search,round 1,yes,R7c94044a14,2020,10.1016/j.renene.2020.04.068,Thermophilic vs. mesophilic anaerobic digestion of waste activated sludge: Modelling and energy balance for its applicability at a full scale WWTP
+R7c9496b834,core,database search,round 1,yes,R7c9496b834,2025,10.3390/bioengineering12020117,Mathematical Model-Based Optimization of Trace Metal Dosage in Anaerobic Batch Bioreactors
+R7d621e48bb,arm,database search,round 1,yes,R7d621e48bb,2026,10.48550/arxiv.2611.05179,OperAItor: An Agentic Framework for Fault-Tolerant Operation of Chemical Processes
+R7e5c5fa368,core,database search,round 1,yes,R7e5c5fa368,2022,10.1016/j.bej.2022.108741,Simulating the performance of biogas reactors co-digesting ammonia and/or fatty acid rich substrates
+R7f0e570737,core,database search,round 1,yes,R7f0e570737,2019,10.3390/en12030430,Virtual Sensors to Drive Anaerobic Digestion under a Synergetic Controller
+R7fbef9daa6,arm,database search,round 1,yes,R7fbef9daa6,2025,10.13121/polito/porto/3001682,Generative modelling for improved decision making in data-limited applications
+R815c71ed47,core,database search,round 1,yes,R815c71ed47,2026,10.21203/rs.3.rs-9774930/v1,Distinguishing Process Failure from Physiological Saturation: A Novel Dynamic Model for Efficiency Assessment in Two-Stage Anaerobic Digestion
+R82e0201971,core,database search,round 1,yes,R82e0201971,2007,10.1016/j.biortech.2007.07.061,Anaerobic digestion model No. 1-based distributed parameter model of an anaerobic reactor: II. Model validation
+R83394174ff,core,database search,round 1,yes,R83394174ff,2023,10.23919/ecc64448.2024.10591126,Comparison of Unscented Kalman Filter Design for Agricultural Anaerobic Digestion Model
+R83e947054c,core,database search,round 1,yes,R83e947054c,2026,10.58257/ijprems53619,BIOGAS YIELD FORECASTING USING SEQUENCE-TO-SEQUENCE LSTM WITH ERROR-BASED ANOMALY DETECTION AND POST HOC USABILITY
+R84734c87a8,core,database search,round 3,yes,R84734c87a8,2021,10.14279/depositonce-10792,Impact of management measures on the biogas microbiome on the example of feedstock changes
+R84f2ff6dd2,arm,database search,round 1,yes,R84f2ff6dd2,2021,10.3390/pr9040667,Development of Robust and Physically Interpretable Soft Sensor for Industrial Distillation Column Using Transfer Learning with Small Datasets
+R86abf66e1a,core,database search,round 1,yes,R86abf66e1a,2023,10.24275/rmiq/ia23168,Modelling the perturbation effects of the chicken litter overloading shocks on long-term semicontinuous anaerobic digesters
+R8782008620,core,database search,round 1,yes,R8782008620,2026,10.1016/j.conengprac.2026.107052,Model predictive control of anaerobic co-digestion: Experimental validation of a robust tube-based scheme
+R8b218e5040,core,database search,round 1,yes,R8b218e5040,2016,10.11113/jt.v78.8649,Modeling of batch and continuous anaerobic digestion of palm oil mill effluent: The effect of wastewater-sludge ratio
+R8c2150fa7b,core,database search,round 1,yes,R8c2150fa7b,2022,10.21203/rs.3.rs-1167800/v1,Modeling Anaerobic Co-digestion of Food Wastes and Cattle Manure in an Industrial Plant: a System Dynamic Approach
+R8e080e24f9,core,database search,round 1,yes,R8e080e24f9,2010,10.4186/ej.2010.14.1.25,Modelling of Two-Stage Anaerobic Treating Wastewater from a Molasses-Based Ethanol Distillery with the IWA Anaerobic Digestion Model No.1
+R8f22ca117b,core,database search,round 3,yes,R8f22ca117b,2018,10.1016/j.bej.2018.08.004,"Energy recovery from wastewater microalgae through anaerobic digestion process: Methane potential, continuous reactor operation and modelling aspects"
+R909d323ed3,core,database search,round 1,yes,R909d323ed3,2023,10.1016/j.ifacol.2023.10.285,On the Number of Reactions and Stoichiometry of Bioprocess Macroscopic Models: an Implicit Sparse Identification Approach
+R90be23b044,core,database search,round 1,yes,R90be23b044,2019,10.1016/j.conengprac.2019.02.003,State and unknown input estimation of an anaerobic digestion reactor with experimental validation
+R90ec8a2a2e,core,database search,Consensus,yes,R90ec8a2a2e,2024,10.24084/repqj21.319,Modeling and optimization of biogas production in a batch bioreactor
+R930a18d723,core,database search,round 1,yes,R930a18d723,2022,10.1016/j.jprocont.2022.07.014,Robust state and input estimation with enhanced convergence rate for monitoring anaerobic digestion
+R935c864160,core,database search,round 1,yes,R935c864160,2017,10.12688/gatesopenres.12754.1,Implementation and process analysis of pilot scale multi-phase anaerobic fermentation and digestion of faecal sludge in Ghana
+R93c1171d52,core,database search,Consensus,no,R93c1171d52,2011,10.1002/bit.23350,Three‐reaction model for the anaerobic digestion of microalgae
+R93c2a092bf,core,database search,Consensus,no,R93c2a092bf,2016,10.1016/j.bej.2016.03.008,"Development, identification and validation of a mathematical model of anaerobic digestion of sewage sludge focusing on H 2 S formation and transfer"
+R93dce9c52a,core,database search,Consensus,yes,R93dce9c52a,2015,10.3390/en8010454,Anaerobic Digestion and Biogas Potential: Simulation of Lab and Industrial-Scale Processes
+R9517c06747,core,database search,round 1,yes,R9517c06747,2024,10.3390/fermentation10120639,Machine Learning Prediction of Foaming in Anaerobic Co-Digestion from Six Key Process Parameters
+R9678122155,core,database search,round 1,yes,R9678122155,2022,10.3390/membranes12020151,Optimising the Flux Enhancer Dosing Strategy in a Pilot-Scale Anaerobic Membrane Bioreactor by Mathematical Modelling
+R96d5363227,core,database search,Consensus,yes,R96d5363227,2018,10.1016/j.btre.2018.e00293,Mathematical modelling of in-situ microaerobic desulfurization of biogas from sewage sludge digestion
+R973b768c93,core,database search,round 3,yes,R973b768c93,2019,10.14279/depositonce-8221,Modeling and simulation of biogas production based on anaerobic digestion of energy crops and manure
+R9787d735ce,core,database search,round 1,yes,R9787d735ce,2007,10.1016/j.biombioe.2007.04.004,Regulation and optimization of the biogas process: Propionate as a key parameter
+R98a7fb46f6,core,database search,round 1,yes,R98a7fb46f6,2015,10.1515/aep-2015-0027,ADM1-based modeling of anaerobic codigestion of maize silage and cattle manure – calibration of parameters and model verification (part II) / Modelowanie kofermentacji kiszonki kukurydzy i obornika bydlęcego za pomocą ADM1 – kalibracja i weryfikacja modelu (część II)
+R99e3b0a872,core,database search,round 1,yes,R99e3b0a872,2025,10.3390/molecules30051092,Application of Machine Learning for FOS/TAC Soft Sensing in Bio-Electrochemical Anaerobic Digestion
+R9b4fc484c5,core,database search,round 3,yes,R9b4fc484c5,1992,10.2172/10183440,"Early-warning process/control for anaerobic digestion and biological nitrogen transformation processes: Batch, semi-continuous, and/or chemostat experiments. Final report"
+R9b58a87e3e,core,database search,round 3,yes,R9b58a87e3e,2019,10.1016/j.cej.2019.123502,Supervisory control of an anaerobic digester subject to drastic substrate changes
+R9bd0212463,core,database search,Consensus,no,R9bd0212463,2013,10.1186/2192-0567-3-10,Enzymatic monitoring and control of a two-phase batch digester leaching system with integrated anaerobic filter
+R9c0f5c199d,arm,database search,round 1,yes,R9c0f5c199d,2026,10.69997/sct.104309,Connecting the Dots: A Graph-based Approach for Unsupervised Learning and Adaptive Process Monitoring with LLM-assisted Fault Diagnosis
+R9ca2b5ca86,core,database search,round 1,yes,R9ca2b5ca86,2026,10.3390/methane5020014,Performance Prediction of Long-Term Anaerobic Digestion Operation of Food Waste Using a Combined Approach of Time-Series Analysis Techniques and Biomethane Potential Test Results
+R9cc4ee5c3f,core,database search,round 1,yes,R9cc4ee5c3f,2024,10.3390/pr12091923,The Valorization of Fruit and Vegetable Wastes Using an Anaerobic Fixed Biofilm Reactor: A Case of Discarded Tomatoes from a Traditional Market
+R9d1a0a53b6,core,database search,round 1,yes,R9d1a0a53b6,2021,10.3389/fmicb.2021.755398,Modeling the Performance of Full-Scale Anaerobic Biochemical System Treating Deinking Pulp Wastewater Based on Modified Anaerobic Digestion Model No. 1
+R9d6658353c,core,database search,round 1,yes,R9d6658353c,2015,10.5296/emsd.v4i2.8116,In-Storage-Psychrophilic-Anaerobic-Digestion (ISPAD) process. Part I: Model Development and Calibration
+R9e7c02e64c,core,database search,round 1,yes,R9e7c02e64c,2017,,Monitoring management criterion of an anaerobic digester using an explicit model based on temperature and pH
+Ra05686aaa0,arm,database search,round 1,yes,Ra05686aaa0,2026,10.48550/arxiv.2610.19860,Text-Informed Training Data Filtering for Enhanced Virtual Flow Meter Performance
+Ra15a80714c,core,database search,round 1,yes,Ra15a80714c,2019,10.32006/eeep.2019.2.2938,ROBUST CONTROL AND STATE ESTIMATION OF A THREE-STAGE ANAEROBIC DIGESTION PROCESS
+Ra2a90232d5,core,database search,round 3,yes,Ra2a90232d5,1984,10.2172/6361748,Anaerobic digestion of cellulosic wastes: laboratory tests
+Ra3b8251251,core,database search,round 1,yes,Ra3b8251251,2016,10.1080/1828051x.2016.1147930,Evaluating an e-nose ability to detect biogas plant efficiency: a case study
+Ra3b86a19b0,core,database search,round 1,yes,Ra3b86a19b0,2026,10.48550/arxiv.2610.19098,Global Parameter Identification and Uncertainty Quantification of reduced-order ADM1 using Maximum Likelihood Estimation and Bayesian Inference
+Ra49f60beff,core,database search,Consensus,yes,Ra49f60beff,2020,10.1016/j.watres.2020.116133,Modeling the anaerobic treatment of sulfate-rich urban wastewater: Application to AnMBR technology
+Ra6abc4ac0d,arm,database search,round 1,yes,Re6cfd6a838,2025,,A Text-Based Knowledge-Embedded Soft Sensing Modeling Approach for General Industrial Process Tasks Based on Large Language Model
+Ra8aa0a54f8,core,database search,round 1,yes,Ra8aa0a54f8,2021,10.3390/pr9010106,Case Study of Anaerobic Digestion Process Stability Detected by Dissolved Hydrogen Concentration
+Rabadd45348,core,database search,round 1,yes,Rabadd45348,2012,10.1007/s00449-012-0757-6,Evaluation of an electronic nose for the early detection of organic overload of anaerobic digesters
+Rabbd49a57a,core,database search,round 1,yes,Rabbd49a57a,2020,10.3390/pr8010067,Robust Data-Driven Soft Sensors for Online Monitoring of Volatile Fatty Acids in Anaerobic Digestion Processes
+Rac5d0f6054,core,database search,round 1,yes,Rac5d0f6054,2015,,Acidification of In-Storage Psychrophilic Anaerobic Digestion (ISPAD) Content to Reduce Ammonia Volatilization
+Rad6b18e16f,core,database search,Consensus,no,Rad6b18e16f,2020,10.1007/s13399-020-00945-1,Methods for anaerobic digestion model fitting—comparison between heuristic and automatic approach
+Rad6b77246a,arm,database search,round 1,yes,Rad6b77246a,2026,10.1002/bit.70300,LLM‐Guided Parameter Optimization for Mechanistic CHO Cell Bioreactor Models
+Radb0e5f5d5,core,database search,round 1,yes,Radb0e5f5d5,2015,10.3390/ijms161023210,Improved Monitoring of Semi-Continuous Anaerobic Digestion of Sugarcane Waste: Effects of Increasing Organic Loading Rate on Methanogenic Community Dynamics
+Radce088efe,core,database search,round 3,yes,Radce088efe,2026,10.3390/inventions11050092,An Internet of Things-Based Multisensor Platform for Biogas Monitoring and Experimental Data Analysis
+Rae6fa83138,core,database search,round 1,yes,Rae6fa83138,2012,10.2166/wst.2012.286,State estimation for anaerobic digesters using the ADM1
+Rb01d243976,core,database search,round 1,yes,Rb01d243976,2018,,Modification of the anaerobic digestion model No.1 (ADM1) for lignocellulosic biomass
+Rb02f8e33b3,core,database search,round 3,yes,Rb02f8e33b3,2017,10.1016/j.biortech.2017.08.181,In-situ biogas upgrading process: Modeling and simulations aspects
+Rb035bdf837,core,database search,round 1,yes,Rb035bdf837,2013,10.13140/2.1.4875.2641,"Simulation, optimization and instrumentation of agricultural biogas plants"
+Rb07cc7c9b4,core,database search,round 1,yes,Rb07cc7c9b4,2016,10.1007/s00449-016-1577-x,Assessment and parameter identification of simplified models to describe the kinetics of semi-continuous biomethane production from anaerobic digestion of green and food waste
+Rb1192ca3a7,core,database search,round 3,yes,Rb1192ca3a7,2018,10.3384/ecp18153118,Comparison of different state estimator algorithms applied to a simulated anaerobic digestion reactor
+Rb123a16eeb,core,database search,round 1,yes,Rb123a16eeb,2024,10.3390/membranes14030069,Coupling a Simple and Generic Membrane Fouling Model with Biological Dynamics: Application to the Modeling of an Anaerobic Membrane BioReactor (AnMBR)
+Rb19d17bfbc,core,database search,round 1,yes,Rb19d17bfbc,2026,10.1016/j.jenvman.2025.128537,Improving ADM1 predictions via Bayesian analysis for continuous anaerobic digestion
+Rb2d89884d4,core,database search,round 1,yes,Rb2d89884d4,2019,10.1186/s13068-019-1442-7,Early warning indicators for mesophilic anaerobic digestion of corn stalk: a combined experimental and simulation approach
+Rb30e65f61f,arm,database search,round 1,yes,Rb30e65f61f,2026,10.38032/jea.2026.04.001,A Deep Autoencoder-based Adaptive Control Chart Framework under Weak Supervision for Industrial Anomaly Detection
+Rb3513cb346,core,database search,round 1,yes,Rb3513cb346,2013,10.1016/j.biortech.2013.01.174,Explicit temperature-based model for anaerobic digestion: Application in domestic wastewater treatment in a UASB reactor
+Rb4fad910dc,core,database search,round 1,yes,Rb4fad910dc,2025,10.21203/rs.3.rs-7865028/v1,Early warning signals to anticipate critical transitions in high-dimensional systems
+Rb64927b28e,core,database search,Consensus,yes,Rb64927b28e,2024,10.1016/j.renene.2024.120427,Anaerobic digestion BioModel upgraded by various inhibition types
+Rb96cfa25e4,core,database search,Consensus,no,Rb96cfa25e4,2020,10.2166/wst.2020.117,Fault detection with moving window PCA using NIRS spectra for monitoring the anaerobic digestion process
+Rbbdf6502aa,core,database search,Consensus,no,Rbbdf6502aa,2019,10.1002/ceat.201900401,Flexible Methane Production Using a Proportional Integral Controller with Simulation‐Based Soft Sensor
+Rbd456e3771,core,database search,round 1,yes,Rbd456e3771,2026,10.4236/cweee.2026.151001,Integrating Rheology into ADM1: A Viscosity-Driven Model (ADM1_Visc) for Dry Anaerobic Digestion
+Rbdbd21db87,arm,database search,round 3,yes,Rbdbd21db87,2026,10.3390/s26237478,Uncertainty-Calibrated Fault Diagnosis with XAI-Grounded LLM Explanations
+Rbe68f8454e,arm,database search,round 1,yes,Rbe68f8454e,2021,10.3390/s21030823,RNN- and LSTM-Based Soft Sensors Transferability for an Industrial Process
+Rbff20397b2,core,database search,Consensus,no,Rbff20397b2,2016,10.1109/etfa.2016.7733706,Invariant observer applied to anaerobic digestion model
+Rc0e3a30e90,core,database search,round 1,yes,Rc0e3a30e90,2022,10.1186/s13068-022-02117-x,Modelling of autogenerative high-pressure anaerobic digestion in a batch reactor for the production of pressurised biogas
+Rc33ec120ba,core,database search,Consensus,no,Rc33ec120ba,2022,10.1016/j.biteb.2022.100961,A coupling model for solid-state anaerobic digestion in leach-bed reactors: Mobile-Immobile water and anaerobic digestion model
+Rc932eb9a7b,core,database search,Consensus,no,Rc932eb9a7b,2016,10.1590/0104-6632.20160334s20150150,MODELING THE TWO-STAGE ANAEROBIC DIGESTION OF DOMESTIC WASTEWATER WITH THE DEVELOPMENT OF A MONITORING APPLICATION
+Rc96adf1d4f,core,database search,Consensus,yes,Rc96adf1d4f,2022,10.1016/j.fuel.2022.125524,Kinetic modelling of anaerobic co-digestion of sewage sludge and Sherry-wine distillery wastewater: Effect of substrate composition in batch bioreactor
+Rcad1938d80,core,database search,Consensus,no,Rcad1938d80,2020,10.1109/icstcc50638.2020.9259735,Modeling of a Continuous Anaerobic Digestion of Wastes
+Rcc8fcb9de4,core,database search,round 1,yes,Rcc8fcb9de4,2018,,"Numerical model estimation of Biomethane production using an anaerobic CSTR: model formulation, parameter estimation and uncertainty/sensitivity analysis"
+Rceba9ffb1e,core,database search,Consensus,yes,Rceba9ffb1e,2012,10.1016/j.biortech.2012.07.089,"Early warning indicators for process failure due to organic overloading by rapeseed oil in one-stage continuously stirred tank reactor, sewage sludge and waste digesters"
+Rcf497a9a53,core,database search,round 1,yes,Rcf497a9a53,2024,,Anaerobik çamur çürütme prosesinden biyogaz üretiminin güvenilir tahminine yönelik tesis geneli proses analizi
+Rd0d681235a,arm,database search,round 1,yes,Rd0d681235a,2025,10.1016/j.compchemeng.2025.109152,FaultExplainer: Leveraging large language models for interpretable fault detection and diagnosis
+Rd1a54a9e03,core,database search,round 1,yes,Rd1a54a9e03,2020,10.15126/thesis.00851912,Process modelling with limited data : application studies in waste treatment and pharmaceutical processes.
+Rd2a867e99d,core,database search,round 1,yes,Rd2a867e99d,2025,10.69997/sct.176459,Mechanistic and Data-Driven Models for Predicting Biogas Production in Anaerobic Digestion Processes
+Rd2bc79eb1a,core,database search,round 3,yes,Rd2bc79eb1a,2024,10.1101/2024.07.16.603753,ADToolbox: Incorporating Metagenomics Data for Improved Prediction of Anaerobic Digestion Dynamics
+Rd4171f8dd1,core,database search,round 3,yes,Rd4171f8dd1,2020,10.17185/duepublico/73029,Online analysis and optimisation of the anaerobic fermentation process
+Rd52959549b,core,database search,round 1,yes,Rd52959549b,2022,10.3390/fermentation8030110,Modeling Anaerobic Co-Digestion of Corn Stover Hydrochar and Food Waste for Sustainable Biogas Production
+Rd5309183ee,core,database search,round 3,yes,Rd5309183ee,2025,10.2166/wst.2025.104,Uncertainty analysis of a simplified anaerobic digestion model applied to dynamic agricultural experimental data
+Rd5461ec3a2,core,database search,round 1,yes,Rd5461ec3a2,2022,10.3390/pr10040742,Mathematical Model of a Thermophilic Anaerobic Digestion for Methane Production of Wheat Straw
+Rd7dac3aac0,core,database search,Consensus,no,Rd7dac3aac0,2024,10.2166/wst.2024.239,Soft sensor for substrate characterization through the reverse application of the ADM1 model for anaerobic digestion plant operations
+Rdada109562,core,database search,round 3,yes,Rdada109562,2006,10.1016/j.envsoft.2005.07.031,Experience with data mining for the anaerobic wastewater treatment process
+Rdb24454638,core,database search,round 1,yes,Rdb24454638,2024,10.1016/j.cej.2024.155743,Towards maximization of parameters identifiability: Development of the CalOpt tool and its application to the anaerobic digestion model
+Rdfe675dafa,core,database search,Consensus,no,Rdfe675dafa,2009,10.1590/s0104-66322009000300002,Experimental and theoretical investigation of anaerobic fluidized bed biofilm reactors
+Rdff94ada2e,arm,database search,round 1,yes,Rdff94ada2e,2020,10.1021/acs.est.9b07760,Benchmarking Soft Sensors for Remote Monitoring of On-Site Wastewater Treatment Plants
+Re03621d2d7,core,database search,Consensus,yes,Re03621d2d7,2023,10.3390/pr11102852,Unraveling Anaerobic Digestion Instability: A Simple Index Based on the Kinetic Balance of Biochemical Reactions
+Re258b5f643,core,database search,Consensus,yes,Re258b5f643,2023,10.30955/gnc2023.00290,Global Sensitivity Analysis of a Mathematical Model for AnMBR Systems Treating Municipal Wastewater
+Re277992a34,core,database search,round 3,yes,Re277992a34,2005,10.1016/j.crvi.2004.11.008,A tunable multivariable nonlinear robust observer for biological systems
+Re3098e4b35,core,database search,Consensus,no,Re3098e4b35,2021,10.1051/e3sconf/202127201026,Effect of total solids contents on the performance of anaerobic digester treating food waste and kinetics evaluation
+Re6cfd6a838,arm,database search,round 1,yes,Re6cfd6a838,2026,10.1016/j.conengprac.2026.107208,A text-based knowledge-embedded soft sensing modeling approach for industrial process tasks based on large language model
+Re76465d1e3,arm,database search,round 3,yes,Re76465d1e3,2026,10.64898/2026.09.02.748966,Operando Failure Diagnosis and Performance Dynamics in Microbial Fuel Cells Treating Mine Waste
+Re8c9760a6f,core,database search,round 1,yes,Re8c9760a6f,2021,10.52846/stccj.2021.1.1.18,Extended Kalman Filter Design for Semilinear Distributed Parameter Systems with Application to Anaerobic Digestion
+Rea03f92426,core,database search,Consensus,no,Rea03f92426,2006,10.2166/wst.2006.523,"Identifiability study of the proteins degradation model, based on ADM1, using simultaneous batch experiments"
+Reb3cae10ae,core,database search,Consensus,no,Reb3cae10ae,2013,10.1016/j.biortech.2012.12.166,Reducing the Anaerobic Digestion Model No. 1 for its application to an industrial wastewater treatment plant treating winery effluent wastewater
+Recaa758a09,core,database search,round 3,yes,Recaa758a09,2025,10.1016/j.watres.2025.125272,Molecular community data meets anaerobic digestion Model 1 (ADM1) – a study about the correlation between metagenome-centric metaproteomics data of a two-step full-scale anaerobic digester and its corresponding mathematical model
+Recae056925,core,database search,round 1,yes,Recae056925,2014,10.1016/j.conengprac.2014.11.008,LFT modelling and identification of anaerobic digestion
+Red465df7e1,core,database search,round 3,yes,Red465df7e1,1997,10.2172/527932,Development of monitoring and control technology based on trace gas monitoring. Final report
+Reed20e25b9,core,database search,round 1,yes,Reed20e25b9,2024,10.1021/acsomega.3c09762,RegGAN: A Virtual Sample Generative Network for Developing Soft Sensors with Small Data
+Rf04b386993,core,database search,round 1,yes,Rf04b386993,2017,10.1016/j.mbs.2017.02.008,Identifiability of large-scale non-linear dynamic network models applied to the ADM1-case study
+Rf37c99ad7a,core,database search,Consensus,no,Rf37c99ad7a,2018,10.1016/j.watres.2018.01.036,On the derivation of a simple dynamic model of anaerobic digestion including the evolution of hydrogen
+Rf528a309b8,core,database search,round 1,yes,Rf528a309b8,2017,,Estimation and control of winery wastewater treatment by anaerobic digestion
+Rf6edaec95a,core,database search,Consensus,yes,Rf6edaec95a,2013,10.1186/2192-0567-3-20,"Floating layer formation, foaming, and microbial community structure change in full-scale biogas plant due to disruption of mixing and substrate overloading"
+Rfa4b9cf7ef,core,database search,round 1,yes,Rfa4b9cf7ef,2026,10.1016/j.biombioe.2026.109365,Joint state and parameter estimation for Anaerobic Digestion using PSO - tuned EKF based on the modified AMOCO model
+Rfc016c038f,core,database search,Consensus,yes,Rfc016c038f,2024,10.3390/fermentation10060299,Development of Mass-Conserving Atomistic Mathematical Model for Batch Anaerobic Digestion: Framework and Limitations
+Rfcaeee97fe,core,database search,Consensus,yes,Rfcaeee97fe,2024,10.1016/j.biortech.2024.130625,Modelling of anaerobic digestion of microalgae biomass: Effect of overloading perturbation
+Rfebf4b89a6,core,database search,round 1,yes,Rfebf4b89a6,2019,10.30955/gnj.002343,Mathematical modeling of primary sludge anaerobic hydrolysis
+Rff9d1275db,core,database search,round 3,yes,Rff9d1275db,2020,10.1101/2020.03.16.993220,Integrating independent microbial studies to build predictive models of anaerobic digestion inhibition by ammonia and phenol
+W1601819134,core,citation search,round 3,yes,W1601819134,2010,,Anaerobic digestion of slaughterhouse waste. Impact of the LCFA inhibition
+W199291196,core,citation search,round 3,yes,W2143326070,2014,10.13140/2.1.1452.3200,Model-Based Fault Diagnosis Observer Design for Descriptor LPV System with Unmeasurable Gain Scheduling
+W2105098982,core,citation search,round 3,yes,W2105098982,2015,10.1186/s13068-015-0322-z,"Mechanism, kinetics and microbiology of inhibition caused by long-chain fatty acids in anaerobic digestion of algal biomass"
+W2143326070,core,citation search,citation full text,yes,W2143326070,2015,10.1515/amcs-2015-0018,Robust sensor fault estimation for descriptor-LPV systems with unmeasurable gain scheduling functions: Application to an anaerobic bioreactor
+W2174866754,core,citation search,citation full text,yes,W2174866754,2015,10.5539/ep.v4n4p38,Modifying the ADM1 Model to Predict the Operation of an Anaerobic Digester Co-digesting Municipal Sludge with Bakery Waste
+W2289980895,core,citation search,citation full text,yes,W2289980895,2015,10.3384/ecp15119261,Temperature Effects in Anaerobic Digestion Modeling
+W2291374221,core,citation search,round 3,yes,W2291374221,2014,,Anaerobic digestion of a very high strength and sulfate-rich vinasse : from experiments to modeling and sustainability assessment
+W2324674727,core,citation search,round 3,yes,W2324674727,2016,10.1016/j.apenergy.2016.03.072,Continuous anaerobic digestion of swine manure: ADM1-based modelling and effect of addition of swine manure fibers pretreated with aqueous ammonia soaking
+W2542166871,core,citation search,citation full text,yes,W2542166871,2016,10.11113/jt.v78.9886,MATHEMATICAL MODELING OF EXISTING TWO STAGE ANAEROBIC DIGESTION PROCESS FOR PALM OIL MILL WASTEWATER
+W2563881815,core,citation search,citation full text,yes,W2563881815,2016,10.2495/eq-v1-n4-393-402,Modelling Anaerobic Digestion during Temperature and Load Variations
+W2602080729,core,citation search,round 3,yes,W2602080729,2017,10.1016/j.biortech.2017.03.101,A systematic methodology to extend the applicability of a bioconversion model for the simulation of various co-digestion scenarios
+W2754625564,core,citation search,round 3,yes,W2754625564,2017,10.1016/j.watres.2017.09.033,Modelling an industrial anaerobic granular reactor using a multi-scale approach
+W2783451976,core,citation search,citation full text,yes,W2783451976,2018,10.2166/wst.2018.013,ADM1 modelling of large-scale covered in-ground anaerobic reactor treating sugarcane vinasse
+W2920933359,core,citation search,round 3,yes,W2920933359,2019,10.1016/j.jenvman.2019.03.014,Modelling non-ideal bio-physical-chemical effects on high-solids anaerobic digestion of the organic fraction of municipal solid waste
+W2944139338,core,citation search,citation full text,yes,W2944139338,2019,10.3389/fbioe.2019.00093,Identification of the Methanogenesis Inhibition Mechanism Using Comparative Analysis of Mathematical Models
+W2944678113,core,citation search,round 3,yes,W2944678113,2018,,Biological investigation and predictive modelling of foaming in anaerobic digester
+W3003726546,core,citation search,citation full text,yes,W3003726546,2019,,An investigation of the potential and the limitations of small-scale biogas in urban Africa
+W3008240583,core,citation search,round 3,yes,W3008240583,2020,10.1016/j.chemosphere.2020.126222,Modelization of anaerobic processes during co-digestion of slowly biodegradable substrates
+W3013361597,core,citation search,round 3,yes,W3013361597,2021,10.1016/j.automatica.2021.109635,Generalized parameter estimation-based observers: Application to power systems and chemical–biological reactors
+W3015895844,core,citation search,citation full text,yes,W3015895844,2020,10.3390/en13071850,An Unstructured Model for Anaerobic Treatment of Raw Cheese Whey for Volatile Fatty Acids Production
+W3113371677,core,citation search,round 3,yes,W3113371677,2020,10.3389/fbioe.2020.604838,Response of Microbial Community to Induced Failure of Anaerobic Digesters Through Overloading With Propionic Acid Followed by Process Recovery
+W3114922034,core,citation search,round 3,yes,W3114922034,2015,10.5281/zenodo.1110208,Understanding And Predicting Foam In Anaerobic Digester
+W3128218456,core,citation search,round 3,yes,W3128218456,2021,10.1016/j.heliyon.2021.e06204,Co-digestion of palm oil mill effluent with chicken manure and crude glycerol: biochemical methane potential by monod kinetics
+W3146843249,core,citation search,round 3,yes,W3146843249,2021,10.1038/s41598-021-85403-2,A general framework to model the fate of trace elements in anaerobic digestion environments
+W3154781238,core,citation search,round 3,yes,W3154781238,2021,10.3389/fbioe.2021.642747,Treatment of the Supernatant of Anaerobically Digested Organic Fraction of Municipal Solid Waste in a Demo-Scale Mesophilic External Anaerobic Membrane Bioreactor
+W3160680005,core,citation search,citation full text,yes,W3160680005,2021,10.1016/j.renene.2021.04.096,Modelling bioaugmentation: Engineering intervention in anaerobic digestion
+W3193571895,core,citation search,citation full text,yes,W3193571895,2021,10.3390/en14165031,The Effect of Ammonia Toxicity on Methane Production of a Full-Scale Biogas Plant—An Estimation Method
+W4200154522,core,citation search,citation full text,yes,W4200154522,2021,10.2525/ecb.59.165,Development of an Efficient Anaerobic Co-digestion Process for Biogas from Food Waste and Paper
+W4281826423,core,citation search,round 3,yes,W4281826423,2022,10.3390/ijerph19116943,A Kinetic Model for Anaerobic Digestion and Biogas Production of Plant Biomass under High Salinity
+W4366090558,core,citation search,citation full text,yes,W4366090558,2023,10.3390/pr11041234,State Estimation in a Biodigester via Nonlinear Logistic Observer: Theoretical and Simulation Approach
+W4385668527,core,citation search,citation full text,yes,W4385668527,2023,10.24275/rmiq/bio239,The importance of substrate formulation on the hydrolysis process in anaerobic digestion: a numerical and experimental study
+W4386011364,core,citation search,round 3,yes,W4386011364,2023,10.14710/ijred.2023.52798,Modification and extension of the anaerobic model N°2 (AM2) for the simulation of anaerobic digestion of municipal solid waste
+W4390883219,core,citation search,round 3,yes,W4390883219,2024,10.7717/peerj.16720,Analysis of biogas production from sewage sludge combining BMP experimental assays and the ADM1 model
+W4399444727,core,citation search,citation full text,yes,W4399444727,2023,10.17265/1934-8975/2023.04.002,Co-digestion of Waste Coffee and Cocoa Hulls: Modeling of Biogas Production by the Particle Swarm Method
+W4400612842,core,citation search,round 3,yes,W4400612842,2024,10.31436/iiumej.v25i2.2978,Evaluation and Kinetics of Tofu Wastewater Bioreactor with Addition of Water Hyacinth
+W4402647300,core,citation search,citation full text,yes,W4402647300,2024,10.3390/fermentation10090485,Particle Size Effect on Anaerobic Digestion of Fruit and Vegetable Waste
+W4411815381,core,citation search,citation full text,yes,W4411815381,2025,10.69997/sct.193145,Modelling of agro-zootechnical anaerobic co-digestion for full-scale applications
+W4415766059,core,citation search,round 3,yes,W4415766059,2025,10.21203/rs.3.rs-7886350/v1,A cascade of localized transitions drives system-wide microbial collapse
+W7128474653,core,citation search,citation full text,yes,W7128474653,2004,10.25675/3.026068,Extension of Anaerobic Digestion Model No. 1 and its implementation
+W7202273014,core,citation search,round 3,yes,W7202273014,2026,10.3389/fmicb.2026.1894607,Effect of increasing organic loading rate on hydrolytic enzyme activities and microbial communities during anaerobic digestion of energy crops
+W7213318976,core,citation search,round 3,yes,W7213318976,2026,10.3390/su18189465,Anaerobic Treatment of Potato Processing Wastewater in an Upflow Anaerobic Sludge Blanket Reactor and Ex Situ Biomethanation in a Trickle Bed Reactor

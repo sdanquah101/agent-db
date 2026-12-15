@@ -1,0 +1,26 @@
+{
+ "_note": "Draft metadata for the Zenodo deposit. Fields in square brackets are for the authors to complete. Remove this note before upload.",
+ "title": "Fault diagnosis and model calibration of anaerobic digesters from plant data: systematic review record (protocol, searches, screening decisions, extraction, PRISMA materials), version 2",
+ "upload_type": "dataset",
+ "version": "2.0 (draft of 15 December 2026)",
+ "description": "Complete record of a systematic review with a scoping arm on fault detection and diagnosis and on dynamic model calibration of anaerobic digesters, reported to PRISMA 2020, PRISMA-S and PRISMA-ScR. Contains the protocol and its 14 amendments, search strings and search log, the 7,242 merged records, every screening decision of both passes with its reason, adjudications, the audit of exclusions, full-text retrieval status, extraction forms with correction records, appraisal answers, synthesis scripts and tables, the PRISMA flow diagram with the counts computed from the decision files, the completed PRISMA checklists and the manuscript. Abstracts and full texts are not included.",
+ "creators": [
+  {"name": "[Surname, Given name]", "affiliation": "[Affiliation]", "orcid": "[ORCID]"}
+ ],
+ "keywords": [
+  "systematic review",
+  "PRISMA 2020",
+  "anaerobic digestion",
+  "ADM1",
+  "fault detection and diagnosis",
+  "model calibration",
+  "identifiability",
+  "soft sensors"
+ ],
+ "license": "[cc-by-4.0 proposed for data and documents; MIT for scripts]",
+ "related_identifiers": [
+  {"identifier": "https://github.com/sdanquah101/agent-db/tree/main/docs/review", "relation": "isSupplementTo", "scheme": "url"},
+  {"identifier": "[OSF registration DOI]", "relation": "isDocumentedBy", "scheme": "doi"}
+ ],
+ "language": "eng"
+}
