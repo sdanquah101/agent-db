@@ -5291,3 +5291,21 @@ whatever the lead decides from the four-seed tables; the coordinator reviews and
   I4.
 - **Next, on the lead's word:** those rulings; extraction of the 49; version 2.
 
+
+### Session 2026-12-15 (later) — the coordinator: review, extraction of the Consensus studies found free (A14)
+
+- **Why:** the 49 studies included through Consensus had no stored text; the lead could
+  not supply the PDFs ("either you exclude them or you find them yourself").
+- **What:** the second sweep's sources were run on the 49 (`fulltext/sweep_consensus.py`):
+  17 free copies found. The 17 were extracted by two passes (10 runs); forms in
+  `docs/review/extraction/consensus/`, built by `consensus_combine.py`; report
+  `consensus_report.md`; protocol amendment A14. PR #75 (A11) and PR #76 (A12, A13) were
+  merged this session.
+- **Result:** 17 core studies (13 calibration, 4 diagnosis); the checking pass changed 25
+  fields in 14 and no task, scale, data source or appraisal answer. 236 included records
+  now have a form.
+- **For the lead:** the 32 with no free copy (Consensus approvals, or "included, data not
+  extracted"); the technical reports under I4; thesis R40b1269d4b; the human verification
+  sample. The methods of version 2 are drafted on branch `claude/review-methods-v2`.
+- **Next:** version 2 of the report on the lead's rulings.
+
