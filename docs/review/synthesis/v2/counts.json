@@ -1,0 +1,626 @@
+{
+ "n Studies with an extraction form": 234,
+ "n Core": 211,
+ "n diagnosis": 77,
+ "n calibration": 144,
+ "n both": 14,
+ "n neither (kept on screening; see note)": 4,
+ "n Scoping arm": 23,
+ "by round": {
+  "version 1 | core": 144,
+  "version 1 | arm": 18,
+  "round 3 | core": 50,
+  "round 3 | arm": 5,
+  "Consensus copies | core": 17
+ },
+ "scale": {
+  "laboratory": 110,
+  "mixed": 28,
+  "full": 24,
+  "simulation only": 23,
+  "pilot": 23,
+  "not reported": 3
+ },
+ "data_source": {
+  "measured": 138,
+  "both": 53,
+  "simulated": 20
+ },
+ "temperature": {
+  "mesophilic": 123,
+  "not reported": 45,
+  "other": 22,
+  "thermophilic": 21
+ },
+ "operation": {
+  "semi-continuous": 75,
+  "continuous": 72,
+  "batch": 36,
+  "not reported": 21,
+  "batch, continuous": 2,
+  "fed-batch": 2,
+  "batch, semi-continuous": 1,
+  "continuous, semi-continuous": 1,
+  "continuous, batch": 1
+ },
+ "country": {
+  "Germany": 23,
+  "not reported": 18,
+  "United Kingdom": 15,
+  "Italy": 15,
+  "Spain": 14,
+  "Mexico": 14,
+  "Denmark": 13,
+  "Norway": 8,
+  "USA": 8,
+  "Japan": 7,
+  "Greece": 6,
+  "Canada": 6,
+  "China": 6,
+  "Belgium": 5,
+  "Thailand": 5,
+  "Bulgaria": 4,
+  "Indonesia": 3,
+  "Republic of Korea": 3,
+  "UK": 3,
+  "Sweden": 3,
+  "Luxembourg": 2,
+  "Czech Republic": 2,
+  "Australia": 2,
+  "Slovenia": 2,
+  "Brazil": 2,
+  "France": 2,
+  "Peru": 1,
+  "India": 1,
+  "Lebanon": 1,
+  "Iran": 1,
+  "the Netherlands": 1,
+  "Cyprus": 1,
+  "Ghana": 1,
+  "Poland": 1,
+  "Algeria": 1,
+  "Tunisia": 1,
+  "Taiwan": 1,
+  "Oman": 1,
+  "Turkey": 1,
+  "Netherlands": 1,
+  "South Africa": 1,
+  "Cameroon": 1,
+  "Morocco": 1,
+  "Kazakhstan": 1,
+  "United States": 1,
+  "Cuba": 1
+ },
+ "sampling": {
+  "online or sub-daily": 70,
+  "not reported": 62,
+  "daily": 61,
+  "other or unclear": 10,
+  "less than daily": 8
+ },
+ "core by period": {
+  "2023 on": 78,
+  "2015-2019": 59,
+  "to 2004": 5,
+  "2010-2014": 21,
+  "2020-2022": 44,
+  "2005-2009": 4
+ },
+ "over time": {
+  "to 2004": [
+   5,
+   2,
+   5,
+   3
+  ],
+  "2005-2009": [
+   4,
+   3,
+   1,
+   0
+  ],
+  "2010-2014": [
+   21,
+   9,
+   14,
+   2
+  ],
+  "2015-2019": [
+   59,
+   17,
+   44,
+   7
+  ],
+  "2020-2022": [
+   44,
+   16,
+   30,
+   5
+  ],
+  "2023 on": [
+   78,
+   30,
+   50,
+   20
+  ]
+ },
+ "diagnosis task": {
+  "detect": 57,
+  "isolate": 9,
+  "diagnose": 10,
+  "estimate": 27,
+  "detect only": 33
+ },
+ "fault_truth": {
+  "deliberately induced": 30,
+  "none or not reported": 19,
+  "recorded real event": 10,
+  "simulated": 8,
+  "recorded real event + deliberately induced": 6,
+  "deliberately induced + simulated": 2,
+  "injected into data": 1,
+  "recorded real event + deliberately induced + injected into data": 1
+ },
+ "evidence map": {
+  "simulated only": {
+   "feed": 4,
+   "state": 14,
+   "parameter": 2,
+   "sensor": 1
+  },
+  "laboratory or pilot, induced faults": {
+   "state": 27,
+   "feed": 34,
+   "parameter": 2
+  },
+  "full scale, injected faults": {},
+  "full scale, recorded real faults": {
+   "state": 5,
+   "feed": 3,
+   "sensor": 1
+  },
+  "other or unclear": {
+   "state": 10,
+   "sensor": 4,
+   "feed": 2,
+   "(none stated)": 1
+  }
+ },
+ "level of test": {
+  "simulated only": 15,
+  "laboratory or pilot, induced faults": 42,
+  "full scale, injected faults": 0,
+  "full scale, recorded real faults": 6,
+  "other or unclear": 14
+ },
+ "causes": {
+  "sensor": 6,
+  "feed": 43,
+  "state": 56,
+  "parameter": 4,
+  "structure": 0
+ },
+ "causes none stated": 1,
+ "method family": {
+  "other": 22,
+  "observer/model-based": 17,
+  "rule-based/expert system": 14,
+  "neural network": 8,
+  "other ml": 7,
+  "pca/statistical process monitoring": 6,
+  "rule-based/expert system on a multi-criteria composite index": 1,
+  "fuzzy logic": 1,
+  "statistical process monitoring": 1
+ },
+ "diagnosis variables": {
+  "methane or CO2 content": 48,
+  "pH": 53,
+  "volatile fatty acids": 52,
+  "biogas or methane flow": 44,
+  "alkalinity or acid/alkalinity ratio": 23,
+  "hydrogen": 15,
+  "ammonia or nitrogen": 18,
+  "COD or solids": 36,
+  "redox potential": 6,
+  "microbial community": 9,
+  "spectroscopy or special probe": 1,
+  "none of these": 3
+ },
+ "diagnosis reported": {
+  "fault-free behaviour reported in any form": "30 of 77",
+  "method can abstain": "2 of 77",
+  "compared with another method": "50 of 77",
+  "needs variables beyond routine instrumentation": "57 of 77",
+  "open data": "8 of 77",
+  "open code": "7 of 77",
+  "simulation only": "15 of 77"
+ },
+ "calibration map": {
+  "ADM1": [
+   42,
+   18,
+   19,
+   10,
+   17,
+   40,
+   22
+  ],
+  "reduced or modified ADM1": [
+   34,
+   12,
+   19,
+   8,
+   16,
+   32,
+   11
+  ],
+  "AM2": [
+   12,
+   7,
+   4,
+   3,
+   5,
+   10,
+   1
+  ],
+  "other": [
+   56,
+   17,
+   27,
+   16,
+   14,
+   53,
+   14
+  ]
+ },
+ "calibration map yes": {
+  "ADM1": [
+   42,
+   7,
+   13,
+   9,
+   2,
+   2,
+   10
+  ],
+  "reduced or modified ADM1": [
+   34,
+   5,
+   11,
+   5,
+   1,
+   2,
+   6
+  ],
+  "AM2": [
+   12,
+   1,
+   2,
+   2,
+   0,
+   1,
+   1
+  ],
+  "other": [
+   56,
+   3,
+   15,
+   3,
+   2,
+   1,
+   7
+  ]
+ },
+ "calibration scale": {
+  "laboratory": 80,
+  "mixed": 22,
+  "pilot": 17,
+  "full": 17,
+  "simulation only": 8
+ },
+ "parameters": {
+  "maximum uptake or growth rates": 57,
+  "hydrolysis or disintegration constants": 53,
+  "half-saturation constants": 48,
+  "inhibition constants": 52,
+  "yields or substrate fractions": 49,
+  "gas-liquid transfer": 20,
+  "decay rates": 27,
+  "none of these": 27
+ },
+ "estimation": {
+  "numerical optimisation of a fit criterion": 106,
+  "manual or trial-and-error adjustment": 38,
+  "evolutionary or swarm search": 15,
+  "recursive or filter-based": 8,
+  "Bayesian": 6,
+  "none of these": 21
+ },
+ "feed": {
+  "measured": 74,
+  "taken from literature or assumed": 55,
+  "partly estimated from the data": 44,
+  "none of these": 39
+ },
+ "recalibration": 31,
+ "calibration open data": 18,
+ "calibration open code": 16,
+ "diagnosis open data": 8,
+ "diagnosis open code": 7,
+ "core open data or code": 37,
+ "appraisal": {
+  "D1": {
+   "yes": 7,
+   "partly": 23,
+   "no": 41,
+   "unclear": 5,
+   "not applicable or other": 1,
+   "n": 77
+  },
+  "D2": {
+   "yes": 43,
+   "partly": 19,
+   "no": 8,
+   "unclear": 2,
+   "not applicable or other": 5,
+   "n": 77
+  },
+  "D3": {
+   "yes": 4,
+   "partly": 35,
+   "no": 27,
+   "unclear": 0,
+   "not applicable or other": 11,
+   "n": 77
+  },
+  "D4": {
+   "yes": 26,
+   "partly": 32,
+   "no": 6,
+   "unclear": 3,
+   "not applicable or other": 10,
+   "n": 77
+  },
+  "D5": {
+   "yes": 26,
+   "partly": 25,
+   "no": 26,
+   "unclear": 0,
+   "not applicable or other": 0,
+   "n": 77
+  },
+  "D6": {
+   "yes": 6,
+   "partly": 41,
+   "no": 30,
+   "unclear": 0,
+   "not applicable or other": 0,
+   "n": 77
+  },
+  "D7": {
+   "yes": 4,
+   "partly": 69,
+   "no": 4,
+   "unclear": 0,
+   "not applicable or other": 0,
+   "n": 77
+  },
+  "C1": {
+   "yes": 16,
+   "partly": 38,
+   "no": 90,
+   "unclear": 0,
+   "not applicable or other": 0,
+   "n": 144
+  },
+  "C2": {
+   "yes": 41,
+   "partly": 28,
+   "no": 66,
+   "unclear": 9,
+   "not applicable or other": 0,
+   "n": 144
+  },
+  "C3": {
+   "yes": 19,
+   "partly": 18,
+   "no": 107,
+   "unclear": 0,
+   "not applicable or other": 0,
+   "n": 144
+  },
+  "C4": {
+   "yes": 5,
+   "partly": 47,
+   "no": 91,
+   "unclear": 0,
+   "not applicable or other": 1,
+   "n": 144
+  },
+  "C5": {
+   "yes": 6,
+   "partly": 129,
+   "no": 9,
+   "unclear": 0,
+   "not applicable or other": 0,
+   "n": 144
+  },
+  "C6": {
+   "yes": 24,
+   "partly": 24,
+   "no": 96,
+   "unclear": 0,
+   "not applicable or other": 0,
+   "n": 144
+  },
+  "C7": {
+   "yes": 9,
+   "partly": 124,
+   "no": 11,
+   "unclear": 0,
+   "not applicable or other": 0,
+   "n": 144
+  }
+ },
+ "calibration C1 C2 C3 all yes": [
+  "R093149e769",
+  "R1013506566",
+  "R1e06569fed",
+  "R5e335b3c7d",
+  "Ra3b86a19b0",
+  "Rb19d17bfbc",
+  "Rdb24454638",
+  "W4411815381"
+ ],
+ "calibration C1 C2 C3 none yes or partly": 51,
+ "diagnosis D1 and D3 yes": [
+  "R1cf600e082",
+  "Rff9d1275db"
+ ],
+ "link any": 85,
+ "comparisons": {
+  "diagnosis, simulated only": [
+   15,
+   "3 of 15",
+   "3 of 15",
+   "1 of 15",
+   "10 of 15",
+   "1 of 15"
+  ],
+  "diagnosis, real data": [
+   62,
+   "4 of 62",
+   "36 of 62",
+   "3 of 62",
+   "16 of 62",
+   "5 of 62"
+  ],
+  "diagnosis, routine variables only": [
+   20,
+   "2 of 20",
+   "6 of 20",
+   "0 of 20",
+   "7 of 20",
+   "2 of 20"
+  ],
+  "diagnosis, extra measurements": [
+   57,
+   "5 of 57",
+   "33 of 57",
+   "4 of 57",
+   "19 of 57",
+   "4 of 57"
+  ],
+  "calibration before 2015": [
+   20,
+   "1 of 20",
+   "6 of 20",
+   "1 of 20",
+   "0 of 20",
+   "1 of 20"
+  ],
+  "calibration 2015 on": [
+   124,
+   "15 of 124",
+   "35 of 124",
+   "18 of 124",
+   "5 of 124",
+   "23 of 124"
+  ],
+  "diagnosis before 2015": [
+   14,
+   "2 of 14",
+   "0 of 14",
+   "6 of 14",
+   "1 of 14"
+  ],
+  "diagnosis 2015 on": [
+   63,
+   "5 of 63",
+   "4 of 63",
+   "20 of 63",
+   "5 of 63"
+  ],
+  "calibration scale laboratory": [
+   80,
+   "7 of 80",
+   "26 of 80",
+   "12 of 80",
+   "4 of 80"
+  ],
+  "calibration scale pilot": [
+   17,
+   "3 of 17",
+   "4 of 17",
+   "2 of 17",
+   "1 of 17"
+  ],
+  "calibration scale full": [
+   17,
+   "1 of 17",
+   "7 of 17",
+   "1 of 17",
+   "0 of 17"
+  ],
+  "calibration scale mixed": [
+   22,
+   "2 of 22",
+   "2 of 22",
+   "2 of 22",
+   "0 of 22"
+  ],
+  "calibration scale simulation only": [
+   8,
+   "3 of 8",
+   "2 of 8",
+   "2 of 8",
+   "0 of 8"
+  ],
+  "round version 1": [
+   98,
+   "15 of 98",
+   "30 of 98",
+   "14 of 98",
+   53,
+   "5 of 53",
+   "2 of 53"
+  ],
+  "round round 3": [
+   33,
+   "1 of 33",
+   "8 of 33",
+   "5 of 33",
+   20,
+   "1 of 20",
+   "1 of 20"
+  ],
+  "round Consensus copies": [
+   13,
+   "0 of 13",
+   "3 of 13",
+   "0 of 13",
+   4,
+   "1 of 4",
+   "1 of 4"
+  ]
+ },
+ "negative result": 99,
+ "arm domain": {
+  "process industry": 16,
+  "other": 5,
+  "wastewater": 2
+ },
+ "arm training_source": {
+  "pretrained general model": 12,
+  "both": 5,
+  "real": 5,
+  "simulated": 1
+ },
+ "arm transfer_tested": {
+  "pretrained model": 12,
+  "cross-plant": 4,
+  "sim-to-real": 3,
+  "none": 3,
+  "sim-to-real, pretrained model": 1
+ }
+}

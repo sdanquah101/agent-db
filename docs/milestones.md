@@ -5309,3 +5309,38 @@ whatever the lead decides from the four-seed tables; the coordinator reviews and
   sample. The methods of version 2 are drafted on branch `claude/review-methods-v2`.
 - **Next:** version 2 of the report on the lead's rulings.
 
+
+
+### Session 2026-12-15 (evening) — the coordinator: review version 2 and the Zenodo deposit
+
+- **Why:** the lead asked for the review rewritten at about 15,000 words with a clear
+  methods section, and for a zip of the PRISMA materials to deposit on Zenodo.
+- **What:**
+  - `docs/review/report/flow_v2.py`: every flow-diagram count computed from the decision
+    files, plus the lists of included reports, reports not retrieved, full-text exclusions
+    with reasons, and the audit (`report/v2/`).
+  - `docs/review/synthesis/synthesise_v2.py`: tables from all three extraction files
+    (`synthesis/v2/`), using the version 1 rules.
+  - `docs/review/paper/`: `manuscript_v2.{md,docx,pdf}` (about 14,300 words before the
+    references, 62 pages), `figures_v2/`, `supplementary_S1_v2.csv`, and the build
+    scripts.
+  - `docs/review/prisma/`: PRISMA 2020 (with abstract), PRISMA-S and PRISMA-ScR checklists.
+  - `docs/review/zenodo/`: deposit README, draft metadata, and `build_package.py`, which
+    zips `docs/review/` with a checksum manifest. The zip itself is not committed.
+- **Result:**
+  - 266 studies in 268 reports (core 242, arm 24); 234 studies with data; 32 without.
+  - 525 reports assessed and 1,980 not retrieved.
+  - Two corrections to the version 1 flow: the audit is reported apart from the flow, and
+    two Consensus copies that were not the paper count as not retrieved.
+  - All version 1 findings hold.
+  - A post hoc estimate puts 750 to 890 eligible reports among those not retrieved.
+  - The deposit reproduces the flow counts, the synthesis counts and the manuscript
+    exactly when unpacked on its own.
+- **For the lead (manuscript Table 6 and placeholders):**
+  - the technical reports;
+  - thesis R40b1269d4b;
+  - the 32 studies without data;
+  - the verification by a person;
+  - authors, funding and licence;
+  - the OSF and Zenodo identifiers;
+  - the version of the AI system.
